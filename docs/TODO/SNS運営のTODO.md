@@ -30,7 +30,7 @@
 | X：ボット（有料 API） | [#739](https://github.com/shin1007/chinjo-action/issues/739) | 0/7 |
 | note | [#740](https://github.com/shin1007/chinjo-action/issues/740) | 0/4 |
 | 投稿の材料 | [#741](https://github.com/shin1007/chinjo-action/issues/741) | 0/3（下書きは書いた。運営者が型を選ぶ） |
-| 時間・フォロー | [#742](https://github.com/shin1007/chinjo-action/issues/742) | 1/8（最初の投稿は 12/1 7:30） |
+| 時間・フォロー | [#742](https://github.com/shin1007/chinjo-action/issues/742) | 2/9（最初の投稿は 12/1 7:30） |
 | 運用のきまり | [#743](https://github.com/shin1007/chinjo-action/issues/743) | 2/3（残り：二段階認証） |
 | サイトに出す | [#744](https://github.com/shin1007/chinjo-action/issues/744) | 1/4 |
 | 税・お金 | [#745](https://github.com/shin1007/chinjo-action/issues/745) | 0/2 |
