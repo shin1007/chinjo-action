@@ -1,0 +1,26 @@
+# 毎週月曜の朝、Vercel Web Analytics の直近7日の数字（PV・よく見られたページ・参照元）を Slack に送る（scripts/vercel-analytics.js）。
+# Secrets：VERCEL_TOKEN（Vercel のアクセストークン。読むだけに使う）、SLACK_WEBHOOK_URL。どちらかがなければ何もしない。
+name: analytics-weekly
+on:
+  schedule:
+    - cron: '0 23 * * 0'   # 月曜 8:00（日本時間）
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 数字を取って Slack に送る
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$SLACK_WEBHOOK_URL" ]; then echo 'VERCEL_TOKEN か SLACK_WEBHOOK_URL がないので送らない'; exit 0; fi
+          node scripts/vercel-analytics.js > out.txt
+          cat out.txt
+          node -e 'const t=require("fs").readFileSync("out.txt","utf8");fetch(process.env.SLACK_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:"今週の閲覧数（Vercel Web Analytics）\n```"+t.slice(0,2800)+"```"})}).then(r=>{if(!r.ok)process.exit(1)})'
