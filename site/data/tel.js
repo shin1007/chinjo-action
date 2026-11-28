@@ -1,7 +1,10 @@
-// 議会事務局の電話番号。案内ページ・議会のページ・公式サイトのトップに載っていたものを機械的に読み取った（2026-11-05）。
+// 議会事務局の電話番号。案内ページ・議会のページ・公式サイトのトップに載っていたものを機械的に読み取った（2026-11-05。足りなかった76件は 2026-11-28 に足した）。
 // キー：data/sites.js と同じ → [gikai：「議会事務局」の近くにあった番号／main：トップページの代表などの番号, 番号, 載っていたページ]
 window.TEL = {
 "福岡県":{
+"糟屋郡宇美町":["main","092-932-1111","https://www.town.umi.lg.jp/site/gikai/list101-1102.html"],
+"福津市":["main","0940-43-8144","https://www.city.fukutsu.lg.jp/gikai/bocho/index.html"],
+"筑後市":["main","0942-53-4111","https://www.city.chikugo.lg.jp/index.html"],
 "春日市":["main","092-584-1111","https://www.city.kasuga.fukuoka.jp/"],
 "鞍手郡鞍手町":["gikai","0949-42-2034","https://www.town.kurate.lg.jp/gikai/kousaihi/2026.html"],
 "久留米市":["gikai","0942-30-9305","https://www.city.kurume.fukuoka.jp/1100keikaku/2040shigikai/3050seigan/2007-0801-1658-375.html"],
@@ -57,6 +60,7 @@ window.TEL = {
 "糸島市":["main","092-323-1111","https://www.city.itoshima.lg.jp/"],
 "築上郡上毛町":["main","0979-72-3111","https://www.town.koge.lg.jp/"]},
 "大阪府":{
+"高槻市":["main","072-674-7111","https://www.city.takatsuki.osaka.jp/site/takatsukishigikai/list104-488.html"],
 "大阪市":["main","06-6208-8181","https://www.city.osaka.lg.jp/"],
 "箕面市":["gikai","072-724-6705","https://www.city.minoh.lg.jp/giji/gaiyou/seigan-tinjyou.html"],
 "吹田市":["gikai","06-6384-1231","https://www.city.suita.osaka.jp/shigikai/1017063/index.html"],
@@ -101,6 +105,7 @@ window.TEL = {
 "貝塚市":["main","072-423-2151","https://www.city.kaizuka.lg.jp/"],
 "泉南郡田尻町":["main","072-466-1000","https://www.town.tajiri.osaka.jp/"]},
 "埼玉県":{
+"入間郡毛呂山町":["main","049-295-2112","https://www.town.moroyama.saitama.jp/gyoseisite/choseijoho/moroyamamachigikai/2/index.html"],
 "久喜市":["gikai","0480-22-1111","https://www.city.kuki.lg.jp/shigikai/1006503.html"],
 "熊谷市":["gikai","048-524-1573","https://www.city.kumagaya.lg.jp/shigikai/seigan_tinjo.html"],
 "所沢市":["gikai","04-2998-9256","https://www.city.tokorozawa.saitama.jp/shigikai/minasanto/seigantinjou.html"],
@@ -205,6 +210,8 @@ window.TEL = {
 "肝属郡東串良町":["main","0994-63-3131","https://www.higashikushira.com/"],
 "鹿児島郡三島村":["main","099-813-7751","https://mishimamura.com/"]},
 "奈良県":{
+"@":["main","0742-22-1101","https://www.pref.nara.jp/"],
+"宇陀市":["main","0745-82-3900","https://www.city.uda.lg.jp/"],
 "生駒郡斑鳩町":["gikai","0745-74-1001","https://www.town.ikaruga.nara.jp/0000000054.html"],
 "天理市":["gikai","0743-63-1001","https://www.city.tenri.nara.jp/kakuka/gikaijimukyoku/shigikai/petition/index.html"],
 "吉野郡吉野町":["gikai","0746-32-3081","https://www.town.yoshino.nara.jp/gikai/136.html"],
@@ -244,6 +251,12 @@ window.TEL = {
 "吉野郡東吉野村":["main","0746-42-0441","https://vill.higashiyoshino.nara.jp/"],
 "吉野郡下北山村":["main","07468-6-0001","https://www.vill.shimokitayama.nara.jp/"]},
 "長野県":{
+"下伊那郡泰阜村":["main","0260-26-2111","https://www.vill.yasuoka.nagano.jp/"],
+"北佐久郡御代田町":["main","0267-32-3111","https://www.town.miyota.nagano.jp/category/gikaitinjou/index.html"],
+"伊那市":["main","0265-78-4111","https://www.inacity.jp/shigikai/nittei_giketsu/seigan_chinjo/index.html"],
+"駒ヶ根市":["main","0265-83-2111","https://www.city.komagane.nagano.jp/gyosei/shiseijoho/shigikai/seigan_chinjo/index.html"],
+"下伊那郡大鹿村":["main","0265-39-2001","https://www.vill.ooshika.nagano.jp/"],
+"飯山市":["main","0269-62-5990","https://www.city.iiyama.nagano.jp/"],
 "@":["gikai","026-235-7017","https://www.pref.nagano.lg.jp/gikai/chosa/gaiyo/tetsuzuki.html"],
 "長野市":["gikai","026-224-5056","https://www.city.nagano.nagano.jp/n440500/shigikai/p005446.html"],
 "松本市":["gikai","0263-34-3210","https://www.city.matsumoto.nagano.jp/soshiki/213/56328.html"],
@@ -311,6 +324,7 @@ window.TEL = {
 "上高井郡小布施町":["main","026-247-3111","https://www.town.obuse.nagano.jp/"],
 "下伊那郡平谷村":["main","0265-48-2211","https://www.hirayamura.jp/"]},
 "千葉県":{
+"夷隅郡御宿町":["main","0470-68-2511","https://www.town.onjuku.chiba.jp/"],
 "@":["gikai","043-223-2518","https://www.pref.chiba.lg.jp/gikai/giji/aramashi/seigan.html"],
 "千葉市":["main","043-245-4894","https://www.city.chiba.jp/"],
 "船橋市":["main","047-436-2111","https://www.city.funabashi.lg.jp/"],
@@ -363,6 +377,8 @@ window.TEL = {
 "長生郡白子町":["main","0475-33-2111","https://www.town.shirako.lg.jp/"],
 "東金市":["main","0475-50-1111","https://www.city.togane.chiba.jp/"]},
 "東京都":{
+"三鷹市":["main","0422-45-1151","https://www.city.mitaka.lg.jp/"],
+"豊島区":["main","03-3981-1111","https://www.city.toshima.lg.jp/"],
 "文京区":["main","03-3812-7111","https://www.city.bunkyo.lg.jp/"],
 "墨田区":["gikai","03-5608-6351","https://www.city.sumida.lg.jp/kugikai/sinsa_report/index.html"],
 "中央区":["gikai","03-3546-5556","https://www.kugikai.city.chuo.lg.jp/seigan/botyo.html"],
@@ -422,6 +438,8 @@ window.TEL = {
 "羽村市":["gikai","042-555-1111","https://www.city.hamura.tokyo.jp/category/8-1-3-0-0-0-0-0-0-0.html"],
 "小笠原村":["main","04998-2-3111","https://en.vill.ogasawara.tokyo.jp/"]},
 "神奈川県":{
+"高座郡寒川町":["main","0467-74-1111","https://www.town.samukawa.kanagawa.jp/"],
+"横浜市":["main","045-671-3045","https://www.city.yokohama.lg.jp/shikai/seigan-chinjo/chinjo.html"],
 "茅ヶ崎市":["gikai","0467-81-7211","https://www.city.chigasaki.kanagawa.jp/gikai/1066595/index.html"],
 "小田原市":["main","0465-33-1300","https://www.city.odawara.kanagawa.jp/"],
 "相模原市":["gikai","042-769-8278","https://www.sagamihara-shigikai.jp/doc/2013120600324/"],
@@ -455,6 +473,7 @@ window.TEL = {
 "中郡大磯町":["gikai","0463-61-4100","https://www.town.oiso.kanagawa.jp/gikai/koho_kocho/gikaijimu/bocho_seigan/index.html"],
 "平塚市":["main","0463-23-1111","https://www.city.hiratsuka.kanagawa.jp/"]},
 "石川県":{
+"野々市市":["main","076-227-6000","https://www.city.nonoichi.lg.jp/life/4/40/246/"],
 "羽咋市":["main","0767-22-1111","https://www.city.hakui.lg.jp/"],
 "能美郡川北町":["gikai","076-277-1109","http://www.town.kawakita.ishikawa.jp/gyosei1/gikai/"],
 "鹿島郡中能登町":["gikai","0767-74-1234","https://www.town.nakanoto.ishikawa.jp/soshiki/gikaijimukyoku/1/6/index.html"],
@@ -474,6 +493,7 @@ window.TEL = {
 "七尾市":["gikai","0767-53-8433","https://www.city.nanao.lg.jp/gikaijimu/shise/shigikai/index.html"],
 "珠洲市":["main","0768-82-2222","https://www.city.suzu.lg.jp/"]},
 "香川県":{
+"さぬき市":["main","087-894-4440","https://www.city.sanuki.lg.jp/"],
 "丸亀市":["gikai","0877-24-8828","https://www.city.marugame.lg.jp/site/gikai/1318.html"],
 "綾歌郡宇多津町":["main","0877-49-0511","https://www.town.utazu.lg.jp/"],
 "仲多度郡琴平町":["main","0877-75-6700","https://www.town.kotohira.kagawa.jp/"],
@@ -492,6 +512,9 @@ window.TEL = {
 "小豆郡土庄町":["main","0879-62-7000","https://www.town.tonosho.kagawa.jp/"],
 "高松市":["main","087-839-2011","https://www.city.takamatsu.kagawa.jp/"]},
 "岩手県":{
+"宮古市":["main","0193-62-2111","https://www.city.miyako.iwate.jp/gyosei/gyoseijoho/gikai/9/index.html"],
+"久慈市":["gikai","0194-52-2188","https://www.city.kuji.lg.jp/gyosei_joho/kujisigikai/6/index.html"],
+"上閉伊郡大槌町":["main","0193-42-2111","https://www.town.otsuchi.iwate.jp/gyosei/gikai/segan/"],
 "@":["gikai","019-629-6006","https://www.pref.iwate.jp/gikai/seigan/index.html"],
 "花巻市":["gikai","0198-41-3598","https://www.city.hanamaki.iwate.jp/shigikai/1004078.html"],
 "九戸郡軽米町":["gikai","0195-46-4745","https://www.town.karumai.iwate.jp/article/gyosei/renraku/entry-basename-1.html"],
@@ -578,6 +601,8 @@ window.TEL = {
 "田原市":["main","0531-22-1111","https://www.city.tahara.aichi.jp/"],
 "豊田市":["main","0565-31-1212","https://www.city.toyota.aichi.jp/"]},
 "沖縄県":{
+"国頭郡恩納村":["gikai","098-966-1199","https://www.vill.onna.okinawa.jp/politics/assembly/1484733613/"],
+"島尻郡伊是名村":["main","0980-45-2001","https://vill.izena.okinawa.jp/"],
 "島尻郡座間味村":["gikai","098-987-2143","https://www.vill.zamami.okinawa.jp/sonsei/songikai/"],
 "宜野湾市":["gikai","098-893-4411","https://www.city.ginowan.lg.jp/shisei/gikai/5/4812.html"],
 "八重山郡与那国町":["gikai","0980-87-2246","https://www.town.yonaguni.okinawa.jp/docs/2025121200021/"],
@@ -617,6 +642,9 @@ window.TEL = {
 "中頭郡西原町":["main","098-945-5011","https://www.town.nishihara.okinawa.jp/"],
 "島尻郡与那原町":["main","098-945-2201","https://www.town.yonabaru.okinawa.jp/"]},
 "静岡県":{
+"@":["main","054-221-3481","https://www.pref.shizuoka.jp/kensei/kengikai/gikaishikumi/1030970.html"],
+"焼津市":["gikai","054-625-8193","https://www.city.yaizu.lg.jp/city-info/city-council/about/seigan-chinjou.html"],
+"静岡市":["main","054-200-4894","https://www.city.shizuoka.lg.jp/"],
 "沼津市":["gikai","055-934-4711","https://www.city.numazu.shizuoka.jp/shisei/g-shigiki/g-sigiki/boucho/seigan.htm"],
 "島田市":["main","0547-37-5111","https://www.city.shimada.shizuoka.jp/"],
 "下田市":["main","0558-22-2211","https://www.city.shimoda.shizuoka.jp/"],
@@ -669,6 +697,9 @@ window.TEL = {
 "西伯郡日吉津村":["gikai","0859-27-5957","https://www.hiezu.jp/%E8%AB%8B%E9%A1%98%E3%83%BB%E9%99%B3%E6%83%85%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"],
 "日野郡日南町":["main","0859-82-1111","https://www.town.nichinan.lg.jp/"]},
 "群馬県":{
+"吾妻郡草津町":["main","0279-88-0001","https://www.town.kusatsu.gunma.jp/"],
+"甘楽郡南牧村":["main","0274-87-2011","https://nanmoku.ne.jp/"],
+"館林市":["gikai","0276-47-5163","https://www.city.tatebayashi.gunma.jp/s077/gikai/010/020/20200102085000.html"],
 "@":["gikai","027-226-4123","https://www.pref.gunma.jp/site/gikai/25700.html"],
 "高崎市":["gikai","027-321-1281","https://www.city.takasaki.gunma.jp/site/gikai/4844.html"],
 "太田市":["gikai","0276-47-1806","https://www.city.ota.gunma.jp/site/shigikai/3572.html"],
@@ -701,6 +732,7 @@ window.TEL = {
 "富岡市":["gikai","0274-62-1511","https://www.city.tomioka.lg.jp/www/contents/1000000001672/index.html"],
 "前橋市":["main","027-224-1111","https://www.city.maebashi.gunma.jp/"]},
 "宮崎県":{
+"宮崎市":["gikai","0985-21-1853","https://www.city.miyazaki.miyazaki.jp/parliament/petition/"],
 "@":["gikai","0985-26-7215","https://www.pref.miyazaki.lg.jp/gikai/about/petition/index.html"],
 "児湯郡西米良村":["main","0983-36-1111","https://www.vill.nishimera.lg.jp/"],
 "児湯郡木城町":["gikai","0983-32-2213","https://www.town.kijo.lg.jp/sosikikarasagasu/gikaizimukyoku/1/469.html"],
@@ -724,6 +756,8 @@ window.TEL = {
 "都城市":["main","0986-23-2111","https://www.city.miyakonojo.miyazaki.jp/"],
 "西臼杵郡五ヶ瀬町":["gikai","0982-82-1711","https://www.town.gokase.miyazaki.jp/kakuka/gikai/gikai/seigantinjou.html"]},
 "高知県":{
+"安芸郡北川村":["gikai","0887-32-1213","https://www.kitagawamura.jp/life/dtl.php?hdnKey=1543"],
+"宿毛市":["main","0880-62-1111","https://www.city.sukumo.kochi.jp/"],
 "@":["gikai","088-823-9537","https://gikai.pref.kochi.lg.jp/procedure/petition.html"],
 "須崎市":["gikai","0889-42-8791","https://www.city.susaki.lg.jp/life/detail.php?hdnKey=148"],
 "土佐郡土佐町":["main","0887-82-0480","https://www.town.tosa.kochi.jp/"],
@@ -768,6 +802,7 @@ window.TEL = {
 "三方郡美浜町":["main","0770-32-1111","https://www.town.fukui-mihama.lg.jp/"],
 "大飯郡高浜町":["main","0770-72-1111","https://www.town.takahama.fukui.jp/"]},
 "岡山県":{
+"小田郡矢掛町":["main","0866-82-1010","https://www.town.yakage.okayama.jp/"],
 "岡山市":["gikai","086-803-1531","https://www.city.okayama.jp/gikai/0000015936.html"],
 "苫田郡鏡野町":["gikai","0868-54-2926","https://www.town.kagamino.lg.jp/site/gikai/2139.html"],
 "真庭郡新庄村":["main","0867-56-2626","http://www.vill.shinjo.okayama.jp/"],
@@ -810,6 +845,7 @@ window.TEL = {
 "由布市":["main","097-582-1111","https://www.city.yufu.oita.jp/"],
 "玖珠郡玖珠町":["main","0973-72-1111","https://www.town.kusu.oita.jp/"]},
 "島根県":{
+"鹿足郡津和野町":["main","0856-74-0021","https://www.town.tsuwano.lg.jp/www/index.html"],
 "大田市":["gikai","0854-83-8137","https://www.city.oda.lg.jp/76/751/"],
 "出雲市":["gikai","0853-21-6579","https://gikai.izumo-city.jp/petition"],
 "松江市":["gikai","0852-55-5433","https://www.city.matsue.lg.jp/soshikikarasagasu/gikaijimukyoku_gijichosaka/matsueshigikai/5/2954.html"],
@@ -830,6 +866,8 @@ window.TEL = {
 "邑智郡川本町":["gikai","0855-72-0068","https://www.town.shimane-kawamoto.lg.jp/gyosei/town_administration/kawamoto_council/27"],
 "江津市":["main","0855-52-2501","https://www.city.gotsu.lg.jp/"]},
 "福島県":{
+"南会津郡南会津町":["main","0241-62-6100","https://www.town.minamiaizu.lg.jp/"],
+"双葉郡川内村":["gikai","0240-38-3803","https://www.kawauchimura.jp/gikai/page000042.html"],
 "郡山市":["gikai","024-924-2521","https://www.city.koriyama.lg.jp/site/gikai/2722.html"],
 "耶麻郡西会津町":["gikai","0241-45-4537","https://www.town.nishiaizu.fukushima.jp/site/gikai/906.html"],
 "耶麻郡猪苗代町":["gikai","0242-62-5666","https://www.town.inawashiro.fukushima.jp/site/gikai/1181.html"],
@@ -885,6 +923,9 @@ window.TEL = {
 "双葉郡大熊町":["main","0240-23-7568","https://www.town.okuma.fukushima.jp/"],
 "双葉郡楢葉町":["main","0240-25-2111","https://www.town.naraha.lg.jp/"]},
 "長崎県":{
+"長崎市":["main","095-822-8888","https://www.city.nagasaki.lg.jp/site/gikai/list43-206.html"],
+"平戸市":["main","0950-22-5178","https://www.city.hirado.nagasaki.jp/"],
+"南島原市":["main","0957-73-6600","https://www.city.minamishimabara.lg.jp/"],
 "壱岐市":["gikai","0920-42-1114","https://www.city.iki.nagasaki.jp/soshiki/gikai_jimukyoku/shigikai/566.html"],
 "東彼杵郡川棚町":["main","0956-82-3131","https://www.kawatana.jp/"],
 "松浦市":["main","0956-72-1111","https://www.city-matsuura.jp/"],
@@ -904,6 +945,9 @@ window.TEL = {
 "雲仙市":["main","0957-38-3111","https://www.city.unzen.nagasaki.jp/"],
 "島原市":["main","0957-63-1111","https://www.city.shimabara.lg.jp/"]},
 "三重県":{
+"伊勢市":["gikai","0596-21-5630","https://www.city.ise.mie.jp/gikai/kaigi/seigan/index.html"],
+"北牟婁郡紀北町":["main","0597-47-5908","https://www.town.mie-kihoku.lg.jp/"],
+"度会郡度会町":["main","0596-62-1647","https://www.town.watarai.lg.jp/"],
 "志摩市":["gikai","0599-44-0250","https://www.city.shima.mie.jp/shimashigikai/1454325026676.html"],
 "伊賀市":["gikai","0595-22-9687","https://www.city.iga.lg.jp/0000000188.html"],
 "松阪市":["gikai","0598-53-4434","https://www.city.matsusaka.mie.jp/site/gikai/seigantinjyou.html"],
@@ -996,6 +1040,9 @@ window.TEL = {
 "@":["gikai","025-280-5526","https://www.pref.niigata.lg.jp/site/gikai/1208797282267.html"],
 "小千谷市":["gikai","0258-83-3505","https://www.city.ojiya.niigata.jp/site/gikai/seigan-chinjo.html"]},
 "富山県":{
+"中新川郡上市町":["main","076-472-1111","https://www.town.kamiichi.toyama.jp/"],
+"黒部市":["main","0765-54-2111","https://www.city.kurobe.toyama.jp/"],
+"高岡市":["main","0766-20-1533","https://www.city.takaoka.toyama.jp/soshiki/gijichosaka/1/1/2696.html"],
 "中新川郡立山町":["gikai","076-462-9984","https://www.town.tateyama.toyama.jp/choseijoho/tateyamamachigikai/machigikainitsuite/1936.html"],
 "射水市":["gikai","0766-51-6610","https://www.city.imizu.toyama.jp/guide/svGuideDtl.aspx?servno=14770"],
 "小矢部市":["gikai","0766-67-1760","https://www.city.oyabe.toyama.jp/shigikai/1003373/1001604.html"],
@@ -1010,6 +1057,7 @@ window.TEL = {
 "富山市":["main","076-431-6111","https://www.city.toyama.lg.jp/"],
 "砺波市":["main","0763-33-1111","https://www.city.tonami.toyama.jp/"]},
 "京都府":{
+"亀岡市":["gikai","0771-25-5051","https://www.city.kameoka.kyoto.jp/site/gikai/1126.html"],
 "京丹後市":["gikai","0772-69-0010","https://www.city.kyotango.lg.jp/shigikai/about/2590.html"],
 "木津川市":["gikai","0774-75-1240","https://www.city.kizugawa.lg.jp/0000001663.html"],
 "相楽郡笠置町":["gikai","0743-95-2304","http://www.town.kasagi.lg.jp/soshiki_view.php?so_cd1=2&so_cd2=0&so_cd3=0&so_cd4=0&so_cd5=0&bn_cd=1"],
@@ -1036,6 +1084,7 @@ window.TEL = {
 "@":["gikai","075-414-5541","https://www.pref.kyoto.jp/gikai/oshirase/segan/index.html"],
 "船井郡京丹波町":["gikai","0771-82-3805","https://www.town.kyotamba.kyoto.jp/kakukakarasagasu/gikaijimukyoku/index.html"]},
 "和歌山県":{
+"伊都郡九度山町":["gikai","0736-54-2019","https://www.town.kudoyama.lg.jp/gikai/seigan.html"],
 "和歌山市":["gikai","073-435-1119","https://www.city.wakayama.wakayama.jp/gikai/1000430/1000438.html"],
 "橋本市":["gikai","0736-33-6107","https://www.city.hashimoto.lg.jp/shigikai/sonotaannai/seigantinjou.html"],
 "日高郡みなべ町":["gikai","0739-72-1334","https://www.town.minabe.lg.jp/tyousei/15/01/2013091100229.html"],
@@ -1066,6 +1115,8 @@ window.TEL = {
 "伊都郡かつらぎ町":["main","0736-22-0300","https://www.town.katsuragi.wakayama.jp/"],
 "西牟婁郡白浜町":["main","0739-43-5555","https://www.town.shirahama.wakayama.jp/"]},
 "山梨県":{
+"中巨摩郡昭和町":["main","055-275-2111","https://www.town.showa.yamanashi.jp/site/gikai/list56-105.html"],
+"南都留郡道志村":["main","0554-52-2572","http://www.vill.doshi.lg.jp/"],
 "韮崎市":["gikai","0551-45-9099","https://www.city.nirasaki.lg.jp/nirasakishigikai/gikainitsuite/2426.html"],
 "大月市":["gikai","0554-23-1057","https://www.city.otsuki.yamanashi.jp/shigikai/seigan_chinjyou.html"],
 "都留市":["gikai","0554-43-1111","https://www.city.tsuru.yamanashi.jp/shimin/shisei/gikai/1_1/7709.html"],
@@ -1090,6 +1141,7 @@ window.TEL = {
 "上野原市":["main","0554-62-3111","https://www.city.uenohara.yamanashi.jp/"],
 "北都留郡小菅村":["gikai","0428-87-0111","http://www.vill.kosuge.yamanashi.jp/living/gikai"]},
 "愛媛県":{
+"四国中央市":["main","0896-28-6048","https://www.city.shikokuchuo.ehime.jp/site/gikai/2792.html"],
 "大洲市":["gikai","0893-24-1730","https://www.city.ozu.ehime.jp/site/gikai/75838.html"],
 "松山市":["gikai","089-948-6651","https://www.city.matsuyama.ehime.jp/shigikai/info/seiganitiran.html"],
 "越智郡上島町":["gikai","0897-77-2500","https://www.town.kamijima.lg.jp/site/gikai/28313.html"],
@@ -1110,6 +1162,16 @@ window.TEL = {
 "南宇和郡愛南町":["main","0895-72-1211","https://www.town.ainan.ehime.jp/"],
 "西条市":["gikai","0897-52-1261","https://www.city.saijo.ehime.jp/site/gikai/seigan.html"]},
 "北海道":{
+"三笠市":["main","01267-2-3194","https://www.city.mikasa.hokkaido.jp/assembly/category/408.html"],
+"夕張郡栗山町":["main","0123-72-1111","https://www.town.kuriyama.hokkaido.jp/"],
+"広尾郡広尾町":["main","01558-2-2111","https://www.town.hiroo.lg.jp/"],
+"有珠郡壮瞥町":["main","0142-66-2121","https://www.town.sobetsu.lg.jp/"],
+"十勝郡浦幌町":["main","015-576-2111","https://www.urahoro.jp/"],
+"石狩郡当別町":["main","0133-23-2330","https://www.town.tobetsu.hokkaido.jp/life/4/64/248/"],
+"寿都郡寿都町":["main","0136-62-2511","http://www.town.suttu.lg.jp/"],
+"紋別市":["main","0158-24-2111","https://mombetsu.jp/"],
+"磯谷郡蘭越町":["main","0136-57-5111","https://www.town.rankoshi.hokkaido.jp/"],
+"雨竜郡秩父別町":["main","0164-33-3466","https://www.town.chippubetsu.hokkaido.jp/"],
 "釧路市":["gikai","0154-31-4581","https://www.city.kushiro.lg.jp/shigikai/seigan_chinjyou/index.html"],
 "瀬棚郡今金町":["main","0137-82-0111","https://www.town.imakane.lg.jp/"],
 "空知郡奈井江町":["gikai","0125-65-2166","https://www.town.naie.hokkaido.jp/oshirase/2047/"],
@@ -1312,6 +1374,7 @@ window.TEL = {
 "安八郡安八町":["main","0584-64-3111","https://www.town.anpachi.lg.jp/"],
 "可児市":["gikai","0574-62-1111","http://gikai-kani.lg.jp/petition"]},
 "山口県":{
+"萩市":["main","0838-25-3131","https://www.city.hagi.lg.jp/site/gikai/list181-13.html"],
 "周南市":["gikai","0834-22-8503","https://www.city.shunan.lg.jp/site/gk/4718.html"],
 "光市":["gikai","0833-72-1611","https://www.city.hikari.lg.jp/shisei/shimin/shigikai/8732.html"],
 "@":["gikai","083-933-4130","https://www.pref.yamaguchi.lg.jp/site/gikai/25273.html"],
@@ -1369,6 +1432,9 @@ window.TEL = {
 "加美郡色麻町":["main","0229-65-2111","https://www.town.shikama.miyagi.jp/"],
 "塩竈市":["main","022-364-1111","https://www.city.shiogama.miyagi.jp/"]},
 "熊本県":{
+"球磨郡山江村":["main","0966-23-3111","https://www.vill.yamae.lg.jp/list00214.html"],
+"宇城市":["main","0964-32-1111","https://www.city.uki.kumamoto.jp/"],
+"阿蘇郡産山村":["main","0967-25-2211","https://www.ubuyama-v.jp/"],
 "阿蘇郡南小国町":["gikai","0967-42-1125","https://www.town.minamioguni.lg.jp/gikai/seigan-chinjou.html"],
 "葦北郡芦北町":["main","0966-82-2511","https://www.town.ashikita.lg.jp/"],
 "山鹿市":["gikai","0968-43-1634","https://www.city.yamaga.kumamoto.jp/gikai/list00409.html"],
@@ -1407,6 +1473,10 @@ window.TEL = {
 "球磨郡湯前町":["gikai","0966-43-4111","https://www.town.yunomae.lg.jp/gikai/list00554.html"],
 "球磨郡あさぎり町":["main","0966-45-1111","https://www.town.asagiri.lg.jp/"]},
 "徳島県":{
+"吉野川市":["main","0883-22-2222","https://www.city.yoshinogawa.lg.jp/"],
+"阿波市":["main","0883-36-8750","https://www.city.awa.lg.jp/gikai/docs/2025103000014/"],
+"三好郡東みよし町":["gikai","0883-82-6317","https://www.town.higashimiyoshi.lg.jp/docs/6576961.html"],
+"阿南市":["gikai","0884-22-3399","https://www.city.anan.tokushima.jp/gikai/seigan/kisai/"],
 "勝浦郡上勝町":["gikai","0885-46-0111","https://www.kamikatsu.jp/gikai/"],
 "美馬市":["main","0883-52-1212","https://www.city.mima.lg.jp/"],
 "小松島市":["gikai","0885-32-1359","https://www.city.komatsushima.lg.jp/docs/1628.html"],
@@ -1426,6 +1496,8 @@ window.TEL = {
 "美馬郡つるぎ町":["main","0883-62-3111","https://www.town.tokushima-tsurugi.lg.jp/"],
 "鳴門市":["main","088-684-1111","https://www.city.naruto.tokushima.jp/"]},
 "広島県":{
+"庄原市":["main","0824-73-1111","https://www.city.shobara.hiroshima.jp/"],
+"大竹市":["main","0827-57-7130","https://www.city.otake.hiroshima.jp/"],
 "@":["gikai","082-513-4731","https://www.pref.hiroshima.lg.jp/site/gikai/honkaigi-seigan.html"],
 "三原市":["gikai","0848-67-6137","https://www.city.mihara.hiroshima.jp/site/gikai/seigan-n.html"],
 "福山市":["gikai","084-928-1136","https://www.city.fukuyama.hiroshima.jp/soshiki/gikai/seigan-chinjyo.html"],
@@ -1516,6 +1588,7 @@ window.TEL = {
 "三養基郡上峰町":["main","0952-52-2181","https://www.town.kamimine.lg.jp/"],
 "杵島郡江北町":["main","0952-86-2111","https://www.town.kouhoku.saga.jp/"]},
 "茨城県":{
+"猿島郡境町":["gikai","0280-81-1300","https://www.town.ibaraki-sakai.lg.jp/page/dir000146.html"],
 "東茨城郡茨城町":["gikai","029-292-1111","https://www.town.ibaraki.lg.jp/gyousei/gyousei/gikai/001994.html"],
 "下妻市":["main","0296-43-2111","https://www.city.shimotsuma.lg.jp/"],
 "那珂郡東海村":["gikai","029-287-0844","https://www.vill.tokai.ibaraki.jp/tokaimuragikai/seigan/index.html"],
@@ -1633,6 +1706,9 @@ window.TEL = {
 "西置賜郡白鷹町":["gikai","0238-85-6135","https://www.town.shirataka.lg.jp/1137.htm"],
 "最上郡真室川町":["main","0233-62-2111","https://www.town.mamurogawa.yamagata.jp/"]},
 "秋田県":{
+"鹿角市":["main","0186-30-0203","https://www.city.kazuno.lg.jp/"],
+"山本郡藤里町":["main","0185-79-2111","https://www.town.fujisato.akita.jp/"],
+"雄勝郡東成瀬村":["main","0182-47-3401","https://vill.higashinaruse.lg.jp/"],
 "@":["gikai","018-860-2111","https://pref.akita.gsl-service.net/doc/2018042500066/"],
 "大館市":["gikai","0186-43-7108","https://www.city.odate.lg.jp/city/soshiki/gikaizimu/seigan"],
 "仙北郡美郷町":["gikai","0187-84-1111","https://www.town.misato.akita.jp/genre/chousei/gikai"],
