@@ -1,0 +1,20 @@
+# メールの確認（クラウドの定期実行、毎日 9:30・14:30）の結果を Slack に送る。
+# クラウドのエージェントは Slack の鍵を持たないので、ブランチ mail-report に report.txt を push し、ここが中身を Slack へ送る。
+# Secrets：SLACK_WEBHOOK_URL。report.txt は公開されるので、職員の個人名や個人のメールアドレスを書かない。
+name: mail-report
+on:
+  push:
+    branches: [mail-report]
+permissions:
+  contents: read
+jobs:
+  slack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Slack に送る
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ] || [ ! -f report.txt ]; then echo '送らない'; exit 0; fi
+          node -e 'const t=require("fs").readFileSync("report.txt","utf8");fetch(process.env.SLACK_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:"メールの確認\n"+t.slice(0,3500)})}).then(r=>{if(!r.ok)process.exit(1)})'

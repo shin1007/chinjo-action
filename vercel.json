@@ -3,7 +3,8 @@
   "outputDirectory": "site",
   "git": {
     "deploymentEnabled": {
-      "main": false
+      "main": false,
+      "mail-report": false
     }
   },
   "headers": [
