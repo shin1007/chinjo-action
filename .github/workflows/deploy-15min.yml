@@ -1,0 +1,42 @@
+# 本番（Vercel）への公開を15分ごとにまとめて行う。main に push しても Vercel はすぐには公開しない（vercel.json の git.deploymentEnabled.main を false）。
+# 15分ごとに main の先頭を見て、前に公開したものと違えば Vercel の Deploy Hook を呼ぶ。
+# Secrets：VERCEL_DEPLOY_HOOK（Vercel の Settings → Git → Deploy Hooks で main 向けに作った URL）。なければ何もしない。
+# GitHub の cron は混むと数分〜十数分遅れることがある。急ぐときは Actions の画面から手で実行（workflow_dispatch）する。
+name: deploy-15min
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-15min
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 前に公開した commit を読む
+        uses: actions/cache/restore@v4
+        with:
+          path: last-sha
+          key: deployed-${{ github.sha }}
+          restore-keys: deployed-
+      - name: 変わっていれば Deploy Hook を呼ぶ
+        id: hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$HOOK" ]; then echo 'VERCEL_DEPLOY_HOOK がないので何もしない'; exit 0; fi
+          LAST=$(cat last-sha 2>/dev/null || true)
+          if [ "$LAST" = "$SHA" ]; then echo "変わっていない（$SHA）"; exit 0; fi
+          curl -fsS -X POST "$HOOK"
+          echo "$SHA" > last-sha
+          echo "deployed=1" >> "$GITHUB_OUTPUT"
+      - name: 公開した commit を覚える
+        if: steps.hook.outputs.deployed == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: last-sha
+          key: deployed-${{ github.sha }}

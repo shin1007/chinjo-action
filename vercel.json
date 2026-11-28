@@ -1,6 +1,11 @@
 {
   "cleanUrls": true,
   "outputDirectory": "site",
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
