@@ -13,7 +13,9 @@
 ## 決めたこと
 - X のアカウントは2つ。収益化を検討するのは、人が運営するアカウントだけ。
 - ボットのアカウントは任意・保留（2026-11-23 に、自動投稿は必須としないと決めた）。当面は運営者の既存のアカウントから手で投稿する。
-- 応援を受け付ける前に、政治資金規正法との関係を確かめる（いちばん先にやる）。
+- 政治資金規正法：運営者は団体でも候補者でもないので当たらないと判断し、2026-11-28 に応援の受け付けを始めた（#736 で済み。総務省への念のための電話は #727）。
+- 人が運営する X は、新しく作らず運営者の既存のアカウントを使う。プロフィール・固定ポストは済み。
+- 誤投稿の訂正・名指しの批判をしない・返信の方針は [Xの運用方法](../設計/Xの運用方法.md) の5に書いた。
 
 ## 続けるきまり
 - 同じ文面の大量投稿・自動の連投・フォロワーの購入はしない。
@@ -21,18 +23,18 @@
 - 選挙期間中の投稿は、公職選挙法との関係を確かめてから（未確認）。
 
 ## やること（Issue）
-| 節 | Issue |
-|---|---|
-| 政治資金規正法（先にやる） | [#736](https://github.com/shin1007/chinjo-action/issues/736) |
-| 手元の準備 | [#737](https://github.com/shin1007/chinjo-action/issues/737) |
-| X：人が運営するアカウント | [#738](https://github.com/shin1007/chinjo-action/issues/738) |
-| X：ボットのアカウント（保留） | [#739](https://github.com/shin1007/chinjo-action/issues/739) |
-| note | [#740](https://github.com/shin1007/chinjo-action/issues/740) |
-| 投稿の材料 | [#741](https://github.com/shin1007/chinjo-action/issues/741) |
-| 時間・フォロー | [#742](https://github.com/shin1007/chinjo-action/issues/742) |
-| 運用のきまり | [#743](https://github.com/shin1007/chinjo-action/issues/743) |
-| サイトに出す | [#744](https://github.com/shin1007/chinjo-action/issues/744) |
-| 税・お金 | [#745](https://github.com/shin1007/chinjo-action/issues/745) |
+| 節 | Issue | 進み具合（2026-11-29） |
+|---|---|---|
+| 政治資金規正法 | [#736](https://github.com/shin1007/chinjo-action/issues/736) | 済み（閉じた） |
+| 手元の準備 | [#737](https://github.com/shin1007/chinjo-action/issues/737) | 0/4 |
+| X：人が運営するアカウント | [#738](https://github.com/shin1007/chinjo-action/issues/738) | 4/5（残り：最初の1週間の投稿） |
+| X：ボットのアカウント（保留） | [#739](https://github.com/shin1007/chinjo-action/issues/739) | 保留 |
+| note | [#740](https://github.com/shin1007/chinjo-action/issues/740) | 0/4 |
+| 投稿の材料 | [#741](https://github.com/shin1007/chinjo-action/issues/741) | 0/3（下書きは書いた。運営者が型を選ぶ） |
+| 時間・フォロー | [#742](https://github.com/shin1007/chinjo-action/issues/742) | 1/8（最初の投稿は 12/1 7:30） |
+| 運用のきまり | [#743](https://github.com/shin1007/chinjo-action/issues/743) | 2/3（残り：二段階認証） |
+| サイトに出す | [#744](https://github.com/shin1007/chinjo-action/issues/744) | 1/4 |
+| 税・お金 | [#745](https://github.com/shin1007/chinjo-action/issues/745) | 0/2 |
 
 ## 関連する資料
 - [Xの運用方法](../設計/Xの運用方法.md)（全体）
