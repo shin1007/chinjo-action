@@ -489,6 +489,30 @@ window.UNEI = {
     "handling": "accept",
     "page": "https://www.city.tokoname.aichi.jp/shisei/koho/1001617.html",
     "form": ""
+   },
+   {
+    "kind": "chinjo",
+    "id": "千葉県/八千代市",
+    "to": "八千代市議会",
+    "handling": "distribute",
+    "page": "https://www.city.yachiyo.lg.jp/site/yachiyosigikai/4151.html",
+    "form": "https://apply.e-tumo.jp/city-yachiyo-chiba-u/offer/offerList_detail?tempSeq=47906"
+   },
+   {
+    "kind": "chinjo",
+    "id": "三重県/四日市市",
+    "to": "四日市市議会",
+    "handling": "distribute",
+    "page": "https://www.city.yokkaichi.lg.jp/www/contents/1001000002962/index.html",
+    "form": "https://logoform.jp/form/7p72/896170"
+   },
+   {
+    "kind": "yobo",
+    "id": "群馬県/北群馬郡吉岡町",
+    "to": "北群馬郡吉岡町長",
+    "handling": "accept",
+    "page": "https://www.town.yoshioka.lg.jp/form/",
+    "form": "https://www.town.yoshioka.lg.jp/form/"
    }
   ]
  }
