@@ -4,7 +4,8 @@
   "git": {
     "deploymentEnabled": {
       "main": false,
-      "mail-report": false
+      "mail-report": false,
+      "claude/**": false
     }
   },
   "headers": [
