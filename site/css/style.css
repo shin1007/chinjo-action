@@ -886,3 +886,4 @@ summary { cursor: pointer; font-weight: 700; }
 details.tr-more { background: none; border: 0; padding: 0; margin: 0 0 .3em; max-width: none; }
 details.tr-more > summary { cursor: pointer; }
 details.tr-more > p { margin: .4em 0 .6em; }
+.hero-themes .theme-list small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
