@@ -26,7 +26,7 @@
 | 節 | Issue | 進み具合（2026-11-29） |
 |---|---|---|
 | X：運営者のアカウント | [#738](https://github.com/shin1007/chinjo-action/issues/738) | 4/5（残り：最初の1週間の投稿） |
-| X：ボット（有料 API） | [#739](https://github.com/shin1007/chinjo-action/issues/739) | 1/7（アカウントは作成済み） |
+| X：ボット（有料 API） | [#739](https://github.com/shin1007/chinjo-action/issues/739) | 4/7（2026-11-29 に初投稿。残り：単価と上限・承認を外すか・請求の記録） |
 | note | [#740](https://github.com/shin1007/chinjo-action/issues/740) | 2/4（[note.com/chinjoaction](https://note.com/chinjoaction) を作成し、1本目を公開） |
 | 投稿の材料 | [#741](https://github.com/shin1007/chinjo-action/issues/741) | 0/3（下書きは書いた。運営者が型を選ぶ） |
 | 時間・フォロー | [#742](https://github.com/shin1007/chinjo-action/issues/742) | 2/9（最初の投稿は 12/1 7:30） |
