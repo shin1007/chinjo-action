@@ -1,10 +1,12 @@
-# X への告知の投稿（手動で動かす）。設計：docs/設計/SNS自動投稿の設計.md
-# 1. dry_run を true にして実行 … 送らずに、文と文字数と検査の結果だけを確かめる
-# 2. dry_run を false にして実行 … GitHub の Environment「x-post」の承認（運営者）を待ってから投稿する
-#    Environment は、リポジトリの Settings → Environments で作り、Required reviewers に運営者を入れておく
+# X への告知の投稿。設計：docs/設計/SNS自動投稿の設計.md
+# 毎朝 7:30（日本時間）に自動で動き、site/data/sns-queue.jsonl の今日までの予定を出す（承認なし。2026-11-29 に運営者が承認を外した）。
+# 文の確認は、予定を sns-queue.jsonl に足す PR の時点で行う。上限は1日3本・月20本（scripts/post-x.js）。
+# 手で動かすとき：dry_run=true で送らずに確かめる／false で今すぐ出す。
 #    鍵（X_API_KEY・X_API_SECRET・X_ACCESS_TOKEN・X_ACCESS_SECRET）は、その Environment の Secrets に入れる
 name: post-x
 on:
+  schedule:
+    - cron: '30 22 * * *'   # 日本時間の毎朝 7:30
   workflow_dispatch:
     inputs:
       dry_run:
@@ -24,7 +26,7 @@ jobs:
           node-version: 22
       - run: node scripts/post-x.js --dry-run
   post:
-    if: ${{ inputs.dry_run == 'false' }}
+    if: ${{ github.event_name == 'schedule' || inputs.dry_run == 'false' }}
     runs-on: ubuntu-latest
     environment: x-post
     permissions:
