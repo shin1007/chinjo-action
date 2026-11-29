@@ -27,7 +27,7 @@
 |---|---|---|
 | X：運営者のアカウント | [#738](https://github.com/shin1007/chinjo-action/issues/738) | 4/5（残り：最初の1週間の投稿） |
 | X：ボット（有料 API） | [#739](https://github.com/shin1007/chinjo-action/issues/739) | 1/7（アカウントは作成済み） |
-| note | [#740](https://github.com/shin1007/chinjo-action/issues/740) | 1/4（[note.com/chinjoaction](https://note.com/chinjoaction) を作成。最初の記事は下書き済み） |
+| note | [#740](https://github.com/shin1007/chinjo-action/issues/740) | 2/4（[note.com/chinjoaction](https://note.com/chinjoaction) を作成し、1本目を公開） |
 | 投稿の材料 | [#741](https://github.com/shin1007/chinjo-action/issues/741) | 0/3（下書きは書いた。運営者が型を選ぶ） |
 | 時間・フォロー | [#742](https://github.com/shin1007/chinjo-action/issues/742) | 2/9（最初の投稿は 12/1 7:30） |
 | 運用のきまり | [#743](https://github.com/shin1007/chinjo-action/issues/743) | 2/3（残り：二段階認証） |
