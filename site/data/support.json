@@ -29,6 +29,13 @@
     "maxUsd": 100,
     "rate": 157.8,
     "rateDate": "2026-11-02",
-    "rateUrl": "https://www.murc-kawasesouba.jp/fx/past/index.php?id=261102"
+    "rateUrl": "https://www.murc-kawasesouba.jp/fx/past/index.php?id=261102",
+    "extra": [
+      {
+        "name": "X の自動投稿",
+        "usd": 4,
+        "note": "URL つき1件0.20ドル×月20本までの見込み（2026-11-29 に上限を決めた）"
+      }
+    ]
   }
 }
