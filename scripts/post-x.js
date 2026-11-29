@@ -122,7 +122,8 @@ async function main() {
   if (bad) { console.error(`検査に通らない予定が ${bad} 件あります。投稿しません。`); process.exit(1); }
   const due = pickDue(queue, posted, today, max);
   console.log(`今日（日本時間）${today}／予定 ${queue.length} 件／投稿済み ${posted.length} 件／今回の対象 ${due.length} 件${dry ? '（dry-run：送りません）' : ''}`);
-  const keys = { apiKey: process.env.X_API_KEY, apiSecret: process.env.X_API_SECRET, accessToken: process.env.X_ACCESS_TOKEN, accessSecret: process.env.X_ACCESS_SECRET };
+  const env = (k) => (process.env[k] || "").trim(); // 貼り付けで入った前後の空白・改行を除く
+  const keys = { apiKey: env("X_API_KEY"), apiSecret: env("X_API_SECRET"), accessToken: env("X_ACCESS_TOKEN"), accessSecret: env("X_ACCESS_SECRET") };
   if (!dry && due.length && Object.values(keys).some((v) => !v)) { console.error('X_API_KEY・X_API_SECRET・X_ACCESS_TOKEN・X_ACCESS_SECRET が揃っていません。投稿しません。'); process.exit(1); }
   for (const item of due) {
     const errs = validate(item, seen);
