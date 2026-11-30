@@ -68,6 +68,17 @@ function todayJst(now = new Date()) {
 }
 
 // 投稿する分：まだ投稿していなくて、予定日が今日以前のもの（予定日が古い順）。
+// 上限（2026-11-29 に運営者が決めた。URL つき1件0.20ドル）：1日3本・月20本まで（日本時間）
+const DAY_CAP = 3;
+const MONTH_CAP = 20;
+function capLeft(posted, today) {
+  const jst = (iso) => new Date(new Date(iso).getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+  const days = posted.filter((p) => p.posted_at).map((p) => jst(p.posted_at));
+  const d = days.filter((x) => x === today).length;
+  const m = days.filter((x) => x.slice(0, 7) === today.slice(0, 7)).length;
+  return Math.max(0, Math.min(DAY_CAP - d, MONTH_CAP - m));
+}
+
 function pickDue(queue, posted, today, max) {
   const done = new Set(posted.map((p) => p.id));
   return queue.filter((q) => !done.has(q.id) && q.scheduled <= today)
@@ -120,9 +131,12 @@ async function main() {
     if (errs.length) { bad++; console.error(`× ${q.id || '(idなし)'}：${errs.join(' / ')}`); }
   }
   if (bad) { console.error(`検査に通らない予定が ${bad} 件あります。投稿しません。`); process.exit(1); }
-  const due = pickDue(queue, posted, today, max);
+  const left = capLeft(posted, today);
+  if (left < max) console.log(`上限（1日${DAY_CAP}本・月${MONTH_CAP}本）まで、あと ${left} 本`);
+  const due = pickDue(queue, posted, today, Math.min(max, left));
   console.log(`今日（日本時間）${today}／予定 ${queue.length} 件／投稿済み ${posted.length} 件／今回の対象 ${due.length} 件${dry ? '（dry-run：送りません）' : ''}`);
-  const keys = { apiKey: process.env.X_API_KEY, apiSecret: process.env.X_API_SECRET, accessToken: process.env.X_ACCESS_TOKEN, accessSecret: process.env.X_ACCESS_SECRET };
+  const env = (k) => (process.env[k] || "").trim(); // 貼り付けで入った前後の空白・改行を除く
+  const keys = { apiKey: env("X_API_KEY"), apiSecret: env("X_API_SECRET"), accessToken: env("X_ACCESS_TOKEN"), accessSecret: env("X_ACCESS_SECRET") };
   if (!dry && due.length && Object.values(keys).some((v) => !v)) { console.error('X_API_KEY・X_API_SECRET・X_ACCESS_TOKEN・X_ACCESS_SECRET が揃っていません。投稿しません。'); process.exit(1); }
   for (const item of due) {
     const errs = validate(item, seen);
@@ -138,4 +152,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
-module.exports = { weightedLength, validate, pickDue, oauthHeader, todayJst, readJsonl };
+module.exports = { weightedLength, validate, pickDue, capLeft, oauthHeader, todayJst, readJsonl };

@@ -40,8 +40,10 @@ function costHtml(data) {
   const c = data.cost;
   const goal = data.stages[data.stages.length - 1].goal;
   const planYen = c.planUsd * c.rate;
+  const extra = (c.extra || []).map((e) => ({ ...e, yen: e.usd * c.rate }));
+  const selfYen = planYen + extra.reduce((a, e) => a + e.yen, 0);
   const kanpa = Math.min(data.collected || 0, goal);
-  const self = Math.max(0, planYen - kanpa);
+  const self = Math.max(0, selfYen - kanpa);
   const short = Math.max(0, goal - kanpa - self);
   const wK = pct(kanpa, goal);
   const wS = pct(self, goal);
@@ -50,7 +52,7 @@ function costHtml(data) {
   const label = `目標の${yen(goal)}のうち、自費が約${yen(self)}（${Math.round(wS)}%）、カンパが${yen(kanpa)}、足りない分が約${yen(short)}`;
   return [
     '<figure id="support-cost" class="cost-chart">',
-    `    <figcaption><b>1か月の運営費</b>：目標 ${yen(goal)}（いまは ${c.plan} の約${yen(planYen)}を運営者が自費で払っています）</figcaption>`,
+    `    <figcaption><b>1か月の運営費</b>：目標 ${yen(goal)}（いまは ${[`${c.plan} の約${yen(planYen)}`, ...extra.map((e) => `${e.name}の約${yen(e.yen)}（月${e.usd}ドルの見込み）`)].join('と')}を運営者が自費で払っています）</figcaption>`,
     `    <svg class="cost-svg" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${label}">`,
     `      <rect class="cost-kanpa" x="0" y="0" width="${wK}" height="10"/>`,
     `      <rect class="cost-self-rect" x="${wK}" y="0" width="${wS}" height="10"/>`,
