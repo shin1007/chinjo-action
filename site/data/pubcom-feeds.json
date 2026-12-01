@@ -1,0 +1,14 @@
+{
+  "_README": "意見募集（パブリックコメント）の分類別 RSS。2026-12-01 に、意見募集のページの URL の末尾を index.rss に変えて RSS が返ることを確かめた自治体。api/local-public-comments.js が、ここにある URL だけを取りに行く。増やすときは docs/調査/調べ切れていないことと追加の調べ方.md の「追記」を見る",
+  "北海道/函館市": "https://www.city.hakodate.hokkaido.jp/category/bunya/gyoseimachizukuri/koouhou/index.rss",
+  "岩手県/下閉伊郡岩泉町": "https://www.town.iwaizumi.lg.jp/category/attribute/town/public/index.rss",
+  "岩手県/釜石市": "https://www.city.kamaishi.iwate.jp/category/bunya/johokokai/public-comment/index.rss",
+  "栃木県/大田原市": "https://www.city.ohtawara.tochigi.jp/category/bunya/administration/public-comment/index.rss",
+  "福島県/会津若松市": "https://www.city.aizuwakamatsu.fukushima.jp/category/bunya/shiseisanka/publiccomment/index.rss",
+  "群馬県/佐波郡玉村町": "https://www.town.tamamura.lg.jp/category/bunya/johokokai/public-comment/index.rss",
+  "沖縄県/浦添市": "https://www.city.urasoe.lg.jp/category/bunya/public/index.rss",
+  "徳島県/阿波市": "https://www.city.awa.lg.jp/category/bunya/johokokai/public-comment/index.rss",
+  "高知県/@": "https://www.pref.kochi.lg.jp/category/bunya/kenseijoho/public_comment/index.rss",
+  "徳島県/鳴門市": "https://www.city.naruto.lg.jp/category/bunya/mirai/public/index.rss",
+  "徳島県/名西郡神山町": "https://www.town.kamiyama.lg.jp/category/bunya/johokokai/public-comment/index.rss"
+}

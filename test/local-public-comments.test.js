@@ -1,0 +1,57 @@
+// 自治体の意見募集 RSS（api/local-public-comments.js）のテスト。ネットワークには出ない。
+const { test, afterEach } = require('node:test');
+const assert = require('node:assert');
+const api = require('../api/local-public-comments.js');
+const feeds = require('../site/data/pubcom-feeds.json');
+
+const realFetch = global.fetch;
+afterEach(() => { global.fetch = realFetch; api.resetCache(); });
+const run = (req) => new Promise((resolve) => {
+  const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(c) { this.code = c; return this; }, json(b) { this.body = b; resolve(this); } };
+  api(req, res);
+});
+const rss = (...items) => `<rss><channel>${items.join('')}</channel></rss>`;
+const it = (t, l, d = '') => `<item><title>${t}</title><link>${l}</link><description>${d}</description></item>`;
+
+test('締切の読み取り：和暦・全角・年の省略・始めだけは読まない', () => {
+  assert.strictEqual(api.findDeadline('意見公募期間：令和８年10月26日から令和８年11月26日まで'), '2026-11-26');
+  assert.strictEqual(api.findDeadline('意見募集期間 令和8年11月13日（金曜日）から12月14日（月曜日）まで'), '2026-12-14');
+  assert.strictEqual(api.findDeadline('募集期間 令和8年12月25日から令和9年1月5日まで'), '2027-01-05');
+  assert.strictEqual(api.findDeadline('募集期間：12月1日から12月28日'), '');
+  assert.strictEqual(api.findDeadline('令和8年12月1日に公表しました'), '');
+});
+
+test('ない自治体・設定にない id は 404（URL を利用者が決められない）', async () => {
+  global.fetch = async () => { throw new Error('取りに行かないはず'); };
+  for (const id of ['', 'x/y', '_README', '__proto__', 'constructor', 'https://example.com/a.rss']) {
+    const res = await run({ method: 'GET', query: { id } });
+    assert.strictEqual(res.code, 404, id);
+  }
+});
+
+test('募集中（締切が今日以降）の案件だけを返し、結果の公表・広報は除く', async () => {
+  const id = Object.keys(feeds).find((k) => k[0] !== '_');
+  const future = '意見募集期間 令和8年11月13日から令和99年12月14日まで';
+  global.fetch = async (url) => {
+    if (url === feeds[id]) {
+      return { ok: true, status: 200, text: async () => rss(
+        it('パブリックコメント「A条例」', 'https://example.lg.jp/a/', future),
+        it('パブリックコメント「B計画」', 'https://example.lg.jp/b/', '意見募集期間 令和7年1月1日から令和7年2月1日まで'),
+        it('【結果公表】パブリックコメント「C」', 'https://example.lg.jp/c/', future),
+        it('年末年始の業務について', 'https://example.lg.jp/d/', future),
+        it('パブリックコメント「E」', 'javascript:alert(1)', future),
+        it('パブリックコメント「F計画」（案）', 'https://example.lg.jp/f/', '説明だけ')) };
+    }
+    return { ok: true, status: 200, text: async () => '<p>意見募集期間 令和8年1月1日から令和99年1月31日まで</p>' };
+  };
+  const res = await run({ method: 'GET', query: { id } });
+  assert.strictEqual(res.code, 200);
+  assert.deepStrictEqual(res.body.items.map((i) => i.url), ['https://example.lg.jp/a/', 'https://example.lg.jp/f/']);
+});
+
+test('上流が落ちたら 502', async () => {
+  const id = Object.keys(feeds).find((k) => k[0] !== '_');
+  global.fetch = async () => ({ ok: false, status: 500, text: async () => '' });
+  const res = await run({ method: 'GET', query: { id } });
+  assert.strictEqual(res.code, 502);
+});

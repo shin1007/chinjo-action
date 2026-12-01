@@ -1,4 +1,21 @@
 (() => {
+  // 自治体の意見募集の案内（wizard.js の .pubcom-local）：分類別 RSS がある自治体だけ、いま募集中の案件を出す。なければ何も出さない
+  const escLocal = (v) => String(v || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fillLocal = async (el) => {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    try {
+      const r = await fetch(`/api/local-public-comments?id=${encodeURIComponent(el.dataset.id)}`);
+      if (!r.ok) return;
+      const { items } = await r.json();
+      if (!Array.isArray(items) || !items.length) return;
+      el.innerHTML = `<br><small>いま募集中の案件（自治体の RSS から自動で読み取り。締切は案件のページの記載。出す前に必ずページで確かめてください）：</small><ul class="pubcom-results">${items.map((i) => `<li><a href="${escLocal(i.url)}" target="_blank" rel="noopener">${escLocal(i.title)}</a><small>締切：${escLocal(i.deadline)}</small></li>`).join('')}</ul>`;
+    } catch (e) { /* 出せなければ何も出さない */ }
+  };
+  const scanLocal = () => document.querySelectorAll('.pubcom-local:not([data-done])').forEach(fillLocal);
+  scanLocal();
+  new MutationObserver(scanLocal).observe(document.body, { childList: true, subtree: true });
+
   // 作成画面（#wzPubcom）には、テーマの語（THEME.pubcomKeywords）で絞った国の募集中の案件を出す
   const own = document.getElementById('wzPubcom');
   if (own && window.THEME && Array.isArray(window.THEME.pubcomKeywords)) {
