@@ -102,7 +102,8 @@ function migrate(force) {
       if (mail) {
         const [kind, quote, url] = mail;
         const m = c.methods;
-        if (kind === 'ok') m.mail = { resident: 'review', nonresident: 'review' };
+        // mail.js の ok は「郵送でも受け付ける」と書いてあっただけ。審査か配付か・住民以外の扱いは分からない（2026-12-01 に見直し）
+        if (kind === 'ok') m.mail = { resident: 'accept', nonresident: 'unknown' };
         if (kind === 'outside') m.mail = { resident: 'review', nonresident: 'distribute' };
         if (kind === 'jisan') { m.mail = { resident: 'distribute', nonresident: 'distribute' }; m.hand.resident = 'review'; }
         if (kind === 'none') {

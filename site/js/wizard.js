@@ -217,7 +217,26 @@
   // 読み取れた議会は一部だけなので、書いていない議会は「わからない」として扱う
   // 案内ページの一文から、郵送で出して審査してもらえるかを分ける。読み取れた議会だけで、書いていない議会は出さない
   // ok：郵送で出せる／jisan：審査してもらうには持参が必要／outside：住民以外の郵送は議員に配るだけ／none：出し方に関わらず議員に配るだけ
+  // 受け付け方のデータベース（data/intake.js の mail＝[住民, 住民以外]）から判定する。公式案内か事務局の回答で確かめた値だけ（機械で読み取った値は使わない）
+  // 「郵送でも受け付ける」とだけ書いてある議会（accept）は、審査か配付か分からない。郵送の陳情は配付だけという議会も多いので、審査されるとは言わない
+  function mailFromIntake(im) {
+    const [r, o] = im;
+    const NOT_YET = 'まだ確かめられていません';
+    if (r === 'review' && o === 'review') return { c: 'ok', label: '📮 郵送でも審査されます（住民以外も）' };
+    if (r === 'review' && o === 'distribute') return { c: 'outside', label: '🚶 住民以外が審査してもらうには持参が必要です（住民以外の郵送は議員に配付されます）' };
+    if (r === 'review' && o === 'no') return { c: 'outside', label: '📮 住民の郵送は審査されます（住民以外は郵送では出せません）' };
+    if (r === 'review') return { c: 'unknown', label: `📮 住民の郵送は審査されます（住民以外の郵送の扱いは${NOT_YET}）` };
+    if (r === 'distribute' && o === 'distribute') return { c: 'jisan', label: '郵送した陳情は議員に配付されます（審査はされません）' };
+    if (r === 'no' && o === 'no') return { c: 'jisan', label: '郵送では受け付けていないか、郵送しても扱われません（持参で出します）' };
+    if (r === 'accept' && o === 'distribute') return { c: 'accept', label: `📮 郵送で受け付けます（住民以外の郵送は議員に配付だけ。住民の郵送が審査されるかは${NOT_YET}）` };
+    if (r === 'accept') return { c: 'accept', label: `📮 郵送で受け付けます（審査されるか、議員への配付だけかは${NOT_YET}。郵送の陳情は配付だけという議会も多いです）` };
+    if (o === 'distribute') return { c: 'unknown', label: `住民以外の郵送は議員に配付されます（住民の郵送の扱いは${NOT_YET}）` };
+    if (o === 'no') return { c: 'unknown', label: `住民以外は郵送では出せません（住民の郵送の扱いは${NOT_YET}）` };
+    if (r === 'distribute') return { c: 'unknown', label: `住民の郵送は議員に配付されます（住民以外の郵送の扱いは${NOT_YET}）` };
+    return null;
+  }
   function mailRule(info) {
+    if (info.im) { const r = mailFromIntake(info.im); if (r) return r; }
     const fixed = { ok: '📮 郵送でも審査されます', jisan: '🚶 審査してもらうには持参が必要です（郵送すると議員に配付されます）', outside: '🚶 住民以外が審査してもらうには持参が必要です（郵送すると議員に配付されます）', none: 'この議会の陳情は、持参でも郵送でも議員に配付されます（委員会の審査はありません）' };
     if (info.policy) {
       const { mail_resident: resident, mail_nonresident: nonresident } = info.policy;
@@ -229,14 +248,17 @@
       if (nonresident === 'distribute') return { c: 'unknown', label: '住民以外の郵送は議員に配付されます（住民の郵送の扱いは、まだ確かめられていません）' };
       return { c: 'unknown', label: '郵送したときの扱いは、まだ確かめられていません' };
     }
+    if (info.mail === 'ok') return mailFromIntake(['accept', 'unknown']);
     if (info.mail) return { c: info.mail === 'outside' ? 'jisan' : info.mail, label: fixed[info.mail] };
     const t = [info.yusoNote, info.outsideNote].filter((x) => x && /郵送/.test(x)).join(' ');
     if (!t) return null;
     if (/関わらず|持参（または郵送）/.test(t)) return { c: 'none', label: 'この議会の陳情は、持参でも郵送でも議員に配付されるようです（委員会の審査はありません）' };
-    if (/郵送[^。]{0,8}可/.test(t)) return { c: 'ok', label: '📮 郵送で出せます' };
+    if (/外(に)?(在住|住所)[^。]{0,40}(配布|配付)/.test(t)) return { c: 'jisan', label: '🚶 住民以外が審査してもらうには持参が必要です（郵送すると議員に配付されます）' };
+    if (/報告され/.test(t)) return { c: 'jisan', label: '郵送した陳情は、委員会で報告されるだけのようです（審査はされません）' };
+    if (/郵送[^。]{0,8}可/.test(t)) return { c: 'accept', label: '📮 郵送で出せます（審査されるか、議員への配付だけかは、まだ確かめられていません）' };
     if (/(市|町|村)外[^。]{0,12}郵送|外に住所[^。]{0,12}郵送/.test(t)) return { c: 'jisan', label: '🚶 住民以外が審査してもらうには持参が必要です（郵送すると議員に配付されます）' };
     if (/配布|配付|参考|審議[はを]?行わ|審査[はを]?行わ|報告はありません|持参してください/.test(t)) return { c: 'jisan', label: '🚶 審査してもらうには持参が必要です（郵送すると議員に配付されます）' };
-    return { c: 'ok', label: '📮 郵送でも受け付けます' };
+    return { c: 'accept', label: '📮 郵送でも受け付けます（審査されるか、議員への配付だけかは、まだ確かめられていません）' };
   }
   // 扱いを最後に確かめた日。data/mail-policy.js は1件ごとの確認日、旧 data/mail.js から移した分はファイルの確認日（11/5・11/6）、
   // data/councils.js の一文から読み取った分は機械的に読み取った日
@@ -253,7 +275,7 @@
   }
   const checkedDate = (info) => { const p = info.policy; if ((p && /^旧 mail\.js/.test(p.note)) || (!p && info.mail)) return '2026-11-05'; if (p && p.verified_at) return p.verified_at; return (info.yusoNote || info.outsideNote) ? '2026-11-04' : ''; };
   const checkedTag = (info) => { const t = checkedOn(info); return t ? `<small class="wz-checked">（${esc(t)}${isStale(checkedDate(info)) ? '。3か月以上前なので、出す前に公式の案内で確かめてください' : ''}）</small>` : ''; };
-  const mailBadge = (info) => { const r = mailRule(info); return r ? `<span class="wz-mail ${r.c === 'ok' ? 'ok' : r.c === 'none' ? 'none' : r.c === 'unknown' ? 'unknown' : 'jisan'}">${esc(r.label)}</span>${r.c === 'unknown' ? '' : checkedTag(info)}` : ''; };
+  const mailBadge = (info) => { const r = mailRule(info); return r ? `<span class="wz-mail ${r.c === 'ok' ? 'ok' : r.c === 'none' ? 'none' : r.c === 'unknown' || r.c === 'accept' ? 'unknown' : 'jisan'}">${esc(r.label)}</span>${r.c === 'unknown' ? '' : checkedTag(info)}` : ''; };
   const ONLY_HANDOUT = /配布|配付|参考資料/;
   // 受け付け方のデータベース（data/intake.js）の陳情の郵送の扱い。mail.js・mail-policy.js にない議会で使う
   // 値：review 審査する／distribute 配付だけ／accept 受け付けるが扱いは書いていない／no 受け付けない／unknown
@@ -792,7 +814,9 @@
     const info = (window.COUNCILS[pref] || {})[key] || ((window.COUNCILS_MAIL || {})[pref] || {})[key] || {};
     const m = ((window.MAIL || {})[pref] || {})[key];
     const policy = window.MailPolicy && window.MailPolicy.get(pref, key);
-    return m ? { ...info, mail: m[0], yusoNote: m[1], policy } : { ...info, policy };
+    const d = (((window.INTAKE || {}).chinjo) || {})[`${pref}/${key}`];
+    const im = d ? (d.mail && !(d.auto || []).includes('mail') ? d.mail : undefined) : info.im;
+    return m ? { ...info, mail: m[0], yusoNote: m[1], policy, im } : { ...info, policy, im };
   };
 
   function formData() {
