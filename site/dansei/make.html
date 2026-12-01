@@ -78,6 +78,7 @@
 
       <div class="wz-step" data-step="items">
         <h3>求める内容を選んでください</h3>
+        <p class="wz-order" data-order-switch><button type="button" id="wzCouncilFirst" class="btn btn-small btn-ghost">先に自治体を選ぶ →</button> <span class="hint-sm">出す先が決まっているときに。内容はそのあとで選べます。</span></p>
         <details class="wz-kindbox"><summary>出す先：<b data-doc-name>陳情書</b>　<span id="wzRouteCount" class="hint-sm"></span>　<span class="wz-kindbox-change">変える・迷ったら</span></summary>
         <p id="wzRouteNote" class="hint-sm wz-routenote" hidden></p>
         <fieldset class="wz-kind">
@@ -105,6 +106,7 @@
 
       <div class="wz-step" data-step="council" hidden>
         <h3>どの自治体にしますか？</h3>
+        <p class="wz-order" data-order-switch hidden><button type="button" id="wzItemsFirst" class="btn btn-small btn-ghost">← 先に求める内容を選ぶ</button></p>
         <p class="hint-sm"><b>住んでいる自治体の議会を1つ選ぶのが、いちばん確実です。</b>ほかの議会にも出したいときは、あとから書き足せます。</p>
         <div class="wz-near">
           <button type="button" id="wzNearBtn" class="btn btn-small">📍 現在地から近い自治体を探す</button>

@@ -4,7 +4,10 @@
   const { withSender } = window.Petition;
   const $ = (id) => document.getElementById(id);
   // 最初の3つが選ぶ画面。そのあとに、できあがった文面の画面と、署名して出す画面が続く
-  const STEPS = ['items', 'council', 'you', 'done', 'send'];
+  // 出す先が決まっている人は、自治体を先に選べる（［先に自治体を選ぶ］か ?first=council）。そのときは最初の2つが入れ替わる
+  const ITEMS_FIRST = ['items', 'council', 'you', 'done', 'send'];
+  const COUNCIL_FIRST = ['council', 'items', 'you', 'done', 'send'];
+  let STEPS = ITEMS_FIRST;
   const ASK_STEPS = 3;
   const STEP_NAMES = {
     items: '求める内容',
@@ -490,10 +493,10 @@
     state.mode = r.value;
     state.kind = r.value === 'both' ? 'petition' : r.value;
     fixKind();
-    if (state.step === 0) renderItems();
+    if (STEPS[state.step] === 'items') renderItems();
     updateNav();
     if (state.step >= ASK_STEPS) build();
-    else if (state.step === 1) show();
+    else if (STEPS[state.step] === 'council') show();
     saveDraft();
   }));
 
@@ -568,6 +571,8 @@
       } else ['tabindex', 'role', 'aria-label'].forEach((k) => el.removeAttribute(k));
     });
     $('wzBack').hidden = state.step === 0;
+    $('wzCouncilFirst').parentElement.hidden = state.step !== 0 || STEPS !== ITEMS_FIRST;
+    $('wzItemsFirst').parentElement.hidden = state.step !== 0 || STEPS !== COUNCIL_FIRST;
     $('wzNext').hidden = s === 'send';
     $('wzNext').textContent = s === 'done' ? '署名して出す →' : '次へ →';
     updateNav();
@@ -697,8 +702,24 @@
   });
   $('wzSkip').addEventListener('click', () => {
     state.councils = [NONE];
-    go(STEPS.indexOf('you') - state.step);
+    go(1);
   });
+  // 選ぶ順番を入れ替える。進み具合の表示の並びも合わせる
+  function setOrder(councilFirst) {
+    STEPS = councilFirst ? COUNCIL_FIRST : ITEMS_FIRST;
+    const ol = document.querySelector('.wz-steps');
+    if (ol) STEPS.forEach((s) => { const li = ol.querySelector(`[data-progress-step="${s}"]`); if (li) ol.appendChild(li); });
+  }
+  const startOver = (councilFirst) => {
+    setOrder(councilFirst);
+    state.step = 0;
+    history.pushState({ step: 0 }, '', location.pathname + location.search);
+    show();
+    focusStep();
+  };
+  $('wzCouncilFirst').addEventListener('click', () => startOver(true));
+  $('wzItemsFirst').addEventListener('click', () => startOver(false));
+  if (new URLSearchParams(location.search).get('first') === 'council') setOrder(true);
   $('wzFilter').addEventListener('input', renderCouncils);
   $('wzMorePref').addEventListener('click', () => $('wzPrefs').scrollIntoView({ behavior: 'smooth', block: 'start' }));
   $('wzOther').addEventListener('click', () => go(STEPS.indexOf('council') - state.step));
@@ -706,6 +727,7 @@
   $('wzBack').addEventListener('click', () => go(-1));
   $('wzRestart').addEventListener('click', () => {
     if (!confirm('選んだ議会と内容、直した文面が消えます。最初からやり直しますか？')) return;
+    setOrder(false);
     Object.assign(state, { step: 0, pref: '', councils: [], items: firstItems(), role: '', kind: startKind(), merge: false });
     setKindInputs();
     $('wzItemFilter').value = '';
@@ -1944,6 +1966,7 @@
     if (draft) {
       $('wzResume').hidden = false;
       $('wzResumeYes').addEventListener('click', () => {
+        setOrder(false);
         Object.assign(state, draft);
         setKindInputs();
         $('wzResume').hidden = true;
