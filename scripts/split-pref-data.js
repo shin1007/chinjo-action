@@ -53,10 +53,17 @@ function councilMail(w = load()) {
   for (const [pref, rows] of Object.entries(w.MAIL)) {
     for (const [key, r] of Object.entries(rows)) ((out[pref] = out[pref] || {})[key] = (out[pref] || {})[key] || {}).mail = r[0];
   }
+  // 受け付け方の DB の郵送の扱い（公式案内か事務局の回答で確かめた値だけ）。作成画面はこれをいちばん先に使う
+  for (const [id, r] of Object.entries((w.INTAKE || {}).chinjo || {})) {
+    if (!r.mail || (r.auto || []).includes('mail')) continue;
+    const pref = id.slice(0, id.indexOf('/'));
+    const key = id.slice(id.indexOf('/') + 1);
+    ((out[pref] = out[pref] || {})[key] = (out[pref] || {})[key] || {}).im = r.mail;
+  }
   return out;
 }
 const councilMailText = (d) => `// 自動で作ったファイル（node scripts/split-pref-data.js）。手で直さない
-// data/councils.js の郵送についての一文と、data/mail.js の判定だけ（全国分）。陳情書をつくる画面で、都道府県を選ぶ前の一覧に使う
+// data/councils.js の郵送についての一文と、data/mail.js の判定と、受け付け方の DB の郵送の扱い（im）だけ（全国分）。陳情書をつくる画面で、都道府県を選ぶ前の一覧に使う
 window.COUNCILS_MAIL = ${JSON.stringify(d)};
 `;
 
