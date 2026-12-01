@@ -8,6 +8,7 @@
   const ITEMS_FIRST = ['items', 'council', 'you', 'done', 'send'];
   const COUNCIL_FIRST = ['council', 'items', 'you', 'done', 'send'];
   let STEPS = ITEMS_FIRST;
+  const PICK_THEME = new URLSearchParams(location.search).get('pick') === 'theme';
   const ASK_STEPS = 3;
   const STEP_NAMES = {
     items: '求める内容',
@@ -534,6 +535,7 @@
   }
   function updateNav() {
     // 見出しとタブの題を、作る文書（陳情書・要望書）に合わせる
+    if (PICK_THEME) { $('wzNext').hidden = true; return; }
     const heading = state.mode === 'both' ? '陳情書・要望書をつくる' : `${state.kind === 'request' ? '要望書' : '陳情書'}をつくる`;
     document.querySelectorAll('#generator h1, .hero-crumb b').forEach((h) => { if (/をつくる$/.test(h.textContent)) h.textContent = heading; });
     document.title = document.title.replace(/^[^｜]*をつくる/, heading);
@@ -572,7 +574,7 @@
     });
     $('wzBack').hidden = state.step === 0;
     $('wzCouncilFirst').parentElement.hidden = state.step !== 0 || STEPS !== ITEMS_FIRST;
-    $('wzItemsFirst').parentElement.hidden = state.step !== 0 || STEPS !== COUNCIL_FIRST;
+    $('wzItemsFirst').parentElement.hidden = PICK_THEME || state.step !== 0 || STEPS !== COUNCIL_FIRST;
     $('wzNext').hidden = s === 'send';
     $('wzNext').textContent = s === 'done' ? '署名して出す →' : '次へ →';
     updateNav();
@@ -597,6 +599,12 @@
     if (s === 'send') { renderCheckMail(); renderNow(); renderCheckLeft(); renderChairs(); }
     if (state.step >= ASK_STEPS) build();
     renderCount();
+    if (PICK_THEME) {
+      renderPickTheme();
+      $('wzNext').hidden = true;
+      $('wzCount').hidden = true;
+      return;
+    }
     saveLink(state.step >= ASK_STEPS);
     saveDraft();
   }
@@ -720,6 +728,42 @@
   $('wzCouncilFirst').addEventListener('click', () => startOver(true));
   $('wzItemsFirst').addEventListener('click', () => startOver(false));
   if (new URLSearchParams(location.search).get('first') === 'council') setOrder(true);
+  // ?pick=theme：トップの「出す先の自治体から選ぶ」から来たとき。テーマの作成画面と同じ自治体の画面で選び、
+  // 選んだら下にテーマのボタンを出す。押すと /<テーマ>/make?c=<コード> へ進む（その自治体を選んだまま内容の画面から始まる）
+  function setupPickTheme() {
+    const gen = $('generator');
+    gen.querySelector('h1').textContent = '出す先の自治体を選ぶ';
+    document.title = document.title.replace(/^[^｜]*/, '出す先の自治体を選ぶ');
+    const crumb = gen.querySelector('.hero-crumb b');
+    if (crumb) crumb.textContent = '出す先の自治体を選ぶ';
+    const crumbTheme = gen.querySelector('.hero-crumb');
+    if (crumbTheme) crumbTheme.innerHTML = '<a href="/">陳情アクション</a> ＞ <b>出す先の自治体を選ぶ</b>';
+    // テーマごとの説明と、進み具合の表示はテーマを選んでから出す
+    [...gen.querySelector('.wrap').children].forEach((el) => { if (!['H1'].includes(el.tagName) && el.id !== 'wizard' && !el.classList.contains('hero-crumb')) el.hidden = true; });
+    // 「自治体を選ばずに作る」はテーマの作成画面で選ぶ
+    $('wzSkip').parentElement.hidden = true;
+    ['wzProgress', 'wzStepNo'].forEach((id) => { $(id).hidden = true; });
+    document.querySelector('.wz-steps').style.display = 'none';
+    // テーマごとのよくある質問・本などは、テーマを選んでから
+    document.querySelectorAll('main > section').forEach((sec) => { if (sec !== gen) sec.hidden = true; });
+    const box = document.createElement('div');
+    box.id = 'wzPickTheme';
+    box.className = 'wz-pick-theme hero-themes';
+    box.hidden = true;
+    document.querySelector('.wz-step[data-step="council"]').appendChild(box);
+  }
+  function renderPickTheme() {
+    const box = $('wzPickTheme');
+    const pls = real().map(placeOf).filter((pl) => pl.code);
+    box.hidden = !pls.length;
+    if (box.hidden) return;
+    const codes = pls.map((pl) => pl.code).join('.');
+    const themes = [...document.querySelectorAll('.theme-nav a')].filter((a) => /^\/[a-z]+\/make$/.test(a.getAttribute('href')));
+    box.innerHTML = `<h3>テーマを選んでください</h3>
+      <p>${esc(real().map(label).join('、'))}に出します。テーマを押すと、この自治体を選んだまま、求める内容を選ぶ画面に進みます。</p>
+      <ul class="theme-list">${themes.map((a) => `<li><a href="${esc(a.getAttribute('href'))}?c=${esc(codes)}">${esc(a.textContent)}</a></li>`).join('')}</ul>`;
+  }
+  if (PICK_THEME) setupPickTheme();
   $('wzFilter').addEventListener('input', renderCouncils);
   $('wzMorePref').addEventListener('click', () => $('wzPrefs').scrollIntoView({ behavior: 'smooth', block: 'start' }));
   $('wzOther').addEventListener('click', () => go(STEPS.indexOf('council') - state.step));
@@ -1956,11 +2000,15 @@
   } else {
     const draft = loadDraft();
     // トップの「出す先の自治体から選ぶ」から来たときは ?c=（5桁のコード）の自治体を選んだまま、内容を選ぶ画面から始める
-    const startCouncil = window.Places.byCode(new URLSearchParams(location.search).get('c') || '');
-    if (startCouncil) {
+    const startPlaces = (new URLSearchParams(location.search).get('c') || '').split('.').map((c) => window.Places.byCode(c)).filter(Boolean);
+    const startCouncil = startPlaces.length > 0;
+    if (PICK_THEME) {
       setOrder(true);
-      councilsOf(startCouncil.pref);
-      Object.assign(state, { pref: startCouncil.pref, councils: [idOf(startCouncil.pref, startCouncil.council)] });
+      state.step = 0;
+    } else if (startCouncil) {
+      setOrder(true);
+      startPlaces.forEach((pl) => councilsOf(pl.pref));
+      Object.assign(state, { pref: startPlaces[0].pref, councils: startPlaces.map((pl) => idOf(pl.pref, pl.council)) });
       history.replaceState({ step: 0 }, '', location.pathname + location.search);
       state.step = STEPS.indexOf(state.items.length ? 'you' : 'items');
       history.pushState({ step: state.step }, '', location.pathname + location.search);
@@ -1972,7 +2020,7 @@
     }
     show();
     if (state.items.length || startCouncil) $('wizard').scrollIntoView();
-    if (draft) {
+    if (draft && !PICK_THEME) {
       $('wzResume').hidden = false;
       $('wzResumeYes').addEventListener('click', () => {
         setOrder(false);
