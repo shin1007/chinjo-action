@@ -52,8 +52,10 @@ async function getList(url) {
       const nextSeen = {};
       const list = [];
       for (const l of p.links.slice(0, MAX_LINKS)) {
-        nextSeen[l.url] = old[l.url] || { t: l.title, s: now };
-        if (!old[l.url]) list.push(l); // 前回なかったもの＝新しく載った案件
+        const prev = old[l.url];
+        nextSeen[l.url] = prev || { t: l.title, s: now };
+        // 前回なかったもの（新しく載った案件）と、締切が読めなかったもの（最大4週まで、読み取りを直したあとや、案件ページに期間が載ったあとのため）
+        if (!prev || (!prev.ok && (prev.r || 0) < 4)) list.push(l);
       }
       seen.pages[r.id] = nextSeen;
       // 募集中として覚えているもの：締切が過ぎたら落とす
@@ -62,7 +64,9 @@ async function getList(url) {
       for (const l of list) {
         if (have.has(l.url)) continue;
         const deadline = api.findDeadline(l.title) || api.findDeadline(await api.pageText(l.url));
-        if (deadline && deadline >= t) { keep.push({ title: l.title, url: l.url, deadline, first_seen: now }); fresh++; }
+        const e = nextSeen[l.url];
+        if (deadline) e.ok = 1; else e.r = (e.r || 0) + 1;
+        if (deadline && deadline >= t) { keep.push({ title: l.title, url: l.url, deadline, first_seen: e.s }); fresh++; }
       }
       if (keep.length) open.items[r.id] = keep; else delete open.items[r.id];
       if (i % 50 === 0) console.error(i + '/' + rows.length);

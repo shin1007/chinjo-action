@@ -24,8 +24,8 @@ const isWebUrl = (u) => /^https?:\/\/[^\s]+$/i.test(u);
 const eraYear = (era, y) => (era ? ({ 令和: 2018, 平成: 1988, 昭和: 1925 }[era] + (y === '元' ? 1 : +y)) : +y);
 const iso = (y, m, d) => `${y}-${String(+m).padStart(2, '0')}-${String(+d).padStart(2, '0')}`;
 // 年を省いた終わりの日（「令和8年11月13日から12月14日まで」）は、始めの年を引き継ぐ（終わりが前なら翌年）
-const DATE_RE = /(?:(令和|平成)?\s*(元|\d{1,4})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日/g;
-const KEY_RE = /(?:意見(?:募集|公募|提出)?期間|募集期間|公募期間|受付期間|提出期限|募集期限|締め?切(?:り)?|期限)/g;
+const DATE_RE = /(?:(令和|平成)?\s*(元|\d{1,4})\s*(?:\(\s*\d{4}\s*\))?\s*年\s*(?:\(\s*\d{4}\s*年?\s*\)\s*)?)?(\d{1,2})\s*月\s*(\d{1,2})\s*日/g;
+const KEY_RE = /(?:意見(?:募集|公募|提出)?期間|提出期間|実施期間|募集期間|公募期間|受付期間|提出期限|募集期限|締め?切(?:り)?|期限)/g;
 function findDeadline(text) {
   const t = String(text).normalize('NFKC').replace(/\s+/g, ' ');
   let best = '';
