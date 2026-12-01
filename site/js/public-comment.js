@@ -7,9 +7,9 @@
     try {
       const r = await fetch(`/api/local-public-comments?id=${encodeURIComponent(el.dataset.id)}`);
       if (!r.ok) return;
-      const { items } = await r.json();
+      const { items, via, checked } = await r.json();
       if (!Array.isArray(items) || !items.length) return;
-      el.innerHTML = `<br><small>いま募集中の案件（自治体の RSS から自動で読み取り。締切は案件のページの記載。出す前に必ずページで確かめてください）：</small><ul class="pubcom-results">${items.map((i) => `<li><a href="${escLocal(i.url)}" target="_blank" rel="noopener">${escLocal(i.title)}</a><small>締切：${escLocal(i.deadline)}</small></li>`).join('')}</ul>`;
+      el.innerHTML = `<br><small>いま募集中の案件（${via === 'weekly' ? `週1回、意見募集のページの更新を機械で調べています（${escLocal(checked)}時点）` : '自治体の RSS から自動で読み取り'}。締切は案件のページの記載。出す前に必ずページで確かめてください）：</small><ul class="pubcom-results">${items.map((i) => `<li><a href="${escLocal(i.url)}" target="_blank" rel="noopener">${escLocal(i.title)}</a><small>締切：${escLocal(i.deadline)}</small></li>`).join('')}</ul>`;
     } catch (e) { /* 出せなければ何も出さない */ }
   };
   const scanLocal = () => document.querySelectorAll('.pubcom-local:not([data-done])').forEach(fillLocal);
