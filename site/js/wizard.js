@@ -1955,14 +1955,23 @@
     $('wizard').scrollIntoView();
   } else {
     const draft = loadDraft();
-    // ?item= で内容を選んで来たときは、内容を選ぶ画面を飛ばして議会を選ぶ画面から始める（戻るで内容の画面に戻れる）
-    if (state.items.length) {
+    // トップの「出す先の自治体から選ぶ」から来たときは ?c=（5桁のコード）の自治体を選んだまま、内容を選ぶ画面から始める
+    const startCouncil = window.Places.byCode(new URLSearchParams(location.search).get('c') || '');
+    if (startCouncil) {
+      setOrder(true);
+      councilsOf(startCouncil.pref);
+      Object.assign(state, { pref: startCouncil.pref, councils: [idOf(startCouncil.pref, startCouncil.council)] });
+      history.replaceState({ step: 0 }, '', location.pathname + location.search);
+      state.step = STEPS.indexOf(state.items.length ? 'you' : 'items');
+      history.pushState({ step: state.step }, '', location.pathname + location.search);
+    } else if (state.items.length) {
+      // ?item= で内容を選んで来たときは、内容を選ぶ画面を飛ばして議会を選ぶ画面から始める（戻るで内容の画面に戻れる）
       history.replaceState({ step: 0 }, '', location.pathname + location.search);
       state.step = STEPS.indexOf('council');
       history.pushState({ step: state.step }, '', location.pathname + location.search);
     }
     show();
-    if (state.items.length) $('wizard').scrollIntoView();
+    if (state.items.length || startCouncil) $('wizard').scrollIntoView();
     if (draft) {
       $('wzResume').hidden = false;
       $('wzResumeYes').addEventListener('click', () => {
