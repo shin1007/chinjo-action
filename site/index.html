@@ -66,13 +66,7 @@
         <li><a href="/sonota/make">その他（税・教育）</a></li>
         <li class="theme-omakase"><a href="/omakase">おまかせ<small>テーマ・陳情・議会を3つずつ自動で</small></a></li>
       </ul>
-      <details id="startCouncil" class="start-council">
-        <summary>出す先の自治体が決まっているなら、自治体から選ぶ</summary>
-        <label for="scSearch">自治体名で探す</label>
-        <input type="search" id="scSearch" class="wz-filter" placeholder="例：せたがや、船橋、sapporo、大阪府" autocomplete="off">
-        <div id="scHits" class="wz-grid" aria-live="polite"></div>
-        <div id="scThemes" class="hero-themes" hidden></div>
-      </details>
+      <p class="start-council"><a href="/sonota/make?pick=theme">出す先の自治体が決まっているなら、自治体から選ぶ</a></p>
       <div class="item-search">
         <label for="itemSearch">どのテーマか分からないときは、言葉でさがす</label>
         <input type="search" id="itemSearch" class="wz-filter" placeholder="例：受動喫煙、養育費、授業料（気になる言葉で探せます）" autocomplete="off">
@@ -212,7 +206,6 @@
 <script defer src="/js/shindan.js" defer></script>
 <script defer src="/js/search-index.js" defer></script>
 <script defer src="/js/search.js" defer></script>
-<script defer src="/js/start-council.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

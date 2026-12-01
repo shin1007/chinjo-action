@@ -889,10 +889,6 @@ details.tr-more > p { margin: .4em 0 .6em; }
 .hero-themes .theme-list small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
 /* トップの「出す先の自治体から選ぶ」 */
 .start-council { margin: 12px 0; }
-.start-council > summary { display: block; text-align: center; padding: 12px; border: 2px dashed var(--main); border-radius: 8px; color: var(--main-dark); font-weight: 700; cursor: pointer; list-style: none; }
-.start-council > summary::-webkit-details-marker { display: none; }
-.start-council > summary:hover, .start-council > summary:focus-visible { background: var(--bg-alt); }
-.start-council label { display: block; margin: 10px 0 4px; }
-.start-council .wz-grid { margin-top: 8px; }
-.start-council .wz-chip[aria-pressed="true"] { border-color: var(--main); background: var(--bg-alt); }
-#scThemes { margin-top: 10px; }
+.start-council a { display: block; text-align: center; padding: 12px; border: 2px dashed var(--main); border-radius: 8px; color: var(--main-dark); font-weight: 700; text-decoration: none; }
+.start-council a:hover, .start-council a:focus-visible { background: var(--bg-alt); }
+.wz-pick-theme { margin-top: 16px; }
