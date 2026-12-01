@@ -55,3 +55,35 @@ test('上流が落ちたら 502', async () => {
   const res = await run({ method: 'GET', query: { id } });
   assert.strictEqual(res.code, 502);
 });
+
+test('週1回の差分の結果（pubcom-open.json）：形・自治体・URL が正しい', () => {
+  const fs = require('fs'); const path = require('path');
+  let open;
+  try { open = JSON.parse(fs.readFileSync(path.join(__dirname, '../site/data/pubcom-open.json'), 'utf8')); } catch { return; }
+  const yobo = new Map(fs.readFileSync(path.join(__dirname, '../site/data/intake/yobo.jsonl'), 'utf8').trim().split('\n').map(JSON.parse).map((r) => [r.id, r]));
+  for (const [id, list] of Object.entries(open.items)) {
+    assert.ok(yobo.has(id) && yobo.get(id).pubcom_url, `${id} が意見募集のページのある自治体でない`);
+    assert.ok(!(id in feeds), `${id} は RSS で読む自治体`);
+    for (const i of list) {
+      assert.match(i.url, /^https?:\/\/[^\s]+$/);
+      assert.match(i.deadline, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(i.title);
+    }
+  }
+});
+
+test('RSS がない自治体は、pubcom-open.json の案件を返す（今日以降の締切だけ）', async () => {
+  const fs = require('fs'); const path = require('path');
+  const file = path.join(__dirname, '../site/data/pubcom-open.json');
+  const orig = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+  try {
+    fs.writeFileSync(file, JSON.stringify({ checked: '2026-12-01', items: { '東京都/足立区': [
+      { title: 'A', url: 'https://example.lg.jp/a/', deadline: '2999-01-01' },
+      { title: 'B', url: 'https://example.lg.jp/b/', deadline: '2000-01-01' },
+      { title: 'C', url: 'javascript:alert(1)', deadline: '2999-01-01' }] } }));
+    const res = await run({ method: 'GET', query: { id: '東京都/足立区' } });
+    assert.strictEqual(res.code, 200);
+    assert.strictEqual(res.body.via, 'weekly');
+    assert.deepStrictEqual(res.body.items.map((i) => i.title), ['A']);
+  } finally { if (orig === null) fs.unlinkSync(file); else fs.writeFileSync(file, orig); }
+});

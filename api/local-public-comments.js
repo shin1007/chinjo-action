@@ -1,6 +1,8 @@
 // 自治体の意見募集（パブリックコメント）の分類別 RSS から、いま募集中らしい案件を返す。
 //   GET /api/local-public-comments?id=福島県/会津若松市
 // 取りに行くのは site/data/pubcom-feeds.json にある URL だけ（利用者が URL を指定することはできない）。
+const fs = require('fs');
+const path = require('path');
 const feeds = require('../site/data/pubcom-feeds.json');
 
 const FETCH_TIMEOUT_MS = 8000;
@@ -33,7 +35,7 @@ function findDeadline(text) {
     const dates = [];
     for (const m of seg.matchAll(DATE_RE)) {
       if (m[2]) year = eraYear(m[1], m[2]);
-      if (!year) continue;
+      if (!year || year < 2000) continue; // 西暦4桁か和暦だけ（「7年」のような元号なしの略記は読まない）
       let d = iso(year, m[3], m[4]);
       if (!m[2] && prev && d < prev) { year += 1; d = iso(year, m[3], m[4]); }
       dates.push(d); prev = d;
@@ -73,11 +75,22 @@ async function parse(xml, now = Date.now()) {
   return out.filter((i) => i.deadline && i.deadline >= t).slice(0, MAX_ITEMS);
 }
 
+// RSS がない自治体：週1回の差分の調べ（scripts/pubcom-watch.js）が書く site/data/pubcom-open.json を読む
+const readOpen = () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '../site/data/pubcom-open.json'), 'utf8')); } catch { return { items: {} }; } };
+
 const handler = async (req, res) => {
   if (req.method && req.method !== 'GET') { res.status(405).json({ error: 'Method Not Allowed' }); return; }
   const id = typeof req.query?.id === 'string' ? req.query.id.slice(0, 80) : '';
   const url = Object.prototype.hasOwnProperty.call(feeds, id) && id[0] !== '_' ? feeds[id] : '';
-  if (!url) { res.setHeader('Cache-Control', 's-maxage=3600'); res.status(404).json({ items: [] }); return; }
+  if (!url) {
+    const open = readOpen();
+    const t = today();
+    const own = Object.prototype.hasOwnProperty.call(open.items || {}, id) ? open.items[id] : [];
+    const items = own.filter((i) => i.deadline >= t && isWebUrl(i.url)).slice(0, MAX_ITEMS);
+    res.setHeader('Cache-Control', 's-maxage=3600');
+    res.status(items.length ? 200 : 404).json({ items, via: 'weekly', checked: open.checked || '' });
+    return;
+  }
   try {
     let hit = cache.get(id);
     if (!hit || Date.now() - hit.at > TTL_MS) {
@@ -96,5 +109,9 @@ const handler = async (req, res) => {
 
 module.exports = handler;
 module.exports.parse = parse;
+module.exports.IS_CASE = IS_CASE;
+module.exports.NOT_CASE = NOT_CASE;
+module.exports.pageText = pageText;
+module.exports.today = today;
 module.exports.findDeadline = findDeadline;
 module.exports.resetCache = () => cache.clear();
