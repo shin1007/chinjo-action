@@ -87,3 +87,10 @@ test('RSS がない自治体は、pubcom-open.json の案件を返す（今日�
     assert.deepStrictEqual(res.body.items.map((i) => i.title), ['A']);
   } finally { if (orig === null) fs.unlinkSync(file); else fs.writeFileSync(file, orig); }
 });
+
+test('締切の読み取り：(2026年)・(2026) の併記、提出期間・実施期間', () => {
+  assert.strictEqual(api.findDeadline('1.ご意見募集期間 令和8年(2026年)11月24日(火曜日)~令和8年(2026年)12月28日(月曜日)【必着】'), '2026-12-28');
+  assert.strictEqual(api.findDeadline('意見募集期間 令和8(2026)年4月1日(水曜日)~令和8(2026)年4月30日(木曜日)'), '2026-04-30');
+  assert.strictEqual(api.findDeadline('ご意見の提出期間 令和8年11月26日木曜日から令和8年12月8日火曜日までとします。'), '2026-12-08');
+  assert.strictEqual(api.findDeadline('実施期間 令和8年(2026年)12月25日(金曜日)から令和9年(2027年)1月25日(月曜日)まで'), '2027-01-25');
+});
