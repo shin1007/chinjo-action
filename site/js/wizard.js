@@ -746,7 +746,12 @@
     const b = e.target.closest('button');
     if (!b) return;
     const d = b.dataset;
-    if (d.pref) {
+    if (d.pref && d.pref === state.pref) {
+      // 選んである都道府県をもう一度押すと、選択を外して議会の一覧を閉じる（選んだ議会は残す）
+      state.pref = '';
+      $('wzFilter').value = '';
+      show();
+    } else if (d.pref) {
       // 前に選んだ議会は残す（都道府県をまたいで選べるように）
       state.pref = d.pref;
       $('wzFilter').value = '';
