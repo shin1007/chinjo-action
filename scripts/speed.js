@@ -11,7 +11,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(__dirname, '.speed');
 const PORT = 8799;
-const PAGES = ['/', '/letter', '/kodomo', '/kodomo/make', '/kodomo/guide', '/feedback'];
+const PAGES = ['/', '/letter', '/about', '/trouble', '/kodomo/make', '/kodomo/guide', '/feedback'];
 const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
 
 const pages = process.argv.slice(2).map((a) => `/${a.replace(/^\/+/, '')}`.replace(/^\/index$/, '/'));
@@ -29,7 +29,7 @@ async function main() {
     for (const p of targets) {
       const file = path.join(OUT, `${nameOf(p)}.json`);
       const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-      execFileSync(npx, ['-y', 'lighthouse', `http://localhost:${PORT}${fileOf(p)}`, '--quiet', '--only-categories=performance,accessibility,best-practices',
+      execFileSync(npx, ['-y', 'lighthouse', `http://localhost:${PORT}${fileOf(p)}`, '--quiet', '--only-categories=performance,accessibility,best-practices,seo',
         '--chrome-flags=--headless=new', '--output=json', `--output-path=${file}`], { stdio: 'ignore', shell: process.platform === 'win32' });
       const r = JSON.parse(fs.readFileSync(file, 'utf8'));
       const kb = (x) => Math.round(x.audits['total-byte-weight'].numericValue / 1024);
@@ -38,13 +38,14 @@ async function main() {
       const diff = (a, b, unit = '') => (prev ? ` (${a - b >= 0 ? '+' : ''}${Math.round((a - b) * 10) / 10}${unit})` : '');
       const errors = (r.audits['errors-in-console'].details?.items || []).length;
       rows.push([p, `${perf(r)}${diff(perf(r), prev && perf(prev))}`, `${lcp(r).toFixed(1)}秒${diff(lcp(r), prev && lcp(prev))}`,
-        `${kb(r)}KB${diff(kb(r), prev && kb(prev))}`, Math.round(r.categories.accessibility.score * 100), errors]);
+        `${kb(r)}KB${diff(kb(r), prev && kb(prev))}`, Math.round(r.categories.accessibility.score * 100),
+        Math.round(r.categories['best-practices'].score * 100), Math.round(r.categories.seo.score * 100), errors]);
     }
   } finally {
     // Windows では shell の下に立ったサーバーまで止める
     if (process.platform === 'win32') { try { execFileSync('taskkill', ['/pid', String(server.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { /* もう止まっている */ } } else server.kill();
   }
-  console.log('| ページ | 性能 | 表示まで(LCP) | 転送量 | アクセシビリティ | コンソールのエラー |\n|---|---|---|---|---|---|');
+  console.log('| ページ | 性能 | 表示まで(LCP) | 転送量 | アクセシビリティ | 作法 | 検索(SEO) | コンソールのエラー |\n|---|---|---|---|---|---|---|---|');
   rows.forEach((r) => console.log(`| ${r.join(' | ')} |`));
   console.log('\n（スマホ想定・回線を遅くした状態の値。カッコは前回からの差。/api/ は手元にないので、それによるエラーは本番では出ない）');
 }
