@@ -11,7 +11,6 @@ module.exports = {
   'kodomo/n_gov_info': '広報 内閣府 相談 共同親権',
   'kodomo/n_court': '家裁 家庭裁判所 調停 裁判官',
   'kodomo/n_support': 'ひとり親 母子家庭 父子家庭 シングル 生活費',
-  'kodomo/n_feelink': '面会交流 養育費 親子交流 会えない',
   'kodomo/n_advance': '養育費 不払い 未払い 立て替え 取り立て ひとり親',
   'kodomo/n_counsel': '夫婦 離婚 カウンセリング 修復 夫婦げんか 別居 同居 復縁 円満調停',
   'kodomo/n_voice': '子どもの権利 子供の権利 意見 気持ち 子どもの声',
