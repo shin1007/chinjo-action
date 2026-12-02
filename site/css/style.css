@@ -1007,3 +1007,15 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
   .faq-qa > summary + *::before { left: -38px; }
 }
 @media (prefers-reduced-motion: reduce) { .faq-qa, .faq-qa > summary::after { transition: none; } }
+
+/* 作成画面の進み具合（2026-12-03）：○●の文字をやめ、番号入りの丸を線でつなぐ。スマホでも読める文字の大きさにする */
+.wz-steps { counter-reset: wzstep; font-size: 0.78rem; line-height: 1.35; }
+.wz-steps li { counter-increment: wzstep; padding: 0 2px; }
+.wz-steps li::before { content: counter(wzstep); width: 1.9em; height: 1.9em; margin: 0 auto 4px; border: 2px solid var(--field-line); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 0.85rem; font-weight: 700; line-height: calc(1.9em - 4px); position: relative; z-index: 1; }
+.wz-steps li + li::after { content: ""; position: absolute; top: calc(0.95em * 0.85 / 0.78); right: calc(50% + 1em); width: calc(100% - 2em + 4px); height: 2px; background: var(--line); }
+.wz-steps li.is-done::before { content: "✓"; border-color: var(--main); background: var(--accent-soft); color: var(--main-dark); }
+.wz-steps li.is-current::before { content: counter(wzstep); border-color: var(--main); background: var(--main); color: var(--on-main); }
+.wz-steps li.is-done + li::after, .wz-steps li.is-done + li.is-current::after { background: var(--main); }
+@media (max-width: 800px) { .wz-steps { font-size: 0.72rem; } }
+/* 丸と線で進み具合が分かるので、上の細い棒は画面には出さない（読み上げには残す） */
+.wz-progress:has(+ .wz-steps) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
