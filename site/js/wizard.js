@@ -91,8 +91,10 @@
   // どちらかにそろっていて、記の項目が五までのときだけ
   const MERGE_MAX = 5;
   const isNat = (k) => window.Petition.ITEMS[k].scope !== 'local';
+  // 件名・趣旨・結びを差し替える項目（template）は、同じ文のもの同士でないとまとめない
+  const tplOf = (k) => JSON.stringify(window.Petition.ITEMS[k].template || null);
   const canMerge = () => cur().length >= 2 && cur().length <= MERGE_MAX
-    && new Set(cur().map(isNat)).size === 1;
+    && new Set(cur().map(isNat)).size === 1 && new Set(cur().map(tplOf)).size === 1;
   // 1通ごとの内容のキー。まとめるときは「a+b+c」の1つ
   const docKeys = () => (state.merge && canMerge() ? [cur().join('+')] : [...cur()]);
   const keysOf = (k) => k.split('+');
@@ -1016,7 +1018,8 @@
     $('wzMergeWhy').textContent = ok
       ? ''
       : n > MERGE_MAX ? `まとめられるのは${MERGE_MAX}つまでです。`
-        : '国に意見書を出すよう求める内容と、自治体の取り組みを求める内容が混ざっているため、まとめられません（文書の種類が違います）。';
+        : new Set(cur().map(isNat)).size > 1 ? '国に意見書を出すよう求める内容と、自治体の取り組みを求める内容が混ざっているため、まとめられません（文書の種類が違います）。'
+          : '陳情の趣旨（何のために求めるのか）の文が違う内容が混ざっているため、まとめられません。1つずつ分けて出してください。';
   }
   document.querySelectorAll('input[name="wzMergeOn"]').forEach((r) => r.addEventListener('change', (e) => {
     if (!e.target.checked) return;
