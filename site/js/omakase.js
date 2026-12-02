@@ -1,6 +1,6 @@
-// おまかせ：3つのテーマから3つずつ陳情を引き、郵送でも審査される人口の多い議会3つに出す分を、1つのPDFにまとめる。
-// テーマごとに文面のデータ（asks・template）が違い、項目の id もテーマをまたぐと重なるので、
-// 引いたテーマのデータを順に読み込み、テーマごとに makePetition（petition.js）で文面の道具を作る。
+// おまかせ：テーマを1つ決め（選ばなければくじ）、そのテーマの陳情を引き、住民以外の郵送を受け付ける人口の多い議会3つに
+// 同じ陳情を出す分を、1つのPDFにまとめる。議会の候補は data/omakase.js（node scripts/intake.js export が受け付け方のDBから作る）。
+// テーマごとに文面のデータ（asks・template）が違うので、テーマのデータを読み込み、makePetition（petition.js）で文面の道具を作る。
 // サーバーには何も送らない（住所・氏名はブラウザの中だけで使う）
 (() => {
   const { esc, flash } = window.Common;
@@ -10,9 +10,8 @@
     ['kodomo', '子どもの権利'], ['dansei', '男女平等'], ['nihonjin', '日本人の権利'],
     ['shiho', '司法への参加'], ['kenko', '国民の健康'], ['sonota', 'その他（税・教育）'],
   ];
-  const SETS = 3; // 議会の数＝テーマの数
+  const SETS = 3; // 議会の数
   const PER_SET = 5; // 1つの議会に出す陳情の数（1つの議会に一度に出すのは5件までがおすすめ。送付状と合わせて100gの切手で送れる）
-  const TOP = 20; // 人口の多い議会のうち、上位いくつから選ぶか
   const STALE_DAYS = 90;
 
   // ---------- 読み込み ----------
@@ -40,15 +39,6 @@
     return themes[id];
   }
 
-  let pops = null;
-  async function ensurePops() {
-    if (pops) return pops;
-    const r = await fetch('/data/municipality-populations.json');
-    if (!r.ok) throw new Error('人口のデータを読み込めませんでした');
-    pops = await r.json();
-    return pops;
-  }
-
   // ---------- くじ ----------
   // 重みをつけて、重ならないように n 個選ぶ
   function sample(list, n, weight = () => 1) {
@@ -64,20 +54,13 @@
     return out;
   }
 
-  // 郵送でも審査される（住民も住民以外も）と、議会の公式案内で確かめた議会だけが候補。人口の多い順に上位 TOP
+  // 住民以外の郵送を受け付けると、議会の公式案内か議会事務局の回答で確かめた議会だけが候補（data/omakase.js。人口の多い順に上位20）
   function candidates() {
-    const rows = [];
-    for (const pref of window.PREFS) {
-      for (const pl of window.Places.of(pref)) {
-        const policy = window.MailPolicy.get(pref, pl.key);
-        if (!policy || policy.mail_resident !== 'ok' || policy.mail_nonresident !== 'ok' || policy.confidence !== 'confirmed') continue;
-        const pop = pops.populations[`${pref}|${pl.isPref ? '都道府県議会' : pl.key}`];
-        const office = window.Places.office(pref, pl.key);
-        if (!pop || !office.address) continue;
-        rows.push({ pref, key: pl.key, council: pl.council, name: pl.name, pop, office, policy });
-      }
-    }
-    return rows.sort((a, b) => b.pop - a.pop).slice(0, TOP);
+    return ((window.OMAKASE || {}).rows || []).map((r) => {
+      const pl = window.Places.of(r.pref).find((x) => x.key === r.key);
+      const office = window.Places.office(r.pref, r.key);
+      return pl && office.address ? { ...r, council: pl.council, name: pl.name, office } : null;
+    }).filter(Boolean);
   }
   // 人口の平方根に比例する確率で選ぶ（人口の多い議会が出やすいが、上位の議会に偏りすぎない）。同じ都道府県は重ならない
   function drawCouncils() {
@@ -94,20 +77,19 @@
   // 陳情の内容。札（研究の裏づけ・実施例・費用が少ない）の多い項目ほど出やすくする
   const drawItems = (t, n, avoid = []) => sample(t.pool.filter((a) => !avoid.includes(a.id)), n, (a) => 1 + window.Common.tagsOf(a).length).map((a) => a.id);
 
-  const state = { councils: [], sets: [] }; // sets：{ theme：テーマの id, items：項目の id の並び }
+  // theme：テーマの id、items：項目の id の並び（3つの議会に同じものを出す）
+  const state = { councils: [], theme: '', items: [] };
 
-  async function drawSets(themeIds) {
-    const sets = [];
-    for (const id of themeIds) {
-      const t = await ensureTheme(id);
-      sets.push({ theme: id, items: drawItems(t, PER_SET) });
-    }
-    return sets;
+  // テーマは画面の選択に従う。「おまかせ」ならくじ（引き直すときは、いまと違うテーマにする）
+  const pickTheme = () => $('omTheme').value || sample(THEMES.map(([k]) => k).filter((k) => k !== state.theme), 1)[0];
+  async function drawItemsFor(id) {
+    const t = await ensureTheme(id);
+    state.theme = id;
+    state.items = drawItems(t, PER_SET);
   }
-  const drawThemeIds = (except = []) => sample(THEMES.map(([k]) => k).filter((k) => !except.includes(k)), SETS).slice(0, SETS);
 
   // ---------- 文面 ----------
-  const sender = window.Common.bindSender($('omSender'), () => { if (state.sets.length) renderTexts(); });
+  const sender = window.Common.bindSender($('omSender'), () => { if (state.items.length) renderTexts(); });
   const formFor = (key) => {
     const fd = new FormData();
     fd.append('items', key);
@@ -117,34 +99,38 @@
     return fd;
   };
   const textOf = (i, key) => {
-    const { P } = themes[state.sets[i].theme];
+    const { P } = themes[state.theme];
     return P.withSender(P.build(formFor(key), state.councils[i].council, [key]), sender);
   };
-  const docsOf = (i) => state.sets[i].items.map((k) => textOf(i, k));
+  const docsOf = (i) => state.items.map((k) => textOf(i, k));
 
   // ---------- 画面 ----------
   const ymd = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? `${m[1]}年${+m[2]}月${+m[3]}日` : ''; };
   const isStale = (d) => { const t = Date.parse(d || ''); return !Number.isNaN(t) && Date.now() - t > STALE_DAYS * 86400000; };
+  // 住民以外の郵送の扱い（data/omakase.js の mail＝[住民, 住民以外]）
+  const mailLabel = (c) => (c.mail[1] === 'review'
+    ? '📮 住民以外の郵送も、持参と同じく審査されます'
+    : '📮 住民以外の郵送も受け付けます（委員会で審査するか、議員への配付にするかは、内容によって議会が決めます）');
+  const ROUTE = { official_site: '議会の公式案内', office_reply: '議会事務局の回答' };
 
   function renderSets() {
-    $('omSets').innerHTML = state.sets.map((set, i) => {
-      const c = state.councils[i];
-      const t = themes[set.theme];
-      const p = c.policy;
-      const stale = isStale(p.verified_at);
+    const t = themes[state.theme];
+    $('omCouncils').innerHTML = state.councils.map((c, i) => {
+      const from = ROUTE[c.route] || '公式の案内';
       return `<li class="om-set">
         <h3>${esc(c.council)}<small>　人口 ${c.pop.toLocaleString('ja-JP')}人</small></h3>
-        <p class="hint-sm">📮 郵送でも審査されます（${esc(ymd(p.verified_at))}に公式の案内で確認）${stale ? '。<b>3か月以上前なので、出す前に案内ページで確かめてください</b>' : ''}。
-          ${p.source_quote ? `公式案内：「${esc(p.source_quote)}」` : ''} ${p.source_url ? `<a href="${esc(p.source_url)}" target="_blank" rel="noopener">公式案内のページを開く</a>` : ''}</p>
-        <p>テーマ：<b>${esc(t.name)}</b>　<button type="button" class="btn btn-small" data-redraw-set="${i}">このセットを引き直す</button></p>
-        <ol class="om-items">${set.items.map((k, j) => {
-          const a = t.P.ITEMS[k];
-          return `<li><b>${esc(a.label)}</b>${window.Common.scopeTag(a)}${window.Common.askTags(a)} <button type="button" class="btn btn-small" data-swap="${i},${j}">別の内容に</button></li>`;
-        }).join('')}</ol>
-        <details class="om-texts"><summary>文面を見る（3通）</summary><div data-texts="${i}"></div></details>
+        <p class="hint-sm">${esc(mailLabel(c))}（${esc(ymd(c.at))}に${esc(from)}で確認${isStale(c.at) ? '。<b>3か月以上前なので、出す前に議会事務局に確かめてください</b>' : ''}）。
+          ${c.quote ? `${esc(from)}：「${esc(c.quote)}」` : ''} ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">案内のページを開く</a>` : ''}</p>
+        <details class="om-texts"><summary>この議会に出す文面を見る（${state.items.length}通）</summary><div data-texts="${i}"></div></details>
       </li>`;
     }).join('');
-    $('omSource').textContent = `議会の人口は、${pops.source}（${pops.asOf}時点）による。郵送の扱いは、各議会の公式案内で確かめたもの（このサイトの /kakunin と同じデータ）。`;
+    $('omThemeName').textContent = t.name;
+    $('omItems').innerHTML = state.items.map((k, j) => {
+      const a = t.P.ITEMS[k];
+      return `<li><b>${esc(a.label)}</b>${window.Common.scopeTag(a)}${window.Common.askTags(a)} <button type="button" class="btn btn-small" data-swap="${j}">別の内容に</button></li>`;
+    }).join('');
+    const o = window.OMAKASE || {};
+    $('omSource').textContent = `議会は、住民以外の郵送を受け付けると議会の公式案内か議会事務局の回答で確かめた${o.total || ''}議会のうち、人口の多い上位${(o.rows || []).length}議会から選んでいます（人口は${ymd(o.population_as_of)}時点の住民基本台帳人口）。`;
     renderTexts();
     renderPreview();
   }
@@ -158,28 +144,26 @@
 
   // PDFに入るもの（議会ごとの封筒の中身）を、作る前に見せる
   function renderPreview() {
-    if (!state.sets.length) return;
+    if (!state.items.length) return;
     const on = (id) => $(id).checked;
-    const rows = state.sets.map((set, i) => {
-      const { P } = themes[set.theme];
-      const iken = on('omIken') ? set.items.filter((k) => P.isNational(P.ITEMS[k])).length : 0;
-      const parts = [on('omCover') ? '送付状1枚' : '', `陳情書${set.items.length}通`, iken ? `意見書の案${iken}通` : ''].filter(Boolean).join('・');
-      return `<li><b>${esc(state.councils[i].council)}</b>あての封筒：${parts}</li>`;
-    }).join('');
+    const { P } = themes[state.theme];
+    const iken = on('omIken') ? state.items.filter((k) => P.isNational(P.ITEMS[k])).length : 0;
+    const parts = [on('omCover') ? '送付状1枚' : '', `陳情書${state.items.length}通`, iken ? `意見書の案${iken}通` : ''].filter(Boolean).join('・');
+    const rows = state.councils.map((c) => `<li><b>${esc(c.council)}</b>あての封筒：${parts}</li>`).join('');
     const extra = [on('omLabels') ? '宛名ラベル' : '', on('omMemo') ? `出し方メモ（議会ごとに1つ。手元に残す）` : ''].filter(Boolean).join('、');
     $('omPreview').innerHTML = `<p><b>できあがるもの</b>（PDF 1つにまとまります）</p><ul>${rows}</ul>${extra ? `<p class="hint-sm">ほかに：${extra}</p>` : ''}<p class="hint-sm">陳情書の中身は、上の「文面を見る」で確かめられます。署名は、印刷したあとに手書きします。</p>`;
   }
   ['omCover', 'omIken', 'omLabels', 'omMemo'].forEach((id) => $(id).addEventListener('change', renderPreview));
 
   function setBusy(on, msg = '') {
-    ['omDraw', 'omRedrawAll', 'omRedrawCouncils', 'omRedrawSets', 'omPdf', 'omPrint'].forEach((id) => { $(id).disabled = on; });
+    ['omDraw', 'omTheme', 'omRedrawAll', 'omRedrawCouncils', 'omRedrawSets', 'omPdf', 'omPrint'].forEach((id) => { $(id).disabled = on; });
     $('omStatus').textContent = msg;
   }
   async function run(fn) {
     setBusy(true, '読み込んでいます…');
     try {
-      await ensurePops();
       await fn();
+      if (!state.councils.length) throw new Error('議会の候補のデータがありません');
       $('omResult').hidden = false;
       $('omDraw').textContent = '全部引き直す';
       renderSets();
@@ -189,31 +173,21 @@
     }
   }
 
-  const drawAll = async () => { state.councils = drawCouncils(); state.sets = await drawSets(drawThemeIds()); };
+  const drawAll = async () => { state.councils = drawCouncils(); await drawItemsFor(pickTheme()); };
   $('omDraw').addEventListener('click', () => run(drawAll));
   $('omRedrawAll').addEventListener('click', () => run(drawAll));
   $('omRedrawCouncils').addEventListener('click', () => run(async () => { state.councils = drawCouncils(); }));
-  $('omRedrawSets').addEventListener('click', () => run(async () => { state.sets = await drawSets(drawThemeIds()); }));
-  $('omSets').addEventListener('click', (e) => {
-    const b = e.target.closest('button');
+  $('omRedrawSets').addEventListener('click', () => run(async () => { await drawItemsFor(pickTheme()); }));
+  // くじのあとでテーマを選び直したら、内容だけ引き直す（議会はそのまま）
+  $('omTheme').addEventListener('change', () => { if (state.items.length) run(async () => { await drawItemsFor(pickTheme()); }); });
+  $('omItems').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-swap]');
     if (!b) return;
-    if (b.dataset.swap) {
-      const [i, j] = b.dataset.swap.split(',').map(Number);
-      const set = state.sets[i];
-      const t = themes[set.theme];
-      const [k] = drawItems(t, 1, set.items);
-      if (!k) { flash('入れ替えられる内容がありません'); return; }
-      set.items[j] = k;
-      renderSets();
-    } else if (b.dataset.redrawSet) {
-      const i = Number(b.dataset.redrawSet);
-      run(async () => {
-        const used = state.sets.map((s) => s.theme);
-        const [id] = drawThemeIds(used.filter((_, n) => n !== i));
-        const t = await ensureTheme(id);
-        state.sets[i] = { theme: id, items: drawItems(t, PER_SET) };
-      });
-    }
+    const j = Number(b.dataset.swap);
+    const [k] = drawItems(themes[state.theme], 1, state.items);
+    if (!k) { flash('入れ替えられる内容がありません'); return; }
+    state.items[j] = k;
+    renderSets();
   });
 
   // ---------- PDF・印刷 ----------
@@ -227,7 +201,7 @@
     return {
       name: `${c.council}事務局`,
       page: site[1] || '',
-      mail: plain('📮 郵送でも審査されます'),
+      mail: plain(mailLabel(c)),
       denshi: false,
       tel: t ? `${t[1]}（${t[0] === 'gikai' ? '議会事務局' : '役所。「議会事務局につないでください」と伝える'}）` : '',
       address: c.office.address ? `〒${c.office.zip}　${c.office.address}${c.office.main ? '（役所の本庁舎。議会事務局が別の建物のこともある）' : ''}` : '',
@@ -240,17 +214,17 @@
 
   async function makePdf() {
     const doc = await window.PdfDoc.create();
+    const { P } = themes[state.theme];
+    // 参考図表（figs.js）は、いま使っているテーマの項目を引く
+    window.Petition = P;
     const pages = [];
-    for (let i = 0; i < state.sets.length; i += 1) {
+    for (let i = 0; i < state.councils.length; i += 1) {
       const c = state.councils[i];
-      const { P } = themes[state.sets[i].theme];
-      // 参考図表（figs.js）は、いま使っているテーマの項目を引く
-      window.Petition = P;
       const docs = docsOf(i);
       let n = 0;
       if (checked('omCover')) n += doc.addDocument(P.cover(c.council, docs, sender));
       for (let j = 0; j < docs.length; j += 1) {
-        const key = state.sets[i].items[j];
+        const key = state.items[j];
         n += doc.addDocument(docs[j]);
         if (window.Figs) await window.Figs.addTo(doc, [key]);
         if (checked('omIken') && P.isNational(P.ITEMS[key])) {
@@ -265,12 +239,11 @@
       doc.addLabels(window.PdfDoc.SHEETS.plain, window.PdfDoc.labelItems(rows, sender, { to: 'chair', zaichu: true, from: true, back: true }));
     }
     if (checked('omMemo')) {
-      for (let i = 0; i < state.sets.length; i += 1) {
-        const { P } = themes[state.sets[i].theme];
+      for (let i = 0; i < state.councils.length; i += 1) {
         const text = window.SendMemo.build({
           kind: 'petition',
-          count: PER_SET,
-          titles: state.sets[i].items.map((k) => P.ITEMS[k].label),
+          count: state.items.length,
+          titles: state.items.map((k) => P.ITEMS[k].label),
           councils: [memoFor(state.councils[i], pages[i])],
           figs: false,
         });
@@ -281,7 +254,7 @@
   }
 
   $('omPdf').addEventListener('click', async (e) => {
-    if (!state.sets.length) return;
+    if (!state.items.length) return;
     const btn = e.currentTarget;
     const label = btn.textContent;
     setBusy(true, 'PDFを作っています…（初めてのときは、フォントの読み込みで少し時間がかかります）');
@@ -296,10 +269,10 @@
     btn.textContent = label;
   });
   $('omPrint').addEventListener('click', () => {
-    if (!state.sets.length) return;
+    if (!state.items.length) return;
     const texts = [];
-    for (let i = 0; i < state.sets.length; i += 1) {
-      const { P } = themes[state.sets[i].theme];
+    const { P } = themes[state.theme];
+    for (let i = 0; i < state.councils.length; i += 1) {
       const docs = docsOf(i);
       if (checked('omCover')) texts.push(P.cover(state.councils[i].council, docs, sender));
       texts.push(...docs);

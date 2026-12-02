@@ -8,7 +8,7 @@
 //   node scripts/intake.js stats              どこまで埋まったかを数える
 //   node scripts/intake.js report             人が読む一覧表を docs/調査/陳情・要望の受け付け方の一覧.md に書く
 //   node scripts/intake.js todo <page|mail|online|nonresident|yobo> [都道府県]  まだ調べていない自治体を人口の多い順に出す（手伝う人向け）
-//   node scripts/intake.js export             作成画面で使う site/data/intake.js を書く（公式サイト・事務局の回答で確かめた値だけ）
+//   node scripts/intake.js export             作成画面で使う site/data/intake.js と、おまかせの候補 site/data/omakase.js を書く（公式サイト・事務局の回答で確かめた値だけ）
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -291,6 +291,31 @@ function exportText() {
     + `window.INTAKE = ${JSON.stringify(exportData())};\n`;
 }
 
+// おまかせ（/omakase）の議会の候補。住民以外の郵送を受け付ける（審査する・受け付ける）と、公式サイトか議会事務局の回答で
+// 確かめた議会（機械で読み取っただけの値は使わない）。人口の多い順に上位 OMAKASE_TOP。
+// おまかせの利用者はほとんどの議会で住民以外なので、住民以外の扱いで決める
+const OMAKASE_FILE = path.join(DATA, 'omakase.js');
+const OMAKASE_TOP = 20;
+const MAIL_OK = new Set(['review', 'accept']);
+function omakaseData() {
+  const rows = [];
+  for (const r of readJsonl(FILES.chinjo)) {
+    const m = r.methods.mail;
+    if (!MAIL_OK.has(m.nonresident) || !r.population) continue;
+    const hit = sourceFor(r, 'methods.mail');
+    if (!hit || hit.auto) continue;
+    const [pref, key] = r.id.split('/');
+    rows.push({ pref, key, pop: r.population, mail: [m.resident, m.nonresident], quote: hit.s.quote || '', url: hit.s.url || r.page_url || '', route: hit.s.route, at: hit.s.checked_at });
+  }
+  rows.sort((a, b) => b.pop - a.pop);
+  return { population_as_of: readJsonl(FILES.chinjo)[0].population_as_of, total: rows.length, rows: rows.slice(0, OMAKASE_TOP) };
+}
+function omakaseText() {
+  return '// node scripts/intake.js export で site/data/intake/chinjo.jsonl から作る。手で直さない\n'
+    + '// おまかせ（/omakase）の議会の候補：住民以外の郵送を受け付けると確かめた議会のうち、人口の多い順に上位。total は条件に合う議会の数\n'
+    + `window.OMAKASE = ${JSON.stringify(omakaseData())};\n`;
+}
+
 // まだ調べていない自治体を、人口の多い順に出す。CONTRIBUTING.md・GitHub の good first issue から使う
 const TODO = {
   page: ['chinjo', (r) => !r.page_url, '陳情の案内ページ（page_url）がない'],
@@ -348,7 +373,7 @@ function coverageData() {
 }
 const coverageText = () => JSON.stringify(coverageData()) + '\n';
 
-module.exports = { checkKind, METHODS, FILES, exportText, EXPORT_FILE, coverageText, COVERAGE_FILE };
+module.exports = { checkKind, METHODS, FILES, exportText, EXPORT_FILE, omakaseText, OMAKASE_FILE, coverageText, COVERAGE_FILE };
 
 if (require.main === module) {
   const [cmd, opt] = process.argv.slice(2);
@@ -358,7 +383,7 @@ if (require.main === module) {
   else if (cmd === 'stats') stats();
   else if (cmd === 'report') require('./intake-report.js')();
   else if (cmd === 'todo') todo(opt, process.argv[4]);
-  else if (cmd === 'export') { fs.writeFileSync(EXPORT_FILE, exportText()); console.log('書いた', path.relative(ROOT, EXPORT_FILE)); }
+  else if (cmd === 'export') { fs.writeFileSync(EXPORT_FILE, exportText()); fs.writeFileSync(OMAKASE_FILE, omakaseText()); console.log('書いた', path.relative(ROOT, EXPORT_FILE), path.relative(ROOT, OMAKASE_FILE)); }
   else if (cmd === 'coverage') { fs.writeFileSync(COVERAGE_FILE, coverageText()); console.log('書いた', path.relative(ROOT, COVERAGE_FILE)); }
   else { console.error('使い方: node scripts/intake.js migrate|check|population|stats|report|todo|export|coverage'); process.exit(1); }
 }
