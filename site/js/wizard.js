@@ -731,6 +731,14 @@
   }
 
   // 1つだけ選ぶ質問は、押したら次へ進む
+  // 押した議会のボタン（現在地・前に選んだ議会など、描き直さない一覧）に、選んだ印を付ける
+  const markPicked = (b) => {
+    b.classList.add('on');
+    b.setAttribute('aria-pressed', 'true');
+    const tr = b.closest('tr');
+    if (tr) tr.classList.add('on');
+    if (b.firstChild && b.firstChild.nodeType === 3 && !/^✓ /.test(b.firstChild.textContent)) b.firstChild.textContent = `✓ ${b.firstChild.textContent}`;
+  };
   $('wizard').addEventListener('click', (e) => {
     // カードの中の「この陳情の意義」は、選ぶ・外すをせずに説明のページを開く
     const easy = e.target.closest('[data-easy]');
@@ -743,10 +751,22 @@
       state.pref = d.pref;
       $('wzFilter').value = '';
       showCouncils();
+    } else if ((d.near || d.global) && state.councils.includes(d.near || d.global)) {
+      // 選んである議会をもう一度押すと、選択を外す（押したボタンの印だけ直し、一覧は描き直さない）
+      const id = d.near || d.global;
+      state.councils.splice(state.councils.indexOf(id), 1);
+      b.classList.remove('on');
+      b.setAttribute('aria-pressed', 'false');
+      const tr = b.closest('tr');
+      if (tr) tr.classList.remove('on');
+      if (b.firstChild && b.firstChild.nodeType === 3) b.firstChild.textContent = b.firstChild.textContent.replace(/^✓ /, '');
+      if (state.pref) renderCouncils();
+      updateNav();
     } else if (d.near) {
       // 近い議会を選んだら、その都道府県の議会の一覧へ進む（選んだ議会には印が付いている）
       state.pref = prefOf(d.near);
       if (!state.councils.includes(d.near)) state.councils.push(d.near);
+      markPicked(b);
       $('wzFilter').value = '';
       showCouncils();
     } else if (d.addNear) {
@@ -776,6 +796,7 @@
     } else if (d.global) {
       // 全国から探した議会・前に選んだ議会を選ぶと、その都道府県の一覧を開く
       if (!state.councils.includes(d.global)) state.councils.push(d.global);
+      markPicked(b);
       state.pref = prefOf(d.global);
       $('wzGlobal').value = '';
       $('wzGlobalHits').innerHTML = '';
