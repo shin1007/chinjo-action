@@ -930,3 +930,5 @@ details.tr-more > p { margin: .4em 0 .6em; }
 .wz-how-res td.wz-how-wait small { margin-left: 4px; }
 .wz-how-res td.wz-how-todo { color: var(--muted); white-space: normal; }
 .wz-how-res td.wz-how-todo a { margin-left: 6px; }
+.wz-how-res .wz-only { display: block; font-size: 0.68rem; font-weight: 400; color: var(--muted); }
+.wz-how-res td { white-space: normal; word-break: keep-all; }
