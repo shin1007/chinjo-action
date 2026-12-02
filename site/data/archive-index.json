@@ -1534,6 +1534,14 @@
       "fetchedAt": "2026-11-28T01:36:15.824Z",
       "sha256": "bc6ff3d1ba8931aa8649e80077f7e19db5f2ad7e6492909624cc137d8d08e610",
       "localPath": "sources/archive/2026-11-28-bc6ff3d1ba89.pdf"
+    },
+    {
+      "url": "https://www.moj.go.jp/MINJI/minji07_00377.html",
+      "title": "法務省「Ｑ＆Ａ形式の解説資料（民法編）」",
+      "note": "運営者がブラウザで保存。kodomo の l_dvcrime（Q2-1・2-2・2-6・2-7・4-9）などの根拠",
+      "fetchedAt": "2026-12-02T05:44:14.856Z",
+      "sha256": "83d678a56768dfff685d5e896ae3dc9293419c15b2020ca5e95a95fca9ccde8e",
+      "localPath": "sources/archive/2026-12-02-83d678a56768.html"
     }
   ]
 }
