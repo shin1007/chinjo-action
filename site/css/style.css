@@ -938,3 +938,16 @@ details.tr-more > p { margin: .4em 0 .6em; }
 .wz-how-res td.wz-how-todo a { margin-left: 6px; }
 .wz-how-res .wz-only { display: block; font-size: 0.68rem; font-weight: 400; color: var(--muted); }
 .wz-how-res td { white-space: normal; word-break: keep-all; }
+
+/* 見た目の整理（2026-12-02）：トップページの本文を 760px の1本の列にそろえ、見出しを文節で折り返す */
+h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
+.hero .lead-steps { display: block; max-width: 760px; margin: 20px auto 8px; padding: 0; list-style: none; counter-reset: step; }
+.hero .lead-steps li { counter-increment: step; position: relative; padding: 0 0 6px 2.4em; }
+.hero .lead-steps li::before { content: counter(step); position: absolute; left: 0; top: 0.2em; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--main); color: var(--on-main); font-size: 0.85rem; font-weight: 700; line-height: 1.6em; text-align: center; }
+.hero .print-sample, .hero .lead-howto, .hero .lead-cost, #before .consult, #faq details { max-width: 760px; }
+.hero .lead-howto, .hero .lead-cost { margin-left: auto; margin-right: auto; text-align: left; }
+.tally .small { max-width: 760px; margin-left: auto; margin-right: auto; text-align: left; }
+.tally .small:first-of-type { text-align: center; }
+/* 作成画面：パンくず・見出し・説明を、下の作成の枠（760px）と同じ左端にそろえる */
+#generator > .wrap > :is(.hero-crumb, h1, .lead-sm, .theme-intro, .theme-adopted) { max-width: 760px; margin-left: auto; margin-right: auto; text-align: left; }
+#generator > .wrap > h1 { margin-top: 4px; margin-bottom: 4px; }
