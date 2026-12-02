@@ -1100,3 +1100,15 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .wz-cat > summary:hover { background: var(--bg-alt); }
 .wz-cat[open] > summary { color: var(--main-dark); }
 @media (prefers-reduced-motion: reduce) { .wz-cat > summary::after { transition: none; } }
+
+/* 作成画面の「自治体」（2026-12-03）：都道府県の47のボタンを小さくし、地方名を左に置いて、縦の長さを半分ほどにする */
+#wzPrefs .wz-region { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; align-items: start; margin: 0; padding: 6px 0; }
+#wzPrefs .wz-region + .wz-region { border-top: 1px dashed var(--line); }
+#wzPrefs .wz-region > span { padding-top: 7px; font-weight: 700; }
+#wzPrefs .wz-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 4px; }
+#wzPrefs .wz-chip { padding: 6px 4px; font-size: 0.9rem; border-width: 1px; border-radius: 6px; }
+@media (max-width: 600px) {
+  #wzPrefs .wz-region { grid-template-columns: 1fr; gap: 2px; }
+  #wzPrefs .wz-region > span { padding-top: 0; }
+  #wzPrefs .wz-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+}
