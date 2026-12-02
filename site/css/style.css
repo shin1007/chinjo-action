@@ -907,3 +907,6 @@ details.tr-more > p { margin: .4em 0 .6em; }
 .wz-how td.jisan { color: var(--text, inherit); }
 .wz-how td.unknown, .wz-how td.none { color: var(--muted); }
 .wz-how td span { margin-right: 2px; }
+.wz-how thead tr:nth-child(2) th { top: 1.9em; font-size: 0.75rem; font-weight: 600; }
+.wz-how td.ok, .wz-how td.jisan { font-size: 1rem; }
+.wz-how .g2, .wz-how thead tr:first-child th, .wz-how th[scope="row"] { border-right: 1px solid var(--line, #ddd); }

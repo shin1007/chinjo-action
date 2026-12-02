@@ -180,14 +180,18 @@
     const area = zipPrefs ? zipPrefs.join('・') : '全国';
     HOW_BOX.hidden = !!zipPrefs && !n;
     const sum = (m, v) => ids0(groups).filter((id) => howNr(id, m) === v).length;
-    const head = HOW_COLS.map(([m, name]) => `<th scope="col">${name}<small>${['review', 'distribute'].map((v) => `${HOW_CELL[v][1]}${sum(m, v)}`).join('・')}</small></th>`).join('');
-    const cell = (v) => (HOW_CELL[v] ? `<td class="${HOW_CELL[v][2]}"><span aria-hidden="true">${HOW_CELL[v][0]}</span>${HOW_CELL[v][1]}</td>` : '<td class="none">－</td>');
-    const rows = groups.map(([p, ids]) => `<tr class="wz-how-pref"><th colspan="5" scope="rowgroup">${esc(p)} <button type="button" class="btn btn-small wz-region-all" data-mail-box="${esc(ids.join(','))}">${allOn(ids) ? '外す' : 'すべて選ぶ'}</button></th></tr>`
+    // 見出しは2段：「郵送で出せる」の下に「審査」「議員配布」。審査か配付か分からないものは2列をまたいで「未確認」
+    const head1 = HOW_COLS.map(([, name]) => `<th scope="colgroup" colspan="2">${name}で出せる</th>`).join('');
+    const head2 = HOW_COLS.map(([m]) => `<th scope="col">審査<small>${sum(m, 'review')}</small></th><th scope="col" class="g2">議員配布<small>${sum(m, 'distribute')}</small></th>`).join('');
+    const cell = (v) => (v === 'review' ? '<td class="ok">◎</td><td class="none g2"></td>'
+      : v === 'distribute' ? '<td class="none"></td><td class="jisan g2">○</td>'
+      : v === 'accept' ? '<td class="unknown g2" colspan="2">△未確認</td>' : '<td class="none g2" colspan="2">－</td>');
+    const rows = groups.map(([p, ids]) => `<tr class="wz-how-pref"><th colspan="9" scope="rowgroup">${esc(p)} <button type="button" class="btn btn-small wz-region-all" data-mail-box="${esc(ids.join(','))}">${allOn(ids) ? '外す' : 'すべて選ぶ'}</button></th></tr>`
       + ids.map((id) => { const on = state.councils.includes(id); return `<tr class="${on ? 'on' : ''}"><th scope="row"><button type="button" class="wz-chip wz-how-name ${on ? 'on' : ''}" data-mail-pick="${esc(id)}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(nameOf(id))}</button></th>${howRow(id).map(cell).join('')}</tr>`; }).join('')).join('');
     const open = HOW_BOX.open;
     HOW_BOX.innerHTML = `<summary><b>🏠 住んでいなくても出せる議会（${esc(area)}${n}）</b></summary>
-      <p class="hint-sm">${zipPrefs ? `郵便番号から${esc(area)}に絞っています（欄を空にすると全国に戻ります）。` : ''}その自治体に住んでいない人が出したときの扱いです。<b>◎審査</b>：委員会で審査される　<b>○配付</b>：審査はされず、議員全員に配られる　<b>△未確認</b>：受け付けるが、審査か配付かはまだ確かめられていない　－：出せないか、まだ分からない。議会の名前を押すと選ばれます。まだ調べきれていない議会も多いので、ここにない議会のほうが多くあります。</p>
-      <div class="wz-how-wrap"><table class="wz-how"><thead><tr><th scope="col">議会</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      <p class="hint-sm">${zipPrefs ? `郵便番号から${esc(area)}に絞っています（欄を空にすると全国に戻ります）。` : ''}その自治体に住んでいない人が出したときの扱いです。<b>審査</b>：委員会で審査される　<b>議員配布</b>：審査はされず、議員全員に配られる　<b>△未確認</b>：受け付けるが、審査か配布かはまだ確かめられていない　－：出せないか、まだ分からない。議会の名前を押すと選ばれます。まだ調べきれていない議会も多いので、ここにない議会のほうが多くあります。</p>
+      <div class="wz-how-wrap"><table class="wz-how"><thead><tr><th scope="col" rowspan="2">議会</th>${head1}</tr><tr>${head2}</tr></thead><tbody>${rows}</tbody></table></div>`;
     HOW_BOX.open = open;
   }
 
