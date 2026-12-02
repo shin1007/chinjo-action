@@ -39,7 +39,7 @@ function build() {
 if (require.main === module) {
   const xml = build();
   if (process.argv.includes('--check')) {
-    const now = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+    const now = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : ''; // Windows で取り出すと改行が CRLF になるので、そろえて比べる
     if (now !== xml) { console.error('site/sitemap.xml が古い。node scripts/sitemap.js で作り直す'); process.exit(1); }
   } else {
     fs.writeFileSync(OUT, xml);
