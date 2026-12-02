@@ -13,7 +13,6 @@
   --accent-soft: #f7ede8;
   --accent-line: #e4c4b5;
   --hero-from: #f4f6f7;
-  --hero-to: #e9edef;
   --warn: #a45b2f;
   --warn-strong: #854522;
   --ok-bg: #e8f1eb;
@@ -48,7 +47,6 @@
     --accent-soft: #3a2d28;
     --accent-line: #755447;
     --hero-from: #22292d;
-    --hero-to: #2b3033;
     --warn: #e1a47d;
     --warn-strong: #efb392;
     --ok-bg: #20342a;
@@ -100,8 +98,7 @@ html { scroll-padding-top: 96px; scroll-padding-bottom: 140px; } /* 下に固定
 .page-nav { display: none; }
 .primary-nav { margin-left: auto; }
 .primary-nav a { margin-left: 16px; }
-.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); padding: 72px 0; text-align: center; border-bottom: 1px solid var(--line); }
-.eyebrow { color: var(--main-dark); font-weight: 700; }
+.hero { background: var(--hero-from); padding: 72px 0; text-align: center; border-bottom: 1px solid var(--line); }
 .hero-crumb { color: var(--muted); font-size: 0.9rem; }
 .hero-crumb a { color: inherit; }
 /* 強調は太字に加えて色も付ける（個別の指定があればそちらが優先） */
@@ -109,7 +106,10 @@ html { scroll-padding-top: 96px; scroll-padding-bottom: 140px; } /* 下に固定
 :where(a, .btn, button, .site-footer, .wz-card, .notice, .warn-box) :where(strong, b) { color: inherit; }
 @media print { :where(strong, b) { color: inherit; } }
 .hero-crumb b { color: var(--main-dark); }
-.hero h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.35; margin: 12px 0 20px; }
+/* 大見出しは、このサイトが印刷する陳情書と同じ明朝で組む（作るものの声で語る）。本文はゴシックのまま */
+@font-face { font-family: "Hero Mincho"; font-weight: 700; src: local("BIZ UDPMincho Medium"), local("BIZUDPMincho-Medium"), local("Yu Mincho Demibold"), local("YuMincho-Demibold"), local("Hiragino Mincho ProN W6"), local("HiraMinProN-W6"), local("Noto Serif CJK JP Bold"), local("NotoSerifCJKjp-Bold"), local("Noto Serif JP Bold"); }
+.hero h1 { font-family: "Hero Mincho", "Yu Mincho", YuMincho, "Hiragino Mincho ProN", serif; font-weight: 700; letter-spacing: 0.04em; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.35; margin: 12px 0 20px; }
+.hero-lead { margin: -8px 0 16px; font-size: 1.05rem; }
 .lead { max-width: 720px; margin: 0 auto 28px; }
 
 .btn { display: inline-block; padding: 10px 22px; border-radius: 6px; border: 1px solid var(--main); background: var(--surface); color: var(--main-dark); font-weight: 700; text-decoration: none; cursor: pointer; font-size: 1rem; margin: 4px; font-family: inherit; transition: background-color 0.15s, border-color 0.15s, transform 0.15s; }
