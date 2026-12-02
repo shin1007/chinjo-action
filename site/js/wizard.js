@@ -183,12 +183,6 @@
     HOW_BOX.hidden = false;
     const prefs = zipPrefs ? window.PREFS.filter((p) => zipPrefs.includes(p)) : window.PREFS;
     const area = zipPrefs ? zipPrefs.join('・') : '全国';
-    // 都道府県のボタンには、住んでいなくても出せる議会の数を出す
-    document.querySelectorAll('[data-pref]').forEach((b) => {
-      const p = b.dataset.pref;
-      const k = new Set(HOW_ROWS.flatMap(([m]) => HOW_COLS.flatMap(([v]) => howIds(p, m, v)))).size;
-      if (k && !b.querySelector('[data-mk="how"]')) b.insertAdjacentHTML('beforeend', `<small class="wz-mk ok" data-mk="how">住んでいなくても ${k}</small>`);
-    });
     const all = new Set();
     // 5行（持参・郵送・メール・フォーム・FAX）×2列（審査・議員配布）の表。マスの数を押すと、その議会が表の下に都道府県ごとに並ぶ
     let panel = '';
