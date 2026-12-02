@@ -913,3 +913,5 @@ details.tr-more > p { margin: .4em 0 .6em; }
   .wz-how th, .wz-how td { padding: 4px; }
 }
 .wz-how th[scope="row"] { white-space: nowrap; vertical-align: middle; }
+.wz-home { margin: 8px 0 12px; padding: 10px 12px; border: 1px solid var(--line, #ddd); border-radius: 8px; }
+.wz-home > summary { cursor: pointer; margin-bottom: 8px; }
