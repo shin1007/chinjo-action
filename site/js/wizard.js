@@ -157,14 +157,17 @@
   const byHow = (m) => (pref) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => OK_VAL.includes((howOf(id, m) || [])[1]));
   // 郵送で、審査はされないが議員に配付されると分かっている議会（審査される議会は上の一覧に出す）
   const mailDist = (pref) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => (howOf(id, 'mail') || [])[1] === 'distribute' && (mailRule(infoOf(id)) || {}).c !== 'ok');
-  // メール・フォームの一覧では、議会ごとに、審査か配付かを小さく添える
-  const howTag = (m) => (id) => { const v = (howOf(id, m) || [])[1]; return `<small class="wz-mk ${v === 'review' ? 'ok' : 'jisan'}">${v === 'review' ? '審査' : v === 'distribute' ? '議員に配付' : '審査か配付かは未確認'}</small>`; };
+  const HOW_PARTS = [
+    ['review', { text: '審査される', short: '審査', c: 'ok' }],
+    ['distribute', { text: '審査はされず、議員に配付される', short: '配付', c: 'jisan' }],
+    ['accept', { text: '受け付けるが、審査か配付かはまだ確かめられていない', short: '未確認', c: 'unknown' }],
+  ];
   const MAIL_BOXES = [
-    [(p) => mailOk(p), 'ok', '📮 郵送で審査', '📮 郵送でも審査されるとわかっている議会', '住んでいなくても、家から送るだけで審査してもらえます。', () => ''],
-    [mailDist, 'jisan', '📮 郵送で配付', '📮 郵送すると議員に配付されるとわかっている議会', '住んでいなくても出せます。審査はされませんが、陳情書が議員全員に配られ、読んでもらえます。', () => ''],
-    [byHow('email'), 'jisan', '✉ メール', '✉ メールで出せるとわかっている議会', '住んでいなくても出せます。印刷も郵送もいりません。住んでいない人が出したときに審査されるか、議員に配付されるかを議会ごとに添えています。', howTag('email')],
-    [byHow('form'), 'jisan', '🖥 フォーム', '🖥 Webフォーム・電子申請で出せるとわかっている議会', '住んでいなくても出せます。印刷も郵送もいりません。住んでいない人が出したときに審査されるか、議員に配付されるかを議会ごとに添えています。', howTag('form')],
-    [byHow('fax'), 'jisan', '📠 FAX', '📠 FAXで出せるとわかっている議会', '住んでいなくても出せます。郵送はいりません。住んでいない人が出したときに審査されるか、議員に配付されるかを議会ごとに添えています。', howTag('fax')],
+    [(p) => mailOk(p), 'ok', '📮 郵送で審査', '📮 郵送でも審査される議会', '住んでいなくても、家から送るだけで審査してもらえます。', null],
+    [mailDist, 'jisan', '📮 郵送で配付', '📮 郵送すると議員に配付される議会', '住んでいなくても出せます。審査はされませんが、陳情書が議員全員に配られ、読んでもらえます。', null],
+    [byHow('email'), 'jisan', '✉ メール', '✉ メールで出せる議会', '住んでいなくても出せます。印刷も郵送もいりません。', 'email'],
+    [byHow('form'), 'jisan', '🖥 フォーム', '🖥 Webフォーム・電子申請で出せる議会', '住んでいなくても出せます。印刷も郵送もいりません。', 'form'],
+    [byHow('fax'), 'jisan', '📠 FAX', '📠 FAXで出せる議会', '住んでいなくても出せます。郵送はいりません。', 'fax'],
   ].map((x) => { const el = document.createElement('details'); el.className = `wz-mailok ${x[1]}`; $('wzPrefs').before(el); return [el, ...x]; });
   const ids0 = (groups) => groups.flatMap(([, ids]) => ids);
   const allOn = (ids) => ids.every((id) => state.councils.includes(id));
@@ -173,7 +176,7 @@
     // 要望書は議会に出さないので、郵送の扱いの一覧も都道府県のボタンの印も出さない
     document.querySelectorAll('[data-pref] .wz-mk').forEach((m) => { m.hidden = state.kind === 'request'; });
     if (state.kind === 'request') { MAIL_BOXES.forEach(([box]) => { box.hidden = true; }); return; }
-    MAIL_BOXES.forEach(([box, list, c, badge, title, note, tag]) => {
+    MAIL_BOXES.forEach(([box, list, c, badge, title, note, how]) => {
       box.hidden = false;
       const allGroups = window.PREFS.map((p) => [p, list(p)]).filter(([, ids]) => ids.length);
       document.querySelectorAll('[data-pref]').forEach((b) => {
@@ -186,9 +189,13 @@
       const area = zipPrefs ? zipPrefs.join('・') : '全国';
       box.hidden = !!zipPrefs && !n;
       const open = box.open;
-      box.innerHTML = `<summary><b>${title}（${esc(area)}${n}）</b></summary><p class="hint-sm">${zipPrefs ? `郵便番号から${esc(area)}に絞っています（欄を空にすると全国に戻ります）。` : ''}${note}押すと選ばれ、下にその都道府県の議会の一覧が出ます。まだ調べきれていない議会も多いので、ここにない議会のほうが多くあります。</p>
-        <p><button type="button" class="btn btn-small" data-mail-box="${esc(ids0(groups).join(','))}">${allOn(ids0(groups)) ? `${esc(area)}の${n}議会の選択をすべて外す` : `${esc(area)}の${n}議会をすべて選ぶ`}</button></p>
-        ${groups.map(([p, ids]) => `<div class="wz-region"><span>${esc(p)} <button type="button" class="btn btn-small wz-region-all" data-mail-box="${esc(ids.join(','))}">${allOn(ids) ? '外す' : 'すべて選ぶ'}</button></span><div class="wz-grid">${ids.map((id) => { const on = state.councils.includes(id); return `<button type="button" class="wz-chip ${on ? 'on' : ''}" data-mail-pick="${esc(id)}" aria-pressed="${on}">${esc(nameOf(id))}${tag(id)}</button>`; }).join('')}</div></div>`).join('')}`;
+      const regions = (gs) => gs.map(([p, ids]) => `<div class="wz-region"><span>${esc(p)} <button type="button" class="btn btn-small wz-region-all" data-mail-box="${esc(ids.join(','))}">${allOn(ids) ? '外す' : 'すべて選ぶ'}</button></span><div class="wz-grid">${ids.map((id) => { const on = state.councils.includes(id); return `<button type="button" class="wz-chip ${on ? 'on' : ''}" data-mail-pick="${esc(id)}" aria-pressed="${on}">${esc(nameOf(id))}</button>`; }).join('')}</div></div>`).join('');
+      const allBtn = (gs, k, what) => { const ids = ids0(gs); return `<p><button type="button" class="btn btn-small" data-mail-box="${esc(ids.join(','))}">${allOn(ids) ? `${what}${k}議会の選択をすべて外す` : `${what}${k}議会をすべて選ぶ`}</button></p>`; };
+      // メール・フォーム・FAX は、住んでいない人が出したときに審査されるか、議員に配付されるかで分けて出す
+      const parts = how ? HOW_PARTS.map(([v, head]) => [head, groups.map(([p, ids]) => [p, ids.filter((id) => (howOf(id, how) || [])[1] === v)]).filter(([, ids]) => ids.length)]).filter(([, gs]) => gs.length) : null;
+      const count = parts ? `：${parts.map(([head, gs]) => `${head.short}${ids0(gs).length}`).join('・')}` : '';
+      box.innerHTML = `<summary><b>${title}（${esc(area)}${n}${count}）</b></summary><p class="hint-sm">${zipPrefs ? `郵便番号から${esc(area)}に絞っています（欄を空にすると全国に戻ります）。` : ''}${note}押すと選ばれ、下にその都道府県の議会の一覧が出ます。まだ調べきれていない議会も多いので、ここにない議会のほうが多くあります。</p>
+        ${parts ? parts.map(([head, gs]) => `<h4 class="wz-how-head ${head.c}">${head.text}（${ids0(gs).length}）</h4>${allBtn(gs, ids0(gs).length, '')}${regions(gs)}`).join('') : `${allBtn(groups, n, esc(area) + 'の')}${regions(groups)}`}`;
       box.open = open;
     });
   }

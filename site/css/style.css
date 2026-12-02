@@ -893,3 +893,5 @@ details.tr-more > p { margin: .4em 0 .6em; }
 .start-council a { display: block; text-align: center; padding: 12px; border: 2px dashed var(--main); border-radius: 8px; color: var(--main-dark); font-weight: 700; text-decoration: none; }
 .start-council a:hover, .start-council a:focus-visible { background: var(--bg-alt); }
 .wz-pick-theme { margin-top: 16px; }
+.wz-how-head { margin: 12px 0 4px; font-size: 0.92rem; }
+.wz-how-head.ok { color: var(--ok); }
