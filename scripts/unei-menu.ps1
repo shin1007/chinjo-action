@@ -14,7 +14,6 @@ while ($true) {
   Write-Host ''
   Write-Host ' ---- 個別に ----'
   Write-Host ' t  電話の画面だけ（議会の一覧・番号・台本・入力。ブラウザが開きます）'
-  Write-Host ' n  X の投稿の24時間後の数字を入れる（記録の CSV に足して公開）'
   Write-Host ' m  毎月の応援（BMC の Webhook で数えられない分）を入れて、/trouble の運営費の図を作り直す'
   Write-Host ' r  手で開いて保存してほしい資料のページを、まとめてブラウザで開く（TODO の13の節）'
   Write-Host ' f  手で送る問い合わせフォームの一覧を開く（入れる内容のコピーつき）'
@@ -68,7 +67,6 @@ while ($true) {
       Write-Host '電話は平日1日3件ほど（電話の画面の一覧の上から）。'
       continue
     }
-    'n' { node scripts/post-stats.js }
     'm' {
       $usd = Read-Host '今月の毎月の応援の合計（ドル。例 15）'
       if ($usd) { gh workflow run support-month.yml -f extra_usd=$usd; Write-Host 'GitHub で動かしました。数分で図が直ります：https://github.com/shin1007/chinjo-action/actions/workflows/support-month.yml' }

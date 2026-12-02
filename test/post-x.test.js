@@ -52,3 +52,27 @@ test('上限：1日3本・月20本（日本時間）', () => {
   const month = Array.from({ length: 19 }, (_, i) => at(`2026-12-${String(i + 1).padStart(2, '0')}`, 0));
   assert.strictEqual(capLeft(month, '2026-12-25'), 1);
 });
+
+test('post-x：数字は20時間〜30日の、まだ記録のない投稿だけ取る', () => {
+  const { metricsDue, metricsRow, METRICS_HEADER } = require('../scripts/post-x.js');
+  const now = new Date('2026-12-02T12:00:00Z');
+  const posted = [
+    { id: 'a', tweet_id: '1', posted_at: '2026-12-02T03:00:00Z' }, // 9時間：まだ
+    { id: 'b', tweet_id: '2', posted_at: '2026-12-01T03:00:00Z' }, // 33時間：取る
+    { id: 'c', tweet_id: '3', posted_at: '2026-11-30T03:00:00Z' }, // 記録済み
+    { id: 'd', tweet_id: '4', posted_at: '2026-10-01T03:00:00Z' }, // 30日より前
+  ];
+  const csv = METRICS_HEADER + '\n2026-11-30T03:00:00Z,c,3,x,24,1,0,0,0,0,0,0,0,0\n';
+  assert.deepStrictEqual(metricsDue(posted, csv, now).map((p) => p.id), ['b']);
+  const row = metricsRow(posted[1], { public_metrics: { like_count: 2, impression_count: 9 }, non_public_metrics: { impression_count: 10, url_link_clicks: 3 } }, now);
+  assert.strictEqual(row.split(',').length, METRICS_HEADER.split(',').length);
+  assert.strictEqual(row.split(',')[5], '10');
+});
+
+test('post-x：GET の署名は問い合わせの引数で変わる', () => {
+  const { oauthHeader } = require('../scripts/post-x.js');
+  const k = { apiKey: 'a', apiSecret: 'b', accessToken: 'c', accessSecret: 'd' };
+  const a = oauthHeader('GET', 'https://api.x.com/2/tweets', k, 'n', '1', { ids: '1' });
+  const b = oauthHeader('GET', 'https://api.x.com/2/tweets', k, 'n', '1', { ids: '2' });
+  assert.notStrictEqual(a, b);
+});

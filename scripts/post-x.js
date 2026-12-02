@@ -89,12 +89,14 @@ function pickDue(queue, posted, today, max) {
 const enc = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 
 // OAuth 1.0a の Authorization ヘッダー。JSON の本文は署名に含めない。
-function oauthHeader(method, url, keys, nonce = crypto.randomBytes(16).toString('hex'), timestamp = String(Math.floor(Date.now() / 1000))) {
+// query は GET の問い合わせの引数（署名に含める）。
+function oauthHeader(method, url, keys, nonce = crypto.randomBytes(16).toString('hex'), timestamp = String(Math.floor(Date.now() / 1000)), query = {}) {
   const p = {
     oauth_consumer_key: keys.apiKey, oauth_nonce: nonce, oauth_signature_method: 'HMAC-SHA1',
     oauth_timestamp: timestamp, oauth_token: keys.accessToken, oauth_version: '1.0',
   };
-  const paramStr = Object.keys(p).sort().map((k) => `${enc(k)}=${enc(p[k])}`).join('&');
+  const all = { ...query, ...p };
+  const paramStr = Object.keys(all).sort().map((k) => `${enc(k)}=${enc(all[k])}`).join('&');
   const base = [method.toUpperCase(), enc(url), enc(paramStr)].join('&');
   const key = `${enc(keys.apiSecret)}&${enc(keys.accessSecret)}`;
   p.oauth_signature = crypto.createHmac('sha1', key).update(base).digest('base64');
@@ -110,6 +112,65 @@ async function postTweet(text, keys) {
   const body = await res.text();
   if (!res.ok) throw new Error(`X API が ${res.status} を返しました：${body.slice(0, 300)}`);
   return JSON.parse(body).data;
+}
+
+// ---- 投稿の数字（運営者が手で入れず、ボットが取る）----
+// 公式：https://docs.x.com/x-api/fundamentals/metrics （2026-12-02 確認）
+//   非公開の数字（表示回数・リンクのクリック・プロフィールのクリック）は、自分の投稿で、ユーザーの認証（OAuth 1.0a）なら取れる。投稿から30日以内のみ。
+//   料金：投稿の読み取り1件 0.005ドル（https://docs.x.com/x-api/getting-started/pricing 。変わることがある）。1件につき1回だけ取る。
+const METRICS = path.join(ROOT, 'docs', '調査', 'X投稿の記録.csv');
+const METRICS_HEADER = '投稿日時,id,tweet_id,取得日時,経過時間,表示回数,いいね,リポスト,返信,引用,ブックマーク,リンクのクリック,プロフィールのクリック,エンゲージメント';
+const MIN_AGE_H = 20; // GitHub の定期実行が遅れるので、24時間ちょうどでなく20時間から取る
+const MAX_AGE_D = 30;
+
+function recordedIds(csv) {
+  return new Set(csv.split('\n').slice(1).map((l) => l.split(',')[2]).filter(Boolean));
+}
+
+function metricsDue(posted, csv, now = new Date()) {
+  const done = recordedIds(csv);
+  return posted.filter((p) => {
+    if (!p.tweet_id || done.has(p.tweet_id)) return false;
+    const h = (now - new Date(p.posted_at)) / 3600e3;
+    return h >= MIN_AGE_H && h < MAX_AGE_D * 24;
+  });
+}
+
+function metricsRow(p, t, now = new Date()) {
+  const pub = t.public_metrics || {};
+  const np = t.non_public_metrics || {};
+  const v = (x) => (x === undefined || x === null ? '' : String(x));
+  const h = Math.round((now - new Date(p.posted_at)) / 3600e3);
+  return [p.posted_at, p.id, p.tweet_id, now.toISOString(), h, v(np.impression_count ?? pub.impression_count), v(pub.like_count), v(pub.retweet_count), v(pub.reply_count), v(pub.quote_count), v(pub.bookmark_count), v(np.url_link_clicks), v(np.user_profile_clicks), v(np.engagements)].join(',');
+}
+
+async function getTweets(ids, fields, keys) {
+  const query = { ids: ids.join(','), 'tweet.fields': fields };
+  const url = ENDPOINT + '?' + Object.keys(query).map((k) => `${enc(k)}=${enc(query[k])}`).join('&');
+  const res = await fetch(url, { headers: { Authorization: oauthHeader('GET', ENDPOINT, keys, undefined, undefined, query) } });
+  const body = await res.text();
+  if (!res.ok) throw new Error(`X API が ${res.status} を返しました：${body.slice(0, 300)}`);
+  return JSON.parse(body).data || [];
+}
+
+// 数字を取れなくても、投稿は止めない（知らせるだけ）
+async function collectMetrics(posted, keys, dry) {
+  const csv = fs.existsSync(METRICS) ? fs.readFileSync(METRICS, 'utf8') : METRICS_HEADER + '\n';
+  const due = metricsDue(posted, csv);
+  console.log(`数字を取る投稿：${due.length} 件${due.length ? '（' + due.map((p) => p.id).join('、') + '）' : ''}`);
+  if (!due.length || dry) return;
+  let data;
+  try { data = await getTweets(due.map((p) => p.tweet_id), 'public_metrics,non_public_metrics', keys); }
+  catch (e) {
+    console.error(`非公開の数字を取れませんでした（公開の数字だけ取ります）：${e.message}`);
+    try { data = await getTweets(due.map((p) => p.tweet_id), 'public_metrics', keys); }
+    catch (e2) { console.error(`数字を取れませんでした：${e2.message}`); return; }
+  }
+  const byId = new Map(data.map((t) => [t.id, t]));
+  let out = csv.endsWith('\n') ? csv : csv + '\n';
+  for (const p of due) if (byId.has(p.tweet_id)) out += metricsRow(p, byId.get(p.tweet_id)) + '\n';
+  fs.writeFileSync(METRICS, out);
+  console.log(`記録しました：${byId.size} 件 → docs/調査/X投稿の記録.csv`);
 }
 
 async function main() {
@@ -137,7 +198,8 @@ async function main() {
   console.log(`今日（日本時間）${today}／予定 ${queue.length} 件／投稿済み ${posted.length} 件／今回の対象 ${due.length} 件${dry ? '（dry-run：送りません）' : ''}`);
   const env = (k) => (process.env[k] || "").trim(); // 貼り付けで入った前後の空白・改行を除く
   const keys = { apiKey: env("X_API_KEY"), apiSecret: env("X_API_SECRET"), accessToken: env("X_ACCESS_TOKEN"), accessSecret: env("X_ACCESS_SECRET") };
-  if (!dry && due.length && Object.values(keys).some((v) => !v)) { console.error('X_API_KEY・X_API_SECRET・X_ACCESS_TOKEN・X_ACCESS_SECRET が揃っていません。投稿しません。'); process.exit(1); }
+  const noKeys = Object.values(keys).some((v) => !v);
+  if (!dry && due.length && noKeys) { console.error('X_API_KEY・X_API_SECRET・X_ACCESS_TOKEN・X_ACCESS_SECRET が揃っていません。投稿しません。'); process.exit(1); }
   for (const item of due) {
     const errs = validate(item, seen);
     console.log(`--- ${item.id}（予定 ${item.scheduled}、重さ ${weightedLength(item.text)}/${MAX_WEIGHT}）\n${item.text}`);
@@ -149,7 +211,9 @@ async function main() {
     seen.add(item.text);
     console.log(`投稿しました：${data.id}`);
   }
+  if (!dry && noKeys) return;
+  await collectMetrics(readJsonl(POSTED), keys, dry);
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
-module.exports = { weightedLength, validate, pickDue, capLeft, oauthHeader, todayJst, readJsonl };
+module.exports = { weightedLength, validate, pickDue, capLeft, oauthHeader, todayJst, readJsonl, metricsDue, metricsRow, METRICS_HEADER };
