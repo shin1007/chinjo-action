@@ -571,9 +571,6 @@ summary { cursor: pointer; font-weight: 700; }
 #choose .cards { grid-template-columns: repeat(3, 1fr); }
 .card-pick { border: 1px solid var(--main); box-shadow: inset 3px 0 0 var(--main); }
 #choose .cards + .hint-sm, #next .cards + .hint-sm { margin-top: 16px; }
-#before .howto { padding-left: 2.5em; }
-#before .howto li + li { margin-top: 6px; }
-#before .howto .closing { list-style: none; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
 .hero h1 { word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 800px) {
   #choose .cards { grid-template-columns: 1fr; }
@@ -1019,3 +1016,32 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 @media (max-width: 800px) { .wz-steps { font-size: 0.72rem; } }
 /* 丸と線で進み具合が分かるので、上の細い棒は画面には出さない（読み上げには残す） */
 .wz-progress:has(+ .wz-steps) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* 出す前に知っておいてほしいこと（2026-12-03）：「出す前」と「出したあと」の2つの箱に分け、各項目は見出しと本文を2段にする。相談窓口は別の色の箱にする */
+.before-groups { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; }
+.before-group { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 24px 8px; }
+.before-group h3 { margin: 0 0 4px; font-size: 1rem; display: flex; align-items: center; gap: 8px; color: var(--neutral); }
+.before-group h3::before { content: "→"; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--neutral-bg); color: var(--neutral); font-size: 0.85rem; }
+.before-warn { border-color: var(--accent-line); border-top: 4px solid var(--main); }
+.before-warn h3 { color: var(--main-dark); }
+.before-warn h3::before { content: "!"; background: var(--main); color: var(--on-main); font-weight: 700; }
+.before-list { list-style: none; margin: 0; padding: 0; }
+.before-list li { padding: 12px 0; }
+.before-list li + li { border-top: 1px dashed var(--line); }
+.before-list li > b:first-child { display: block; margin-bottom: 2px; color: var(--ink); }
+.before-warn .before-list li > b:first-child { color: var(--main-dark); }
+#before .consult { padding: 0; border: 1px solid var(--line); border-left: 4px solid var(--info); margin-top: 16px; }
+#before .consult > summary { list-style: none; display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; font-weight: 400; line-height: 1.6; }
+#before .consult > summary::-webkit-details-marker { display: none; }
+#before .consult > summary::before { content: "相談窓口"; flex: none; padding: 1px 10px; border-radius: 999px; background: var(--info); color: var(--surface); font-size: 0.8rem; font-weight: 700; margin-top: 2px; }
+#before .consult > summary::after { content: "開く ▾"; flex: none; margin-left: auto; color: var(--info); font-size: 0.85rem; font-weight: 700; white-space: nowrap; margin-top: 2px; }
+#before .consult[open] > summary::after { content: "閉じる ▴"; }
+#before .consult > summary:hover { background: var(--bg-alt); }
+#before .consult > summary:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
+#before .consult > :not(summary) { margin-left: 18px; margin-right: 18px; }
+#before .consult > ul { padding-bottom: 12px; }
+@media (max-width: 600px) {
+  .before-group { padding: 14px 16px 4px; }
+  #before .consult > summary { flex-wrap: wrap; padding: 12px 14px; }
+  #before .consult > summary::after { margin-left: 0; }
+}
