@@ -239,8 +239,10 @@ summary { cursor: pointer; font-weight: 700; }
 .wz-steps li.is-current { color: var(--main-dark); font-weight: 700; }
 .wz-steps li.is-current::before, .wz-steps li.is-done::before { content: "●"; color: var(--main); }
 .wz-stepno { text-align: right; color: var(--muted); font-size: 0.85rem; margin: 4px 0 0; }
-.wz-step h3 { font-size: 1.25rem; margin: 4px 0 12px; }
-.wz-step h3 small { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+.wz-step h2 { font-size: 1.25rem; margin: 4px 0 12px; }
+/* 画面の中の小見出し（h3）は、もとの h4 と同じ大きさにする。:where で、個別の指定（.wz-sub など）より弱くする */
+:where(.wz-step) h3 { font-size: 1rem; }
+.wz-step h2 small { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
 .wz-region { margin-bottom: 10px; }
 .wz-region > span { font-size: 0.8rem; color: var(--muted); }
 .wz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
@@ -287,8 +289,8 @@ summary { cursor: pointer; font-weight: 700; }
 .wz-summary { font-weight: 700; font-size: 1.05rem; }
 .wz-after { margin-top: 20px; padding: 14px 18px; background: var(--bg-alt); border-radius: 10px; }
 .wz-next-action { margin-top: 20px; padding: 14px 18px; border: 1px solid var(--accent-line); border-radius: 10px; background: var(--accent-soft); }
-.wz-next-action h4 { margin: 0 0 4px; }
-.wz-after h4 { margin: 0 0 6px; }
+.wz-next-action h3 { margin: 0 0 4px; }
+.wz-after h3 { margin: 0 0 6px; }
 .wz-after ul { margin: 0; padding-left: 1.2em; font-size: 0.92rem; }
 .wz-after li { margin-bottom: 6px; }
 .card-featured { grid-column: 1 / -1; border: 1px solid var(--main); box-shadow: inset 3px 0 0 var(--main); }
@@ -333,7 +335,7 @@ summary { cursor: pointer; font-weight: 700; }
   #printArea .print-doc { white-space: pre-wrap; font-family: serif; font-size: 11pt; line-height: 1.7; break-after: page; }
   #printArea .blank { display: inline-block; width: 8em; height: 1.2em; border-bottom: 0.3mm solid #000; vertical-align: bottom; }
 }
-.wz-step h3:focus { outline: none; }
+.wz-step h2:focus { outline: none; }
 .section-sub { padding-top: 8px; padding-bottom: 32px; }
 
 /* 議員への手紙 */
@@ -389,7 +391,7 @@ summary { cursor: pointer; font-weight: 700; }
 .wz-check > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
 .wz-flow { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
 .wz-flow > li { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 12px 14px; }
-.wz-flow h4 { margin: 0 0 6px; font-size: 1.05rem; }
+.wz-flow h3 { margin: 0 0 6px; font-size: 1.05rem; }
 .wz-more { margin: 8px 0; }
 .wz-more summary { cursor: pointer; font-size: 0.92rem; }
 .wz-offices { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
@@ -437,6 +439,7 @@ summary { cursor: pointer; font-weight: 700; }
 .send-figs figcaption { font-size: 0.9rem; line-height: 1.6; color: #222; }
 /* 図解の面は暗い表示でも白なので、文字とリンクも明るい表示の色のままにする */
 .send-figs figcaption a { color: #222; }
+.send-figs figcaption :where(strong, b) { color: #9f4f2c; }
 .stamp-table { border-collapse: collapse; width: 100%; margin: 8px 0; background: var(--surface); }
 .stamp-table th, .stamp-table td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
 .stamp-table th { background: var(--bg-alt); }
@@ -553,7 +556,7 @@ summary { cursor: pointer; font-weight: 700; }
   .about-vs { grid-template-columns: 1fr; }
 }
 .wz-rewrite { border-top: 1px solid var(--line); padding: 12px 0 0; margin: 12px 0; }
-.wz-rewrite h4 { margin: 0 0 4px; }
+.wz-rewrite h3 { margin: 0 0 4px; }
 .wz-rewrite textarea { width: 100%; margin-top: 6px; }
 .wz-rw-steps { margin: 8px 0; padding-left: 1.4em; display: grid; gap: 12px; }
 .wz-rw-prompt { margin-top: 4px; }
@@ -598,7 +601,7 @@ summary { cursor: pointer; font-weight: 700; }
 .wz-steps li[role="button"]:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
 .wz-resume, .wz-checklist { margin: 12px 0; padding: 12px 16px; border: 1px solid var(--accent-line); border-radius: 10px; background: var(--accent-soft); }
 .wz-resume p { margin: 0 0 8px; }
-.wz-checklist h4 { margin: 0 0 6px; }
+.wz-checklist h3 { margin: 0 0 6px; }
 .wz-checklist ul { list-style: none; padding: 0; margin: 0 0 6px; }
 .wz-checklist li { margin: 4px 0; }
 .wz-global { display: block; font-weight: 700; }
@@ -646,7 +649,7 @@ summary { cursor: pointer; font-weight: 700; }
 
 /* 最終画面の「今やること」 */
 .wz-now { border: 2px solid var(--main); border-radius: 10px; padding: 10px 16px 12px; margin: 8px 0 16px; background: var(--accent-soft); }
-.wz-now h4 { margin: 0 0 6px; }
+.wz-now h3 { margin: 0 0 6px; }
 .wz-now ol { margin: 0; padding-left: 1.4em; }
 .wz-now li { margin: 4px 0; }
 .wz-now .out-toolbar { margin: 6px 0 2px; }
@@ -1132,3 +1135,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .wz-how-res tbody tr.on > * { background: var(--accent-soft); }
 .wz-how-res tbody tr.on > th { box-shadow: inset 4px 0 0 var(--main); }
 @media (max-width: 480px) { .wz-how-res .wz-chip.wz-how-name { gap: 4px; padding: 6px 4px; font-size: 0.85rem; } .wz-how-res .wz-how-name .wz-n { display: none; } }
+
+/* /coverage の表は、読み込んでから入る。後から入って下の文が押し下がらないよう、表の高さを先に取っておく */
+#cov-table { min-height: 33rem; }
+@media (min-width: 640px) { #cov-table { min-height: 26rem; } }

@@ -728,7 +728,7 @@
 
   // 画面が切り替わったら、新しい質問の見出しに読み上げ・キーボードの位置を移す
   function focusStep() {
-    const h = document.querySelector('.wz-step:not([hidden]) h3');
+    const h = document.querySelector('.wz-step:not([hidden]) h2');
     h.tabIndex = -1;
     h.focus({ preventScroll: true });
   }
