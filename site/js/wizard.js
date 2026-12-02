@@ -149,20 +149,22 @@
     const d = (((window.INTAKE || {}).chinjo) || {})[`${pref}/${key}`];
     if (d) return (d.auto || []).includes(m) ? null : d[m] || null;
     const cm = ((window.COUNCILS_MAIL || {})[pref] || {})[key] || {};
-    if (m === 'mail') return cm.im || (cm.mail === 'jisan' || cm.mail === 'none' ? ['distribute', 'distribute'] : null);
+    if (m === 'mail') return cm.im || (cm.mail === 'jisan' || cm.mail === 'none' ? ['distribute', 'distribute'] : cm.mail === 'outside' ? ['review', 'distribute'] : null);
     return (cm.io || {})[m] || null;
   };
   const OK_VAL = ['review', 'distribute', 'accept'];
-  const byHow = (m) => (pref) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => OK_VAL.includes((howOf(id, m) || [])[0]));
+  // 住民以外（その自治体に住んでいない人）でも出せると分かっている議会だけを出す（[1] が住民以外の扱い）
+  const byHow = (m) => (pref) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => OK_VAL.includes((howOf(id, m) || [])[1]));
   // 郵送で、審査はされないが議員に配付されると分かっている議会（審査される議会は上の一覧に出す）
-  const mailDist = (pref) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => (howOf(id, 'mail') || [])[0] === 'distribute' && (mailRule(infoOf(id)) || {}).c !== 'ok');
+  const mailDist = (pref) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => (howOf(id, 'mail') || [])[1] === 'distribute' && (mailRule(infoOf(id)) || {}).c !== 'ok');
   // メール・フォームの一覧では、議会ごとに、審査か配付かを小さく添える
-  const howTag = (m) => (id) => { const v = (howOf(id, m) || [])[0]; return `<small class="wz-mk ${v === 'review' ? 'ok' : 'jisan'}">${v === 'review' ? '審査' : v === 'distribute' ? '議員に配付' : '審査か配付かは未確認'}</small>`; };
+  const howTag = (m) => (id) => { const v = (howOf(id, m) || [])[1]; return `<small class="wz-mk ${v === 'review' ? 'ok' : 'jisan'}">${v === 'review' ? '審査' : v === 'distribute' ? '議員に配付' : '審査か配付かは未確認'}</small>`; };
   const MAIL_BOXES = [
-    [(p) => mailOk(p), 'ok', '📮 郵送で審査', '📮 郵送でも審査されるとわかっている議会', '家から送るだけで審査してもらえます。', () => ''],
-    [mailDist, 'jisan', '📮 郵送で配付', '📮 郵送すると議員に配付されるとわかっている議会', '審査はされませんが、陳情書が議員全員に配られ、読んでもらえます。', () => ''],
-    [byHow('email'), 'jisan', '✉ メール', '✉ メールで出せるとわかっている議会', '印刷も郵送もいりません。審査されるか、議員に配付されるかを議会ごとに添えています。', howTag('email')],
-    [byHow('form'), 'jisan', '🖥 フォーム', '🖥 Webフォーム・電子申請で出せるとわかっている議会', '印刷も郵送もいりません。審査されるか、議員に配付されるかを議会ごとに添えています。', howTag('form')],
+    [(p) => mailOk(p), 'ok', '📮 郵送で審査', '📮 郵送でも審査されるとわかっている議会', '住んでいなくても、家から送るだけで審査してもらえます。', () => ''],
+    [mailDist, 'jisan', '📮 郵送で配付', '📮 郵送すると議員に配付されるとわかっている議会', '住んでいなくても出せます。審査はされませんが、陳情書が議員全員に配られ、読んでもらえます。', () => ''],
+    [byHow('email'), 'jisan', '✉ メール', '✉ メールで出せるとわかっている議会', '住んでいなくても出せます。印刷も郵送もいりません。住んでいない人が出したときに審査されるか、議員に配付されるかを議会ごとに添えています。', howTag('email')],
+    [byHow('form'), 'jisan', '🖥 フォーム', '🖥 Webフォーム・電子申請で出せるとわかっている議会', '住んでいなくても出せます。印刷も郵送もいりません。住んでいない人が出したときに審査されるか、議員に配付されるかを議会ごとに添えています。', howTag('form')],
+    [byHow('fax'), 'jisan', '📠 FAX', '📠 FAXで出せるとわかっている議会', '住んでいなくても出せます。郵送はいりません。住んでいない人が出したときに審査されるか、議員に配付されるかを議会ごとに添えています。', howTag('fax')],
   ].map((x) => { const el = document.createElement('details'); el.className = `wz-mailok ${x[1]}`; $('wzPrefs').before(el); return [el, ...x]; });
   const ids0 = (groups) => groups.flatMap(([, ids]) => ids);
   const allOn = (ids) => ids.every((id) => state.councils.includes(id));
