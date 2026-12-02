@@ -1,8 +1,8 @@
 // 国会議員の名簿。scripts/diet-members.js で公式サイトの議員一覧から作る（手で直さない）。
-// 取った日：2026-11-20
+// 取った日：2026-12-02
 // 出典：衆議院「議員一覧」https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/1giin.htm ／ 参議院「議員一覧」https://www.sangiin.go.jp/japanese/joho1/kousei/giin/222/giin.htm
 // 会派は公式の一覧の略称のまま。xHandle は前の名簿から引き継いだもの（公式の一覧にはない）。
-window.DIET_MEMBERS_AS_OF = '2026-11-20';
+window.DIET_MEMBERS_AS_OF = '2026-12-02';
 window.DIET_MEMBERS = [
   {"name":"逢沢一郎","kana":"あいさわいちろう","house":"衆","district":"岡山1区","party":"自民","officialUrl":"https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/001.html"},
   {"name":"青木ひとみ","kana":"あおきひとみ","house":"衆","district":"比例・北関東","party":"参政","officialUrl":"https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/002.html"},
