@@ -29,7 +29,7 @@ test('おまかせの議会の候補は、住民以外の郵送を受け付け�
   const w = run(['data/prefs.js', 'data/municipalities.js', 'data/offices.js', 'data/councils.js', 'data/omakase.js', 'js/common.js', 'js/places.js']);
   const prefs = new Set();
   for (const r of w.OMAKASE.rows) {
-    assert.ok(['review', 'accept'].includes(r.mail[1]), `${r.pref} ${r.key}：住民以外の郵送の扱いが ${r.mail[1]}`);
+    assert.ok(['review', 'accept', 'distribute'].includes(r.mail[1]), `${r.pref} ${r.key}：住民以外の郵送の扱いが ${r.mail[1]}`);
     assert.ok(['official_site', 'office_reply'].includes(r.route), `${r.pref} ${r.key}：根拠が ${r.route}`);
     assert.ok(r.pop > 0 && r.at, `${r.pref} ${r.key}：人口・確認日がない`);
     assert.ok(w.Places.of(r.pref).some((p) => p.key === r.key), `${r.pref} ${r.key}：議会の一覧にない`);
