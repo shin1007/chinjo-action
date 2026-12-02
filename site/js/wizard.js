@@ -124,9 +124,29 @@
       : `${document} ${total}通ができます（内容${n} × ${destination}${Math.max(1, real().length)}）${cats > 1 ? `。選んだ内容が${cats}つの分野に分かれています。同じ分野にまとめると、1通にまとめて出しやすくなります` : ''}`;
   }
 
+  // 議会の一覧の表の列と、マスの表し方（住んでいる人が出したときの扱い）
+  const RES_COLS = [['hand', '持参'], ['mail', '郵送'], ['email', 'メール'], ['form', 'フォーム'], ['fax', 'FAX']];
+  const RES_CELL = { review: ['審査', 'ok'], distribute: ['配布', 'jisan'], accept: ['可', 'unknown'], no: ['×', 'none'] };
+  const howRes = (id, m) => {
+    if (m === 'mail') { const r = mailRule(infoOf(id)) || {}; if (r.c === 'ok') return 'review'; }
+    if (m === 'hand') { const info = infoOf(id); if (info.mail === 'jisan' || info.mail === 'outside') return 'review'; }
+    return (howOf(id, m) || [])[0];
+  };
   function renderCouncils() {
     const q = $('wzFilter').value.trim();
-    $('wzCouncils').innerHTML = window.Yomi.filter(councilsOf(state.pref), q, (c) => kanaOf[c])
+    const hits = window.Yomi.filter(councilsOf(state.pref), q, (c) => kanaOf[c]);
+    // 陳情書では、議会ごとに出し方（持参・郵送・メール・フォーム・FAX）の扱いを表で見せる（住んでいる人が出したときの扱い）
+    const grid = state.kind === 'petition' && hits.length;
+    $('wzCouncils').className = grid ? 'wz-scroll wz-council-table' : 'wz-grid wz-scroll';
+    if (grid) {
+      const cell = (v) => { const x = RES_CELL[v]; return x ? `<td class="${x[1]}">${x[0]}</td>` : '<td class="none">－</td>'; };
+      $('wzCouncils').innerHTML = `<table class="wz-how wz-how-res"><caption class="hint-sm">住んでいる人が出したときの扱い。<b>審査</b>：委員会で審査　<b>配布</b>：議員に配るだけ　<b>可</b>：受け付けるが審査か配布かは未確認　<b>×</b>：受け付けない　<b>－</b>：まだ分からない</caption><thead><tr><th scope="col">議会</th>${RES_COLS.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${hits.map((c) => {
+        const id = idOf(state.pref, c);
+        const on = state.councils.includes(id);
+        const n = window.Report.count(id);
+        return `<tr class="${on ? 'on' : ''}"><th scope="row"><button type="button" class="wz-chip wz-how-name ${on ? 'on' : ''}" data-council="${id}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(municipalityName(id))}${window.Report.enabled ? `<small class="wz-n">${n ? `提出報告 ${n}件` : 'まだ報告なし'}</small>` : ''}</button></th>${RES_COLS.map(([m]) => cell(howRes(id, m))).join('')}</tr>`;
+      }).join('')}</tbody></table>`;
+    } else $('wzCouncils').innerHTML = hits
       .map((c, i) => {
         const id = idOf(state.pref, c);
         const on = state.councils.includes(id);
@@ -162,7 +182,7 @@
   // 郵送は、mail.js の判定（住民以外も審査）もここで「審査」に数える
   const howNr = (id, m) => (m === 'mail' && (mailRule(infoOf(id)) || {}).c === 'ok' ? 'review' : (howOf(id, m) || [])[1]);
   const howIds = (pref, m, v) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => howNr(id, m) === v);
-  const HOW_BOX = (() => { const el = document.createElement('details'); el.className = 'wz-mailok wz-howbox'; $('wzHome').after(el); return el; })();
+  const HOW_BOX = (() => { const el = document.createElement('details'); el.className = 'wz-mailok wz-howbox'; $('wzHome').before(el); return el; })();
   HOW_BOX.addEventListener('click', (e) => {
     const b = e.target.closest('[data-how-open]');
     if (!b) return;

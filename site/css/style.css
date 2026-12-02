@@ -915,3 +915,14 @@ details.tr-more > p { margin: .4em 0 .6em; }
 .wz-how th[scope="row"] { white-space: nowrap; vertical-align: middle; }
 .wz-home { margin: 8px 0 12px; padding: 10px 12px; border: 1px solid var(--line, #ddd); border-radius: 8px; }
 .wz-home > summary { cursor: pointer; margin-bottom: 8px; }
+.wz-council-table { max-height: 60vh; }
+.wz-how-res thead th { position: sticky; top: 0; z-index: 1; }
+.wz-how-res thead th:first-child { width: 28%; }
+.wz-how-res th[scope="row"] { white-space: normal; }
+.wz-how-res td { font-size: 0.8rem; padding: 4px 2px; white-space: nowrap; }
+.wz-how-res td.ok { color: var(--ok); font-weight: 700; }
+.wz-how-res td.unknown, .wz-how-res td.none { color: var(--muted); }
+.wz-how-res .wz-how-name { width: 100%; min-height: 0; padding: 4px 6px; text-align: left; font-size: 0.9rem; }
+.wz-how-res .wz-how-name .wz-n { display: block; }
+@media (max-width: 480px) { .wz-how-res thead th:first-child { width: 30%; } .wz-how-res .wz-how-name .wz-n { display: none; } .wz-how-res td { font-size: 0.72rem; } .wz-how-res thead th { font-size: 0.72rem; padding: 4px 1px; } }
+.wz-how-res caption { text-align: left; caption-side: top; padding: 4px 0; }
