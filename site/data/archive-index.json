@@ -1542,6 +1542,198 @@
       "fetchedAt": "2026-12-02T05:44:14.856Z",
       "sha256": "83d678a56768dfff685d5e896ae3dc9293419c15b2020ca5e95a95fca9ccde8e",
       "localPath": "sources/archive/2026-12-02-83d678a56768.html"
+    },
+    {
+      "url": "https://www.mofa.go.jp/mofaj/gaiko/jido/zenbun.html",
+      "title": "外務省「児童の権利に関する条約」全文",
+      "note": "運営者がブラウザで保存（全文）",
+      "fetchedAt": "2026-12-02T06:01:36.445Z",
+      "sha256": "df31d15e79c91ecb48190f889d0e0d5a963fa8966a5547069bfe826d10ef5514",
+      "localPath": "sources/archive/2026-12-02-df31d15e79c9.html"
+    },
+    {
+      "url": "https://www.mofa.go.jp/mofaj/gaiko/josi/3b_001.html",
+      "title": "外務省「女子に対するあらゆる形態の差別の撤廃に関する条約」",
+      "note": "運営者がブラウザで保存（全文）。6ページに分かれていたのをテキストでつないだ",
+      "fetchedAt": "2026-12-02T06:01:37.044Z",
+      "sha256": "6fdd8af5a10be0e7b996c5054ddfbcd897348a5d867502d595135932840a8236",
+      "localPath": "sources/archive/2026-12-02-6fdd8af5a10b.txt"
+    },
+    {
+      "url": "https://www.mofa.go.jp/mofaj/gaiko/kiyaku/2c_004.html",
+      "title": "外務省「市民的及び政治的権利に関する国際規約（B規約）」",
+      "note": "運営者がブラウザで保存（全文）。4ページに分かれていたのをテキストでつないだ",
+      "fetchedAt": "2026-12-02T06:01:37.699Z",
+      "sha256": "6dcec03eccfd529e0243ba8993e5765288e902ed48a1f97fec8248545883f36a",
+      "localPath": "sources/archive/2026-12-02-6dcec03eccfd.txt"
+    },
+    {
+      "url": "https://www.europarl.europa.eu/doceo/document/TA-9-2020-0182_EN.html",
+      "title": "European Parliament P9_TA(2020)0182 International and domestic parental abduction of EU children in Japan (2020-07-08)",
+      "note": "運営者がブラウザで保存（全文）",
+      "fetchedAt": "2026-12-02T06:01:38.328Z",
+      "sha256": "f27644bed21981b30f8532468271171d220f07abe519b8c42abdd0f07815c777",
+      "localPath": "sources/archive/2026-12-02-f27644bed219.html"
+    },
+    {
+      "url": "https://www.mass.gov/audit/audit-of-the-secretary-of-the-commonwealth-of-massachusetts-november-10-2025",
+      "title": "Massachusetts State Auditor: Audit of the Secretary of the Commonwealth (2025-11-10)",
+      "note": "運営者がブラウザで保存（監査の概要のページ。報告書のPDFは未保存）",
+      "fetchedAt": "2026-12-02T06:01:39.051Z",
+      "sha256": "ed86265df136d2bee8bd21df0e82f66554e2dce191f865f181be7bcd62ff9804",
+      "localPath": "sources/archive/2026-12-02-ed86265df136.html"
+    },
+    {
+      "url": "https://aifs.gov.au/resources/policy-and-practice-papers/parenting-programs-support-childrens-mental-health-through",
+      "title": "AIFS: Parenting programs that support children's mental health through family separation",
+      "note": "運営者がブラウザで保存（全文）（ページとPDF）",
+      "fetchedAt": "2026-12-02T06:01:39.806Z",
+      "sha256": "4ed73e94d0c26cc9c09b9f86500f3cceb7ffb1df50bdf0878d41577634fe36f2",
+      "localPath": "sources/archive/2026-12-02-4ed73e94d0c2.pdf"
+    },
+    {
+      "url": "https://doi.org/10.1037/0893-3200.16.1.91",
+      "title": "Bauserman (2002) Child adjustment in joint-custody versus sole-custody arrangements. J Fam Psychol 16(1)",
+      "note": "運営者がブラウザで保存（要旨のみ。本文は購読が必要）",
+      "fetchedAt": "2026-12-02T06:01:40.545Z",
+      "sha256": "ef0a1cf8f007c82a7002c1d601b1678a57ce311d22403394b58888acc6d6d435",
+      "localPath": "sources/archive/2026-12-02-ef0a1cf8f007.html"
+    },
+    {
+      "url": "https://doi.org/10.1037/a0019389",
+      "title": "Oishi & Schimmack (2010) Residential mobility, well-being, and mortality",
+      "note": "運営者がブラウザで保存（要旨のみ。本文は購読が必要）",
+      "fetchedAt": "2026-12-02T06:01:41.179Z",
+      "sha256": "9ac76d2d08fed846b407d0f7dceccbf1bd0c3b2408c9d0746790e61ac76a010b",
+      "localPath": "sources/archive/2026-12-02-9ac76d2d08fe.html"
+    },
+    {
+      "url": "https://doi.org/10.1037/bul0000233",
+      "title": "van Eldik ほか (2020) The interparental relationship: Meta-analytic associations",
+      "note": "運営者がブラウザで保存（要旨のみ。本文は購読が必要）",
+      "fetchedAt": "2026-12-02T06:01:41.811Z",
+      "sha256": "f9704ec49705342c531733b86633f2b4d9ac6bea49228b241c3c92342783a8fd",
+      "localPath": "sources/archive/2026-12-02-f9704ec49705.html"
+    },
+    {
+      "url": "https://doi.org/10.1080/15374416.2018.1540008",
+      "title": "Sandler, Wolchik ほか (2020) Randomized Effectiveness Trial of the New Beginnings Program",
+      "note": "運営者がブラウザで保存（要旨のみ。本文は購読が必要）",
+      "fetchedAt": "2026-12-02T06:01:42.428Z",
+      "sha256": "d0c7faca3d3489c253c29209d238455227227d8bee9a9900d1d7991242d7d859",
+      "localPath": "sources/archive/2026-12-02-d0c7faca3d34.html"
+    },
+    {
+      "url": "https://doi.org/10.1111/fcre.12801",
+      "title": "Saini & Corrente (2024) Educating for change: A meta-analysis of education programs for separating and divorcing parents. Family Court Review",
+      "note": "運営者がブラウザで保存（全文）（PDF）",
+      "fetchedAt": "2026-12-02T06:01:43.518Z",
+      "sha256": "42744c8bdce9df7dacb01c675cfc5403daff6d2bdc603a5daae3ab6882c9b47d",
+      "localPath": "sources/archive/2026-12-02-42744c8bdce9.pdf"
+    },
+    {
+      "url": "https://doi.org/10.1136/bmjopen-2018-021960",
+      "title": "Huntley ほか (2019) Help-seeking by male victims of domestic violence and abuse. BMJ Open",
+      "note": "運営者がブラウザで保存（全文）（PDF）",
+      "fetchedAt": "2026-12-02T06:01:44.444Z",
+      "sha256": "997c6408bac0f38203bd6f305e4d94c91f75c584bc65e02aac95ac73a9ab5c58",
+      "localPath": "sources/archive/2026-12-02-997c6408bac0.pdf"
+    },
+    {
+      "url": "https://doi.org/10.1136/jech-2014-205058",
+      "title": "Bergström ほか (2015) Fifty moves a year. J Epidemiol Community Health",
+      "note": "運営者がブラウザで保存（全文）（PDF）",
+      "fetchedAt": "2026-12-02T06:01:45.060Z",
+      "sha256": "0b394e82a78982d14a0b2e0d08d847538c3751d696faa4ddb65dc641ffee98e3",
+      "localPath": "sources/archive/2026-12-02-0b394e82a789.pdf"
+    },
+    {
+      "url": "https://doi.org/10.1177/1557988319857009",
+      "title": "Sagar-Ouriaghli ほか (2019) Improving Mental Health Service Utilization Among Men. Am J Mens Health",
+      "note": "運営者がブラウザで保存（全文）（EPUB）",
+      "fetchedAt": "2026-12-02T06:01:45.961Z",
+      "sha256": "f75dd9f52a1de31d2705d968a55228682044bbc01f9317adc751cb5a9db89963",
+      "localPath": "sources/archive/2026-12-02-f75dd9f52a1d.epub"
+    },
+    {
+      "url": "https://doi.org/10.1177/15579883221084490",
+      "title": "Foettinger ほか (2022) The Role of Community-Based Men's Sheds. Am J Mens Health",
+      "note": "運営者がブラウザで保存（全文）（EPUB）",
+      "fetchedAt": "2026-12-02T06:01:46.611Z",
+      "sha256": "062f4e39f04c6622d094c42470311e8922ba7df3a0e750db213a4c6ff5cde09b",
+      "localPath": "sources/archive/2026-12-02-062f4e39f04c.epub"
+    },
+    {
+      "url": "https://doi.org/10.1002/pcn5.70013",
+      "title": "Morishita, Yasuda, Suda (2024) Help-seeking behavior of male victims of intimate partner violence in Japan. PCN Reports",
+      "note": "運営者がブラウザで保存（全文）（PDF）",
+      "fetchedAt": "2026-12-02T06:01:47.228Z",
+      "sha256": "836d3795b99e27cd2cc3abeda81a064b3fd6809ae88b04b4fe491f4d52c1e4fb",
+      "localPath": "sources/archive/2026-12-02-836d3795b99e.pdf"
+    },
+    {
+      "url": "https://doi.org/10.1111/j.1468-0009.2011.00648.x",
+      "title": "Leigh (2011) Economic Burden of Occupational Injury and Illness in the United States. Milbank Q",
+      "note": "運営者がブラウザで保存（全文）",
+      "fetchedAt": "2026-12-02T06:01:47.860Z",
+      "sha256": "e2c2e08e123cadd36c5be5cee7bcc866ad294b3bad5f5e8ea6a4ac4bbe4056f7",
+      "localPath": "sources/archive/2026-12-02-e2c2e08e123c.html"
+    },
+    {
+      "url": "https://doi.org/10.1001/jamanetworkopen.2019.5111",
+      "title": "Matsui ほか (2019) Sex Disparities in Receipt of Bystander Interventions. JAMA Netw Open",
+      "note": "運営者がブラウザで保存（全文）",
+      "fetchedAt": "2026-12-02T06:01:48.494Z",
+      "sha256": "f3f5e7a2efa8949afd564509427adcff6e534f38fab3d81c38694ceff891adcf",
+      "localPath": "sources/archive/2026-12-02-f3f5e7a2efa8.html"
+    },
+    {
+      "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2792842",
+      "title": "Andreyeva ほか (2022) Outcomes Following Taxation of Sugar-Sweetened Beverages. JAMA Netw Open",
+      "note": "運営者がブラウザで保存（全文）",
+      "fetchedAt": "2026-12-02T06:01:49.173Z",
+      "sha256": "8ae4cbd2567b2a40bf87718333ca43c3f083584d1857cc035bc39b950524489b",
+      "localPath": "sources/archive/2026-12-02-8ae4cbd2567b.html"
+    },
+    {
+      "url": "https://www.gao.gov/assets/d24106237.pdf",
+      "title": "GAO-24-106237 Federal Spending Transparency",
+      "note": "運営者がブラウザで保存（全文）（PDF）",
+      "fetchedAt": "2026-12-02T06:01:49.795Z",
+      "sha256": "984fab5c6331a00f91f66168d0534a302abe75bbb5425d79ae04e42cb6b9aad4",
+      "localPath": "sources/archive/2026-12-02-984fab5c6331.pdf"
+    },
+    {
+      "url": "https://doi.org/10.1037/a0037610",
+      "title": "Anderson ほか (2014) The benefits associated with volunteering among seniors. Psychol Bull",
+      "note": "運営者がブラウザで保存（要旨のみ。本文は購読が必要）",
+      "fetchedAt": "2026-12-02T06:01:50.411Z",
+      "sha256": "57715962367384d5ab5d058f975fdf98be432c26686f7a4551f4cfc91ac0c797",
+      "localPath": "sources/archive/2026-12-02-577159623673.html"
+    },
+    {
+      "url": "https://doi.org/10.1093/aje/kwab125",
+      "title": "Li ほか (2021) The Longitudinal Association Between Retirement and Depression. Am J Epidemiol",
+      "note": "運営者がブラウザで保存（要旨のみ。本文は購読が必要）",
+      "fetchedAt": "2026-12-02T06:01:51.044Z",
+      "sha256": "e09a5d1cc9e47420ddc3eed5af38117c52b395d51fdb4fedda91ebe393de6e0f",
+      "localPath": "sources/archive/2026-12-02-e09a5d1cc9e4.html"
+    },
+    {
+      "url": "https://doi.org/10.1093/geronb/62.1.p28",
+      "title": "Gruenewald ほか (2007) Feelings of Usefulness to Others, Disability, and Mortality in Older Adults",
+      "note": "運営者がブラウザで保存（要旨のみ。本文は購読が必要）",
+      "fetchedAt": "2026-12-02T06:01:51.694Z",
+      "sha256": "a16f13a484e8beb772ce491537bdea7739b334300e2635cf293b816674927a22",
+      "localPath": "sources/archive/2026-12-02-a16f13a484e8.html"
+    },
+    {
+      "url": "https://doi.org/10.1126/science.1161405",
+      "title": "Keizer, Lindenberg, Steg (2008) The Spreading of Disorder. Science",
+      "note": "運営者がブラウザで保存（要旨のみ。本文は購読が必要）",
+      "fetchedAt": "2026-12-02T06:01:52.327Z",
+      "sha256": "0da4fbf926cc84a6bd86726ab0fafaf0c1c73e9066cfe0d1224076bb67768074",
+      "localPath": "sources/archive/2026-12-02-0da4fbf926cc.html"
     }
   ]
 }
