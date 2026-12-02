@@ -26,7 +26,7 @@ window.EASY = Object.assign(window.EASY || {}, {
 });
 ```
 
-書いたら `node scripts/easy.js` でページを作り、`node scripts/pages.js`・`npm test` を通す。
+書いたら `node scripts/easy.js` でページを作り、`node scripts/pages.js`・`node scripts/sns-evergreen.js`（X のボットが紹介する項目の一覧）・`npm test` を通す。
 
 ## 守ること
 

@@ -15,6 +15,7 @@
 - 12月から Grok（いちばん安いプラン）を契約し、X 上の情報集めと下書きのレビューに使う（Grok の回答は二次資料で、根拠には使わない）。
 - 政治資金規正法：運営者は団体でも候補者でもないので当たらないと判断し、2026-11-28 に応援の受け付けを始めた（総務省への念のための電話は #727）。
 - X のプロフィール・固定ポストは済み。
+- 2026-12-02：ボットは、告知の予定のない平日に陳情の項目を1つ紹介し、型ごとの数字を実行のたびにまとめる（[SNS自動投稿の設計](../設計/SNS自動投稿の設計.md) の「ボットの運用」）。手で出す・手でフォローする前提の #742 は閉じた。
 - 誤投稿の訂正・名指しの批判をしない・返信の方針は [Xの運用方法](../設計/Xの運用方法.md) の5に書いた。
 
 ## 続けるきまり
@@ -29,7 +30,7 @@
 | X：ボット（有料 API） | [#739](https://github.com/shin1007/chinjo-action/issues/739) | 6/7（残り：請求の記録） |
 | note | [#740](https://github.com/shin1007/chinjo-action/issues/740) | 2/4（[note.com/chinjoaction](https://note.com/chinjoaction) を作成し、1本目を公開。2本目「どこまで届くのか」の下書きを `docs/投稿/note/` に置いた（12/13 ごろ公開）） |
 | 投稿の材料 | [#741](https://github.com/shin1007/chinjo-action/issues/741) | 0/3（下書きは書いた。運営者が型を選ぶ） |
-| 時間・フォロー | [#742](https://github.com/shin1007/chinjo-action/issues/742) | 2/9（最初の投稿は 12/1 7:30） |
+| 時間・フォロー | [#742](https://github.com/shin1007/chinjo-action/issues/742) | 閉じた（2026-12-02。手で出す前提のため。残りはボットの運用の Issue へ） |
 | 運用のきまり | [#743](https://github.com/shin1007/chinjo-action/issues/743) | 2/3（残り：二段階認証） |
 | サイトに出す | [#744](https://github.com/shin1007/chinjo-action/issues/744) | 1/4 |
 | 税・お金 | [#745](https://github.com/shin1007/chinjo-action/issues/745) | 0/2 |
