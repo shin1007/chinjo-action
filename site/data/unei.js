@@ -511,6 +511,214 @@ window.UNEI = {
     "handling": "accept",
     "page": "https://www.town.yoshioka.lg.jp/form/",
     "form": "https://www.town.yoshioka.lg.jp/form/"
+   },
+   {
+    "kind": "chinjo",
+    "id": "宮城県/宮城郡松島町",
+    "to": "宮城郡松島町議会",
+    "handling": "accept",
+    "page": "https://www.town.miyagi-matsushima.lg.jp/site/gikai/1450.html",
+    "form": "https://www.town.miyagi-matsushima.lg.jp/navi/shinsei/"
+   },
+   {
+    "kind": "chinjo",
+    "id": "福島県/郡山市",
+    "to": "郡山市議会",
+    "handling": "distribute",
+    "page": "https://www.city.koriyama.lg.jp/site/gikai/2722.html",
+    "form": "https://lgpos.task-asp.net/cu/072036/ea/residents/procedures/apply/0235a284-df31-4831-b663-4fd2300034a3/start"
+   },
+   {
+    "kind": "chinjo",
+    "id": "福島県/双葉郡富岡町",
+    "to": "双葉郡富岡町議会",
+    "handling": "distribute",
+    "page": "",
+    "form": ""
+   },
+   {
+    "kind": "chinjo",
+    "id": "千葉県/佐倉市",
+    "to": "佐倉市議会",
+    "handling": "distribute",
+    "page": "",
+    "form": ""
+   },
+   {
+    "kind": "chinjo",
+    "id": "神奈川県/藤沢市",
+    "to": "藤沢市議会",
+    "handling": "distribute",
+    "page": "http://shigikai.city.fujisawa.kanagawa.jp/g07_Seigan.asp",
+    "form": "https://dshinsei.e-kanagawa.lg.jp/142051-u/offer/offerList_detail?tempSeq=119489"
+   },
+   {
+    "kind": "chinjo",
+    "id": "神奈川県/茅ヶ崎市",
+    "to": "茅ヶ崎市議会",
+    "handling": "distribute",
+    "page": "https://www.city.chigasaki.kanagawa.jp/gikai/1066595/index.html",
+    "form": "https://dshinsei.e-kanagawa.lg.jp/142077-u/offer/offerList_detail?tempSeq=104066"
+   },
+   {
+    "kind": "chinjo",
+    "id": "新潟県/長岡市",
+    "to": "長岡市議会",
+    "handling": "distribute",
+    "page": "https://www.city.nagaoka.niigata.jp/shigikai/dasikata.html",
+    "form": "https://logoform.jp/form/P5EF/500058"
+   },
+   {
+    "kind": "chinjo",
+    "id": "大阪府/摂津市",
+    "to": "摂津市議会",
+    "handling": "distribute",
+    "page": "http://www2.city.settsu.osaka.jp/gikai/seigan.php",
+    "form": ""
+   },
+   {
+    "kind": "chinjo",
+    "id": "鳥取県/倉吉市",
+    "to": "倉吉市議会",
+    "handling": "accept",
+    "page": "https://www.city.kurayoshi.lg.jp/6589.htm",
+    "form": ""
+   },
+   {
+    "kind": "chinjo",
+    "id": "長崎県/@",
+    "to": "長崎県議会",
+    "handling": "accept",
+    "page": "https://www.pref.nagasaki.jp/gikai/5030.html",
+    "form": ""
+   },
+   {
+    "kind": "yobo",
+    "id": "宮城県/宮城郡松島町",
+    "to": "宮城郡松島町長",
+    "handling": "accept",
+    "page": "",
+    "form": ""
+   },
+   {
+    "kind": "yobo",
+    "id": "千葉県/山武郡芝山町",
+    "to": "山武郡芝山町長",
+    "handling": "accept",
+    "page": "https://www.town.shibayama.lg.jp/0000001876.html",
+    "form": "https://www.town.shibayama.lg.jp/module/shareform.php?so_cd=5-2-0-0-0"
+   },
+   {
+    "kind": "yobo",
+    "id": "愛知県/知多市",
+    "to": "知多市長",
+    "handling": "accept",
+    "page": "https://www.city.chita.lg.jp/contact/shichou/",
+    "form": "https://www.city.chita.lg.jp/category/bunya/shigotosangyo/shinsei/"
+   },
+   {
+    "kind": "yobo",
+    "id": "和歌山県/新宮市",
+    "to": "新宮市長",
+    "handling": "accept",
+    "page": "https://www.city.shingu.lg.jp/info/241",
+    "form": "https://www.city.shingu.lg.jp/forms/inquireaccept/edit/3"
+   },
+   {
+    "kind": "yobo",
+    "id": "長崎県/大村市",
+    "to": "大村市長",
+    "handling": "accept",
+    "page": "https://www.city.omura.nagasaki.jp/voice/index.html",
+    "form": ""
+   },
+   {
+    "kind": "chinjo",
+    "id": "宮城県/@",
+    "to": "宮城県議会",
+    "handling": "accept",
+    "page": "https://www.pref.miyagi.jp/site/kengikai/seigan.html",
+    "form": "https://logoform.jp/form/GQGB/895987"
+   },
+   {
+    "kind": "chinjo",
+    "id": "千葉県/旭市",
+    "to": "旭市議会",
+    "handling": "accept",
+    "page": "https://www.city.asahi.lg.jp/soshiki/23/1156.html",
+    "form": ""
+   },
+   {
+    "kind": "chinjo",
+    "id": "新潟県/加茂市",
+    "to": "加茂市議会",
+    "handling": "accept",
+    "page": "https://www.city.kamo.niigata.jp/docs/30337.html",
+    "form": ""
+   },
+   {
+    "kind": "chinjo",
+    "id": "長野県/@",
+    "to": "長野県議会",
+    "handling": "accept",
+    "page": "https://www.pref.nagano.lg.jp/gikai/chosa/gaiyo/tetsuzuki.html",
+    "form": "https://apply.e-tumo.jp/pref-nagano-u/offer/offerList_detail?tempSeq=41772"
+   },
+   {
+    "kind": "chinjo",
+    "id": "和歌山県/田辺市",
+    "to": "田辺市議会",
+    "handling": "accept",
+    "page": "https://www.city.tanabe.lg.jp/soshiki/gikai/annai_oshirase/2006.html",
+    "form": "https://logoform.jp/form/nAhC/830172"
+   },
+   {
+    "kind": "chinjo",
+    "id": "高知県/四万十市",
+    "to": "四万十市議会",
+    "handling": "distribute",
+    "page": "https://city.shimanto.gsl-service.net/globalmenu/2017080300027/",
+    "form": ""
+   },
+   {
+    "kind": "yobo",
+    "id": "茨城県/神栖市",
+    "to": "神栖市長",
+    "handling": "accept",
+    "page": "https://www.city.kamisu.ibaraki.jp/shisei/kocho/1003094.html",
+    "form": ""
+   },
+   {
+    "kind": "yobo",
+    "id": "栃木県/下野市",
+    "to": "下野市長",
+    "handling": "accept",
+    "page": "https://www.city.shimotsuke.lg.jp/0031/info-0000002490-3.html",
+    "form": ""
+   },
+   {
+    "kind": "yobo",
+    "id": "高知県/宿毛市",
+    "to": "宿毛市長",
+    "handling": "accept",
+    "page": "https://www.city.sukumo.kochi.jp/docs-05/p0101240601.html",
+    "form": ""
+   },
+   {
+    "kind": "yobo",
+    "id": "高知県/四万十市",
+    "to": "四万十市長",
+    "handling": "accept",
+    "page": "https://www.city.shimanto.lg.jp/soshiki/4/4455.html",
+    "form": ""
+   },
+   {
+    "kind": "yobo",
+    "id": "高知県/長岡郡本山町",
+    "to": "長岡郡本山町長",
+    "handling": "accept",
+    "page": "https://www.town.motoyama.kochi.jp/soshikikarasagasu/somuka/gyoseihyoka/312.html",
+    "form": "https://www.town.motoyama.kochi.jp/shinseisyo/index.html"
    }
   ]
  }
