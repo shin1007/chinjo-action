@@ -16,32 +16,32 @@ const run = (files) => {
   return ctx;
 };
 
-test('どのテーマにも、陳情として出せる項目が3つ以上ある', () => {
+test('どのテーマにも、陳情として出せる項目が5つ以上ある（おまかせは1つのテーマから5つ引く）', () => {
   for (const t of THEMES) {
     const w = run(['data/prefs.js', `themes/${t}/asks-national.js`, `themes/${t}/asks-local.js`, `themes/${t}/template.js`, 'data/municipalities.js', 'js/common.js', 'js/places.js', 'js/petition.js']);
     const P = w.makePetition(w.ASKS, w.TEMPLATE);
     const pool = w.ASKS.filter((a) => P.usableFor(a, 'petition'));
-    assert.ok(pool.length >= 3, `${t}：陳情として出せる項目が${pool.length}つしかない`);
+    assert.ok(pool.length >= 5, `${t}：陳情として出せる項目が${pool.length}つしかない`);
   }
 });
 
-test('郵送でも審査されると確かめた議会が、人口・住所つきで、異なる都道府県に3つ以上ある', () => {
-  const w = run(['data/prefs.js', 'data/municipalities.js', 'data/offices.js', 'data/councils.js', 'data/mail.js', 'data/mail-policy.js', 'js/common.js', 'js/places.js']);
-  const pops = JSON.parse(fs.readFileSync(path.join(SITE, 'data/municipality-populations.json'), 'utf8')).populations;
+test('おまかせの議会の候補は、住民以外の郵送を受け付けると確かめた議会だけで、住所つきで異なる都道府県に3つ以上ある', () => {
+  const w = run(['data/prefs.js', 'data/municipalities.js', 'data/offices.js', 'data/councils.js', 'data/omakase.js', 'js/common.js', 'js/places.js']);
   const prefs = new Set();
-  let n = 0;
-  for (const pref of w.PREFS) {
-    for (const pl of w.Places.of(pref)) {
-      const p = w.MailPolicy.get(pref, pl.key);
-      if (!p || p.mail_resident !== 'ok' || p.mail_nonresident !== 'ok' || p.confidence !== 'confirmed') continue;
-      assert.ok(pops[`${pref}|${pl.isPref ? '都道府県議会' : pl.key}`], `${pref} ${pl.council}：人口のデータがない`);
-      assert.ok(w.Places.office(pref, pl.key).address, `${pref} ${pl.council}：議会事務局（本庁舎）の住所がない`);
-      prefs.add(pref);
-      n += 1;
-    }
+  for (const r of w.OMAKASE.rows) {
+    assert.ok(['review', 'accept'].includes(r.mail[1]), `${r.pref} ${r.key}：住民以外の郵送の扱いが ${r.mail[1]}`);
+    assert.ok(['official_site', 'office_reply'].includes(r.route), `${r.pref} ${r.key}：根拠が ${r.route}`);
+    assert.ok(r.pop > 0 && r.at, `${r.pref} ${r.key}：人口・確認日がない`);
+    assert.ok(w.Places.of(r.pref).some((p) => p.key === r.key), `${r.pref} ${r.key}：議会の一覧にない`);
+    assert.ok(w.Places.office(r.pref, r.key).address, `${r.pref} ${r.key}：議会事務局（本庁舎）の住所がない`);
+    prefs.add(r.pref);
   }
-  assert.ok(n >= 20, `候補が${n}議会しかない`);
-  assert.ok(prefs.size >= 3);
+  assert.ok(prefs.size >= 3, `候補の都道府県が${prefs.size}つしかない`);
+});
+
+test('site/data/omakase.js が受け付け方のDBから書き出し直してある（node scripts/intake.js export）', () => {
+  const { omakaseText, OMAKASE_FILE } = require('../scripts/intake.js');
+  assert.strictEqual(fs.readFileSync(OMAKASE_FILE, 'utf8').replace(/\r\n/g, '\n'), omakaseText());
 });
 
 test('おまかせのページが、読み込むスクリプトと要素をそろえている', () => {
