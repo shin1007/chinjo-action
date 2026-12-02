@@ -140,11 +140,18 @@
     $('wzCouncils').className = grid ? 'wz-scroll wz-council-table' : 'wz-grid wz-scroll';
     if (grid) {
       const cell = (v) => { const x = RES_CELL[v]; return x ? `<td class="${x[1]}">${x[0]}</td>` : '<td class="none">－</td>'; };
-      $('wzCouncils').innerHTML = `<table class="wz-how wz-how-res"><caption class="hint-sm">住んでいる人が出したときの扱い。<b>審査</b>：委員会で審査　<b>配布</b>：議員に配るだけ　<b>可</b>：受け付けるが審査か配布かは未確認　<b>×</b>：受け付けない　<b>－</b>：まだ分からない</caption><thead><tr><th scope="col">議会</th>${RES_COLS.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${hits.map((c) => {
+      $('wzCouncils').innerHTML = `<table class="wz-how wz-how-res"><caption class="hint-sm">住んでいる人が出したときの扱い。<b>審査</b>：委員会で審査　<b>配布</b>：議員に配るだけ　<b>可</b>：受け付けるが審査か配布かは未確認　<b>×</b>：受け付けない　<b>－</b>：まだ分からない　<b>回答待ち</b>：このサイトから議会事務局に問い合わせ中　<b>未調査</b>：まだ調べられていない</caption><thead><tr><th scope="col">議会</th>${RES_COLS.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${hits.map((c) => {
         const id = idOf(state.pref, c);
         const on = state.councils.includes(id);
         const n = window.Report.count(id);
-        return `<tr class="${on ? 'on' : ''}"><th scope="row"><button type="button" class="wz-chip wz-how-name ${on ? 'on' : ''}" data-council="${id}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(municipalityName(id))}${window.Report.enabled ? `<small class="wz-n">${n ? `提出報告 ${n}件` : 'まだ報告なし'}</small>` : ''}</button></th>${RES_COLS.map(([m]) => cell(howRes(id, m))).join('')}</tr>`;
+        const vals = RES_COLS.map(([m]) => howRes(id, m));
+        // まだ何も分かっていない議会は、問い合わせ中なら「回答待ち」、そうでなければ「未調査」として、知っている人に教えてもらうリンクを出す
+        const [pref, key] = officeKeys[id] || [];
+        const asked = (window.ASKED || []).includes(`${pref}/${key}`);
+        const cells = vals.some((v) => RES_CELL[v]) ? vals.map(cell).join('')
+          : asked ? '<td colspan="5" class="wz-how-wait">回答待ち<small>（議会事務局に問い合わせ中）</small></td>'
+          : `<td colspan="5" class="wz-how-todo">未調査 <a href="${esc(window.Common.askUrl(`${label(id)}の陳情の出し方`, '持参・郵送・メール・フォーム・FAX で出せるか、審査されるかが分かる公式の案内ページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">分かる方は教えてください</a></td>`;
+        return `<tr class="${on ? 'on' : ''}"><th scope="row"><button type="button" class="wz-chip wz-how-name ${on ? 'on' : ''}" data-council="${id}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(municipalityName(id))}${window.Report.enabled ? `<small class="wz-n">${n ? `提出報告 ${n}件` : 'まだ報告なし'}</small>` : ''}</button></th>${cells}</tr>`;
       }).join('')}</tbody></table>`;
     } else $('wzCouncils').innerHTML = hits
       .map((c, i) => {
