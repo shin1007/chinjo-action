@@ -270,7 +270,7 @@ function exportData() {
         if (hit) use(f, v, hit);
       }
       // 郵送の扱いも出す（陳情は mail.js・mail-policy.js にない議会のときだけ作成画面で使う）
-      for (const m of ['email', 'form', 'mail']) {
+      for (const m of ['email', 'form', 'fax', 'mail']) {
         const hit = sourceFor(r, `methods.${m}`);
         const v = r.methods[m];
         if (hit && (v.resident !== 'unknown' || v.nonresident !== 'unknown')) use(m, [v.resident, v.nonresident], hit);

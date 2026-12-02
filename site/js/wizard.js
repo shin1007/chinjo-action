@@ -177,10 +177,19 @@
   function chipMail(id) {
     const info = infoOf(id);
     const r = mailRule(info);
-    if (!r) return '';
     // 配付になることは、議会を選んだあとの「出し方と締切の目安」で控えめに伝える。選ぶ前の一覧では、郵送で審査される議会だけに印を付ける
-    if (r.c !== 'ok') return '';
-    return '<small class="wz-mk ok">📮 郵送で審査</small>';
+    const mail = r && r.c === 'ok' ? '<small class="wz-mk ok">📮 郵送で審査</small>' : '';
+    return mail + chipOnline(id);
+  }
+  // 家から郵便なしで出せる出し方（Webフォーム・電子申請、FAX、メール）。受け付け方の DB で、公式案内か事務局の回答で住民が出せると確かめたものだけ印を付ける
+  const ONLINE = [['form', '🖥 フォーム'], ['fax', '📠 FAX'], ['email', '✉ メール']];
+  function chipOnline(id) {
+    const [pref, key] = officeKeys[id] || [];
+    const d = (((window.INTAKE || {}).chinjo) || {})[`${pref}/${key}`];
+    if (!d) return '';
+    const ok = (m) => (d[m] || [])[0] === 'accept' || (d[m] || [])[0] === 'review';
+    const hit = ONLINE.filter(([m]) => ok(m) && !(d.auto || []).includes(m)).map(([, t]) => t);
+    return hit.length ? `<small class="wz-mk online">${hit.join('・')}でも出せる</small>` : '';
   }
 
   // 郵送でも審査される議会は家から出せて行動しやすいので、都道府県ごとにまとめて勧める
