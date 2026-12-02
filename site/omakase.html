@@ -51,16 +51,7 @@
     <li>住所・氏名は、このサイトのサーバーには送られません（ブラウザの中だけで作ります）。</li>
   </ul>
 
-  <h2>1　差出人（任意）</h2>
-  <p class="hint-sm">入れると、陳情書の住所の行と、送付状・宛名ラベルの差出人に入ります。空けたままでも作れて、その場合は下線になるので、印刷してから手書きで書き入れます。氏名は陳情書には入れず、<b>印刷してから手書きで署名</b>します。</p>
-  <div id="omSender" class="sender-form">
-    <label>郵便番号<input data-sender="zip" inputmode="numeric" autocomplete="postal-code" placeholder="例：123-4567"></label>
-    <label class="wide">住所<input data-sender="address" autocomplete="street-address" placeholder="例：東京都○○市△△1-2-3"></label>
-    <label>氏名（送付状と封筒用）<input data-sender="name" autocomplete="name" placeholder="例：佐藤 花子"></label>
-    <label>電話（送付状用）<input data-sender="tel" type="tel" autocomplete="tel" placeholder="例：090-0000-0000"></label>
-  </div>
-
-  <h2>2　くじを引く</h2>
+  <h2>1　くじを引く</h2>
   <p>
     <label>テーマ
       <select id="omTheme">
@@ -87,6 +78,15 @@
     <h3>出す議会</h3>
     <ol id="omCouncils" class="om-sets"></ol>
     <p id="omSource" class="hint-sm"></p>
+
+    <h2>2　差出人（任意）</h2>
+    <p class="hint-sm">入れると、陳情書の住所の行と、送付状・宛名ラベルの差出人に入ります。空けたままでも作れて、その場合は下線になるので、印刷してから手書きで書き入れます。氏名は陳情書には入れず、<b>印刷してから手書きで署名</b>します。</p>
+    <div id="omSender" class="sender-form">
+      <label>郵便番号<input data-sender="zip" inputmode="numeric" autocomplete="postal-code" placeholder="例：123-4567"></label>
+      <label class="wide">住所<input data-sender="address" autocomplete="street-address" placeholder="例：東京都○○市△△1-2-3"></label>
+      <label>氏名（送付状と封筒用）<input data-sender="name" autocomplete="name" placeholder="例：佐藤 花子"></label>
+      <label>電話（送付状用）<input data-sender="tel" type="tel" autocomplete="tel" placeholder="例：090-0000-0000"></label>
+    </div>
 
     <h2>3　まとめて印刷する</h2>
     <fieldset class="wz-part">

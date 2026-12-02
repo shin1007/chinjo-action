@@ -52,11 +52,14 @@ function render(page, theme) {
 // フッターの、ソースコードへの案内
 const GITHUB = '  <div class="wrap"><p class="small"><a href="/privacy">サイトの情報の扱い（外部送信・Cookie）</a>　<a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">ソースコード（GitHub）</a>　このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>';
 
-// テーマのページのヘッダーの右側（つくる・出し方）。いま開いているページに印を付ける
+// テーマのページのヘッダーの右側（つくる・出し方・しくみ・支える）。いま開いているページに印を付ける
+// 「しくみ・支える」はテーマの外のページ（トップ・/about など）と同じ。どのページからも行けるようにそろえる
 const primaryNav = (themeId, page) => [
   '    <nav class="primary-nav" aria-label="主要メニュー">',
   `      <a href="/${themeId}/make"${page === 'make' ? ' aria-current="page"' : ''}>つくる</a>`,
   `      <a href="/${themeId}/guide"${page === 'guide' ? ' aria-current="page"' : ''}>出し方</a>`,
+  '      <a href="/about">しくみ</a>',
+  '      <a href="/trouble#support">支える</a>',
   '    </nav>',
 ].join('\n');
 

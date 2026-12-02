@@ -41,6 +41,8 @@
     <nav class="primary-nav" aria-label="主要メニュー">
       <a href="/dansei/make" aria-current="page">つくる</a>
       <a href="/dansei/guide">出し方</a>
+      <a href="/about">しくみ</a>
+      <a href="/trouble#support">支える</a>
     </nav>
   </div>
 </header>
@@ -113,19 +115,23 @@
         <!-- 住んでいる自治体から探す（現在地・自治体名・郵便番号・都道府県）。住んでいなくても出せる議会の表（wizard.js が作る）はこの下に置く -->
         <details id="wzHome" class="wz-home" open>
         <summary><b>📍 住んでいる自治体から探す</b></summary>
-        <div class="wz-near">
-          <button type="button" id="wzNearBtn" class="btn btn-small">📍 現在地から近い自治体を探す</button>
-          <span class="hint-sm">持参して出すときに。現在地はこの端末の中だけで使い、送信しません。</span>
-          <div id="wzNear" class="wz-grid" hidden></div>
-        </div>
+        <!-- いちばん使う「名前・郵便番号で探す」を先に置く -->
         <label class="wz-global">自治体名か郵便番号で探す
           <input type="search" id="wzGlobal" class="wz-filter" placeholder="例：せたがや、船橋、sapporo、郵便番号（100-0001）" autocomplete="off">
         </label>
         <div id="wzGlobalHits" class="wz-grid" aria-live="polite"></div>
         <div id="wzRecent" class="wz-recent" hidden></div>
+        <div class="wz-near">
+          <button type="button" id="wzNearBtn" class="btn btn-small">📍 現在地から近い自治体を探す</button>
+          <span class="hint-sm">持参して出すときに。現在地はこの端末の中だけで使い、送信しません。</span>
+          <div id="wzNear" class="wz-grid" hidden></div>
+        </div>
+        <!-- 自治体を選んだあとは、都道府県の一覧をたたむ（選んだ議会の表が遠くならないように）。「ほかの都道府県の議会も選ぶ」で開き直す -->
+        <div id="wzPrefArea">
         <p class="hint-sm">都道府県から選ぶこともできます。都道府県を選ぶと、その都道府県の自治体が下に出ます。</p>
-        <p class="wz-picked" id="wzPrefPicked"></p>
         <div id="wzPrefs"></div>
+        </div>
+        <p class="wz-picked" id="wzPrefPicked"></p>
         <div id="wzCouncilBox" class="wz-council-box" hidden>
           <h4 id="wzCouncilTitle" class="wz-sub"></h4>
           <p class="hint-sm"><span id="wzCountHint" hidden>「出した人 ○人」はこのサイトで提出を報告した人の数です。まだ誰も出していない議会に出すと、全国に広がります。</span></p>
@@ -355,10 +361,11 @@
 
       <div class="wz-nav">
         <button type="button" id="wzBack" class="btn btn-small">← もどる</button>
+        <button type="button" id="wzRestart" class="btn btn-small wz-restart" hidden>最初からやり直す</button>
         <p id="wzCount" class="wz-count" aria-live="polite" hidden></p>
         <p id="wzNextWhy" class="hint-sm wz-why" aria-live="polite"></p>
         <button type="button" id="wzNext" class="btn btn-primary">次へ →</button>
-        <button type="button" id="wzRestart" class="btn btn-small" hidden>最初からやり直す</button>
+        <button type="button" id="wzNavPdf" class="btn btn-primary" hidden>PDFを開く</button>
       </div>
     </div>
 

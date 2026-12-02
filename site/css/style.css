@@ -271,9 +271,11 @@ summary { cursor: pointer; font-weight: 700; }
 .wz-same { background: #fdf3e1; padding: 4px 6px; border-radius: 4px; }
 .wz-chip.on, .wz-card.on { border-color: var(--main); background: var(--accent-soft); font-weight: 700; box-shadow: 0 0 0 1px var(--main); }
 .wz-chip.on::before, .wz-card.on b::before { content: "✓ "; color: var(--main-dark); }
+.wz-chip.wz-how-name.on::before { content: none; } /* 議会の表の名前は、文字に ✓ が入っているので二重にしない */
 .wz-wide { grid-column: 1 / -1; }
 .wz-cards { display: grid; gap: 8px; }
 .wz-card { display: flex; flex-direction: column; gap: 2px; text-align: left; border: 2px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 14px; font: inherit; cursor: pointer; }
+.wz-card[hidden] { display: none; } /* display:flex が hidden 属性を上書きして、絞り込み・「残り◯件」が効かなくなるのを防ぐ */
 .wz-card span { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
 .wz-card .wz-card-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; }
 .wz-card .wz-card-row .ask-tags { margin: 0; }
@@ -294,7 +296,9 @@ summary { cursor: pointer; font-weight: 700; }
 .card-featured h3 { font-size: 1.35rem; }
 #wzOutput, #wzPrompt { width: 100%; padding: 10px; border: 1px solid var(--field-line); border-radius: 6px; font: inherit; font-size: 0.88rem; line-height: 1.6; }
 .wz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 8px; position: sticky; bottom: 0; padding: 10px 0; background: var(--surface); box-shadow: 0 -8px 12px -10px rgba(30, 40, 48, 0.35); z-index: 2; }
-.wz-nav #wzNext { margin-left: auto; }
+.wz-nav .btn { margin-left: 0; margin-right: 0; } /* 3つのボタンがスマホで1行に収まるように */
+.wz-nav #wzNext, .wz-nav #wzNavPdf { margin-left: auto; }
+.wz-nav .wz-restart { font-size: 0.8rem; padding: 4px 2px; border-color: transparent; text-decoration: underline; } /* 取り返しのつかない操作なので目立たせず、主なボタンの位置に置かない */
 .wz-nav button[disabled] { opacity: 0.4; cursor: not-allowed; }
 .wz-nav [hidden] { display: none; }
 .wz-nav .btn { white-space: nowrap; }
@@ -449,6 +453,7 @@ summary { cursor: pointer; font-weight: 700; }
 .cost-table { width: 100%; border-collapse: collapse; font-size: .95em; }
 .cost-table th, .cost-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
 .cost-table td + td, .cost-table th + th { text-align: right; white-space: nowrap; }
+.cost-table td.small, .cost-table td.wrap { white-space: normal; text-align: left; min-width: 8em; } /* 説明の列は折り返す（スマホで横にはみ出さない） */
 .cost-sum td { border-bottom: 0; padding-top: 8px; }
 /* 郵送・持参の扱い */
 .wz-mail { display: inline-block; font-size: .85em; font-weight: 700; padding: 1px 8px; border-radius: 10px; margin: 2px 0; }
@@ -812,6 +817,7 @@ summary { cursor: pointer; font-weight: 700; }
 /* トップページの「これまでの歩み」：控えめに、数字だけを並べる */
 .tally { padding: 18px 0 8px; border-bottom: 1px solid var(--line); }
 .tally-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; margin: 0; text-align: center; }
+.tally-list[hidden], .tally-list > div[hidden] { display: none; } /* 0件のうちは数字を出さない */
 .tally-list dt { color: var(--muted); font-size: 0.85rem; }
 .tally-list dd { margin: 2px 0 0; font-size: 1.7rem; font-weight: 700; color: var(--main-dark); }
 .tally-list dd small { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 3px; }
@@ -825,7 +831,7 @@ summary { cursor: pointer; font-weight: 700; }
   .wz-why { order: -1; flex: 0 0 100%; text-align: center; }
 }
 /* ステップを切り替えたときなどに、上に固定したヘッダーの下に隠れないようにする */
-.wizard, .wz-council-box, #wzPrefs { scroll-margin-top: 72px; }
+.wizard, .wz-council-box, #wzPrefs { scroll-margin-top: 8px; } /* 上の帯の分は html の scroll-padding-top で空けている（二重にすると段階の見出しより上で止まる） */
 /* 本文へ移動：ふだんは画面の外に置き、Tab で移ったときだけ左上に出す */
 .skip-link { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 8px 14px; background: var(--surface); color: var(--main-dark); border: 2px solid var(--main); border-radius: 6px; font-weight: 700; }
 .skip-link:focus { top: 8px; }
