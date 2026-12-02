@@ -291,12 +291,12 @@ function exportText() {
     + `window.INTAKE = ${JSON.stringify(exportData())};\n`;
 }
 
-// おまかせ（/omakase）の議会の候補。住民以外の郵送を受け付ける（審査する・受け付ける）と、公式サイトか議会事務局の回答で
+// おまかせ（/omakase）の議会の候補。住民以外の郵送を受け付ける（審査する・受け付ける・議員に配付する）と、公式サイトか議会事務局の回答で
 // 確かめた議会（機械で読み取っただけの値は使わない）。人口の多い順に上位 OMAKASE_TOP。
 // おまかせの利用者はほとんどの議会で住民以外なので、住民以外の扱いで決める
 const OMAKASE_FILE = path.join(DATA, 'omakase.js');
 const OMAKASE_TOP = 20;
-const MAIL_OK = new Set(['review', 'accept']);
+const MAIL_OK = new Set(['review', 'accept', 'distribute']);
 function omakaseData() {
   const rows = [];
   for (const r of readJsonl(FILES.chinjo)) {

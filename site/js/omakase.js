@@ -108,9 +108,12 @@
   const ymd = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? `${m[1]}年${+m[2]}月${+m[3]}日` : ''; };
   const isStale = (d) => { const t = Date.parse(d || ''); return !Number.isNaN(t) && Date.now() - t > STALE_DAYS * 86400000; };
   // 住民以外の郵送の扱い（data/omakase.js の mail＝[住民, 住民以外]）
-  const mailLabel = (c) => (c.mail[1] === 'review'
-    ? '📮 住民以外の郵送も、持参と同じく審査されます'
-    : '📮 住民以外の郵送も受け付けます（委員会で審査するか、議員への配付にするかは、内容によって議会が決めます）');
+  const MAIL_LABEL = {
+    review: '📮 住民以外の郵送も、持参と同じく審査されます',
+    accept: '📮 住民以外の郵送も受け付けます（委員会で審査するか、議員への配付にするかは、内容によって議会が決めます）',
+    distribute: '📮 住民以外の郵送も受け付けます。委員会の審査はされず、議員に配付されます（議員には読んでもらえます）',
+  };
+  const mailLabel = (c) => MAIL_LABEL[c.mail[1]] || MAIL_LABEL.accept;
   const ROUTE = { official_site: '議会の公式案内', office_reply: '議会事務局の回答' };
 
   function renderSets() {
