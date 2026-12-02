@@ -40,6 +40,7 @@
   // mode：何を作るか（petition＝陳情書だけ／request＝要望書だけ／both＝両方）。?kind=both で両方から始める
   // kind：いま画面に出している文書。両方を作るときは、文面の画面で陳情書と要望書を切り替える
   const state = { step: 0, pref: '', councils: [], items: firstItems(), role: '', kind: startKind(), mode: new URLSearchParams(location.search).get('kind') === 'both' ? 'both' : startKind(), merge: false, reply: false };
+  let prefsOpen = false; // 自治体の段階で、たたんだ都道府県の一覧を開き直したか
   const kindInputs = () => document.querySelectorAll('input[name="wzKind"]');
   const setKindInputs = () => kindInputs().forEach((r) => { r.checked = r.value === state.mode; });
   // 両方を作るときは、選んだ内容を向きで振り分ける。陳情向けは陳情書に、要望向けは要望書に、どちらでもよい内容は両方に入れる
@@ -684,6 +685,8 @@
     $('wzCouncilFirst').parentElement.hidden = state.step !== 0 || STEPS !== ITEMS_FIRST;
     $('wzItemsFirst').parentElement.hidden = PICK_THEME || state.step !== 0 || STEPS !== COUNCIL_FIRST;
     $('wzNext').hidden = s === 'send';
+    // 最後の段階では、下の帯の主なボタンを「印刷用のPDFを開く」にする（本文の同じボタンまで遠いので）
+    $('wzNavPdf').hidden = s !== 'send';
     $('wzNext').textContent = s === 'done' ? '署名して出す →' : '次へ →';
     updateNav();
     $('wzRestart').hidden = state.step < ASK_STEPS;
@@ -692,6 +695,8 @@
     $('wzPrefPicked').textContent = s === 'council' && real().length ? `選択中：${real().map(label).join('、')}（ほかの都道府県を選ぶと、その議会も書き足せます）` : '';
     // 都道府県を選ぶと、同じ画面の下にその都道府県の議会の一覧を出す
     $('wzCouncilBox').hidden = !state.pref;
+    // 議会を選んだあとは都道府県の一覧をたたむ（「ほかの都道府県の議会も選ぶ」で開き直す）
+    $('wzPrefArea').hidden = real().length > 0 && !prefsOpen;
     $('wzNearBtn').hidden = state.kind === 'request' || !navigator.geolocation || !window.ACCESS;
     $('wzNear').hidden = state.kind === 'request';
     if (s === 'council') {
@@ -832,6 +837,12 @@
       show();
     }
   });
+  // たたんだ都道府県の一覧を開いて、そこへ移る
+  function openPrefs() {
+    prefsOpen = true;
+    $('wzPrefArea').hidden = false;
+    $('wzPrefs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   function showCouncils() {
     show();
     $('wzCouncilBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -899,7 +910,7 @@
   }
   if (PICK_THEME) setupPickTheme();
   $('wzFilter').addEventListener('input', renderCouncils);
-  $('wzMorePref').addEventListener('click', () => $('wzPrefs').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  $('wzMorePref').addEventListener('click', openPrefs);
   $('wzOther').addEventListener('click', () => go(STEPS.indexOf('council') - state.step));
   $('wzNext').addEventListener('click', () => canNext() && go(1));
   $('wzBack').addEventListener('click', () => go(-1));
@@ -1610,6 +1621,8 @@
       : `${docName}は1通です。`;
     $('wzNowCount').classList.toggle('bump', !!bump);
     $('wzNowPdf').textContent = n > 1 ? `${n}通を印刷用のPDFで開く` : '印刷用のPDFを開く';
+    // 下の帯はスマホで1行に収まるよう短くする
+    $('wzNavPdf').textContent = n > 1 ? `${n}通のPDFを開く` : 'PDFを開く';
     renderNowRefCopies();
     renderNowAsk();
   }
@@ -1892,6 +1905,7 @@
     return doc.bytes();
   }
   ['wzNowPdf', 'wzNowPdfSave', 'wzNowCopy'].forEach((id) => $(id).addEventListener('click', markPrinted));
+  $('wzNavPdf').addEventListener('click', () => $('wzNowPdf').click());
   $('wzNowPdf').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     if (!PICKS.some(pick)) { flash('PDFに入れるものを選んでください'); return; }
@@ -2084,7 +2098,7 @@
       || `<div class="wz-wide wz-nohit"><p>「${esc(q)}」に当てはまる自治体が見つかりません。</p><ul class="hint-sm"><li>「市」「町」を外す、ひらがなで読みを入れる（例：かまがや）と見つかることがあります。</li><li><button type="button" class="btn btn-small" data-to-prefs>都道府県から選ぶ</button>　<button type="button" class="btn btn-small" data-skip-council>自治体を選ばずに作る（提出先は手書き）</button></li></ul></div>`;
   });
   $('wzGlobalHits').addEventListener('click', (e) => {
-    if (e.target.closest('[data-to-prefs]')) $('wzPrefs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (e.target.closest('[data-to-prefs]')) openPrefs();
     if (e.target.closest('[data-skip-council]')) $('wzSkip').click();
   });
 

@@ -62,10 +62,12 @@
     t2.append(el('thead')); t2.tHead.append(h2);
     const b2 = el('tbody');
     for (const [id, v] of Object.entries(d.themes)) {
-      const tr = el('tr'); tr.append(el('th', names[id]), el('td', `${v.national}`), el('td', `${v.local}`), el('td', v.adopted ? `${v.adopted}件` : '調査中（まだ確かめられていません）')); b2.append(tr);
+      const tr = el('tr'); tr.append(el('th', names[id]), el('td', `${v.national}`), el('td', `${v.local}`), el('td', v.adopted ? `${v.adopted}件` : '調査中（まだ確かめられていません）', 'wrap')); b2.append(tr);
     }
     t2.append(b2);
-    box.replaceChildren(t, el('p', `人口は総務省「住民基本台帳に基づく人口」（${d.population_as_of.slice(0, 4)}年1月1日現在）。市区町村の割合は、全市区町村の人口の合計に対する割合です。${d.asOf.replace(/-/g, '/')}時点の、わかっている数です。`, 'small'), t2);
+    // 表は横に長いので、スマホでは表の中だけ横に動かせるようにする（ページ全体をはみ出させない）
+    const scroll = (x) => { const d2 = el('div', null, 'table-scroll'); d2.append(x); return d2; };
+    box.replaceChildren(scroll(t), el('p', `人口は総務省「住民基本台帳に基づく人口」（${d.population_as_of.slice(0, 4)}年1月1日現在）。市区町村の割合は、全市区町村の人口の合計に対する割合です。${d.asOf.replace(/-/g, '/')}時点の、わかっている数です。`, 'small'), scroll(t2));
   }).catch(() => {});
 
   fetch('/data/verify-summary.json').then((r) => r.json()).then((v) => {
@@ -143,7 +145,7 @@
         const target = kind === 'c' ? `${nm === '@' ? pf : nm}議会` : kind === 'y' ? `${nm === '@' ? pf + '知事' : nm + '長'}あての要望` : `${nm === '@' ? pf : nm}のパブリックコメント`;
         a.href = `/feedback?quick=1&kind=council_procedure&target=${encodeURIComponent((name + '：' + target).slice(0, 100))}&ask=${encodeURIComponent('出し方の案内ページの URL を教えてください')}#fb-form`;
         tr.append(el('td', name), el('td', fmt(r[1])), el('td', known, 'small'));
-        const td = el('td'); td.append(a);
+        const td = el('td', null, 'wrap'); td.append(a);
         const ask = askText(kind, nm === '@' ? pf : nm, nm === '@');
         if (ask) {
           const c = el('button', '事務局に聞く文をコピー', 'btn btn-small cov-copy');

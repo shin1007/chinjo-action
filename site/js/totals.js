@@ -1,6 +1,7 @@
 // トップページの「これまでの歩み」。提出の報告の集計（陳情を出した自治体・要望の件数）と、今月の応援の合計を出す。
 // 集計は Supabase の action_totals（件数だけ。個人情報は持たない）。supabase/schema.sql を反映して動作を確かめたら LIVE を true にする。
 // false の間は数字を出さず「準備中」と表示する。
+// 0 のうちは数字を出さない（大きな「0」が並ぶと、使われていないサイトに見えるため）。下の採択の実例と説明の文だけを出す。
 (() => {
   const URL = 'https://oquuysfeistgpgrpeswq.supabase.co';
   const KEY = 'sb_publishable_IAXFoFaXZ3bjk-49Z-pD9w_SQZEgzXE';
@@ -13,15 +14,24 @@
   const num = (n) => `${Number(n).toLocaleString('ja-JP')}`;
   const isNum = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
   const note = document.getElementById('tallyNote');
+  const list = document.getElementById('tallyList');
+  // 数字が1つでも出たら、一覧を見せる
+  const reveal = (id) => {
+    document.getElementById(id).hidden = false;
+    list.hidden = false;
+  };
 
   const showTotals = async () => {
     if (!LIVE) return;
     const r = await fetch(`${URL}/rest/v1/action_totals?select=councils,items`, { headers: { apikey: KEY } }).catch(() => null);
     const row = r && r.ok ? (await r.json().catch(() => []))[0] : null;
     if (!row || !isNum(row.councils) || !isNum(row.items)) return;
+    if (!row.items && !row.councils) return;
     document.getElementById('tallyItems').textContent = num(row.items);
     document.getElementById('tallyCouncils').textContent = num(row.councils);
-    note.textContent = '作成画面で「出したら押す」を押した報告の数です（自己申告で、運営は確かめていません）。';
+    reveal('tallyItemsBox');
+    reveal('tallyCouncilsBox');
+    note.textContent = '作成画面で「出した（記録する）」を押した報告の数です（自己申告で、運営は確かめていません）。';
   };
 
   // 応援は /data/support.json に運営が手で書き写した金額（入っていなければ出さない）。
@@ -40,10 +50,9 @@
         data.collected = Math.round(yen);
       }
     }
-    if (!data || !isNum(data.collected)) return;
-    const item = document.getElementById('tallySupport');
-    item.querySelector('dd').textContent = `${num(data.collected)}円`;
-    item.hidden = false;
+    if (!data || !isNum(data.collected) || !data.collected) return;
+    document.querySelector('#tallySupport dd').textContent = `${num(data.collected)}円`;
+    reveal('tallySupport');
   };
 
   showTotals();
