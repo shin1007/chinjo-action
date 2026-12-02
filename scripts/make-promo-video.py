@@ -216,7 +216,7 @@ def scenes(pattern=0):
         (step_frame(8), 'ポストに入れて、それだけです。'),
         (card([ARRIVE[k]], accent=True), ARRIVE[k]),
         (card([CLOSE[e]]), CLOSE[e]),
-        (howto.summary(total, BASE, 'url'), '「権利を守る陳情アクション」で検索してください。'),
+        (howto.summary(total, BASE, 'url'), '「陳情アクション」で検索してください。'),
     ]
 
 
