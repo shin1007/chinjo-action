@@ -52,7 +52,8 @@ test('CSP の接続先は、使っている Supabase のドメインだけ', () 
 test('HTML：インラインのスクリプト・style・イベント属性・javascript: がない（CSP で動かなくなる）', () => {
   for (const f of htmls) {
     const h = fs.readFileSync(f, 'utf8');
-    assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(h), `${rel(f)}: インライン script`);
+    // 構造化データ（type="application/ld+json"）は実行されないデータなので CSP に掛からない。それ以外のインラインは許さない
+    assert.ok(!/<script(?![^>]*\bsrc=)(?![^>]*\btype="application\/ld\+json")[^>]*>/i.test(h), `${rel(f)}: インライン script`);
     assert.ok(!/<style[\s>]/i.test(h), `${rel(f)}: <style>`);
     assert.ok(!/\sstyle\s*=/i.test(h), `${rel(f)}: style 属性`);
     assert.ok(!/\son[a-z]+\s*=\s*["']/i.test(h), `${rel(f)}: イベント属性`);

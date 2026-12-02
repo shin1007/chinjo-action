@@ -1,0 +1,50 @@
+#!/usr/bin/env node
+// 検索エンジン向けのページの一覧（site/sitemap.xml）を、各ページの <link rel="canonical"> から作る。
+//   node scripts/sitemap.js         … 作り直して書き出す（ページを足した・消したら実行する）
+//   node scripts/sitemap.js --check … 書き出さずに、食い違いがあれば知らせる（npm test でも確かめる）
+// canonical のないページ・noindex のページは載せない。転送だけの URL（vercel.json の redirects）はファイルがないので載らない。
+// lastmod は書かない（コミットのたびにずれて、正しくない日付を載せるより、書かないほうがよいため）。
+const fs = require('fs');
+const path = require('path');
+
+const SITE = path.join(__dirname, '..', 'site');
+const OUT = path.join(SITE, 'sitemap.xml');
+const SKIP_DIRS = new Set(['data', 'vendor', 'fonts', 'img', 'css', 'js']);
+
+function htmlFiles(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    if (e.isDirectory()) return SKIP_DIRS.has(e.name) ? [] : htmlFiles(path.join(dir, e.name));
+    return e.name.endsWith('.html') ? [path.join(dir, e.name)] : [];
+  });
+}
+
+function urls() {
+  const list = [];
+  for (const f of htmlFiles(SITE)) {
+    const html = fs.readFileSync(f, 'utf8');
+    if (/<meta name="robots" content="[^"]*noindex/.test(html)) continue;
+    const m = html.match(/<link rel="canonical" href="([^"]+)">/);
+    if (m) list.push(m[1]);
+  }
+  // トップを先頭に、あとは URL の順（作るたびに同じ並びになるように）
+  return [...new Set(list)].sort((a, b) => (a.split('/').length - b.split('/').length) || a.localeCompare(b));
+}
+
+function build() {
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
+    urls().map((u) => `  <url><loc>${esc(u)}</loc></url>\n`).join('')}</urlset>\n`;
+}
+
+if (require.main === module) {
+  const xml = build();
+  if (process.argv.includes('--check')) {
+    const now = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+    if (now !== xml) { console.error('site/sitemap.xml が古い。node scripts/sitemap.js で作り直す'); process.exit(1); }
+  } else {
+    fs.writeFileSync(OUT, xml);
+    console.log(`${urls().length}ページを site/sitemap.xml に書きました`);
+  }
+}
+
+module.exports = { build, urls };
