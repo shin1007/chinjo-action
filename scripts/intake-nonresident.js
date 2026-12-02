@@ -19,7 +19,7 @@ for (const s of specs) {
   if (s.resident) for (const [m, v] of Object.entries(s.resident)) { r.methods[m].resident = v; fields.push(`methods.${m}.resident`); }
   r.sources = (r.sources || []).filter((x) => x.from !== 'intake-nonresident');
   r.sources.push({ fields, quote: s.quote, url: s.url, checked_at: s.checked_at, route: 'official_site', confidence: s.confidence || 'confirmed', from: 'intake-nonresident' });
-  if (s.note) r.note = r.note && !r.note.includes(s.note) ? `${r.note} ${s.note}` : s.note;
+  if (s.note) r.note = !r.note ? s.note : r.note.includes(s.note) ? r.note : `${r.note} ${s.note}`;
   n++;
 }
 fs.writeFileSync(FILE, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
