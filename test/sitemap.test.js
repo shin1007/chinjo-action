@@ -8,7 +8,7 @@ const { build, urls } = require('../scripts/sitemap.js');
 const SITE = path.join(__dirname, '..', 'site');
 
 test('site/sitemap.xml が、各ページの canonical と食い違わない（ページを足した・消したら node scripts/sitemap.js）', () => {
-  assert.strictEqual(fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8'), build());
+  assert.strictEqual(fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8').replace(/\r\n/g, '\n'), build());
 });
 
 test('sitemap の URL はすべて本番のドメインで、トップを含む', () => {
