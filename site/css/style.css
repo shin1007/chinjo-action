@@ -15,6 +15,9 @@
   --hero-from: #f4f6f7;
   --warn: #a45b2f;
   --warn-strong: #854522;
+  --warn-bg: #fcf4ea;
+  --warn-line: #e5c9a6;
+  --highlight: #9a6a00;
   --ok-bg: #e8f1eb;
   --ok-line: #c7ddce;
   --ok: #24633b;
@@ -49,6 +52,9 @@
     --hero-from: #22292d;
     --warn: #e1a47d;
     --warn-strong: #efb392;
+    --warn-bg: #3a2f22;
+    --warn-line: #6b5434;
+    --highlight: #e3b552;
     --ok-bg: #20342a;
     --ok-line: #365845;
     --ok: #9ad0a9;
@@ -189,11 +195,11 @@ legend { font-weight: 700; font-size: 0.95rem; padding: 0 4px; }
 .gen-form .check input { display: inline; width: auto; margin-right: 6px; }
 .ask-cat { margin: 14px 0 6px; font-size: 1rem; }
 .ask-cat:first-child { margin-top: 0; }
-.hint-sm.warn { color: var(--warn); background: var(--accent-soft); padding: 6px 10px; border-radius: 6px; }
+.hint-sm.warn { color: var(--warn); background: var(--warn-bg); padding: 6px 10px; border-radius: 6px; }
 .btn-block { display: block; width: 100%; margin: 24px 0 0; padding: 14px; font-size: 1.1rem; }
 .btn-ai { margin-top: 10px; }
 .privacy { font-size: 0.85rem; background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok); border-radius: 6px; padding: 8px 12px; margin: 0 0 12px; }
-.privacy.warn-box { background: var(--accent-soft); border-color: var(--accent-line); color: var(--warn-strong); }
+.privacy.warn-box { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-strong); }
 .ai-launch { margin: 8px 0; }
 .ai-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
 .ai-buttons .btn { margin: 0; }
@@ -265,12 +271,17 @@ summary { cursor: pointer; font-weight: 700; }
 .ask-tag-precedent { background: #e9f6ec; color: #1f6b35; }
 .ask-tag-lowcost { background: #fdf3e1; color: #7a4b00; }
 .ask-tag-sent { background: #e3eefc; color: #1d4f91; }
+@media screen and (prefers-color-scheme: dark) {
+  .ask-tag-research, .ask-tag-sent { background: #1f3045; color: #a9c8f0; }
+  .ask-tag-precedent { background: #1f3527; color: #9ad0a9; }
+  .ask-tag-lowcost { background: #3a3020; color: #e8c27a; }
+}
 .unei-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .unei-table th, .unei-table td { border-bottom: 1px solid var(--accent-line); padding: 6px 4px; text-align: left; vertical-align: top; }
 .unei-now { font-weight: 700; }
 .wz-report { margin-top: 6px; }
 .wz-report-btns { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.wz-same { background: #fdf3e1; padding: 4px 6px; border-radius: 4px; }
+.wz-same { background: var(--warn-bg); padding: 4px 6px; border-radius: 4px; }
 .wz-chip.on, .wz-card.on { border-color: var(--main); background: var(--accent-soft); font-weight: 700; box-shadow: 0 0 0 1px var(--main); }
 .wz-chip.on::before, .wz-card.on b::before { content: "✓ "; color: var(--main-dark); }
 .wz-wide { grid-column: 1 / -1; }
@@ -505,7 +516,7 @@ summary { cursor: pointer; font-weight: 700; }
 .chart-bar { display: block; width: 100%; height: 14px; background: var(--bg-alt); border-radius: 3px; }
 .chart-bar rect { fill: var(--main); }  /* 幅は rect の width で表す（CSP で style 属性が使えないため） */
 .chart-bar rect.alt { fill: var(--info); }  /* 2つ目の系列（男性など） */
-.chart-bar rect.hl { fill: var(--ng); }  /* 強調（日本など） */
+.chart-bar rect.hl { fill: var(--highlight); }  /* 強調（日本など）。主な色・2つ目の系列と見分けられる黄土色 */
 .chart-bar line.axis { stroke: var(--ink); stroke-width: 1; }  /* 正負のグラフの0の線 */
 .chart-legend { margin: 0 0 8px; font-size: 0.8rem; color: var(--muted); }
 .chart-legend .lg::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; background: var(--main); }
@@ -519,7 +530,7 @@ summary { cursor: pointer; font-weight: 700; }
 .wz-check-list span { color: inherit; }
 .wz-map { display: block; width: 100%; max-width: 420px; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .wz-map circle { fill: var(--muted); }
-.wz-map circle.on { fill: var(--ng); }
+.wz-map circle.on { fill: var(--main); }  /* 選んだ議会。選んだカードの枠と同じ色 */
 .wz-map text { font-size: 10px; fill: currentColor; }
 
 /* 陳情って何？（about.html）の図解 */
@@ -635,7 +646,7 @@ summary { cursor: pointer; font-weight: 700; }
 .wz-know { margin: 0 0 8px; padding-left: 1.2em; font-size: 0.9rem; }
 .wz-saved { margin: 4px 0 8px; }
 .wz-count.multi:not(.warn) { background: var(--accent-soft); border: 1px solid var(--main); border-radius: 999px; padding: 4px 12px; }
-.wz-count.warn { background: var(--accent-soft); border: 2px solid var(--warn); border-radius: 8px; padding: 4px 10px; }
+.wz-count.warn { background: var(--warn-bg); border: 2px solid var(--warn); border-radius: 8px; padding: 4px 10px; }
 
 /* 通数の表・「あなた」の区切り・確認の残り */
 .wz-matrix { margin: 10px 0 16px; }
@@ -709,8 +720,8 @@ summary { cursor: pointer; font-weight: 700; }
 
 /* トップページの最近の修正・変更 */
 .recent-changes { list-style: none; padding: 0; margin: 0 0 1em; }
-.recent-changes li { padding: .4em 0; border-bottom: 1px solid #e5e5e5; }
-.recent-changes time { display: inline-block; min-width: 6.5em; color: #666; font-variant-numeric: tabular-nums; }
+.recent-changes li { padding: .4em 0; border-bottom: 1px solid var(--line); }
+.recent-changes time { display: inline-block; min-width: 6.5em; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* 作成画面：議会事務局に電話で聞くこと */
 .wz-call { margin: .5em 0; }
