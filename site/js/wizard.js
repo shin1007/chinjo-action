@@ -132,6 +132,33 @@
     if (m === 'hand') { const info = infoOf(id); if (info.mail === 'jisan' || info.mail === 'outside') return 'review'; }
     return (howOf(id, m) || [])[0];
   };
+  // 議会の表（行＝議会、列＝持参・郵送・メール・フォーム・FAX。住んでいる人が出したときの扱い）。
+  // 都道府県を選んだときの一覧・現在地から近い議会・自治体名や郵便番号で探した結果で使う。attr は押したときの data-〇〇、sub は議会名の下の小さな字
+  const RES_LEGEND = '<caption class="hint-sm">住んでいる人が出したときの扱い。<b>審査</b>：委員会で審査　<b>配布</b>：議員に配るだけ　<b>可</b>：受け付けるが審査か配布かは未確認　<b>×</b>：受け付けない　<b>－</b>：まだ分からない　<b>住民のみ</b>：住んでいない人は出せない　<b>回答待ち</b>：このサイトから議会事務局に問い合わせ中　<b>未調査</b>：まだ調べられていない</caption>';
+  function resTable(ids, attr, sub) {
+    const cell = (id, m) => {
+      const v = howRes(id, m);
+      const x = RES_CELL[v];
+      const non = (howOf(id, m) || [])[1];
+      // 住民の扱いは分からないが、住んでいない人は出せないと分かっているとき
+      if (!x) return non === 'no' ? '<td class="unknown">住民のみ</td>' : '<td class="none">－</td>';
+      // 住んでいない人の扱いが「受け付けない」なら、住民のみと添える
+      const only = v !== 'no' && non === 'no' ? '<small class="wz-only">住民のみ</small>' : '';
+      return `<td class="${x[1]}">${x[0]}${only}</td>`;
+    };
+    return `<table class="wz-how wz-how-res wz-wide">${RES_LEGEND}<thead><tr><th scope="col">議会</th>${RES_COLS.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${ids.map((id) => {
+      const on = state.councils.includes(id);
+      const s = sub(id);
+      const known = RES_COLS.some(([m]) => RES_CELL[howRes(id, m)] || (howOf(id, m) || [])[1] === 'no');
+      // まだ何も分かっていない議会は、問い合わせ中なら「回答待ち」、そうでなければ「未調査」として、知っている人に教えてもらうリンクを出す
+      const [pref, key] = officeKeys[id] || [];
+      const asked = (window.ASKED || []).includes(`${pref}/${key}`);
+      const cells = known ? RES_COLS.map(([m]) => cell(id, m)).join('')
+        : asked ? '<td colspan="5" class="wz-how-wait">回答待ち<small>（議会事務局に問い合わせ中）</small></td>'
+        : `<td colspan="5" class="wz-how-todo">未調査 <a href="${esc(window.Common.askUrl(`${label(id)}の陳情の出し方`, '持参・郵送・メール・フォーム・FAX で出せるか、審査されるかが分かる公式の案内ページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">分かる方は教えてください</a></td>`;
+      return `<tr class="${on ? 'on' : ''}"><th scope="row"><button type="button" class="wz-chip wz-how-name ${on ? 'on' : ''}" data-${attr}="${esc(id)}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(municipalityName(id))}${s ? `<small class="wz-n">${esc(s)}</small>` : ''}</button></th>${cells}</tr>`;
+    }).join('')}</tbody></table>`;
+  }
   function renderCouncils() {
     const q = $('wzFilter').value.trim();
     const hits = window.Yomi.filter(councilsOf(state.pref), q, (c) => kanaOf[c]);
@@ -139,20 +166,7 @@
     const grid = state.kind === 'petition' && hits.length;
     $('wzCouncils').className = grid ? 'wz-scroll wz-council-table' : 'wz-grid wz-scroll';
     if (grid) {
-      const cell = (v) => { const x = RES_CELL[v]; return x ? `<td class="${x[1]}">${x[0]}</td>` : '<td class="none">－</td>'; };
-      $('wzCouncils').innerHTML = `<table class="wz-how wz-how-res"><caption class="hint-sm">住んでいる人が出したときの扱い。<b>審査</b>：委員会で審査　<b>配布</b>：議員に配るだけ　<b>可</b>：受け付けるが審査か配布かは未確認　<b>×</b>：受け付けない　<b>－</b>：まだ分からない　<b>回答待ち</b>：このサイトから議会事務局に問い合わせ中　<b>未調査</b>：まだ調べられていない</caption><thead><tr><th scope="col">議会</th>${RES_COLS.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${hits.map((c) => {
-        const id = idOf(state.pref, c);
-        const on = state.councils.includes(id);
-        const n = window.Report.count(id);
-        const vals = RES_COLS.map(([m]) => howRes(id, m));
-        // まだ何も分かっていない議会は、問い合わせ中なら「回答待ち」、そうでなければ「未調査」として、知っている人に教えてもらうリンクを出す
-        const [pref, key] = officeKeys[id] || [];
-        const asked = (window.ASKED || []).includes(`${pref}/${key}`);
-        const cells = vals.some((v) => RES_CELL[v]) ? vals.map(cell).join('')
-          : asked ? '<td colspan="5" class="wz-how-wait">回答待ち<small>（議会事務局に問い合わせ中）</small></td>'
-          : `<td colspan="5" class="wz-how-todo">未調査 <a href="${esc(window.Common.askUrl(`${label(id)}の陳情の出し方`, '持参・郵送・メール・フォーム・FAX で出せるか、審査されるかが分かる公式の案内ページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">分かる方は教えてください</a></td>`;
-        return `<tr class="${on ? 'on' : ''}"><th scope="row"><button type="button" class="wz-chip wz-how-name ${on ? 'on' : ''}" data-council="${id}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(municipalityName(id))}${window.Report.enabled ? `<small class="wz-n">${n ? `提出報告 ${n}件` : 'まだ報告なし'}</small>` : ''}</button></th>${cells}</tr>`;
-      }).join('')}</tbody></table>`;
+      $('wzCouncils').innerHTML = resTable(hits.map((c) => idOf(state.pref, c)), 'council', (id) => (window.Report.enabled ? (window.Report.count(id) ? `提出報告 ${window.Report.count(id)}件` : 'まだ報告なし') : ''));
     } else $('wzCouncils').innerHTML = hits
       .map((c, i) => {
         const id = idOf(state.pref, c);
@@ -1174,10 +1188,11 @@
         .map((x) => ({ ...x, d: dist(x.a) }))
         .sort((a, b) => a.d - b.d)
         .slice(0, 8);
-      $('wzNear').innerHTML = near.map(({ pl, d }) => {
-        councilsOf(pl.pref);
-        return `<button type="button" class="wz-chip" data-near="${esc(idOf(pl.pref, pl.council))}">${esc(pl.council)}<small class="wz-n">約${km(d)}</small></button>`;
-      }).join('');
+      near.forEach(({ pl }) => councilsOf(pl.pref));
+      const dOf = Object.fromEntries(near.map(({ pl, d }) => [idOf(pl.pref, pl.council), d]));
+      $('wzNear').innerHTML = state.kind === 'petition'
+        ? resTable(Object.keys(dOf), 'near', (id) => `約${km(dOf[id])}`)
+        : near.map(({ pl, d }) => `<button type="button" class="wz-chip" data-near="${esc(idOf(pl.pref, pl.council))}">${esc(pl.council)}<small class="wz-n">約${km(d)}</small></button>`).join('');
       $('wzNear').hidden = false;
       btn.disabled = false;
       btn.textContent = '📍 現在地から近い議会を探す';
@@ -2025,7 +2040,7 @@
         const uniq = [...new Set(ids)];
         const list = [...new Set(uniq.flatMap((id) => [id, idOf(prefOf(id), `${prefOf(id)}議会`)]))];
         const more = list.length > 40 ? `<p class="wz-wide hint-sm">ほかにも${list.length - 40}あります。続けて入れると絞れます。</p>` : '';
-        $('wzGlobalHits').innerHTML = `<p class="wz-wide hint-sm">〒${shown}${part} の自治体と、その都道府県の議会です。</p>${list.slice(0, 40).map(chip).join('')}${more}`;
+        $('wzGlobalHits').innerHTML = `<p class="wz-wide hint-sm">〒${shown}${part} の自治体と、その都道府県の議会です。</p>${state.kind === 'petition' ? resTable(list.slice(0, 40), 'global', prefOf) : list.slice(0, 40).map(chip).join('')}${more}`;
       } else {
         $('wzGlobalHits').innerHTML = `<div class="wz-wide wz-nohit"><p>〒${shown}${part} に当てはまる自治体が見つかりません。</p><p class="hint-sm">郵便番号をお確かめのうえ、自治体名で探すか、<button type="button" class="btn btn-small" data-to-prefs>都道府県から選ぶ</button>を使ってください。</p></div>`;
       }
@@ -2036,7 +2051,7 @@
     const rank = (id) => { const n = municipalityName(id); return n === q ? 0 : n.startsWith(q) ? 1 : 2; };
     const hits = window.Yomi.filter(globalList(), q, (id) => kanaOf[nameOf(id)])
       .map((id, i) => [id, rank(id), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([id]) => id).slice(0, 30);
-    $('wzGlobalHits').innerHTML = hits.map((id) => `<button type="button" class="wz-chip" data-global="${esc(id)}">${esc(municipalityName(id))}<small class="wz-n">${esc(prefOf(id))}</small>${state.kind === 'petition' ? chipMail(id) : ''}</button>`).join('')
+    $('wzGlobalHits').innerHTML = (hits.length && state.kind === 'petition' ? resTable(hits, 'global', prefOf) : hits.map((id) => `<button type="button" class="wz-chip" data-global="${esc(id)}">${esc(municipalityName(id))}<small class="wz-n">${esc(prefOf(id))}</small></button>`).join(''))
       || `<div class="wz-wide wz-nohit"><p>「${esc(q)}」に当てはまる自治体が見つかりません。</p><ul class="hint-sm"><li>「市」「町」を外す、ひらがなで読みを入れる（例：かまがや）と見つかることがあります。</li><li><button type="button" class="btn btn-small" data-to-prefs>都道府県から選ぶ</button>　<button type="button" class="btn btn-small" data-skip-council>自治体を選ばずに作る（提出先は手書き）</button></li></ul></div>`;
   });
   $('wzGlobalHits').addEventListener('click', (e) => {
