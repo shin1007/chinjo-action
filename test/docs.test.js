@@ -71,6 +71,7 @@ test('正本で解決済みにした番号・URL が、ほかのファイルで�
 });
 
 test('docs/README.md のファイルの一覧が新しい', () => {
-  const src = fs.readFileSync(README, 'utf8');
+  // Windows の新しいワークツリーでは CRLF で取り出されるので、改行をそろえてから比べる
+  const src = fs.readFileSync(README, 'utf8').replace(/\r\n/g, '\n');
   assert.ok(render(src) === src, 'docs/ の .md を足した・消した・見出しを変えた。node scripts/docs-index.js で一覧を作り直す');
 });
