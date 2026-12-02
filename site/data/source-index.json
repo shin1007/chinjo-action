@@ -2658,6 +2658,15 @@
       "localPath": null
     },
     {
+      "id": "src-dce88fb069",
+      "title": "法務省「かいけつサポート」（裁判外紛争解決手続の認証制度）",
+      "url": "https://www.moj.go.jp/KANBOU/ADR/index.html",
+      "note": null,
+      "kind": "law",
+      "fetchedAt": null,
+      "localPath": null
+    },
+    {
       "id": "src-de92d0f160",
       "title": "比較法研究センター「各国の離婚後の親権制度に関する調査研究業務報告書」（平成26年12月、法務省の委託調査）",
       "url": "https://www.moj.go.jp/content/001130860.pdf",

@@ -53,7 +53,7 @@ module.exports = {
   'dansei/l_plan': '男女共同参画 男性',
   'dansei/l_dv_bias': 'DV 男性 被害者 偏見 啓発',
   'dansei/l_dv_men_forms': 'DV モラハラ 精神的暴力 男性 夫',
-  'dansei/l_dv_intake': 'DV 相談 聞き取り',
+  'dansei/l_dv_intake': 'DV 相談 夫婦カウンセリング 円満調停 ADR 関係修復',
   'dansei/l_suicide': '自殺 男性 自死 こころ',
   'dansei/l_shed': '居場所 孤独 孤立 男性 高齢',
   'dansei/l_sexviolence': '性暴力 性被害 男性 男の子',
