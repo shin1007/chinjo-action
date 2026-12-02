@@ -760,9 +760,9 @@
     },
     {
       "id": "src-3ff15932f8",
-      "title": "刑法 第224条（未成年者略取及び誘拐）",
+      "title": "刑法（明治40年法律第45号）",
       "url": "https://laws.e-gov.go.jp/law/140AC0000000045",
-      "note": null,
+      "note": "第172条（虚偽告訴等：三月以上十年以下の拘禁刑）、第173条（自白による刑の減免）、第230条（名誉毀損：三年以下の拘禁刑又は五十万円以下の罰金）。e-Gov 法令API（令和8年5月21日施行時点の条文）で確認",
       "kind": "law",
       "fetchedAt": null,
       "localPath": null
@@ -3041,15 +3041,6 @@
       "url": "https://www.courts.go.jp/saibanin/introduction/how_to_choose/index.html",
       "note": "「地方裁判所ごとに，管内の市区町村の選挙管理委員会が，衆議院議員の選挙権を有する方の中から，くじで選んで作成した名簿に基づき，翌年の裁判員候補者名簿を作成します。」事件ごとに裁判員6人が選ばれる。裁判所のページの原文を確認（2026年11月24日）",
       "kind": "official",
-      "fetchedAt": null,
-      "localPath": null
-    },
-    {
-      "id": "src-fd776865d4",
-      "title": "Plass, Finkelhor & Hotaling (1996) Family abduction outcomes: Factors associated with duration and emotional trauma to children. Youth & Society 28(1), 109-130",
-      "url": "https://doi.org/10.1177/0044118X96028001005",
-      "note": "米国の全国世帯調査（NISMART-1）の家族による連れ去り104件の分析。連れ去った親が子と残された親との接触を妨げた場合（オッズ比5.15）や、監護を恒久的に奪うと脅した場合（6.92）に、子の深刻な心の害が多かった。著者は、警察・裁判所はこれを重い事案の兆候として扱うべきとする（本文で確認。情報は残された親からのみ）",
-      "kind": "secondary",
       "fetchedAt": null,
       "localPath": null
     },
