@@ -143,8 +143,26 @@
 
   // 郵送でも審査される議会は、都道府県を選ぶ前に全国分を見せる（家から出せる議会を先に知ってもらう）
   // 一覧は長いので、都道府県のボタンの上に折りたたんで置く
+  // 出し方ごとの扱い（[住民, 住民以外]）。選んだ都道府県の分（data/pref/）が届く前は、全国分（data/council-mail.js）で判断する。確かめた値だけ
+  const howOf = (id, m) => {
+    const [pref, key] = officeKeys[id] || [];
+    const d = (((window.INTAKE || {}).chinjo) || {})[`${pref}/${key}`];
+    if (d) return (d.auto || []).includes(m) ? null : d[m] || null;
+    const cm = ((window.COUNCILS_MAIL || {})[pref] || {})[key] || {};
+    if (m === 'mail') return cm.im || (cm.mail === 'jisan' || cm.mail === 'none' ? ['distribute', 'distribute'] : null);
+    return (cm.io || {})[m] || null;
+  };
+  const OK_VAL = ['review', 'distribute', 'accept'];
+  const byHow = (m) => (pref) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => OK_VAL.includes((howOf(id, m) || [])[0]));
+  // 郵送で、審査はされないが議員に配付されると分かっている議会（審査される議会は上の一覧に出す）
+  const mailDist = (pref) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => (howOf(id, 'mail') || [])[0] === 'distribute' && (mailRule(infoOf(id)) || {}).c !== 'ok');
+  // メール・フォームの一覧では、議会ごとに、審査か配付かを小さく添える
+  const howTag = (m) => (id) => { const v = (howOf(id, m) || [])[0]; return `<small class="wz-mk ${v === 'review' ? 'ok' : 'jisan'}">${v === 'review' ? '審査' : v === 'distribute' ? '議員に配付' : '審査か配付かは未確認'}</small>`; };
   const MAIL_BOXES = [
-    [(p) => mailOk(p), 'ok', '📮 郵送で審査', '📮 郵送でも審査されるとわかっている議会', '家から送るだけで審査してもらえます。'],
+    [(p) => mailOk(p), 'ok', '📮 郵送で審査', '📮 郵送でも審査されるとわかっている議会', '家から送るだけで審査してもらえます。', () => ''],
+    [mailDist, 'jisan', '📮 郵送で配付', '📮 郵送すると議員に配付されるとわかっている議会', '審査はされませんが、陳情書が議員全員に配られ、読んでもらえます。', () => ''],
+    [byHow('email'), 'jisan', '✉ メール', '✉ メールで出せるとわかっている議会', '印刷も郵送もいりません。審査されるか、議員に配付されるかを議会ごとに添えています。', howTag('email')],
+    [byHow('form'), 'jisan', '🖥 フォーム', '🖥 Webフォーム・電子申請で出せるとわかっている議会', '印刷も郵送もいりません。審査されるか、議員に配付されるかを議会ごとに添えています。', howTag('form')],
   ].map((x) => { const el = document.createElement('details'); el.className = `wz-mailok ${x[1]}`; $('wzPrefs').before(el); return [el, ...x]; });
   const ids0 = (groups) => groups.flatMap(([, ids]) => ids);
   const allOn = (ids) => ids.every((id) => state.councils.includes(id));
@@ -153,12 +171,12 @@
     // 要望書は議会に出さないので、郵送の扱いの一覧も都道府県のボタンの印も出さない
     document.querySelectorAll('[data-pref] .wz-mk').forEach((m) => { m.hidden = state.kind === 'request'; });
     if (state.kind === 'request') { MAIL_BOXES.forEach(([box]) => { box.hidden = true; }); return; }
-    MAIL_BOXES.forEach(([box, list, c, badge, title, note]) => {
+    MAIL_BOXES.forEach(([box, list, c, badge, title, note, tag]) => {
       box.hidden = false;
       const allGroups = window.PREFS.map((p) => [p, list(p)]).filter(([, ids]) => ids.length);
       document.querySelectorAll('[data-pref]').forEach((b) => {
         const k = (allGroups.find(([p]) => p === b.dataset.pref) || [])[1];
-        if (k && !b.querySelector(`.wz-mk.${c}`)) b.insertAdjacentHTML('beforeend', `<small class="wz-mk ${c}">${badge} ${k.length}</small>`);
+        if (k && !b.querySelector(`[data-mk="${badge}"]`)) b.insertAdjacentHTML('beforeend', `<small class="wz-mk ${c}" data-mk="${badge}">${badge} ${k.length}</small>`);
       });
       // 郵便番号を3けた以上入れると、その地域の都道府県だけに絞る
       const groups = zipPrefs ? allGroups.filter(([p]) => zipPrefs.includes(p)) : allGroups;
@@ -168,7 +186,7 @@
       const open = box.open;
       box.innerHTML = `<summary><b>${title}（${esc(area)}${n}）</b></summary><p class="hint-sm">${zipPrefs ? `郵便番号から${esc(area)}に絞っています（欄を空にすると全国に戻ります）。` : ''}${note}押すと選ばれ、下にその都道府県の議会の一覧が出ます。まだ調べきれていない議会も多いので、ここにない議会のほうが多くあります。</p>
         <p><button type="button" class="btn btn-small" data-mail-box="${esc(ids0(groups).join(','))}">${allOn(ids0(groups)) ? `${esc(area)}の${n}議会の選択をすべて外す` : `${esc(area)}の${n}議会をすべて選ぶ`}</button></p>
-        ${groups.map(([p, ids]) => `<div class="wz-region"><span>${esc(p)} <button type="button" class="btn btn-small wz-region-all" data-mail-box="${esc(ids.join(','))}">${allOn(ids) ? '外す' : 'すべて選ぶ'}</button></span><div class="wz-grid">${ids.map((id) => { const on = state.councils.includes(id); return `<button type="button" class="wz-chip ${on ? 'on' : ''}" data-mail-pick="${esc(id)}" aria-pressed="${on}">${esc(nameOf(id))}${c === 'ok' ? '' : chipMail(id)}</button>`; }).join('')}</div></div>`).join('')}`;
+        ${groups.map(([p, ids]) => `<div class="wz-region"><span>${esc(p)} <button type="button" class="btn btn-small wz-region-all" data-mail-box="${esc(ids.join(','))}">${allOn(ids) ? '外す' : 'すべて選ぶ'}</button></span><div class="wz-grid">${ids.map((id) => { const on = state.councils.includes(id); return `<button type="button" class="wz-chip ${on ? 'on' : ''}" data-mail-pick="${esc(id)}" aria-pressed="${on}">${esc(nameOf(id))}${tag(id)}</button>`; }).join('')}</div></div>`).join('')}`;
       box.open = open;
     });
   }

@@ -60,6 +60,14 @@ function councilMail(w = load()) {
     const key = id.slice(id.indexOf('/') + 1);
     ((out[pref] = out[pref] || {})[key] = (out[pref] || {})[key] || {}).im = r.mail;
   }
+  // メール・Webフォーム・FAX の扱いも（確かめた値だけ）。都道府県を選ぶ前の「メールで出せる議会」などの一覧に使う
+  for (const [id, r] of Object.entries((w.INTAKE || {}).chinjo || {})) {
+    const io = Object.fromEntries(['email', 'form', 'fax'].filter((m) => r[m] && !(r.auto || []).includes(m)).map((m) => [m, r[m]]));
+    if (!Object.keys(io).length) continue;
+    const pref = id.slice(0, id.indexOf('/'));
+    const key = id.slice(id.indexOf('/') + 1);
+    ((out[pref] = out[pref] || {})[key] = (out[pref] || {})[key] || {}).io = io;
+  }
   return out;
 }
 const councilMailText = (d) => `// 自動で作ったファイル（node scripts/split-pref-data.js）。手で直さない
