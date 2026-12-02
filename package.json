@@ -12,6 +12,7 @@
     "refresh": "node scripts/refresh.js",
     "asks-audit": "node scripts/asks-audit.js",
     "unei": "node scripts/unei.js",
+    "sitemap": "node scripts/sitemap.js",
     "support": "node scripts/support-month.js"
   },
   "devDependencies": {

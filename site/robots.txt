@@ -1,0 +1,7 @@
+# 陳情アクション：検索エンジン・AI の検索に、すべてのページを読んでよいことにする。
+# /api/ はページではなく、データを返すだけの入口なので読ませない。
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://chinjo-action.vercel.app/sitemap.xml

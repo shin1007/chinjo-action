@@ -98,7 +98,7 @@ function indexPage(theme, asks, easy) {
     }
   }
   L.push(`  <p><a class="btn" href="/${theme}/make">陳情書をつくる</a>　<a href="/${theme}/refs">関連資料の一覧</a></p>`);
-  return { file: path.join(SITE, theme, 'easy.html'), html: withParts(shell(theme, { title: `陳情の内容のあらまし｜${name}`, desc: 'このテーマで出せる陳情の内容を1ページにまとめ、何をお願いしているかを一文で説明します。', url: `/${theme}/easy`, main: L.filter(Boolean).join('\n') }), theme, 'easy') };
+  return { file: path.join(SITE, theme, 'easy.html'), html: withParts(shell(theme, { title: `陳情の内容のあらまし｜${name}`, desc: `「${LABEL[theme]}」のテーマで出せる陳情の内容を1ページにまとめ、何をお願いしているかを一文で説明します。`, url: `/${theme}/easy`, main: L.filter(Boolean).join('\n') }), theme, 'easy') };
 }
 
 function all() {
