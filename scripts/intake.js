@@ -292,11 +292,14 @@ function exportText() {
 }
 
 // おまかせ（/omakase）の議会の候補。住民以外の郵送を受け付ける（審査する・受け付ける・議員に配付する）と、公式サイトか議会事務局の回答で
-// 確かめた議会（機械で読み取っただけの値は使わない）。人口の多い順に上位 OMAKASE_TOP。
-// おまかせの利用者はほとんどの議会で住民以外なので、住民以外の扱いで決める
+// 確かめた議会（機械で読み取っただけの値は使わない）。おまかせの利用者はほとんどの議会で住民以外なので、住民以外の扱いで決める。
+// 配付だけの議会は人口の多い議会に多く、人口順だけで選ぶと審査される議会が入らないので、
+// 「審査される・受け付ける（review・accept）」と「議員に配付だけ（distribute）」に分け、それぞれ人口の多い順に上位 OMAKASE_TOP。
+// くじでは、審査される側から OMAKASE_PICK.review、配付だけの側から OMAKASE_PICK.distribute 議会を選ぶ（site/js/omakase.js）
 const OMAKASE_FILE = path.join(DATA, 'omakase.js');
 const OMAKASE_TOP = 20;
 const MAIL_OK = new Set(['review', 'accept', 'distribute']);
+const omakaseGroup = (v) => (v === 'distribute' ? 'distribute' : 'review');
 function omakaseData() {
   const rows = [];
   for (const r of readJsonl(FILES.chinjo)) {
@@ -308,11 +311,19 @@ function omakaseData() {
     rows.push({ pref, key, pop: r.population, mail: [m.resident, m.nonresident], quote: hit.s.quote || '', url: hit.s.url || r.page_url || '', route: hit.s.route, at: hit.s.checked_at });
   }
   rows.sort((a, b) => b.pop - a.pop);
-  return { population_as_of: readJsonl(FILES.chinjo)[0].population_as_of, total: rows.length, rows: rows.slice(0, OMAKASE_TOP) };
+  const groups = {};
+  const total = {};
+  for (const g of ['review', 'distribute']) {
+    const list = rows.filter((r) => omakaseGroup(r.mail[1]) === g);
+    total[g] = list.length;
+    groups[g] = list.slice(0, OMAKASE_TOP);
+  }
+  return { population_as_of: readJsonl(FILES.chinjo)[0].population_as_of, total, pick: { review: 1, distribute: 2 }, groups };
 }
 function omakaseText() {
   return '// node scripts/intake.js export で site/data/intake/chinjo.jsonl から作る。手で直さない\n'
-    + '// おまかせ（/omakase）の議会の候補：住民以外の郵送を受け付けると確かめた議会のうち、人口の多い順に上位。total は条件に合う議会の数\n'
+    + '// おまかせ（/omakase）の議会の候補：住民以外の郵送を受け付けると確かめた議会を、審査される・受け付ける（review）と議員に配付だけ（distribute）に分け、\n'
+    + '// それぞれ人口の多い順に上位。pick はくじでそれぞれから選ぶ数、total は条件に合う議会の数\n'
     + `window.OMAKASE = ${JSON.stringify(omakaseData())};\n`;
 }
 

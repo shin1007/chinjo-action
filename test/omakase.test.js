@@ -28,8 +28,12 @@ test('どのテーマにも、陳情として出せる項目が5つ以上ある�
 test('おまかせの議会の候補は、住民以外の郵送を受け付けると確かめた議会だけで、住所つきで異なる都道府県に3つ以上ある', () => {
   const w = run(['data/prefs.js', 'data/municipalities.js', 'data/offices.js', 'data/councils.js', 'data/omakase.js', 'js/common.js', 'js/places.js']);
   const prefs = new Set();
-  for (const r of w.OMAKASE.rows) {
-    assert.ok(['review', 'accept', 'distribute'].includes(r.mail[1]), `${r.pref} ${r.key}：住民以外の郵送の扱いが ${r.mail[1]}`);
+  const want = { review: ['review', 'accept'], distribute: ['distribute'] };
+  for (const g of Object.keys(want)) {
+    assert.ok(w.OMAKASE.groups[g].length >= w.OMAKASE.pick[g] + 2, `${g} の候補が${w.OMAKASE.groups[g].length}議会しかない`);
+  }
+  for (const r of [...w.OMAKASE.groups.review.map((x) => ({ ...x, g: 'review' })), ...w.OMAKASE.groups.distribute.map((x) => ({ ...x, g: 'distribute' }))]) {
+    assert.ok(want[r.g].includes(r.mail[1]), `${r.pref} ${r.key}：住民以外の郵送の扱いが ${r.mail[1]}（${r.g} の組）`);
     assert.ok(['official_site', 'office_reply'].includes(r.route), `${r.pref} ${r.key}：根拠が ${r.route}`);
     assert.ok(r.pop > 0 && r.at, `${r.pref} ${r.key}：人口・確認日がない`);
     assert.ok(w.Places.of(r.pref).some((p) => p.key === r.key), `${r.pref} ${r.key}：議会の一覧にない`);
