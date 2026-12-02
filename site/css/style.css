@@ -1,7 +1,7 @@
 :root {
   color-scheme: light dark;
-  --main: #c96a3d;
-  --main-dark: #9f4f2c;
+  --main: #8b2e3c;
+  --main-dark: #6e2230;
   --on-main: #fff;
   --ink: #20262b;
   --muted: #65707a;
@@ -10,8 +10,8 @@
   --bg-alt: #eef1f3;
   --line: #d7dde2;
   --field-line: #b8c0c8;
-  --accent-soft: #f7ede8;
-  --accent-line: #e4c4b5;
+  --accent-soft: #f6eaec;
+  --accent-line: #dcb3ba;
   --hero-from: #f4f6f7;
   --warn: #a45b2f;
   --warn-strong: #854522;
@@ -27,16 +27,16 @@
   --link: #2f6690;
   --footer-bg: #252b2f;
   --footer-ink: #e5e9eb;
-  --footer-link: #e3a284;
+  --footer-link: #e8a3ad;
   --paper: #fff;
 }
 
 /* ダークモード。印刷には効かせない（紙は白） */
 @media screen and (prefers-color-scheme: dark) {
   :root {
-    --main: #d38359;
-    --main-dark: #e0a07e;
-    --on-main: #211a17;
+    --main: #e3909b;
+    --main-dark: #f0b3bb;
+    --on-main: #2a1418;
     --ink: #edf0f1;
     --muted: #aeb8be;
     --bg: #1d2225;
@@ -44,8 +44,8 @@
     --bg-alt: #20262a;
     --line: #414a50;
     --field-line: #647078;
-    --accent-soft: #3a2d28;
-    --accent-line: #755447;
+    --accent-soft: #3a2529;
+    --accent-line: #6a3a42;
     --hero-from: #22292d;
     --warn: #e1a47d;
     --warn-strong: #efb392;
@@ -61,7 +61,7 @@
     --link: #91c2df;
     --footer-bg: #15191b;
     --footer-ink: #d5dcdf;
-    --footer-link: #e5a181;
+    --footer-link: #eba4ae;
   }
 }
 * { box-sizing: border-box; }
@@ -439,7 +439,7 @@ summary { cursor: pointer; font-weight: 700; }
 .send-figs figcaption { font-size: 0.9rem; line-height: 1.6; color: #222; }
 /* 図解の面は暗い表示でも白なので、文字とリンクも明るい表示の色のままにする */
 .send-figs figcaption a { color: #222; }
-.send-figs figcaption :where(strong, b) { color: #9f4f2c; }
+.send-figs figcaption :where(strong, b) { color: #6e2230; }
 .stamp-table { border-collapse: collapse; width: 100%; margin: 8px 0; background: var(--surface); }
 .stamp-table th, .stamp-table td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
 .stamp-table th { background: var(--bg-alt); }
