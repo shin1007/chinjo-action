@@ -6,7 +6,9 @@
 //
 // 投稿の予定：site/data/sns-queue.jsonl（1行1件）
 //   {"id":"2026-12-01-roster","text":"…","scheduled":"2026-12-01"}
-// 投稿した記録：site/data/sns-posted.jsonl（1行1件。id・投稿の日時・X の投稿 ID）
+// 投稿した記録：site/data/sns-posted.jsonl（1行1件。id・投稿の日時・X の投稿 ID・型）
+// 予定がない平日の紹介：site/data/sns-evergreen.jsonl（scripts/sns-evergreen.js で作る。陳情の項目を1つずつ紹介する型B）
+//   node scripts/post-x.js --report  … 投稿の数字（docs/調査/X投稿の記録.csv）を型ごとにまとめて出す（API は使わない）
 //
 // 鍵は環境変数（GitHub の Secrets）で渡す。リポジトリには書かない。
 //   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET（OAuth 1.0a の4つ）
@@ -20,6 +22,7 @@ const crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
 const QUEUE = path.join(ROOT, 'site', 'data', 'sns-queue.jsonl');
 const POSTED = path.join(ROOT, 'site', 'data', 'sns-posted.jsonl');
+const EVERGREEN = path.join(ROOT, 'site', 'data', 'sns-evergreen.jsonl');
 const ENDPOINT = 'https://api.x.com/2/tweets';
 const MAX_WEIGHT = 280;
 const URL_WEIGHT = 23;
@@ -72,8 +75,7 @@ function todayJst(now = new Date()) {
 const DAY_CAP = 3;
 const MONTH_CAP = 20;
 function capLeft(posted, today) {
-  const jst = (iso) => new Date(new Date(iso).getTime() + 9 * 3600e3).toISOString().slice(0, 10);
-  const days = posted.filter((p) => p.posted_at).map((p) => jst(p.posted_at));
+  const days = posted.filter((p) => p.posted_at).map((p) => jstDay(p.posted_at));
   const d = days.filter((x) => x === today).length;
   const m = days.filter((x) => x.slice(0, 7) === today.slice(0, 7)).length;
   return Math.max(0, Math.min(DAY_CAP - d, MONTH_CAP - m));
@@ -84,6 +86,47 @@ function pickDue(queue, posted, today, max) {
   return queue.filter((q) => !done.has(q.id) && q.scheduled <= today)
     .sort((a, b) => (a.scheduled < b.scheduled ? -1 : a.scheduled > b.scheduled ? 1 : 0))
     .slice(0, max);
+}
+
+// ---- 予定がない日の紹介（型B）----
+// 告知の予定（sns-queue.jsonl）が切れると投稿が止まる（2026-12-01〜02 に起きた）。そこで、予定のない平日（月〜金）は、
+// 陳情の項目を1つ紹介する。告知のために、月の上限のうち RESERVE 本は残す。
+// どの項目も1回ずつ出してから2周目に入る（139項目で約9か月）。周ごとに書き出しを変えて、同じ文を2度出さない。
+const RESERVE = 4;
+const EVERGREEN_VARIANTS = ['陳情の紹介', 'こんな陳情も出せます', 'この陳情を知っていますか'];
+const THEME_LABEL = { dansei: '男女平等', kodomo: '子どもの権利', nihonjin: '日本人の権利', kenko: '国民の健康', shiho: '司法への参加', sonota: 'その他' };
+
+function evergreenText(item, cycle) {
+  const head = EVERGREEN_VARIANTS[cycle % EVERGREEN_VARIANTS.length];
+  const scope = item.scope === 'local' ? '自治体あて' : '国あて・意見書';
+  const after = item.after ? `この陳情が通ると：${item.after}\n\n` : '';
+  return `${head}（${THEME_LABEL[item.theme] || item.theme}・${scope}）\n\n「${item.title}」\n\n${after}やさしい説明：\n${item.url}\n#陳情`;
+}
+
+const isWeekday = (day) => { const w = new Date(day + 'T00:00:00Z').getUTCDay(); return w >= 1 && w <= 5; };
+const jstDay = (iso) => new Date(new Date(iso).getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+
+// 今日出す紹介を1つ選ぶ（出さない日は null）
+function pickEvergreen(pool, posted, today) {
+  if (!pool.length || !isWeekday(today)) return null;
+  const days = posted.filter((p) => p.posted_at).map((p) => jstDay(p.posted_at));
+  if (days.includes(today)) return null; // 今日はもう出した
+  if (days.filter((d) => d.slice(0, 7) === today.slice(0, 7)).length >= MONTH_CAP - RESERVE) return null;
+  const count = new Map();
+  for (const p of posted) if (p.evergreen) count.set(p.evergreen, (count.get(p.evergreen) || 0) + 1);
+  let best = null;
+  for (const it of pool) {
+    const c = count.get(it.id) || 0;
+    if (!best || c < best.cycle) best = { item: it, cycle: c };
+  }
+  const { item, cycle } = best;
+  return { id: `${item.id}#${cycle + 1}`, evergreen: item.id, type: 'B', text: evergreenText(item, cycle), scheduled: today };
+}
+
+// 先の予定が少ないときの知らせ（機能を足す PR で予定を足し忘れていないか）
+function queueAhead(queue, posted, today) {
+  const done = new Set(posted.map((p) => p.id));
+  return queue.filter((q) => !done.has(q.id) && q.scheduled > today).length;
 }
 
 const enc = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
@@ -173,8 +216,39 @@ async function collectMetrics(posted, keys, dry) {
   console.log(`記録しました：${byId.size} 件 → docs/調査/X投稿の記録.csv`);
 }
 
+// ---- 型ごとのまとめ（どの型・どの時間が届いているかを見る。2週間ごとに見て、予定の型を決め直す）----
+// 費用は1件0.20ドル（URL つき。docs/設計/SNS自動投稿の設計.md）として、リンクのクリック1回あたりを出す。
+const COST_URL = 0.2;
+function report(posted, csv) {
+  const byTweet = new Map(posted.map((p) => [p.tweet_id, p]));
+  const lines = csv.split('\n').slice(1).filter(Boolean).map((l) => l.split(','));
+  const groups = new Map();
+  for (const c of lines) {
+    const p = byTweet.get(c[2]) || {};
+    const type = p.type || (p.evergreen ? 'B' : 'お知らせ');
+    const g = groups.get(type) || { n: 0, imp: 0, link: 0, prof: 0, eng: 0 };
+    g.n++; g.imp += +c[5] || 0; g.link += +c[11] || 0; g.prof += +c[12] || 0; g.eng += +c[13] || 0;
+    groups.set(type, g);
+  }
+  const out = ['| 型 | 本数 | 表示回数（平均） | リンクのクリック（計） | プロフィールのクリック（計） | エンゲージメント（平均） | クリック1回あたりの費用 |', '|---|---|---|---|---|---|---|'];
+  for (const [type, g] of groups) {
+    const per = g.link ? `${(g.n * COST_URL / g.link).toFixed(2)}ドル` : '（クリックなし）';
+    out.push(`| ${type} | ${g.n} | ${(g.imp / g.n).toFixed(1)} | ${g.link} | ${g.prof} | ${(g.eng / g.n).toFixed(1)} | ${per} |`);
+  }
+  return groups.size ? out.join('\n') : '（まだ数字がありません）';
+}
+
+function summary(md) {
+  console.log(md);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n\n');
+}
+
 async function main() {
   const args = process.argv.slice(2);
+  if (args.includes('--report')) {
+    summary('## X の投稿の数字（型ごと）\n\n' + report(readJsonl(POSTED), fs.existsSync(METRICS) ? fs.readFileSync(METRICS, 'utf8') : ''));
+    return;
+  }
   const dry = args.includes('--dry-run');
   const mi = args.indexOf('--max');
   const max = mi >= 0 ? Math.max(1, parseInt(args[mi + 1], 10) || 1) : 1;
@@ -195,6 +269,12 @@ async function main() {
   const left = capLeft(posted, today);
   if (left < max) console.log(`上限（1日${DAY_CAP}本・月${MONTH_CAP}本）まで、あと ${left} 本`);
   const due = pickDue(queue, posted, today, Math.min(max, left));
+  if (!due.length && left > 0) {
+    const eg = pickEvergreen(readJsonl(EVERGREEN), posted, today);
+    if (eg) { due.push(eg); console.log(`告知の予定がないので、陳情の項目を紹介します（${eg.id}）`); }
+  }
+  const ahead = queueAhead(queue, posted, today);
+  if (ahead < 3) summary(`⚠ 明日からの告知の予定が ${ahead} 件です。機能を足したら site/data/sns-queue.jsonl に足してください（予定のない平日は、陳情の項目の紹介を出します）。`);
   console.log(`今日（日本時間）${today}／予定 ${queue.length} 件／投稿済み ${posted.length} 件／今回の対象 ${due.length} 件${dry ? '（dry-run：送りません）' : ''}`);
   const env = (k) => (process.env[k] || "").trim(); // 貼り付けで入った前後の空白・改行を除く
   const keys = { apiKey: env("X_API_KEY"), apiSecret: env("X_API_SECRET"), accessToken: env("X_ACCESS_TOKEN"), accessSecret: env("X_ACCESS_SECRET") };
@@ -206,7 +286,8 @@ async function main() {
     if (errs.length) { console.error(`× 送りません：${errs.join(' / ')}`); process.exit(1); }
     if (dry) continue;
     const data = await postTweet(item.text, keys);
-    const rec = { id: item.id, text: item.text, posted_at: new Date().toISOString(), tweet_id: data.id };
+    const rec = { id: item.id, text: item.text, posted_at: new Date().toISOString(), tweet_id: data.id, type: item.type || 'お知らせ' };
+    if (item.evergreen) rec.evergreen = item.evergreen;
     fs.appendFileSync(POSTED, JSON.stringify(rec) + '\n');
     seen.add(item.text);
     console.log(`投稿しました：${data.id}`);
@@ -216,4 +297,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
-module.exports = { weightedLength, validate, pickDue, capLeft, oauthHeader, todayJst, readJsonl, metricsDue, metricsRow, METRICS_HEADER };
+module.exports = { weightedLength, validate, pickDue, capLeft, oauthHeader, todayJst, readJsonl, metricsDue, metricsRow, METRICS_HEADER, MAX_WEIGHT, MONTH_CAP, RESERVE, EVERGREEN_VARIANTS, evergreenText, pickEvergreen, queueAhead, report };
