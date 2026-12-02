@@ -64,7 +64,7 @@ module.exports = {
   'dansei/l_ratio': '女子枠 女性比率 補助金 入札 加点',
   'nihonjin/n_welfare': '外国人 生活保護 永住者',
   'nihonjin/n_insurance': '外国人 国民健康保険 医療費 未払い 未納',
-  'nihonjin/n_foreign_birth': '外国人 出産育児一時金 出産',
+  'nihonjin/n_foreign_birth': '外国人 出産育児一時金 出産 海外出産 不正受給',
   'nihonjin/n_land': '土地 外国資本 外資 安全保障 基地',
   'nihonjin/n_overstay': '不法滞在 不法就労 オーバーステイ 入管',
   'nihonjin/n_entry_screening': '入国 入管 犯罪 審査 ビザ',
