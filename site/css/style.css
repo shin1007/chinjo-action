@@ -249,6 +249,7 @@ summary { cursor: pointer; font-weight: 700; }
 .wz-chip:hover, .wz-card:hover { border-color: var(--main); }
 .wz-mk { display: block; font-size: 0.72rem; font-weight: 700; }
 .wz-mk.ok { color: var(--ok); }
+.wz-mk.online { color: var(--accent, #1a5fb4); font-weight: 600; }
 .wz-mk.jisan, .wz-mk.none { color: var(--muted); }
 .wz-n { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
 .ask-scope { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 0.72rem; font-weight: 400; color: var(--muted); vertical-align: 1px; }
