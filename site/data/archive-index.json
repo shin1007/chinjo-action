@@ -1734,6 +1734,30 @@
       "fetchedAt": "2026-12-02T06:01:52.327Z",
       "sha256": "0da4fbf926cc84a6bd86726ab0fafaf0c1c73e9066cfe0d1224076bb67768074",
       "localPath": "sources/archive/2026-12-02-0da4fbf926cc.html"
+    },
+    {
+      "url": "https://doi.org/10.1111/jmft.12565",
+      "title": "Markman, Hawkins, Stanley ほか (2022) Helping couples achieve relationship success. J Marital Fam Ther",
+      "note": "運営者がブラウザで保存（全文・PDF）",
+      "fetchedAt": "2026-12-02T06:06:54.745Z",
+      "sha256": "1960ed8f6e38c0c386a35de79252a0aab8991a186b2f054cc2ea7ff685a95d1f",
+      "localPath": "sources/archive/2026-12-02-1960ed8f6e38.pdf"
+    },
+    {
+      "url": "https://doi.org/10.1111/j.1741-3737.2000.01269.x",
+      "title": "Amato (2000) The Consequences of Divorce for Adults and Children. J Marriage Fam",
+      "note": "運営者がブラウザで保存（全文）",
+      "fetchedAt": "2026-12-02T06:06:55.254Z",
+      "sha256": "9b7b115f4d3d9cf543f8924b5b0dd716bfb11955b873842a60c5b64ec613384e",
+      "localPath": "sources/archive/2026-12-02-9b7b115f4d3d.html"
+    },
+    {
+      "url": "https://doi.org/10.1080/10502556.2018.1454204",
+      "title": "Nielsen (2018) Joint Versus Sole Physical Custody: Children's Outcomes ... in 60 Studies. J Divorce Remarriage",
+      "note": "運営者がブラウザで保存（要旨のみ。本文は購読が必要。60研究中34研究の数字は要旨にある）",
+      "fetchedAt": "2026-12-02T06:06:56.041Z",
+      "sha256": "0713066959f1bbadbffca84d86b81cd5d4b72de54b9403c0ce4732d2a6ea81bd",
+      "localPath": "sources/archive/2026-12-02-0713066959f1.html"
     }
   ]
 }
