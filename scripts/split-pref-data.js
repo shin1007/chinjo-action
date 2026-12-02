@@ -62,7 +62,7 @@ function councilMail(w = load()) {
   }
   // メール・Webフォーム・FAX の扱いも（確かめた値だけ）。都道府県を選ぶ前の「メールで出せる議会」などの一覧に使う
   for (const [id, r] of Object.entries((w.INTAKE || {}).chinjo || {})) {
-    const io = Object.fromEntries(['email', 'form', 'fax'].filter((m) => r[m] && !(r.auto || []).includes(m)).map((m) => [m, r[m]]));
+    const io = Object.fromEntries(['hand', 'email', 'form', 'fax'].filter((m) => r[m] && !(r.auto || []).includes(m)).map((m) => [m, r[m]]));
     if (!Object.keys(io).length) continue;
     const pref = id.slice(0, id.indexOf('/'));
     const key = id.slice(id.indexOf('/') + 1);

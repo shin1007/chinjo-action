@@ -147,14 +147,17 @@
   const howOf = (id, m) => {
     const [pref, key] = officeKeys[id] || [];
     const d = (((window.INTAKE || {}).chinjo) || {})[`${pref}/${key}`];
-    if (d) return (d.auto || []).includes(m) ? null : d[m] || null;
+    if (d && (d.auto || []).includes(m)) return null;
+    if (d && d[m]) return d[m];
     const cm = ((window.COUNCILS_MAIL || {})[pref] || {})[key] || {};
+    // 旧データ（mail.js）の outside は「住民以外が審査してもらうには持参」、none は「持参でも配付だけ」
+    if (m === 'hand' && !(cm.io || {}).hand) return cm.mail === 'outside' ? ['review', 'review'] : cm.mail === 'none' ? ['distribute', 'distribute'] : null;
     if (m === 'mail') return cm.im || (cm.mail === 'jisan' || cm.mail === 'none' ? ['distribute', 'distribute'] : cm.mail === 'outside' ? ['review', 'distribute'] : null);
     return (cm.io || {})[m] || null;
   };
-  // 住んでいなくても出せる議会を、出し方（郵送・メール・フォーム・FAX）ごとの扱いの表で、都道府県を選ぶ前に全国分見せる
+  // 住んでいなくても出せる議会を、出し方（持参・郵送・メール・フォーム・FAX）ごとの扱いの表で、都道府県を選ぶ前に全国分見せる
   // 一覧は長いので、都道府県のボタンの上に折りたたんで置く。扱いは住んでいない人が出した場合のもの
-  const HOW_ROWS = [['mail', '郵送'], ['email', 'メール'], ['form', 'フォーム'], ['fax', 'FAX']];
+  const HOW_ROWS = [['hand', '持参'], ['mail', '郵送'], ['email', 'メール'], ['form', 'フォーム'], ['fax', 'FAX']];
   const HOW_COLS = [['review', '審査'], ['distribute', '議員配布']];
   // 郵送は、mail.js の判定（住民以外も審査）もここで「審査」に数える
   const howNr = (id, m) => (m === 'mail' && (mailRule(infoOf(id)) || {}).c === 'ok' ? 'review' : (howOf(id, m) || [])[1]);
