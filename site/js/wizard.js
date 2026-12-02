@@ -159,7 +159,7 @@
       const cells = known ? RES_COLS.map(([m]) => cell(id, m)).join('')
         : asked ? '<td colspan="5" class="wz-how-wait">回答待ち<small>（議会事務局に問い合わせ中）</small></td>'
         : `<td colspan="5" class="wz-how-todo">未調査 <a href="${esc(window.Common.askUrl(`${label(id)}の陳情の出し方`, '持参・郵送・メール・フォーム・FAX で出せるか、審査されるかが分かる公式の案内ページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">分かる方は教えてください</a></td>`;
-      return `<tr class="${on ? 'on' : ''}"><th scope="row"><button type="button" class="wz-chip wz-how-name ${on ? 'on' : ''}" data-${attr}="${esc(id)}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(municipalityName(id))}${s ? `<small class="wz-n">${esc(s)}</small>` : ''}</button></th>${cells}</tr>`;
+      return `<tr class="${on ? 'on' : ''}"><th scope="row"><button type="button" class="wz-chip wz-how-name ${on ? 'on' : ''}" data-${attr}="${esc(id)}" aria-pressed="${on}">${esc(municipalityName(id))}${s ? `<small class="wz-n">${esc(s)}</small>` : ''}</button></th>${cells}</tr>`;
     }).join('')}</tbody></table>`;
   }
   function renderCouncils() {

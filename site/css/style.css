@@ -271,7 +271,6 @@ summary { cursor: pointer; font-weight: 700; }
 .wz-same { background: #fdf3e1; padding: 4px 6px; border-radius: 4px; }
 .wz-chip.on, .wz-card.on { border-color: var(--main); background: var(--accent-soft); font-weight: 700; box-shadow: 0 0 0 1px var(--main); }
 .wz-chip.on::before, .wz-card.on b::before { content: "✓ "; color: var(--main-dark); }
-.wz-chip.wz-how-name.on::before { content: none; } /* 議会の表の名前は、文字に ✓ が入っているので二重にしない */
 .wz-wide { grid-column: 1 / -1; }
 .wz-cards { display: grid; gap: 8px; }
 .wz-card { display: flex; flex-direction: column; gap: 2px; text-align: left; border: 2px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 14px; font: inherit; cursor: pointer; }
@@ -1112,3 +1111,16 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
   #wzPrefs .wz-region > span { padding-top: 0; }
   #wzPrefs .wz-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
 }
+
+/* 作成画面の「自治体」：議会の表の名前は、マスの中の箱にせず、チェック欄つきの見出しにする（行が低くなり、選んだ行は行ごと色が付く） */
+.wz-how-res th[scope="row"] { padding: 0; }
+.wz-how-res .wz-chip.wz-how-name { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--ink); font-weight: 700; }
+.wz-how-res .wz-chip.wz-how-name::before { content: ""; flex: none; box-sizing: border-box; width: 18px; height: 18px; border: 2px solid var(--muted); border-radius: 4px; background: var(--surface); }
+.wz-how-res .wz-chip.wz-how-name.on::before { content: "✓"; border-color: var(--main); background: var(--main); color: var(--surface); font-size: 12px; line-height: 14px; text-align: center; }
+.wz-how-res .wz-chip.wz-how-name:hover::before { border-color: var(--main); }
+.wz-how-res .wz-chip.wz-how-name:focus-visible { outline: 2px solid var(--main); outline-offset: -2px; }
+.wz-how-res .wz-how-name .wz-n { display: inline; margin-left: auto; font-size: 0.72rem; }
+.wz-how-res tbody tr:hover > * { background: var(--accent-soft); }
+.wz-how-res tbody tr.on > * { background: var(--accent-soft); }
+.wz-how-res tbody tr.on > th { box-shadow: inset 4px 0 0 var(--main); }
+@media (max-width: 480px) { .wz-how-res .wz-chip.wz-how-name { gap: 4px; padding: 6px 4px; font-size: 0.85rem; } .wz-how-res .wz-how-name .wz-n { display: none; } }
