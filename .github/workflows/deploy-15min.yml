@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 前に公開した commit を読む
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: last-sha
           key: deployed-${{ github.sha }}
@@ -36,7 +36,7 @@ jobs:
           echo "deployed=1" >> "$GITHUB_OUTPUT"
       - name: 公開した commit を覚える
         if: steps.hook.outputs.deployed == '1'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: last-sha
           key: deployed-${{ github.sha }}
