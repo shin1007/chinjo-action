@@ -893,20 +893,13 @@ details.tr-more > p { margin: .4em 0 .6em; }
 .start-council a { display: block; text-align: center; padding: 12px; border: 2px dashed var(--main); border-radius: 8px; color: var(--main-dark); font-weight: 700; text-decoration: none; }
 .start-council a:hover, .start-council a:focus-visible { background: var(--bg-alt); }
 .wz-pick-theme { margin-top: 16px; }
-.wz-how-head { margin: 12px 0 4px; font-size: 0.92rem; }
-.wz-how-head.ok { color: var(--ok); }
-.wz-how-wrap { overflow-x: auto; max-height: 70vh; overflow-y: auto; }
-.wz-how { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--bg, #fff); }
-.wz-how th, .wz-how td { padding: 4px 6px; border-bottom: 1px solid var(--line, #ddd); text-align: center; white-space: nowrap; }
-.wz-how thead th { position: sticky; top: 0; background: var(--neutral-bg, #eee); z-index: 1; }
-.wz-how thead th small { display: block; font-weight: 400; font-size: 0.7rem; color: var(--muted); }
-.wz-how th[scope="row"] { text-align: left; }
-.wz-how .wz-how-name { min-height: 0; padding: 4px 8px; width: 100%; text-align: left; }
-.wz-how-pref th { text-align: left; background: var(--ok-bg); font-size: 0.8rem; }
-.wz-how td.ok { color: var(--ok); font-weight: 700; }
-.wz-how td.jisan { color: var(--text, inherit); }
-.wz-how td.unknown, .wz-how td.none { color: var(--muted); }
-.wz-how td span { margin-right: 2px; }
-.wz-how thead tr:nth-child(2) th { top: 1.9em; font-size: 0.75rem; font-weight: 600; }
-.wz-how td.ok, .wz-how td.jisan { font-size: 1rem; }
-.wz-how .g2, .wz-how thead tr:first-child th, .wz-how th[scope="row"] { border-right: 1px solid var(--line, #ddd); }
+.wz-how { width: 100%; border-collapse: collapse; font-size: 0.9rem; table-layout: fixed; }
+.wz-how th, .wz-how td { padding: 6px 8px; border: 1px solid var(--line, #ddd); vertical-align: top; text-align: left; }
+.wz-how thead th { background: var(--neutral-bg, #eee); text-align: center; }
+.wz-how th[scope="row"] { width: 8.5em; white-space: nowrap; background: var(--neutral-bg, #eee); }
+.wz-how td.none { color: var(--muted); text-align: center; }
+.wz-how summary { cursor: pointer; }
+.wz-how .wz-grid { grid-template-columns: repeat(auto-fill, minmax(7.5em, 1fr)); }
+.wz-how thead th:first-child { width: 8.5em; }
+.wz-how .wz-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+.wz-how .wz-chip { min-height: 0; padding: 4px 8px; font-size: 0.85rem; }

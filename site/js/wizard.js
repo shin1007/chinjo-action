@@ -154,45 +154,49 @@
   };
   // 住んでいなくても出せる議会を、出し方（郵送・メール・フォーム・FAX）ごとの扱いの表で、都道府県を選ぶ前に全国分見せる
   // 一覧は長いので、都道府県のボタンの上に折りたたんで置く。扱いは住んでいない人が出した場合のもの
-  const HOW_COLS = [['mail', '郵送'], ['email', 'メール'], ['form', 'フォーム'], ['fax', 'FAX']];
-  const HOW_CELL = { review: ['◎', '審査', 'ok'], distribute: ['○', '配付', 'jisan'], accept: ['△', '未確認', 'unknown'] };
+  const HOW_ROWS = [['mail', '郵送'], ['email', 'メール'], ['form', 'フォーム'], ['fax', 'FAX']];
+  const HOW_COLS = [['review', '審査'], ['distribute', '議員配布']];
   // 郵送は、mail.js の判定（住民以外も審査）もここで「審査」に数える
   const howNr = (id, m) => (m === 'mail' && (mailRule(infoOf(id)) || {}).c === 'ok' ? 'review' : (howOf(id, m) || [])[1]);
-  const howRow = (id) => HOW_COLS.map(([m]) => howNr(id, m));
-  const howList = (pref) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => howRow(id).some((v) => HOW_CELL[v]));
+  const howIds = (pref, m, v) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => howNr(id, m) === v);
   const HOW_BOX = (() => { const el = document.createElement('details'); el.className = 'wz-mailok wz-howbox'; $('wzPrefs').before(el); return el; })();
   const ids0 = (groups) => groups.flatMap(([, ids]) => ids);
   const allOn = (ids) => ids.every((id) => state.councils.includes(id));
+  const openCells = new Set();
   let zipPrefs = null;
   function renderMailAll() {
     // 要望書は議会に出さないので、出し方の表も都道府県のボタンの印も出さない
     document.querySelectorAll('[data-pref] .wz-mk').forEach((m) => { m.hidden = state.kind === 'request'; });
     if (state.kind === 'request') { HOW_BOX.hidden = true; return; }
     HOW_BOX.hidden = false;
-    const allGroups = window.PREFS.map((p) => [p, howList(p)]).filter(([, ids]) => ids.length);
-    document.querySelectorAll('[data-pref]').forEach((b) => {
-      const k = (allGroups.find(([p]) => p === b.dataset.pref) || [])[1];
-      if (k && !b.querySelector('[data-mk="how"]')) b.insertAdjacentHTML('beforeend', `<small class="wz-mk ok" data-mk="how">住んでいなくても ${k.length}</small>`);
-    });
-    // 郵便番号を3けた以上入れると、その地域の都道府県だけに絞る
-    const groups = zipPrefs ? allGroups.filter(([p]) => zipPrefs.includes(p)) : allGroups;
-    const n = groups.reduce((a, [, ids]) => a + ids.length, 0);
+    const prefs = zipPrefs ? window.PREFS.filter((p) => zipPrefs.includes(p)) : window.PREFS;
     const area = zipPrefs ? zipPrefs.join('・') : '全国';
-    HOW_BOX.hidden = !!zipPrefs && !n;
-    const sum = (m, v) => ids0(groups).filter((id) => howNr(id, m) === v).length;
-    // 見出しは2段：「郵送で出せる」の下に「審査」「議員配布」。審査か配付か分からないものは2列をまたいで「未確認」
-    const head1 = HOW_COLS.map(([, name]) => `<th scope="colgroup" colspan="2">${name}で出せる</th>`).join('');
-    const head2 = HOW_COLS.map(([m]) => `<th scope="col">審査<small>${sum(m, 'review')}</small></th><th scope="col" class="g2">議員配布<small>${sum(m, 'distribute')}</small></th>`).join('');
-    const cell = (v) => (v === 'review' ? '<td class="ok">◎</td><td class="none g2"></td>'
-      : v === 'distribute' ? '<td class="none"></td><td class="jisan g2">○</td>'
-      : v === 'accept' ? '<td class="unknown g2" colspan="2">△未確認</td>' : '<td class="none g2" colspan="2">－</td>');
-    const rows = groups.map(([p, ids]) => `<tr class="wz-how-pref"><th colspan="9" scope="rowgroup">${esc(p)} <button type="button" class="btn btn-small wz-region-all" data-mail-box="${esc(ids.join(','))}">${allOn(ids) ? '外す' : 'すべて選ぶ'}</button></th></tr>`
-      + ids.map((id) => { const on = state.councils.includes(id); return `<tr class="${on ? 'on' : ''}"><th scope="row"><button type="button" class="wz-chip wz-how-name ${on ? 'on' : ''}" data-mail-pick="${esc(id)}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(nameOf(id))}</button></th>${howRow(id).map(cell).join('')}</tr>`; }).join('')).join('');
+    // 都道府県のボタンには、住んでいなくても出せる議会の数を出す
+    document.querySelectorAll('[data-pref]').forEach((b) => {
+      const p = b.dataset.pref;
+      const k = new Set(HOW_ROWS.flatMap(([m]) => HOW_COLS.flatMap(([v]) => howIds(p, m, v)))).size;
+      if (k && !b.querySelector('[data-mk="how"]')) b.insertAdjacentHTML('beforeend', `<small class="wz-mk ok" data-mk="how">住んでいなくても ${k}</small>`);
+    });
+    const all = new Set();
+    // 4行（郵送・メール・フォーム・FAX）×2列（審査・議員配布）の表。セルを開くと、その議会が都道府県ごとに並ぶ
+    const cell = (m, v) => {
+      const groups = prefs.map((p) => [p, howIds(p, m, v)]).filter(([, ids]) => ids.length);
+      const ids = ids0(groups);
+      ids.forEach((id) => all.add(id));
+      if (!ids.length) return '<td class="none">－</td>';
+      const key = `${m}:${v}`;
+      return `<td><details data-how-cell="${key}"${openCells.has(key) ? ' open' : ''}><summary><b>${ids.length}</b>議会</summary>
+        <button type="button" class="btn btn-small" data-mail-box="${esc(ids.join(','))}">${allOn(ids) ? 'すべて外す' : 'すべて選ぶ'}</button>
+        ${groups.map(([p, gids]) => `<div class="wz-region"><span>${esc(p)}</span><div class="wz-grid">${gids.map((id) => { const on = state.councils.includes(id); return `<button type="button" class="wz-chip ${on ? 'on' : ''}" data-mail-pick="${esc(id)}" aria-pressed="${on}">${esc(nameOf(id))}</button>`; }).join('')}</div></div>`).join('')}</details></td>`;
+    };
+    const rows = HOW_ROWS.map(([m, name]) => `<tr><th scope="row">${name}で出せる</th>${HOW_COLS.map(([v]) => cell(m, v)).join('')}</tr>`).join('');
+    HOW_BOX.hidden = !!zipPrefs && !all.size;
     const open = HOW_BOX.open;
-    HOW_BOX.innerHTML = `<summary><b>🏠 住んでいなくても出せる議会（${esc(area)}${n}）</b></summary>
-      <p class="hint-sm">${zipPrefs ? `郵便番号から${esc(area)}に絞っています（欄を空にすると全国に戻ります）。` : ''}その自治体に住んでいない人が出したときの扱いです。<b>審査</b>：委員会で審査される　<b>議員配布</b>：審査はされず、議員全員に配られる　<b>△未確認</b>：受け付けるが、審査か配布かはまだ確かめられていない　－：出せないか、まだ分からない。議会の名前を押すと選ばれます。まだ調べきれていない議会も多いので、ここにない議会のほうが多くあります。</p>
-      <div class="wz-how-wrap"><table class="wz-how"><thead><tr><th scope="col" rowspan="2">議会</th>${head1}</tr><tr>${head2}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    HOW_BOX.innerHTML = `<summary><b>🏠 住んでいなくても出せる議会（${esc(area)}${all.size}）</b></summary>
+      <p class="hint-sm">${zipPrefs ? `郵便番号から${esc(area)}に絞っています（欄を空にすると全国に戻ります）。` : ''}その自治体に住んでいない人が出したときの扱いです。<b>審査</b>は委員会で審査される議会、<b>議員配布</b>は審査はされず議員全員に配られる議会です。数を押すと議会が並び、押すと選ばれます。まだ調べきれていない議会も多いので、ここにない議会のほうが多くあります。</p>
+      <table class="wz-how"><thead><tr><th scope="col"></th>${HOW_COLS.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
     HOW_BOX.open = open;
+    HOW_BOX.querySelectorAll('[data-how-cell]').forEach((d) => d.addEventListener('toggle', () => { d.open ? openCells.add(d.dataset.howCell) : openCells.delete(d.dataset.howCell); }));
   }
 
   // 審査されなくても議員に配付されるだけで読んでもらえるので、選ぶときに郵送の扱いを議会ごとに短く出す
