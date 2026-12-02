@@ -16,8 +16,8 @@ document.querySelectorAll('[data-send-figs]').forEach((box, n) => {
         <text x="101" y="72" font-size="10" text-anchor="middle" font-weight="bold">陳情書の送付について</text>
         <g stroke="#bbb"><line x1="54" y1="88" x2="148" y2="88"/><line x1="54" y1="98" x2="148" y2="98"/><line x1="54" y1="108" x2="132" y2="108"/><line x1="54" y1="126" x2="148" y2="126"/><line x1="54" y1="136" x2="122" y2="136"/></g>
         <text x="101" y="170" font-size="9" text-anchor="middle" fill="#666">送付状（留めずに上に置く）</text>
-        <rect x="12" y="12" width="158" height="208" rx="4" fill="#e8743b" fill-opacity="0.08" stroke="#e8743b" stroke-dasharray="4 3"/>
-        <text x="91" y="236" font-size="8.5" text-anchor="middle" fill="#c95a24">クリアファイル（全部をまとめて入れる）</text>
+        <rect x="12" y="12" width="158" height="208" rx="4" fill="#8b2e3c" fill-opacity="0.06" stroke="#8b2e3c" stroke-dasharray="4 3"/>
+        <text x="91" y="236" font-size="8.5" text-anchor="middle" fill="#8b2e3c">クリアファイル（全部をまとめて入れる）</text>
       </svg>
       <figcaption><b>① 中身</b><br>ホチキスは<b>陳情書1件ごとに、その陳情書のページだけ</b>を左上で1か所留めます。<b>全部をまとめて留めない</b>でください（件名ごとに別の委員会へ回ることがあります）。送付状は留めずにいちばん上に置き、全部をクリアファイルに入れます。</figcaption>
     </figure>

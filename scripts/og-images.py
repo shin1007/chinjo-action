@@ -7,8 +7,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'site')
 FONTS = 'C:/Windows/Fonts'
 W, H = 1200, 630
-MAIN, MAIN_DARK, INK, MUTED = '#c96a3d', '#9f4f2c', '#20262b', '#65707a'
-BG_FROM, BG_TO, SOFT, LINE = (244, 246, 247), (233, 237, 239), '#f7ede8', '#e4c4b5'
+MAIN, MAIN_DARK, INK, MUTED = '#8b2e3c', '#6e2230', '#20262b', '#65707a'
+BG_FROM, BG_TO, SOFT, LINE = (244, 246, 247), (233, 237, 239), '#f6eaec', '#dcb3ba'
 
 CARDS = [
     # (書き出す先, 上の小さな見出し, 大見出し（2行）, 下に並べる札)
