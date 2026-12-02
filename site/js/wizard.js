@@ -162,7 +162,7 @@
   // 郵送は、mail.js の判定（住民以外も審査）もここで「審査」に数える
   const howNr = (id, m) => (m === 'mail' && (mailRule(infoOf(id)) || {}).c === 'ok' ? 'review' : (howOf(id, m) || [])[1]);
   const howIds = (pref, m, v) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => howNr(id, m) === v);
-  const HOW_BOX = (() => { const el = document.createElement('details'); el.className = 'wz-mailok wz-howbox'; $('wzPrefs').before(el); return el; })();
+  const HOW_BOX = (() => { const el = document.createElement('details'); el.className = 'wz-mailok wz-howbox'; $('wzHome').after(el); return el; })();
   HOW_BOX.addEventListener('click', (e) => {
     const b = e.target.closest('[data-how-open]');
     if (!b) return;
@@ -201,7 +201,7 @@
     const rows = HOW_ROWS.map(([m, name]) => `<tr><th scope="row">${name}<span>で出せる</span></th>${HOW_COLS.map(([v, vname]) => cell(m, name, v, vname)).join('')}</tr>`).join('');
     HOW_BOX.hidden = !!zipPrefs && !all.size;
     const open = HOW_BOX.open;
-    HOW_BOX.innerHTML = `<summary><b>🏠 住んでいなくても出せる議会（${esc(area)}${all.size}）</b></summary>
+    HOW_BOX.innerHTML = `<summary><b>🗾 住んでいなくても出せる議会（${esc(area)}${all.size}）</b></summary>
       <p class="hint-sm">${zipPrefs ? `郵便番号から${esc(area)}に絞っています（欄を空にすると全国に戻ります）。` : ''}その自治体に住んでいない人が出したときの扱いです。<b>審査</b>は委員会で審査される議会、<b>議員配布</b>は審査はされず議員全員に配られる議会です。数を押すと議会が並び、押すと選ばれます。まだ調べきれていない議会も多いので、ここにない議会のほうが多くあります。</p>
       <table class="wz-how"><thead><tr><th scope="col"></th>${HOW_COLS.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>${panel}`;
     HOW_BOX.open = open;
