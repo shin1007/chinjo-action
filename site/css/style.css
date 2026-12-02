@@ -1076,3 +1076,27 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .lead-tile[open] > summary { margin-bottom: 12px; }
 @media (max-width: 600px) { .lead-tiles { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .lead-tile > summary::after { transition: none; } }
+
+/* 作成画面の「求める内容」（2026-12-03）：箱の中の箱をやめ、分野の見出しに開け閉めの矢印を付ける */
+.wz-step[data-step="items"] > .wz-kindbox, .wz-step[data-step="items"] > .wz-fold { border: 0; background: none; padding: 0; margin: 0 0 10px; max-width: none; }
+.wz-kindbox > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 14px; }
+.wz-kindbox > summary::-webkit-details-marker { display: none; }
+.wz-kindbox > summary:hover { background: var(--bg-alt); }
+.wz-kindbox-change { margin-left: auto; }
+.wz-kindbox-change::after { content: " ▾"; text-decoration: none; display: inline-block; margin-left: 2px; }
+.wz-kindbox[open] .wz-kindbox-change::after { content: " ▴"; }
+.wz-step[data-step="items"] > .wz-fold > summary { list-style: none; padding: 8px 12px 8px 14px; border-left: 4px solid var(--main); border-radius: 0 6px 6px 0; background: var(--accent-soft); font-weight: 400; color: var(--ink); }
+.wz-step[data-step="items"] > .wz-fold > summary::-webkit-details-marker { display: none; }
+.wz-step[data-step="items"] > .wz-fold > summary b { color: var(--main-dark); }
+.wz-step[data-step="items"] > .wz-fold > summary::after { content: " ▾"; color: var(--main-dark); }
+.wz-step[data-step="items"] > .wz-fold[open] > summary::after { content: " ▴"; }
+.wz-step[data-step="items"] > .wz-fold > :not(summary) { margin: 8px 0 0 18px; }
+.wz-cat { padding: 0; max-width: none; margin: 0 0 8px; }
+.wz-cat > summary { list-style: none; align-items: center; padding: 12px 16px; border-radius: 10px; }
+.wz-cat > summary::-webkit-details-marker { display: none; }
+.wz-cat > summary small { margin-left: auto; }
+.wz-cat > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform 0.2s; }
+.wz-cat[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.wz-cat > summary:hover { background: var(--bg-alt); }
+.wz-cat[open] > summary { color: var(--main-dark); }
+@media (prefers-reduced-motion: reduce) { .wz-cat > summary::after { transition: none; } }
