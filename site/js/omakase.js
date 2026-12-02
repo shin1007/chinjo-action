@@ -54,24 +54,30 @@
     return out;
   }
 
-  // 住民以外の郵送を受け付けると、議会の公式案内か議会事務局の回答で確かめた議会だけが候補（data/omakase.js。人口の多い順に上位20）
-  function candidates() {
-    return ((window.OMAKASE || {}).rows || []).map((r) => {
+  // 住民以外の郵送を受け付けると、議会の公式案内か議会事務局の回答で確かめた議会だけが候補（data/omakase.js）。
+  // review：審査される・受け付ける議会、distribute：議員に配付だけの議会。それぞれ人口の多い順に上位20
+  function candidates(group) {
+    return (((window.OMAKASE || {}).groups || {})[group] || []).map((r) => {
       const pl = window.Places.of(r.pref).find((x) => x.key === r.key);
       const office = window.Places.office(r.pref, r.key);
       return pl && office.address ? { ...r, council: pl.council, name: pl.name, office } : null;
     }).filter(Boolean);
   }
+  // 審査される議会から1つ、配付だけの議会から2つ（data/omakase.js の pick）。足りなければもう一方から補う。
   // 人口の平方根に比例する確率で選ぶ（人口の多い議会が出やすいが、上位の議会に偏りすぎない）。同じ都道府県は重ならない
   function drawCouncils() {
-    const left = candidates();
+    const pick = (window.OMAKASE || {}).pick || { review: 1, distribute: 2 };
+    const pools = { review: candidates('review'), distribute: candidates('distribute') };
     const out = [];
-    while (out.length < SETS && left.length) {
+    const take = (g) => {
+      const left = pools[g].filter((x) => !out.some((c) => c.pref === x.pref));
       const [c] = sample(left, 1, (x) => Math.sqrt(x.pop));
-      out.push(c);
-      for (let i = left.length - 1; i >= 0; i -= 1) if (left[i].pref === c.pref) left.splice(i, 1);
-    }
-    return out;
+      if (c) out.push(c);
+      return !!c;
+    };
+    for (const g of ['review', 'distribute']) for (let i = 0; i < pick[g]; i += 1) take(g);
+    while (out.length < SETS && (take('review') || take('distribute')));
+    return out.slice(0, SETS);
   }
 
   // 陳情の内容。札（研究の裏づけ・実施例・費用が少ない）の多い項目ほど出やすくする
@@ -133,7 +139,9 @@
       return `<li><b>${esc(a.label)}</b>${window.Common.scopeTag(a)}${window.Common.askTags(a)} <button type="button" class="btn btn-small" data-swap="${j}">別の内容に</button></li>`;
     }).join('');
     const o = window.OMAKASE || {};
-    $('omSource').textContent = `議会は、住民以外の郵送を受け付けると議会の公式案内か議会事務局の回答で確かめた${o.total || ''}議会のうち、人口の多い上位${(o.rows || []).length}議会から選んでいます（人口は${ymd(o.population_as_of)}時点の住民基本台帳人口）。`;
+    const tot = o.total || {};
+    const pick = o.pick || {};
+    $('omSource').textContent = `議会は、住民以外の郵送を受け付けると議会の公式案内か議会事務局の回答で確かめた議会から選んでいます。委員会で審査される（または審査されうる）${tot.review || ''}議会から${pick.review || 1}つ、議員に配付だけの${tot.distribute || ''}議会から${pick.distribute || 2}つで、それぞれ人口の多い上位20議会から選びます（人口は${ymd(o.population_as_of)}時点の住民基本台帳人口）。`;
     renderTexts();
     renderPreview();
   }
