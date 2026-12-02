@@ -895,3 +895,15 @@ details.tr-more > p { margin: .4em 0 .6em; }
 .wz-pick-theme { margin-top: 16px; }
 .wz-how-head { margin: 12px 0 4px; font-size: 0.92rem; }
 .wz-how-head.ok { color: var(--ok); }
+.wz-how-wrap { overflow-x: auto; max-height: 70vh; overflow-y: auto; }
+.wz-how { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--bg, #fff); }
+.wz-how th, .wz-how td { padding: 4px 6px; border-bottom: 1px solid var(--line, #ddd); text-align: center; white-space: nowrap; }
+.wz-how thead th { position: sticky; top: 0; background: var(--neutral-bg, #eee); z-index: 1; }
+.wz-how thead th small { display: block; font-weight: 400; font-size: 0.7rem; color: var(--muted); }
+.wz-how th[scope="row"] { text-align: left; }
+.wz-how .wz-how-name { min-height: 0; padding: 4px 8px; width: 100%; text-align: left; }
+.wz-how-pref th { text-align: left; background: var(--ok-bg); font-size: 0.8rem; }
+.wz-how td.ok { color: var(--ok); font-weight: 700; }
+.wz-how td.jisan { color: var(--text, inherit); }
+.wz-how td.unknown, .wz-how td.none { color: var(--muted); }
+.wz-how td span { margin-right: 2px; }
