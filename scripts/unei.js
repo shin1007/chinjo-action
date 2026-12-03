@@ -17,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { submitUrl, isSpecific } = require('./intake-forms');
 
 const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'site/data/unei.js');
@@ -98,8 +99,12 @@ function sync(quiet) {
       const h = r.methods && r.methods.form && r.methods.form.nonresident;
       if (!OK.includes(h) || (kind === 'yobo' && r.eligible === 'resident')) continue;
       const t = T.find((x) => x.kind === kind && x.id === r.id);
-      if (t) { if (!t.form && r.form_url) t.form = r.form_url; if (!t.page && r.page_url) t.page = r.page_url; continue; }
-      T.push({ kind, id: r.id, to: r.to, handling: h, page: r.page_url || '', form: r.form_url || '' });
+      // フォームは、陳情・要望そのものを出せるもの（kind: submit）の先頭だけを使う。質問用のフォームには送らない
+      const form = submitUrl(r);
+      // 前に入れたフォームが、質問用だった・サイト共通の入口だったと分かったら、提出用のフォーム（なければ空。案内ページから進む）に入れ替える
+      if (t && t.form && ((r.forms || []).some((x) => x.url === t.form && x.kind !== 'submit') || (!(r.forms || []).some((x) => x.url === t.form) && !isSpecific(t.form)))) t.form = form;
+      if (t) { if (!t.form && form) t.form = form; if (!t.page && r.page_url) t.page = r.page_url; continue; }
+      T.push({ kind, id: r.id, to: r.to, handling: h, page: r.page_url || '', form });
       added.push(`${r.to}（${kind === 'yobo' ? '要望' : '陳情'}）`);
     }
   }

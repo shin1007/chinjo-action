@@ -259,7 +259,7 @@ window.UNEI = {
     "to": "秦野市議会",
     "handling": "distribute",
     "page": "https://www.city.hadano.kanagawa.jp/gikai/seigan-chinjo/2412.html",
-    "form": "https://dshinsei.e-kanagawa.lg.jp/142115-u/offer/offerList_initDisplay"
+    "form": ""
    },
    {
     "kind": "chinjo",
@@ -308,7 +308,7 @@ window.UNEI = {
     "to": "西宮市議会",
     "handling": "distribute",
     "page": "https://www.nishi.or.jp/nishinomiyashigikai/you/seiganteishutsu.html",
-    "form": "https://www.nishi.or.jp/cgi-bin/formmail/formmail.cgi?d=025901101010"
+    "form": ""
    },
    {
     "kind": "chinjo",
@@ -358,7 +358,7 @@ window.UNEI = {
     "to": "成田市議会",
     "handling": "distribute",
     "page": "https://www.city.narita.chiba.jp/gikai/index0087.html",
-    "form": "https://logoform.jp/procedure/kR3j/1039"
+    "form": ""
    },
    {
     "kind": "chinjo",
@@ -390,7 +390,7 @@ window.UNEI = {
     "to": "成田市長",
     "handling": "accept",
     "page": "https://www.city.narita.chiba.jp/shisei/page101500.html",
-    "form": "https://logoform.jp/form/kR3j/1874300"
+    "form": ""
    },
    {
     "kind": "yobo",
@@ -518,7 +518,7 @@ window.UNEI = {
     "to": "宮城郡松島町議会",
     "handling": "accept",
     "page": "https://www.town.miyagi-matsushima.lg.jp/site/gikai/1450.html",
-    "form": "https://www.town.miyagi-matsushima.lg.jp/navi/shinsei/"
+    "form": ""
    },
    {
     "kind": "chinjo",
@@ -606,7 +606,7 @@ window.UNEI = {
     "to": "山武郡芝山町長",
     "handling": "accept",
     "page": "https://www.town.shibayama.lg.jp/0000001876.html",
-    "form": "https://www.town.shibayama.lg.jp/module/shareform.php?so_cd=5-2-0-0-0"
+    "form": ""
    },
    {
     "kind": "yobo",
@@ -614,7 +614,7 @@ window.UNEI = {
     "to": "知多市長",
     "handling": "accept",
     "page": "https://www.city.chita.lg.jp/contact/shichou/",
-    "form": "https://www.city.chita.lg.jp/category/bunya/shigotosangyo/shinsei/"
+    "form": ""
    },
    {
     "kind": "yobo",
@@ -718,7 +718,7 @@ window.UNEI = {
     "to": "長岡郡本山町長",
     "handling": "accept",
     "page": "https://www.town.motoyama.kochi.jp/soshikikarasagasu/somuka/gyoseihyoka/312.html",
-    "form": "https://www.town.motoyama.kochi.jp/shinseisyo/index.html"
+    "form": ""
    }
   ]
  }

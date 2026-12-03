@@ -90,7 +90,7 @@ function form(x,r){const nr=r.nonresident_rule||{};
  document.getElementById('f').innerHTML='<h2>'+x.pref+' '+x.to+'</h2><p>'+(x.url?'<a target="_blank" href="'+x.url+'">案内ページ</a>':'案内ページなし')+(r.page_url&&r.page_url!==x.url?' / <a target="_blank" href="'+r.page_url+'">page_url</a>':'')+'</p>'
  +'<input type="hidden" name="id" value="'+x.id+'"><label>聞いた日 <input type="date" name="date" value="'+new Date().toISOString().slice(0,10)+'"></label>'
  +'<fieldset><legend>1・3 出し方</legend><table><tr><th></th><th>住民</th><th>住民以外</th></tr>'+M.map(([m,t])=>'<tr><td>'+t+'</td><td>'+sel(m+'.resident',V,r.methods[m].resident)+'</td><td>'+sel(m+'.nonresident',V,r.methods[m].nonresident)+'</td></tr>').join('')+'</table>'
- +'<label>メールの宛先 <input type="text" name="email_addr" value="'+(r.email_addr||'')+'"></label><label>フォームのURL <input type="text" name="form_url" value="'+(r.form_url||'')+'"></label></fieldset>'
+ +'<label>メールの宛先 <input type="text" name="email_addr" value="'+(r.email_addr||'')+'"></label><label>陳情を出せるフォームのURL（質問用のフォームは入れない） <input type="text" name="form_url" value="'+(((r.forms||[]).find(f=>f.kind==='submit')||{}).url||'')+'"></label></fieldset>'
  +'<fieldset><legend>2 住民以外の決まり</legend><label>対象（例：市外に住所がある人）<input type="text" name="nr_who" value="'+(nr.who||'')+'"></label><label>扱い '+sel('nr_effect',E,nr.effect||'')+'</label><label>例外（例：在勤・在学は住民と同じ）<input type="text" name="nr_unless" value="'+(nr.unless||'')+'"></label></fieldset>'
  +'<fieldset><legend>4 締切</legend><input type="text" name="deadline" placeholder="例：定例会の告示日の前日の正午まで" value="'+(r.deadline||'')+'"></fieldset>'
  +'<fieldset><legend>5 部数・様式・参考資料</legend><label>陳情書の部数 <input type="text" name="copies" placeholder="例：正本1部" value="'+(r.copies||'')+'"></label>'
@@ -123,7 +123,16 @@ function save(o) {
     const v = { resident: o[m + '.resident'], nonresident: o[m + '.nonresident'] };
     if (v.resident !== r.methods[m].resident || v.nonresident !== r.methods[m].nonresident) { r.methods[m] = v; fields.push('methods.' + m); }
   }
-  for (const k of ['email_addr', 'form_url', 'deadline', 'format', 'ref_limit']) set(k, (o[k] || '').trim());
+  for (const k of ['email_addr', 'deadline', 'format', 'ref_limit']) set(k, (o[k] || '').trim());
+  // 聞いたフォームを提出用（submit）にする（前の提出用のフォームとは入れ替え）。空にしたら提出用のフォームを外す。質問用は残す
+  const fu = (o.form_url || '').trim();
+  const forms = r.forms || [];
+  const cur = forms.find((x) => x.kind === 'submit');
+  if ((cur ? cur.url : '') !== fu) {
+    const next = [...(fu ? [{ url: fu, kind: 'submit', label: '事務局に聞いたフォーム' }] : []), ...forms.filter((x) => x.kind !== 'submit' && x.url !== fu)];
+    if (next.length) r.forms = next; else delete r.forms;
+    fields.push('forms');
+  }
   let copies = (o.copies || '').trim();
   const ref = parseInt(o.ref_copies, 10);
   if (ref >= 2) {

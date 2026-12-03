@@ -430,6 +430,12 @@
   };
   const OK = (v) => v === 'accept' || v === 'review';
   const viaText = (v) => (OK(v[0]) && OK(v[1]) ? '' : OK(v[0]) ? '（住民の方）' : '（住民以外の方）');
+  // 陳情・要望を出せるフォーム（複数あれば全部、公式ページでの呼び名つきで）
+  const formLinks = (forms, link) => {
+    if (!forms || !forms.length) return '案内ページからフォームへ進みます';
+    if (forms.length === 1) return link(forms[0].url, forms[0].label ? `フォームを開く（${esc(forms[0].label)}）` : 'フォームを開く');
+    return 'フォーム：' + forms.map((x, i) => link(x.url, esc(x.label || `フォーム${i + 1}`))).join('／');
+  };
   function intakeNotes(id, kind) {
     const d = intakeOf(id, kind);
     if (!d) return [];
@@ -437,7 +443,7 @@
     const fieldOf = [];
     const push = (f, t) => { fieldOf.push(f); n.push(t); };
     const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
-    if (d.form && d.form.some(OK)) push('form', `✅ Webフォーム・電子申請で出せます${viaText(d.form)}。${d.form_url ? link(d.form_url, 'フォームを開く') : '案内ページからフォームへ進みます'}（文面は「文面をすべてコピー」で貼り付けます）。`);
+    if (d.form && d.form.some(OK)) push('form', `✅ Webフォーム・電子申請で出せます${viaText(d.form)}。${formLinks(d.forms, link)}（文面は「文面をすべてコピー」で貼り付けます）。`);
     if (d.email && d.email.some(OK)) push('email', `✅ メールで出せます${viaText(d.email)}${d.email_addr ? `：${esc(d.email_addr)}` : '（あて先は案内ページで確かめます）'}。`);
     if (kind === 'yobo' && d.mail && d.mail.some(OK)) push('mail', `📮 郵送で出せます${viaText(d.mail)}${d.mail_address ? `。送り先：〒${esc(d.mail_zip || '')}　${esc(d.mail_address)}${d.mail_to ? `　${esc(d.mail_to)}` : ''}` : '（送り先の部署は案内ページで確かめます）'}。`);
     if (kind === 'yobo' && d.mail && !d.mail.some(OK) && d.mail.includes('no')) push('mail', '郵送では受け付けていません。');

@@ -173,6 +173,10 @@ function checkKind(kind) {
     // conditions：事務局が課す特別な条件（文の配列）。ref_limit：参考資料の枚数などの決まり（文）
     if (r.conditions !== undefined && (!Array.isArray(r.conditions) || !r.conditions.length || r.conditions.some((c) => typeof c !== 'string' || !c.trim()))) errs.push(`${at} conditions が文の配列でない`);
     if (r.ref_limit !== undefined && (typeof r.ref_limit !== 'string' || !r.ref_limit.trim())) errs.push(`${at} ref_limit が文でない`);
+    // forms：[{ url, kind: submit|inquiry, label? }]（scripts/intake-forms.js）。form_url は 2026-12-03 に forms に移した
+    if (r.form_url !== undefined) errs.push(`${at} form_url は使わない（forms に入れる）`);
+    if (r.forms !== undefined && (!Array.isArray(r.forms) || !r.forms.length || r.forms.some((x) => !/^https?:\/\//.test(x.url || '') || !['submit', 'inquiry'].includes(x.kind)))) errs.push(`${at} forms が [{ url, kind: submit|inquiry }] でない`);
+    if (Array.isArray(r.forms) && new Set(r.forms.map((x) => x.url)).size !== r.forms.length) errs.push(`${at} forms に同じ URL が2つある`);
     if (!Array.isArray(r.sources)) errs.push(`${at} sources がない`);
     else r.sources.forEach((s, j) => {
       if (!ROUTES.has(s.route)) errs.push(`${at} sources[${j}].route が「${s.route}」`);
@@ -236,8 +240,8 @@ function stats() {
 // 「自動で読み取り」と分かる形で出す（auto に項目名を入れる）。利用者からの情報（user_tip）は出さない
 const SURE = new Set(['official_site', 'office_reply']);
 const EXPORT_FIELDS = {
-  chinjo: ['page_url', 'form_url', 'email_addr', 'deadline', 'copies', 'ref_copies', 'ref_limit', 'conditions', 'format', 'format_url', 'format_title', 'name_published', 'statement', 'result_notice'],
-  yobo: ['page_url', 'form_url', 'email_addr', 'reply', 'anonymous_ok', 'pubcom_url', 'mail_to', 'mail_zip', 'mail_address', 'eligible'],
+  chinjo: ['page_url', 'forms', 'email_addr', 'deadline', 'copies', 'ref_copies', 'ref_limit', 'conditions', 'format', 'format_url', 'format_title', 'name_published', 'statement', 'result_notice'],
+  yobo: ['page_url', 'forms', 'email_addr', 'reply', 'anonymous_ok', 'pubcom_url', 'mail_to', 'mail_zip', 'mail_address', 'eligible'],
 };
 const newest = (list) => list.sort((x, y) => (y.checked_at || '').localeCompare(x.checked_at || ''))[0];
 function sourceFor(r, field) {
@@ -262,8 +266,10 @@ function exportData() {
         if (!at || hit.s.checked_at < at) at = hit.s.checked_at;
       };
       for (const f of EXPORT_FIELDS[kind]) {
-        const v = r[f];
-        if (!v || v === 'unknown') continue;
+        let v = r[f];
+        // フォームは、陳情・要望そのものを出せるもの（submit）だけを出す。質問用（inquiry）は運営側だけで使う
+        if (f === 'forms') v = (v || []).filter((x) => x.kind === 'submit').map((x) => (x.label ? { url: x.url, label: x.label } : { url: x.url }));
+        if (!v || v === 'unknown' || (Array.isArray(v) && !v.length)) continue;
         // 案内ページの URL は根拠の出どころそのものなので、根拠の欄がなくても出す
         const urlSrc = r.sources.find((x) => SURE.has(x.route) && x.url === v && x.checked_at);
         const hit = sourceFor(r, f) || (f === 'page_url' && urlSrc ? { s: urlSrc, auto: false } : null);
@@ -277,7 +283,7 @@ function exportData() {
       }
       // 宛先の URL・アドレスは、その出し方で受け付けると分かったときだけ出す（問い合わせ用の窓口のことがあるため）
       const ok = (m) => (e[m] || []).some((x) => x === 'accept' || x === 'review');
-      if (!ok('form')) delete e.form_url;
+      if (!ok('form')) delete e.forms;
       if (!ok('email')) delete e.email_addr;
       const left = auto.filter((f) => f in e);
       if (Object.keys(e).length) out[kind][r.id] = { ...e, ...(left.length ? { auto: left } : {}), at };
