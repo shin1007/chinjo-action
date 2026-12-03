@@ -851,13 +851,14 @@ summary { cursor: pointer; font-weight: 700; }
 .hero-themes h2 { font-size: 1.15rem; margin: 0 0 12px; }
 .hero-themes .theme-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; max-width: none; }
 .hero-themes .theme-list li { padding: 0; border: 0; }
-.hero-themes .theme-list a { display: block; padding: 14px 8px; border-radius: 8px; background: var(--main); color: var(--on-main); font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgb(0 0 0 / 0.15); }
-.hero-themes .theme-list a:hover, .hero-themes .theme-list a:focus-visible { background: var(--main-dark); }
+/* テーマは6つ並ぶので、塗りつぶさずに薄い地と枠で軽く見せる。押せることは枠の色の変化と下の線で示す */
+.hero-themes .theme-list a { display: block; padding: 14px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--main-dark); border: 1px solid var(--accent-line); border-bottom: 3px solid var(--main); font-weight: 700; text-decoration: none; }
+.hero-themes .theme-list a:hover, .hero-themes .theme-list a:focus-visible { background: var(--surface); border-color: var(--main); }
 .hero-themes .item-search { margin-top: 18px; text-align: left; }
 .hero-themes .item-search label { font-size: 0.92rem; }
 .hero-themes .item-search-results:not(:empty) { margin-top: 6px; padding: 4px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); max-height: 60vh; overflow: auto; }
 @media (max-width: 640px) { .hero-themes .theme-list { grid-template-columns: repeat(2, 1fr); } }
-.hero-themes .theme-omakase a { background: var(--surface); color: var(--main-dark); border: 2px solid var(--main); font-size: 1.05rem; font-weight: 700; padding-top: 14px; padding-bottom: 14px; }
+.hero-themes .theme-omakase a { background: var(--surface); color: var(--ink); border: 1px solid var(--field-line); font-size: 1.05rem; font-weight: 700; padding-top: 14px; padding-bottom: 14px; }
 .hero-themes .theme-omakase a:hover, .hero-themes .theme-omakase a:focus-visible { background: var(--bg-alt); }
 .hero-themes .theme-omakase small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
 .hero-themes .theme-omakase { grid-column: 1 / -1; }
