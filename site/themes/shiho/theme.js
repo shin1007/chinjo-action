@@ -3,6 +3,9 @@
 //   id   … URL の名前（/kodomo）。変えないでください（保存データの名前に使っています）
 window.THEME = {
   id: 'shiho',
+
+  // 作成画面（/shiho/make）の「1 / 5 求める内容」の「迷ったらこの3つ」に出す項目の id（asks-*.js）。入れ替えるときはここを直す
+  recommend: ['n_family_open', 'n_appointment', 'n_review'],
   name: '司法に国民の声を届ける陳情アクション',
 
   // 共有するときの文

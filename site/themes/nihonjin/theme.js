@@ -3,6 +3,9 @@
 //   id   … URL の名前（/kodomo）。変えないでください（保存データの名前に使っています）
 window.THEME = {
   id: 'nihonjin',
+
+  // 作成画面（/nihonjin/make）の「1 / 5 求める内容」の「迷ったらこの3つ」に出す項目の id（asks-*.js）。入れ替えるときはここを直す
+  recommend: ['n_welfare', 'n_insurance', 'n_land'],
   name: '日本人を守る陳情アクション',
 
   // 共有するときの文
