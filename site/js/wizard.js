@@ -572,7 +572,8 @@
   function renderItemsAll() {
     const vis = visibleItems();
     const all = vis.length && vis.every((b) => state.items.includes(b.dataset.item));
-    $('wzItemsAll').hidden = !vis.length;
+    // まとめて選ぶのは、言葉で絞り込んだときだけ出す（ふだんは項目の前の文を減らし、選びすぎも防ぐ）
+    $('wzItemsAll').hidden = !vis.length || !$('wzItemFilter').value.trim();
     $('wzItemsAll').textContent = all ? `見えている${vis.length}件の選択をすべて外す` : `見えている${vis.length}件をすべて選ぶ`;
     $('wzItemsAll').dataset.all = all ? '1' : '';
     $('wzItemsAllNote').textContent = vis.length > 3 && !all ? '（たくさん選ぶと、1件ごとに陳情書が1通ずつできます）' : '';
