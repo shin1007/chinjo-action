@@ -10,7 +10,7 @@ const { withParts } = require('./pages');
 const ROOT = path.join(__dirname, '..');
 const SITE = path.join(ROOT, 'site');
 const ORIGIN = 'https://chinjo-action.vercel.app';
-const LABEL = { kodomo: '子どもの権利', dansei: '男女平等', nihonjin: '日本人の権利', shiho: '司法への国民の声', kenko: '国民の健康', sonota: '税の公平と教育など' };
+const LABEL = { kodomo: '子どもを守る', dansei: '男女平等', nihonjin: '日本人を守る', shiho: '司法への国民の声', kenko: '国民の健康', sonota: '税の公平と教育など' };
 const THEMES = ['kodomo', 'dansei', 'nihonjin', 'shiho', 'kenko', 'sonota'];
 
 const read = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');

@@ -56,7 +56,7 @@
       const tr = el('tr'); tr.append(el('th', label), cell2(x.pref), cellM(x.muni), el('td', memo, 'small')); b.append(tr);
     }
     t.append(b);
-    const names = { kodomo: '子どもの権利', dansei: '男女平等', nihonjin: '日本人の権利', shiho: '司法への参加', kenko: '国民の健康', sonota: 'その他の陳情' };
+    const names = { kodomo: '子どもを守る', dansei: '男女平等', nihonjin: '日本人を守る', shiho: '司法への参加', kenko: '国民の健康', sonota: 'その他の陳情' };
     const t2 = el('table', null, 'cost-table');
     const h2 = el('tr'); ['テーマ', '国への項目', '自治体への項目', '陳情が採択された例'].forEach((x) => h2.append(el('th', x)));
     t2.append(el('thead')); t2.tHead.append(h2);

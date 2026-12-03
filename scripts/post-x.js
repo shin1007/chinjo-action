@@ -94,7 +94,7 @@ function pickDue(queue, posted, today, max) {
 // どの項目も1回ずつ出してから2周目に入る（139項目で約9か月）。周ごとに書き出しを変えて、同じ文を2度出さない。
 const RESERVE = 4;
 const EVERGREEN_VARIANTS = ['陳情の紹介', 'こんな陳情も出せます', 'この陳情を知っていますか'];
-const THEME_LABEL = { dansei: '男女平等', kodomo: '子どもの権利', nihonjin: '日本人の権利', kenko: '国民の健康', shiho: '司法への参加', sonota: 'その他' };
+const THEME_LABEL = { dansei: '男女平等', kodomo: '子どもを守る', nihonjin: '日本人を守る', kenko: '国民の健康', shiho: '司法への参加', sonota: 'その他' };
 
 function evergreenText(item, cycle) {
   const head = EVERGREEN_VARIANTS[cycle % EVERGREEN_VARIANTS.length];

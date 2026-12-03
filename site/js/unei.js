@@ -4,7 +4,7 @@
   const C = window.Common;
   if (!U || !C) return;
   const { esc, dateJa } = C;
-  const THEME_NAME = { kodomo: '子どもの権利', dansei: '男女平等', nihonjin: '日本人の権利', shiho: '司法への参加', kenko: '国民の健康', sonota: 'その他の陳情' };
+  const THEME_NAME = { kodomo: '子どもを守る', dansei: '男女平等', nihonjin: '日本人を守る', shiho: '司法への参加', kenko: '国民の健康', sonota: 'その他の陳情' };
   const asks = {};
   (window.ASKS || []).forEach((a) => { if (!asks[a.id]) asks[a.id] = a; });
   const label = (id) => (asks[id] ? asks[id].label : id);

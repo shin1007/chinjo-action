@@ -89,7 +89,7 @@ function collect() {
 }
 
 // トップページの「陳情の内容をさがす」で使う、テーマを横断した項目の一覧（search.js が読む）
-const SHORT = { kodomo: '子どもの権利', dansei: '男女平等', nihonjin: '日本人の権利', shiho: '司法への参加', kenko: '国民の健康', sonota: 'その他' };
+const SHORT = { kodomo: '子どもを守る', dansei: '男女平等', nihonjin: '日本人を守る', shiho: '司法への参加', kenko: '国民の健康', sonota: 'その他' };
 const WORDS = require('./search-words');
 function searchIndex(data) {
   const list = data.themes.flatMap((t) => t.items.map((a) => ({

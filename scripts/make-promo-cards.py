@@ -17,7 +17,7 @@ BG, INK, SUB, ACC, LINE, PAPER = '#fbf8f2', '#2b2b2b', '#6b6b6b', '#d9653b', '#e
 W, H = 600, 750
 SITE = 'chinjo-action.vercel.app'
 # [フォルダ, テーマ名, 色相]（scripts/make-howto-gif.py の陳情書の帯と同じ）
-THEMES = [('kodomo', '子どもの権利', 20), ('dansei', '男女平等', 200), ('nihonjin', '日本人の権利', 350),
+THEMES = [('kodomo', '子どもを守る', 20), ('dansei', '男女平等', 200), ('nihonjin', '日本人を守る', 350),
           ('shiho', '司法への参加', 260), ('kenko', '国民の健康', 150), ('sonota', 'その他の陳情', 40)]
 PER = 3
 

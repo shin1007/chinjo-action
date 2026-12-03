@@ -14,7 +14,7 @@ const { evergreenText, weightedLength, MAX_WEIGHT, EVERGREEN_VARIANTS } = requir
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'site', 'data', 'sns-evergreen.jsonl');
-// テーマを交互に出すための順（男女平等・子どもの権利・日本人の権利・国民の健康・司法への参加・その他）
+// テーマを交互に出すための順（男女平等・子どもを守る・日本人を守る・国民の健康・司法への参加・その他）
 const THEMES = ['dansei', 'kodomo', 'nihonjin', 'kenko', 'shiho', 'sonota'];
 
 function loadEasy(theme) {

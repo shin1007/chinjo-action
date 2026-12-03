@@ -7,7 +7,7 @@
   const $ = (id) => document.getElementById(id);
 
   const THEMES = [
-    ['kodomo', '子どもの権利'], ['dansei', '男女平等'], ['nihonjin', '日本人の権利'],
+    ['kodomo', '子どもを守る'], ['dansei', '男女平等'], ['nihonjin', '日本人を守る'],
     ['shiho', '司法への参加'], ['kenko', '国民の健康'], ['sonota', 'その他（税・教育）'],
   ];
   const SETS = 3; // 議会の数

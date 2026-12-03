@@ -4,7 +4,7 @@
 (() => {
   const URL = 'https://oquuysfeistgpgrpeswq.supabase.co';
   const KEY = 'sb_publishable_IAXFoFaXZ3bjk-49Z-pD9w_SQZEgzXE';
-  const THEMES = { kodomo: '子どもの権利', dansei: '男女平等', nihonjin: '日本人の権利', shiho: '司法への参加', kenko: '国民の健康', sonota: 'その他の陳情' };
+  const THEMES = { kodomo: '子どもを守る', dansei: '男女平等', nihonjin: '日本人を守る', shiho: '司法への参加', kenko: '国民の健康', sonota: 'その他の陳情' };
   // supabase/schema.sql の feedback・feedback_public を Supabase に反映して動作を確かめたら true にする。
   // false の間は入力欄を出さず「準備中」と表示する（書き込みが失敗する欄を見せないため）
   const LIVE = true;
