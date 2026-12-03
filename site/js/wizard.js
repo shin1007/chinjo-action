@@ -129,7 +129,7 @@
 
   // 議会の一覧の表の列と、マスの表し方（住んでいる人が出したときの扱い）
   const RES_COLS = [['hand', '持参'], ['mail', '郵送'], ['email', 'メール'], ['form', 'フォーム'], ['fax', 'FAX']];
-  const RES_CELL = { review: ['審査', 'ok'], distribute: ['配布', 'jisan'], accept: ['可', 'unknown'], no: ['×', 'none'] };
+  const RES_CELL = { review: ['審査', 'ok'], distribute: ['配布', 'jisan'], as_request: ['要望扱い', 'jisan'], chair_hold: ['議長預かり', 'jisan'], accept: ['可', 'unknown'], no: ['×', 'none'] };
   const howRes = (id, m) => {
     if (m === 'mail') { const r = mailRule(infoOf(id)) || {}; if (r.c === 'ok') return 'review'; }
     if (m === 'hand') { const info = infoOf(id); if (info.mail === 'jisan' || info.mail === 'outside') return 'review'; }
@@ -139,7 +139,7 @@
   // 都道府県を選んだときの一覧・現在地から近い議会・自治体名や郵便番号で探した結果で使う。attr は押したときの data-〇〇、sub は議会名の下の小さな字
   // 記号の説明（凡例）。記号はマスと同じ色で見せ、説明は短く。パソコンの幅では横に並び、スマホの幅では2列になる
   const RES_LEGEND = `<caption class="wz-legend"><span class="wz-legend-lead">住んでいる人が出したときの扱い</span><ul>${[
-    ['ok', '審査', '委員会で審査'], ['jisan', '配布', '議員に配るだけ'], ['unknown', '可', '審査か配布か未確認'], ['none', '×', '受け付けない'],
+    ['ok', '審査', '委員会で審査'], ['jisan', '配布', '議員に配るだけ'], ['jisan', '要望扱い', '要望書として扱う（審査しない）'], ['jisan', '議長預かり', '議長が預かる（審査しない）'], ['unknown', '可', '審査か配布か未確認'], ['none', '×', '受け付けない'],
     ['none', '－', 'まだ分からない'], ['unknown', '住民のみ', '住民以外は出せない'], ['none', '回答待ち', '議会に問い合わせ中'], ['none', '未調査', 'まだ調べていない'],
   ].map(([c, k, t]) => `<li><b class="${c}">${k}</b>${t}</li>`).join('')}</ul></caption>`;
   function resTable(ids, attr, sub) {
@@ -310,9 +310,13 @@
   // ok：郵送で出せる／jisan：審査してもらうには持参が必要／outside：住民以外の郵送は議員に配るだけ／none：出し方に関わらず議員に配るだけ
   // 受け付け方のデータベース（data/intake.js の mail＝[住民, 住民以外]）から判定する。公式案内か事務局の回答で確かめた値だけ（機械で読み取った値は使わない）
   // 「郵送でも受け付ける」とだけ書いてある議会（accept）は、審査か配付か分からない。郵送の陳情は配付だけという議会も多いので、審査されるとは言わない
+  // 審査されない扱いのうち、議員に配付されるとは限らないもの
+  const HELD = { as_request: '要望書として扱われます', chair_hold: '「議長預かり」になります' };
   function mailFromIntake(im) {
     const [r, o] = im;
     const NOT_YET = 'まだ確かめられていません';
+    const held = HELD[r] && (HELD[o] || o === 'unknown') ? HELD[r] : '';
+    if (held) return { c: 'jisan', label: `郵送した陳情は${held}（審査はされません。審査してもらうには持参します）` };
     if (r === 'review' && o === 'review') return { c: 'ok', label: '📮 郵送でも審査されます（住民以外も）' };
     if (r === 'review' && o === 'distribute') return { c: 'outside', label: '🚶 住民以外が審査してもらうには持参が必要です（住民以外の郵送は議員に配付されます）' };
     if (r === 'review' && o === 'no') return { c: 'outside', label: '📮 住民の郵送は審査されます（住民以外は郵送では出せません）' };
@@ -376,7 +380,8 @@
     const [r, o] = d.mail;
     const NOT_YET = '、まだこのサイトで確かめられていません';
     let t = '';
-    if (r === 'review' && o === 'review') t = '📮 郵送でも審査されます';
+    if (HELD[r] && (HELD[o] || o === 'unknown')) t = `郵送した陳情は${HELD[r]}（審査してもらうには持参します）`;
+    else if (r === 'review' && o === 'review') t = '📮 郵送でも審査されます';
     else if (r === 'review' && o === 'distribute') t = '📮 住民の郵送は審査されます（住民以外の郵送は議員に配付されます）';
     else if (r === 'distribute' && o === 'distribute') t = '郵送した陳情は議員に配付されます（審査してもらうには持参します）';
     else if (r === 'no' && o === 'no') t = '郵送では受け付けていません（持参で出します）';
