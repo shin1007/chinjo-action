@@ -16,7 +16,7 @@
 // 1件で1通の陳情書になるので、ほかの項目に頼らず1件だけで意味が通るように書きます。
 // 項目を増やすときは、{ ... }, のかたまりを丸ごとコピーして、id を新しいものにします。
 window.ASKS = (window.ASKS || []).concat([
-  { id: 'l_school', lowcost: true, scope: 'local', route: 'yobo', category: '学校・行政の手続', defaultOn: true, label: '学校行事への参加と、学校から両方の親への情報提供',
+  { id: 'l_school', lowcost: true, scope: 'local', route: 'yobo', category: '学校・行政の手続', label: '学校行事への参加と、学校から両方の親への情報提供',
     refs: [{ t: '法務省「Ｑ＆Ａ形式の解説資料（民法編）」', url: 'https://www.moj.go.jp/MINJI/minji07_00377.html', note: 'Q4-16・Q4-20：学校行事への参加、学校からの情報提供' },
       { t: '文部科学大臣記者会見録（令和8年3月31日）', url: 'https://www.mext.go.jp/b_menu/daijin/detail/mext_00680.html', note: '親権者の意思が分かれたときの学校の対応' },
       { t: '前澤貴子「離婚後面会交流及び養育費に係る法制度－米・英・仏・独・韓－」『調査と情報』第882号（国立国会図書館、2015年11月）。法務省 法制審議会家族法制部会の委員提出資料として掲載', url: 'https://www.moj.go.jp/content/001374742.pdf', note: 'Ⅳ：ドイツの子に関する情報提供請求権', secondary: true }],

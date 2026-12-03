@@ -23,6 +23,16 @@ function asks(theme) {
 for (const theme of THEMES) {
   const items = asks(theme);
   test(`${theme}：項目がある`, () => assert.ok(items.length > 0));
+  test(`${theme}：「迷ったらこの3つ」（theme.js の recommend）が、ある項目の id を3つ指している`, () => {
+    const ctx = {};
+    ctx.window = ctx;
+    vm.createContext(ctx);
+    vm.runInContext(fs.readFileSync(path.join(SITE, 'themes', theme, 'theme.js'), 'utf8'), ctx);
+    const rec = ctx.THEME.recommend || [];
+    assert.strictEqual(rec.length, 3, `${theme} の recommend は3つ`);
+    for (const id of rec) assert.ok(items.some((a) => a.id === id), `${theme} の recommend にない項目：${id}`);
+    assert.ok(items.every((a) => !('defaultOn' in a)), 'defaultOn は使っていない（recommend に移した）');
+  });
   test(`${theme}：id が重ならない`, () => {
     const ids = items.map((a) => a.id);
     const dup = ids.filter((id, i) => ids.indexOf(id) !== i);

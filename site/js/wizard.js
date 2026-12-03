@@ -544,9 +544,45 @@
     }).join('');
     document.querySelectorAll('#wzItems .wz-cat').forEach((cat) => { cat.querySelector('.wz-cat-n').innerHTML = catCount(cat); });
     renderRouteNote();
+    renderRecommend();
     filterItems();
     renderCount();
   }
+  // 「迷ったらこの3つ」：テーマごとのおすすめ（theme.js の recommend）を1回で選ぶ。
+  // いまの出し方（陳情書・要望書）で選べない項目は外して選び、陳情書に切り替えれば全部選べることを示す
+  const recommended = () => (window.THEME.recommend || []).map((k) => window.Petition.ITEMS[k]).filter(Boolean);
+  function renderRecommend() {
+    const el = $('wzRecommend');
+    const list = recommended();
+    el.hidden = !list.length;
+    if (!list.length) return;
+    const ok = list.filter(usable);
+    const ng = list.length - ok.length;
+    const all = ok.length && ok.every((a) => state.items.includes(a.id));
+    const doc = state.kind === 'request' ? '要望書' : '陳情書';
+    el.innerHTML = `<p><b>迷ったらこの${list.length}つ</b>　<span class="hint-sm">このテーマで、まず出してほしい内容です。</span></p>`
+      + `<ul>${list.map((a) => `<li${usable(a) ? '' : ' class="wz-rec-off"'}>${esc(a.label)}${window.Common.scopeTag(a)}</li>`).join('')}</ul>`
+      + (ok.length ? `<button type="button" class="btn btn-small${all ? '' : ' btn-primary'}" data-rec="pick">${all ? `この${ok.length}つの選択を外す` : ng ? `${doc}で選べる${ok.length}つを選ぶ` : `この${ok.length}つを選ぶ`}</button> ` : '')
+      + (ng ? `<button type="button" class="btn btn-small" data-rec="switch">陳情書に切り替えて${list.length}つとも選ぶ</button>`
+        + `<p class="hint-sm">${ng === list.length ? `${ng}つとも` : `うち${ng}つは`}、国への意見書や議会の判断が要る内容なので、${doc}では選べません。</p>` : '');
+    const pick = el.querySelector('[data-rec="pick"]');
+    if (pick) pick.dataset.all = all ? '1' : '';
+  }
+  $('wzRecommend').addEventListener('click', (e) => {
+    const act = e.target.dataset && e.target.dataset.rec;
+    if (!act) return;
+    if (act === 'switch') {
+      state.kind = 'petition';
+      state.mode = 'petition';
+      setKindInputs();
+    }
+    const ids = recommended().filter(usable).map((a) => a.id);
+    if (act === 'pick' && e.target.dataset.all) state.items = state.items.filter((k) => !ids.includes(k));
+    else ids.forEach((k) => { if (!state.items.includes(k)) state.items.push(k); });
+    renderItems();
+    updateNav();
+    saveDraft();
+  });
   function filterItems() {
     const q = $('wzItemFilter').value.trim();
     document.querySelectorAll('#wzItems .wz-cat').forEach((d) => {
@@ -833,6 +869,7 @@
       const cat = b.closest('.wz-cat');
       cat.querySelector('.wz-cat-n').innerHTML = catCount(cat);
       renderItemsAll();
+      renderRecommend();
       renderCount();
       if (state.mode === 'both') renderRouteNote();
       saveDraft();

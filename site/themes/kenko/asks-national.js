@@ -3,7 +3,7 @@
 // 税率・数値は、法令の原文と官公庁・国際機関の公表資料で確かめたものだけを書く（確かめた資料は refs に）。
 // たばこ・お酒・砂糖の4件は「その他の陳情」から移したもの。id は変えていない。
 window.ASKS = (window.ASKS || []).concat([
-  { id: 'n_tobacco', scope: 'national', category: 'たばこ・お酒・砂糖', defaultOn: true, label: 'たばこ税の引上げ（WHOの勧める水準へ）',
+  { id: 'n_tobacco', scope: 'national', category: 'たばこ・お酒・砂糖', label: 'たばこ税の引上げ（WHOの勧める水準へ）',
     refs: [{ t: 'WHO「Tobacco」（ファクトシート）', url: 'https://www.who.int/news-room/fact-sheets/detail/tobacco', note: '小売価格の少なくとも75％を税とする水準を勧めている' },
       { t: '財務省「たばこ税等に関する資料」', url: 'https://www.mof.go.jp/tax_policy/summary/consumption/d09.htm', note: '令和9年4月から3段階の引上げ、税収はおおむね2兆円' },
       { t: 'IARC Handbooks of Cancer Prevention Vol.14「Effectiveness of Tax and Price Policies for Tobacco Control」（2011年、WHO国際がん研究機関）', url: 'https://publications.iarc.who.int/384', note: '25人の専門家による、たばこの税・価格の政策の効果の評価', secondary: true }],

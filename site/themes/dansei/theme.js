@@ -3,6 +3,9 @@
 //   id   … URL の名前（/kodomo）。変えないでください（保存データの名前に使っています）
 window.THEME = {
   id: 'dansei',
+
+  // 作成画面（/dansei/make）の「1 / 5 求める内容」の「迷ったらこの3つ」に出す項目の id（asks-*.js）。入れ替えるときはここを直す
+  recommend: ['l_consult', 'l_shelter', 'n_dv_men'],
   name: '男女平等を求める陳情アクション',
 
   // 共有するときの文

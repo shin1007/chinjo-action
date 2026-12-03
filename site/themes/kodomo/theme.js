@@ -3,6 +3,9 @@
 //   id   … URL の名前（/kodomo）。変えないでください（保存データの名前に使っています）
 window.THEME = {
   id: 'kodomo',
+
+  // 作成画面（/kodomo/make）の「1 / 5 求める内容」の「迷ったらこの3つ」に出す項目の id（asks-*.js）。入れ替えるときはここを直す
+  recommend: ['n_restore', 'n_joint', 'n_lawyer'],
   name: '子どもを守る陳情アクション',
 
   // 共有するときの文
