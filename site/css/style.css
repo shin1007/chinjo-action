@@ -737,6 +737,10 @@ summary { cursor: pointer; font-weight: 700; }
 
 /* 内容をまとめて選ぶ・選び終えたら［次へ］を目立たせる */
 .wz-bulk { margin: 8px 0; }
+.wz-bulk:has(> #wzItemsAll[hidden]) { display: none; }
+.wz-order { margin: -4px 0 10px; text-align: center; }
+.wz-order-link { padding: 0; border: 0; background: none; color: var(--main-dark); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
+.wz-order-link:hover { text-decoration-thickness: 2px; }
 .wz-nav #wzNext.is-ready { box-shadow: 0 0 0 3px var(--accent-soft), 0 4px 14px rgba(0, 0, 0, 0.18); animation: wz-ready 1.6s ease-in-out 2; }
 @keyframes wz-ready { 50% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .wz-nav #wzNext.is-ready { animation: none; } }
