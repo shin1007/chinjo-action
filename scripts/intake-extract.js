@@ -9,6 +9,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { classify } = require('./intake-forms');
 
 const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'site', 'data', 'intake');
@@ -95,15 +96,32 @@ function read(kind, row, page) {
     }
   }
   // フォーム・メールのリンク
+  const formLinks = [];
   for (const l of page.links || []) {
     if (/^mailto:/i.test(l.href)) { if (!row.email_addr) setF('email_addr', l.href.replace(/^mailto:/i, '').split('?')[0], `リンク：${l.text}`); }
-    else if (/form|shinsei|e-?apply|graffer|logoform/i.test(l.href) && /フォーム|送信|投稿|電子申請|オンライン|入力|申請/.test(l.text)) {
-      if (!row.form_url) setF('form_url', l.href, `リンク：${l.text}`);
+    else if (/form|shinsei|e-?apply|graffer|logoform|inquiry|contact|toiawase/i.test(l.href) && /フォーム|送信|投稿|電子申請|オンライン|入力|申請|問い?合わ?せ|問合せ/.test(l.text)) formLinks.push(l);
+  }
+  // フォームは全部集めて、提出用（submit）・質問用（inquiry）に分ける。サイト共通の入口や関係のないフォームは入れない（scripts/intake-forms.js）
+  if (!row.forms) {
+    const m = { ...(row.methods.form || {}), ...(out.methods.form || {}) };
+    const formOk = [m.resident, m.nonresident].some((v) => ['accept', 'review', 'distribute'].includes(v));
+    const forms = [];
+    for (const l of formLinks) {
+      const text = String(l.text || '').replace(/\s+/g, ' ').trim();
+      const k = classify(kind, text, l.href, formOk);
+      if (!k || forms.some((x) => x.url === l.href)) continue;
+      forms.push({ url: l.href, kind: k, ...(text && !/^(こちら|ここ|（)/.test(text) ? { label: text.slice(0, 80) } : {}) });
+      out.src.push(['forms', `リンク：${text}`]);
     }
+    // 陳情・要望の言葉が入った専用のフォームを先に、汎用の電子申請を次に、質問用を最後に
+    const rank = (x) => (x.kind === 'submit' ? 0 : 2) + (x.kind === 'submit' && !/陳情|請願|意見|要望|提言|提案|声|手紙/.test(x.label || '') ? 1 : 0);
+    forms.sort((x, y) => rank(x) - rank(y));
+    if (forms.length) out.fields.forms = forms;
   }
   if (kind === 'yobo') {
     if (page.hasForm) set('form', 'resident', 'accept', '（このページに入力フォームがある）');
-    if (out.fields.form_url && /意見|要望|提案|声|ご意見|手紙/.test(out.fields.form_url + JSON.stringify(page.links)) && !(out.methods.form || {}).resident) set('form', 'resident', 'accept', `（フォームへのリンク：${out.fields.form_url}）`);
+    const sub = (out.fields.forms || []).find((x) => x.kind === 'submit');
+    if (sub && !(out.methods.form || {}).resident) set('form', 'resident', 'accept', `（フォームへのリンク：${sub.url}）`);
     if (out.fields._anyone) {
       for (const m of Object.keys(out.methods)) if (out.methods[m].resident && !out.methods[m].nonresident) { out.methods[m].nonresident = out.methods[m].resident; out.src.push([`methods.${m}.nonresident`, out.src.find((x) => x[0] === '_anyone')[1]]); }
     }
@@ -146,8 +164,7 @@ function main() {
       if (row[f] !== undefined) continue;
       row[f] = v;
       count[f] = (count[f] || 0) + 1;
-      const s = r.src.find((x) => x[0] === f);
-      if (s) used.set(s[1], [...(used.get(s[1]) || []), f]);
+      for (const s of r.src.filter((x) => x[0] === f).slice(0, f === 'forms' ? Infinity : 1)) used.set(s[1], [...(used.get(s[1]) || []), f]);
     }
     if (!row.page_url) row.page_url = page.url;
     if (r.conflict.length && !row.note) row.note = '案内ページの文の読み取りで食い違いがあった（人が確かめる）：' + r.conflict.join('、');
