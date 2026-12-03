@@ -10,7 +10,7 @@ const vm = require('node:vm');
 const ROOT = path.join(__dirname, '..');
 const SITE = path.join(ROOT, 'site');
 const OUT = path.join(ROOT, 'docs', '見本');
-const THEMES = [['kodomo', '子どもの権利'], ['dansei', '男女平等'], ['nihonjin', '日本人の権利'], ['shiho', '司法への参加'], ['kenko', '国民の健康'], ['sonota', 'その他の陳情']];
+const THEMES = [['kodomo', '子どもを守る'], ['dansei', '男女平等'], ['nihonjin', '日本人を守る'], ['shiho', '司法への参加'], ['kenko', '国民の健康'], ['sonota', 'その他の陳情']];
 const COMMON = ['data/prefs.js', 'data/municipalities.js', 'data/offices.js', 'data/sites.js', 'data/councils.js', 'data/kana.js'];
 // 日付は書き出すたびに変わらないよう、見本では固定する
 const DAY = '令和〇年〇月〇日';
