@@ -33,9 +33,32 @@
           "value": "camera=(), microphone=(), geolocation=(self), payment=()"
         }
       ]
+    },
+    {
+      "source": "/(docs|ai)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=600"
+        }
+      ]
     }
   ],
   "redirects": [
+    {
+      "source": "/docs",
+      "destination": "/docs/",
+      "permanent": true
+    },
+    {
+      "source": "/ai",
+      "destination": "/ai/",
+      "permanent": true
+    },
     {
       "source": "/tokushoho",
       "destination": "/ouen",
@@ -110,6 +133,24 @@
       "source": "/:theme(kodomo|dansei|nihonjin|shiho|kenko|sonota)",
       "destination": "/:theme/make",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/docs/",
+      "destination": "https://raw.githubusercontent.com/shin1007/chinjo-action/main/docs/README.md"
+    },
+    {
+      "source": "/docs/:path*",
+      "destination": "https://raw.githubusercontent.com/shin1007/chinjo-action/main/docs/:path*"
+    },
+    {
+      "source": "/ai/",
+      "destination": "https://raw.githubusercontent.com/shin1007/chinjo-action/main/ai/README.md"
+    },
+    {
+      "source": "/ai/:path*",
+      "destination": "https://raw.githubusercontent.com/shin1007/chinjo-action/main/ai/:path*"
     }
   ]
 }
