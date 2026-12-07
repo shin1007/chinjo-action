@@ -80,6 +80,32 @@
     "url": "https://www.city.kizugawa.lg.jp/kosodate/0000003441.html",
     "deadline": "2026-12-15",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "「木津川市こども計画（中間案）」に対する意見募集について [2026年12月7日]",
+    "url": "https://www.city.kizugawa.lg.jp/kosodate/0000003531.html",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第2次すこやか木津川21プラン 健康増進計画・食育推進計画 中間評価報告書（案）パブリックコメントの募集 [2026年12月7日]",
+    "url": "https://www.city.kizugawa.lg.jp/0000003524.html",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "「木津川市人権尊重のまちづくり条例（案）」に対する意見募集 [2026年12月4日]",
+    "url": "https://www.city.kizugawa.lg.jp/0000003554.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   }
+  ],
+  "京都府/相楽郡精華町": [
+   {
+    "title": "意見募集中の案件について",
+    "url": "https://www.town.seika.kyoto.jp/chosei/koho/1/22245.html",
+    "deadline": "2027-01-06",
+    "first_seen": "2026-12-07"
    }
   ],
   "京都府/舞鶴市": [
@@ -138,14 +164,6 @@
     "first_seen": "2026-12-01"
    }
   ],
-  "兵庫県/@": [
-   {
-    "title": "パブリックコメント",
-    "url": "https://web.pref.hyogo.lg.jp/kk12/ac09_000000032.html",
-    "deadline": "2026-12-03",
-    "first_seen": "2026-12-01"
-   }
-  ],
   "兵庫県/加古郡播磨町": [
    {
     "title": "「播磨町空家等対策計画［素案］」に係るパブリックコメント（意見募集）の実施について",
@@ -154,19 +172,55 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "兵庫県/朝来市": [
+   {
+    "title": "朝来市こども計画（案）についてご意見を募集します",
+    "url": "https://www.city.asago.hyogo.jp/soshiki/40/27587.html",
+    "deadline": "2027-01-12",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第８期朝来市障害福祉計画・ 第４期朝来市障害児福祉計画（案）についてご意見を募集します",
+    "url": "https://www.city.asago.hyogo.jp/soshiki/19/27822.html",
+    "deadline": "2027-01-12",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第5期朝来市地域福祉計画（案）についてご意見を募集します",
+    "url": "https://www.city.asago.hyogo.jp/soshiki/19/27816.html",
+    "deadline": "2027-01-12",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "朝来市高齢者保健福祉計画及び第10期介護保険事業計画について意見（パブリックコメント）を募集しています",
+    "url": "https://www.city.asago.hyogo.jp/soshiki/20/27809.html",
+    "deadline": "2027-01-12",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第８期朝来市障害福祉計画・ 第４期朝来市障害児福祉計画（案）についてご意見を募集します",
+    "url": "https://www.city.asago.hyogo.jp/soshiki/19/27822.html",
+    "deadline": "2027-01-12",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第5期朝来市地域福祉計画（案）についてご意見を募集します",
+    "url": "https://www.city.asago.hyogo.jp/soshiki/19/27816.html",
+    "deadline": "2027-01-12",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "朝来市高齢者保健福祉計画及び第10期介護保険事業計画について意見（パブリックコメント）を募集しています",
+    "url": "https://www.city.asago.hyogo.jp/soshiki/20/27809.html",
+    "deadline": "2027-01-12",
+    "first_seen": "2026-12-07"
+   }
+  ],
   "兵庫県/相生市": [
    {
     "title": "令和8年度パブリックコメントの状況",
     "url": "https://www.city.aioi.lg.jp/site/public/reia8public.html",
     "deadline": "2027-01-04",
-    "first_seen": "2026-12-01"
-   }
-  ],
-  "兵庫県/西宮市": [
-   {
-    "title": "西宮市耐震改修促進計画（改定素案）",
-    "url": "https://www.nishi.or.jp/kurashi/anshin/kenchiku_anzen/kaishusokushin_pub.html",
-    "deadline": "2026-12-01",
     "first_seen": "2026-12-01"
    }
   ],
@@ -206,6 +260,24 @@
     "url": "https://www.pref.hokkaido.lg.jp/ns/shs/yuki/274600.html",
     "deadline": "2026-12-15",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "第10期高齢者保健福祉計画・介護保険事業支援計画（素案）に対する道民意見の募集について 保健福祉部高齢者保健福祉課",
+    "url": "https://www.pref.hokkaido.lg.jp/hf/khf/275215.html",
+    "deadline": "2027-01-06",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "道民意見募集（パブリックコメント）について 自然環境課",
+    "url": "https://www.pref.hokkaido.lg.jp/ks/skn/higuma/274044.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "道民意見募集（パブリックコメント）について 自然環境課",
+    "url": "https://www.pref.hokkaido.lg.jp/ks/skn/est/plan-public.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
    }
   ],
   "北海道/亀田郡七飯町": [
@@ -265,6 +337,18 @@
     "title": "「第12次江別市交通安全計画（案）」に対する意見募集（パブリックコメント）を実施します",
     "url": "https://www.city.ebetsu.hokkaido.jp/soshiki/shiminseikatsu/158065.html",
     "deadline": "2026-12-23",
+    "first_seen": "2026-12-01"
+   },
+   {
+    "title": "「江別市高齢者総合計画（案）」に対する意見募集（パブリックコメント）",
+    "url": "https://www.city.ebetsu.hokkaido.jp/soshiki/kaigo/158618.html",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第４次江別市耐震改修促進計画（案）についての意見募集",
+    "url": "https://www.city.ebetsu.hokkaido.jp/soshiki/kenchikushido/157177.html",
+    "deadline": "2027-01-12",
     "first_seen": "2026-12-01"
    }
   ],
@@ -334,12 +418,6 @@
     "url": "https://www.pref.chiba.lg.jp/suisan/iken/r8/yuugyosyobunkijun.html",
     "deadline": "2026-12-08",
     "first_seen": "2026-12-01"
-   },
-   {
-    "title": "職員の任用に関する規則の一部を改正する規則（案）に関する意見募集について",
-    "url": "https://www.pref.chiba.lg.jp/jinji/ninyou/iken/2026/ninyokisoku-kaisei.html",
-    "deadline": "2026-12-04",
-    "first_seen": "2026-12-01"
    }
   ],
   "千葉県/いすみ市": [
@@ -348,6 +426,12 @@
     "url": "https://www.city.isumi.lg.jp/gyosei/shiseijoho/machizukuri/public_comment/7954.html",
     "deadline": "2026-12-22",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "第4次いすみ男女共同参画プラン（案）の意見募集について",
+    "url": "https://www.city.isumi.lg.jp/gyosei/shiseijoho/machizukuri/public_comment/7955.html",
+    "deadline": "2026-12-18",
+    "first_seen": "2026-12-07"
    }
   ],
   "千葉県/君津市": [
@@ -412,12 +496,26 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "千葉県/安房郡鋸南町": [
+   {
+    "title": "第２次鋸南町男女共同参画推進計画（素案）に関するパブリックコメント（意見募集）",
+    "url": "https://www.town.kyonan.chiba.jp/soshiki/6/0006885.html",
+    "deadline": "2027-01-07",
+    "first_seen": "2026-12-07"
+   }
+  ],
   "千葉県/市川市": [
    {
     "title": "市川市再犯防止推進計画（案）に関する意見の募集",
     "url": "https://www.city.ichikawa.lg.jp/page/60519.html",
     "deadline": "2026-12-25",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "第10期市川市高齢者福祉計画・介護保険事業計画・認知症施策推進計画【令和9～11年度】（案）について",
+    "url": "https://www.city.ichikawa.lg.jp/page/85958.html",
+    "deadline": "2027-01-07",
+    "first_seen": "2026-12-07"
    }
   ],
   "千葉県/流山市": [
@@ -480,6 +578,18 @@
     "url": "https://www.city.noda.chiba.jp/shisei/sanka/public/yotei/1052886.html",
     "deadline": "2027-01-06",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "第8期野田市障がい福祉計画・第4期野田市障がい児福祉計画（素案）",
+    "url": "https://www.city.noda.chiba.jp/shisei/sanka/public/boshu/1053047.html",
+    "deadline": "2027-01-06",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第10期野田市老人福祉計画・介護保険事業計画・認知症施策推進計画（野田市シルバープラン）（素案）",
+    "url": "https://www.city.noda.chiba.jp/shisei/sanka/public/boshu/1052982.html",
+    "deadline": "2027-01-03",
+    "first_seen": "2026-12-07"
    }
   ],
   "千葉県/鎌ヶ谷市": [
@@ -500,6 +610,12 @@
     "url": "https://www.city.kamagaya.chiba.jp/sesakumidashi/sesaku-jyouhou/public-index/koutsuanzenkeikaku.html",
     "deadline": "2026-12-15",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "第4期鎌ケ谷市教育振興基本計画（案）",
+    "url": "https://www.city.kamagaya.chiba.jp/sesakumidashi/sesaku-jyouhou/public-index/dai4kikeikakuann.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
    }
   ],
   "和歌山県/和歌山市": [
@@ -536,6 +652,18 @@
     "url": "https://www.pref.saitama.lg.jp/a0508/koikiryokuchi/20261201kenminkomento.html",
     "deadline": "2026-12-28",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "魅力ある県立高校づくりの方針（令和7年3月策定版）第1期実施方策（案）",
+    "url": "https://www.pref.saitama.lg.jp/f2219/r7miryokuhoushin/dai1kijisshihousakuan.html",
+    "deadline": "2027-01-08",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第6次企業局経営計画（素案）",
+    "url": "https://www.pref.saitama.lg.jp/c1301/90a00-5kanen/dai6ji_kennkome.html",
+    "deadline": "2027-01-07",
+    "first_seen": "2026-12-07"
    }
   ],
   "埼玉県/上尾市": [
@@ -544,14 +672,26 @@
     "url": "https://www.city.ageo.lg.jp/page/434937.html",
     "deadline": "2026-12-25",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "上尾市DX推進計画（案）",
+    "url": "https://www.city.ageo.lg.jp/page/434513.html",
+    "deadline": "2027-01-07",
+    "first_seen": "2026-12-07"
    }
   ],
-  "埼玉県/北葛飾郡杉戸町": [
+  "埼玉県/久喜市": [
    {
-    "title": "第2次杉戸町健康増進計画・食育推進計画・第3期杉戸町自殺対策計画（素案）に係るパブリックコメントの実施について",
-    "url": "https://www.town.sugito.lg.jp/page/27936.html",
-    "deadline": "2026-12-04",
-    "first_seen": "2026-12-01"
+    "title": "第8期障がい福祉計画・第4期障がい児福祉計画（案）に対する意見を募集します",
+    "url": "https://www.city.kuki.lg.jp/machizukuri/kyodo/sanka/1002222/1008630/1013836.html",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "久喜市高齢者福祉計画・認知症施策推進計画・第10期介護保険事業計画（案）に対する意見を募集します",
+    "url": "https://www.city.kuki.lg.jp/machizukuri/kyodo/sanka/1002222/1008630/1013792.html",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
    }
   ],
   "埼玉県/坂戸市": [
@@ -580,6 +720,20 @@
     "url": "https://www.city.shiki.lg.jp/soshiki/20/44974.html",
     "deadline": "2027-01-04",
     "first_seen": "2026-12-01"
+   }
+  ],
+  "埼玉県/新座市": [
+   {
+    "title": "第8期新座市障がい福祉計画・第4期新座市障がい児福祉計画（素案）",
+    "url": "https://www.city.niiza.lg.jp/site/pabukomeseido/pabukome-8kisyougaifukushi4kisyougaiji.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第10期新座市高齢者福祉計画・新座市介護保険事業計画、第1期新座市認知症施策推進計画（素案）",
+    "url": "https://www.city.niiza.lg.jp/site/pabukomeseido/pabukome-dai10kikoureisyafukusi.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
    }
   ],
   "埼玉県/朝霞市": [
@@ -648,6 +802,26 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "埼玉県/白岡市": [
+   {
+    "title": "第6次白岡市総合振興計画後期基本計画（案）に対するパブリックコメントを実施します",
+    "url": "https://www.city.shiraoka.lg.jp/soshiki/keieikikakubu/kikakuseisakuka/1/10074.html",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "白岡市災害廃棄物処理計画（改定案）に対するパブリックコメント",
+    "url": "https://www.city.shiraoka.lg.jp/soshiki/seikatsukeizaibu/kankyoka/7/10086.html",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第6次白岡市男女共同参画プラン（案）に関する意見募集（パブリックコメント）",
+    "url": "https://www.city.shiraoka.lg.jp/soshiki/seikatsukeizaibu/chiikishinkoka/9/9889.html",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
+   }
+  ],
   "埼玉県/蓮田市": [
    {
     "title": "「蓮田市第2次環境基本計画改定版（案）」",
@@ -670,6 +844,12 @@
     "url": "https://www.city.koshigaya.saitama.jp/kurashi_shisei/shisei/ikenbosyuu/kekkahoukoku/r02iken/dai8kidai4kihukushikeikakuikennboshu.html",
     "deadline": "2027-01-04",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "越谷市地域公共交通計画（素案）に対するご意見を募集します",
+    "url": "https://www.city.koshigaya.saitama.jp/kurashi_shisei/shisei/ikenbosyuu/ikenbosyuuanken/tiikikoukyoukoutuukeikakusoanikenbosyuu.html",
+    "deadline": "2027-01-07",
+    "first_seen": "2026-12-07"
    }
   ],
   "埼玉県/鴻巣市": [
@@ -748,12 +928,6 @@
     "url": "https://www.city.osaka.lg.jp/templates/jorei_boshu/kensetsu/0000689529.html",
     "deadline": "2026-12-23",
     "first_seen": "2026-12-01"
-   },
-   {
-    "title": "「第12次大阪市交通安全計画（案）」について",
-    "url": "https://www.city.osaka.lg.jp/templates/jorei_boshu/shimin/0000690465.html",
-    "deadline": "2026-12-02",
-    "first_seen": "2026-12-01"
    }
   ],
   "大阪府/枚方市": [
@@ -762,6 +936,12 @@
     "url": "https://www.city.hirakata.osaka.jp/0000032072.html",
     "deadline": "2026-12-20",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "「枚方市住宅・建築物耐震改修促進計画（第3期）（案）」についてのパブリックコメント",
+    "url": "https://www.city.hirakata.osaka.jp/0000054462.html",
+    "deadline": "2026-12-23",
+    "first_seen": "2026-12-07"
    }
   ],
   "大阪府/箕面市": [
@@ -842,6 +1022,20 @@
     "url": "https://www.city.tagajo.miyagi.jp/kaigo/kaigohoken/pubric.html",
     "deadline": "2026-12-20",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "「（仮称）多賀城市こども計画」中間案に対するパブリックコメントを実施します",
+    "url": "https://www.city.tagajo.miyagi.jp/kodomokate/shise/shisaku/kekaku/kodomokeikaku-pabukome.html",
+    "deadline": "2026-12-18",
+    "first_seen": "2026-12-07"
+   }
+  ],
+  "宮城県/岩沼市": [
+   {
+    "title": "岩沼市都市計画マスタープラン（改定案）及び岩沼市立地適正化計画（案）",
+    "url": "https://www.city.iwanuma.miyagi.jp/shisei/koho/public-comment/masterplan_ritteki.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
    }
   ],
   "宮城県/栗原市": [
@@ -920,6 +1114,14 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "富山県/@": [
+   {
+    "title": "現在意見募集中の案件（2件）",
+    "url": "https://www.pref.toyama.jp/1021/kensei/kenseisanka/kenseisanka/publiccomment/kj00015208-001-01.html",
+    "deadline": "2026-12-17",
+    "first_seen": "2026-12-01"
+   }
+  ],
   "富山県/高岡市": [
    {
     "title": "第3期高岡市産業振興ビジョン（素案）に対する意見募集について",
@@ -946,12 +1148,34 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "富山県/黒部市": [
+   {
+    "title": "黒部市こども計画(案)",
+    "url": "https://www.city.kurobe.toyama.jp/news/detail.aspx?servno=48453",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "黒部市都市計画マスタープラン(案)",
+    "url": "https://www.city.kurobe.toyama.jp/news/detail.aspx?servno=48580",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
+   }
+  ],
   "山口県/下関市": [
    {
     "title": "下関市環境基本計画（案）に対する皆さまのご意見を募集します",
     "url": "https://www.city.shimonoseki.lg.jp/soshiki/53/165911.html",
     "deadline": "2026-12-21",
     "first_seen": "2026-12-01"
+   }
+  ],
+  "山口県/周南市": [
+   {
+    "title": "周南市市民館跡地エリア整備基本構想・基本計画（素案）のパブリック・コメントの実施について",
+    "url": "https://www.city.shunan.lg.jp/site/pc/153687.html",
+    "deadline": "2027-01-08",
+    "first_seen": "2026-12-07"
    }
   ],
   "山口県/岩国市": [
@@ -1012,6 +1236,12 @@
     "url": "https://www.pref.yamanashi.jp/gyoukaku/public/gyoukaku/boshuchu.html",
     "deadline": "2027-01-20",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "「公共交通網再編に向けた基本方針」（素案）に対する県民意見の募集について",
+    "url": "https://www.pref.yamanashi.jp/gyoukaku/public/linear-jks/kihonnhousinn-public.html",
+    "deadline": "2027-01-20",
+    "first_seen": "2026-12-07"
    }
   ],
   "山梨県/笛吹市": [
@@ -1036,12 +1266,36 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "岐阜県/不破郡垂井町": [
+   {
+    "title": "垂井町まちづくり基本条例改正案に係るパブリック・コメントを実施します",
+    "url": "https://www.town.tarui.lg.jp/site/pubkome/19628.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   }
+  ],
+  "岐阜県/加茂郡七宗町": [
+   {
+    "title": "「投票区・投票所見直し計画(案)」に関するパブリックコメント(意見募集)の実施について",
+    "url": "https://www.hichiso.jp/fr7so/senky/public261207/",
+    "deadline": "2027-01-07",
+    "first_seen": "2026-12-07"
+   }
+  ],
   "岐阜県/各務原市": [
    {
     "title": "募集予定・募集中のパブリックコメント",
     "url": "https://www.city.kakamigahara.lg.jp/shisei/koho/1006609/1006611/index.html",
     "deadline": "2026-12-17",
     "first_seen": "2026-12-01"
+   }
+  ],
+  "岐阜県/安八郡安八町": [
+   {
+    "title": "令和8年度第5次安八郡障害者計画（案）・第8期安八郡障害福祉計画・第4期安八郡障害児福祉計画（案）に対するパブリックコメントを実施します",
+    "url": "https://www.town.anpachi.lg.jp/0000002738.html",
+    "deadline": "2026-12-21",
+    "first_seen": "2026-12-07"
    }
   ],
   "岐阜県/恵那市": [
@@ -1080,6 +1334,12 @@
     "url": "https://www.city.seki.lg.jp/0000023563.html",
     "deadline": "2027-01-07",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "第2期関市教育振興計画（後期計画）（案）に対するパブリックコメントの実施について",
+    "url": "https://www.city.seki.lg.jp/0000023762.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
    }
   ],
   "岡山県/@": [
@@ -1182,6 +1442,18 @@
     "url": "https://www.city.okayama.jp/shisei/0000086327.html",
     "deadline": "2026-12-23",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "岡山市住生活基本計画（素案）に対するパブリックコメント（意見募集）について",
+    "url": "https://www.city.okayama.jp/kurashi/0000086271.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "岡山市営住宅等長寿命化計画（素案）に対するパブリックコメント（意見募集）について",
+    "url": "https://www.city.okayama.jp/kurashi/0000086273.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
    }
   ],
   "岡山県/玉野市": [
@@ -1198,6 +1470,20 @@
     "url": "https://www.city.akaiwa.lg.jp/shisei/kouhou/public/13908.html",
     "deadline": "2026-12-07",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "第3次赤磐市健康増進計画（素案）に対するパブリックコメント（市民意見募集）（令和8年12月7日）",
+    "url": "https://www.city.akaiwa.lg.jp/shisei/kouhou/public/13949.html",
+    "deadline": "2026-12-25",
+    "first_seen": "2026-12-07"
+   }
+  ],
+  "岩手県/和賀郡西和賀町": [
+   {
+    "title": "第三次西和賀町観光振興計画（素案）についての意見募集について",
+    "url": "https://www.town.nishiwaga.lg.jp/gyosei_shigoto_sangyo/koho_kocho/1/4419.html",
+    "deadline": "2026-12-14",
+    "first_seen": "2026-12-07"
    }
   ],
   "岩手県/奥州市": [
@@ -1218,6 +1504,26 @@
     "url": "https://www.city.oshu.iwate.jp/gyosei/koho_kocho/3/19555.html",
     "deadline": "2027-01-08",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "【パブリックコメント】第3次奥州市環境基本計画案に対する市民意見募集を実施します",
+    "url": "https://www.city.oshu.iwate.jp/gyosei/koho_kocho/3/19368.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   }
+  ],
+  "島根県/松江市": [
+   {
+    "title": "松江市高齢者福祉計画・第10期介護保険事業計画（案）に対するパブリックコメントの実施について",
+    "url": "https://www.city.matsue.lg.jp/gyoseijoho/koho_kocho/public_comment/public_comment_boshu/26896.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "松江市地域防災計画（案）に対するパブリックコメント（意見募集）",
+    "url": "https://www.city.matsue.lg.jp/gyoseijoho/koho_kocho/public_comment/public_comment_boshu/27038.html",
+    "deadline": "2027-01-03",
+    "first_seen": "2026-12-07"
    }
   ],
   "島根県/浜田市": [
@@ -1260,6 +1566,34 @@
     "url": "https://www.city.higashihiroshima.lg.jp/kurashi/kocho/1/6136.html",
     "deadline": "2027-01-05",
     "first_seen": "2026-12-01"
+   }
+  ],
+  "愛媛県/伊予郡松前町": [
+   {
+    "title": "パブリックコメント",
+    "url": "https://www.town.masaki.ehime.jp/soshiki/2/pabukome.html",
+    "deadline": "2026-12-18",
+    "first_seen": "2026-12-01"
+   },
+   {
+    "title": "パブリックコメント",
+    "url": "https://www.town.masaki.ehime.jp/soshiki/2/pabukome.html",
+    "deadline": "2026-12-18",
+    "first_seen": "2026-12-01"
+   }
+  ],
+  "愛媛県/宇和島市": [
+   {
+    "title": "宇和島市手話言語条例（案）に関するパブリックコメント（意見募集）について",
+    "url": "https://www.city.uwajima.ehime.jp/soshiki/18/141590.html",
+    "deadline": "2026-12-18",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "宇和島市手話言語条例（案）に関するパブリックコメント（意見募集）について",
+    "url": "https://www.city.uwajima.ehime.jp/soshiki/18/141590.html",
+    "deadline": "2026-12-18",
+    "first_seen": "2026-12-07"
    }
   ],
   "愛媛県/松山市": [
@@ -1338,14 +1672,6 @@
     "first_seen": "2026-12-01"
    }
   ],
-  "愛知県/東海市": [
-   {
-    "title": "第5次東海市ごみ処理基本計画(素案)に対する意見の募集について",
-    "url": "https://www.city.tokai.aichi.jp/kurashi/1001699/1001700/1009481/1011572.html",
-    "deadline": "2026-12-01",
-    "first_seen": "2026-12-01"
-   }
-  ],
   "愛知県/津島市": [
    {
     "title": "津島農業振興地域整備計画（案）",
@@ -1360,6 +1686,14 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "愛知県/犬山市": [
+   {
+    "title": "（仮称）犬山市子どもの権利条例（案）",
+    "url": "https://www.city.inuyama.aichi.jp/shisei/1001302/1013403.html",
+    "deadline": "2027-01-08",
+    "first_seen": "2026-12-07"
+   }
+  ],
   "愛知県/知多郡東浦町": [
    {
     "title": "「森岡地区拠点施設基本計画（案）」への意見募集",
@@ -1372,6 +1706,18 @@
     "url": "https://www.town.aichi-higashiura.lg.jp/gyosei/kocho/public_comment/ichiran/16761.html",
     "deadline": "2027-01-13",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "第10期東浦町高齢者福祉計画(案)への意見募集",
+    "url": "https://www.town.aichi-higashiura.lg.jp/gyosei/kocho/public_comment/ichiran/16794.html",
+    "deadline": "2027-01-14",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "「第3次東浦町地域福祉計画（案）」への意見募集",
+    "url": "https://www.town.aichi-higashiura.lg.jp/gyosei/kocho/public_comment/ichiran/16795.html",
+    "deadline": "2027-01-14",
+    "first_seen": "2026-12-07"
    }
   ],
   "愛知県/豊橋市": [
@@ -1390,6 +1736,14 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "新潟県/南魚沼市": [
+   {
+    "title": "第10期南魚沼市高齢者福祉計画・介護保険事業計画（案）についてパブリックコメント（意見募集）を実施します",
+    "url": "https://www.city.minamiuonuma.niigata.jp/docs/52900.html",
+    "deadline": "2026-12-28",
+    "first_seen": "2026-12-07"
+   }
+  ],
   "新潟県/長岡市": [
    {
     "title": "長岡市地域防災計画（本編） 令和8年度修正（案）について",
@@ -1403,14 +1757,6 @@
     "title": "世田谷区環境美化等に関する条例の一部改正（素案）",
     "url": "https://www.city.setagaya.lg.jp/01101/36204.html",
     "deadline": "2026-12-07",
-    "first_seen": "2026-12-01"
-   }
-  ],
-  "東京都/千代田区": [
-   {
-    "title": "令和9年度千代田区食品衛生監視指導計画（素案）に対する意見募集",
-    "url": "https://www.city.chiyoda.lg.jp/koho/kuse/sankaku-kyodo/p-comment/2026/20261120.html",
-    "deadline": "2026-12-04",
     "first_seen": "2026-12-01"
    }
   ],
@@ -1458,6 +1804,12 @@
     "url": "https://www.city.higashikurume.lg.jp/shisei/sanka/public/1029923.html",
     "deadline": "2026-12-25",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "「東久留米市耐震改修促進計画（素案）」に対するパブリックコメント（ご意見）を募集します",
+    "url": "https://www.city.higashikurume.lg.jp/shisei/sanka/public/1030119.html",
+    "deadline": "2026-12-25",
+    "first_seen": "2026-12-07"
    }
   ],
   "東京都/東大和市": [
@@ -1502,6 +1854,18 @@
     "url": "https://www.city.higashiyamato.lg.jp/shisei/koho/1004293/1007142/1012541.html",
     "deadline": "2026-12-18",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "東大和市立地適正化計画（案）及び東大和市地域公共交通計画（案）に係るパブリックコメント",
+    "url": "https://www.city.higashiyamato.lg.jp/shisei/koho/1004293/1007142/1012603.html",
+    "deadline": "2027-01-06",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第四次東大和市特別支援教育推進計画（案）に係るパブリックコメント",
+    "url": "https://www.city.higashiyamato.lg.jp/shisei/koho/1004293/1007142/1012562.html",
+    "deadline": "2027-01-06",
+    "first_seen": "2026-12-07"
    }
   ],
   "東京都/武蔵村山市": [
@@ -1534,6 +1898,12 @@
     "url": "https://www.city.musashimurayama.lg.jp/shisei/boshu/pubcome/1006045.html",
     "deadline": "2027-01-07",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "第六次地域福祉計画（素案）に対する意見募集及び市民説明会について",
+    "url": "https://www.city.musashimurayama.lg.jp/shisei/boshu/pubcome/1022742.html",
+    "deadline": "2027-01-07",
+    "first_seen": "2026-12-07"
    }
   ],
   "東京都/港区": [
@@ -1656,6 +2026,14 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "東京都/西多摩郡瑞穂町": [
+   {
+    "title": "瑞穂町第10期高齢者保健福祉計画・介護保険事業計画（素案）に対する意見を募集します",
+    "url": "https://www.town.mizuho.tokyo.jp/tyosei/009/003/p011938.html",
+    "deadline": "2027-01-07",
+    "first_seen": "2026-12-07"
+   }
+  ],
   "東京都/墨田区": [
    {
     "title": "パブリックコメント実施状況",
@@ -1700,6 +2078,12 @@
     "url": "https://www.city.shimotsuke.lg.jp/2046/info-0000010786-3.html",
     "deadline": "2027-01-13",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "第8期下野市障がい者福祉計画（愛称：しもつけしハートフルプラン）（案）のパブリックコメント実施予定",
+    "url": "https://www.city.shimotsuke.lg.jp/2046/info-0000010789-3.html",
+    "deadline": "2027-01-13",
+    "first_seen": "2026-12-07"
    }
   ],
   "栃木県/宇都宮市": [
@@ -1721,20 +2105,6 @@
     "title": "パブリックコメント実施状況一覧",
     "url": "https://www.city.tochigi.lg.jp/soshiki/4/313.html",
     "deadline": "2026-12-25",
-    "first_seen": "2026-12-01"
-   }
-  ],
-  "栃木県/河内郡上三川町": [
-   {
-    "title": "「上三川町都市計画マスタープラン（案）」 に関するパブリック・コメント",
-    "url": "https://www.town.kaminokawa.lg.jp/0187/info-0000004216-0.html",
-    "deadline": "2026-12-02",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "「上三川町都市計画マスタープラン（案）」 に関するパブリック・コメント",
-    "url": "https://www.town.kaminokawa.lg.jp/0187/info-0000004216-0.html",
-    "deadline": "2026-12-02",
     "first_seen": "2026-12-01"
    }
   ],
@@ -1787,12 +2157,6 @@
    }
   ],
   "栃木県/那須郡那須町": [
-   {
-    "title": "那須町立地適正化計画（案）",
-    "url": "https://www.town.nasu.lg.jp/0084/info-0000004606-1.html",
-    "deadline": "2026-12-04",
-    "first_seen": "2026-12-01"
-   },
    {
     "title": "国土利用計画那須町計画（案）及び那須町土地利用調整基本計画（案）",
     "url": "https://www.town.nasu.lg.jp/0235/info-0000004603-1.html",
@@ -2036,6 +2400,20 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "神奈川県/平塚市": [
+   {
+    "title": "平塚市地域防災計画（改訂素案）",
+    "url": "https://www.city.hiratsuka.kanagawa.jp/bosai/page05_00073.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "平塚市高齢者福祉計画・第10期介護保険事業計画・認知症施策推進計画（素案）",
+    "url": "https://www.city.hiratsuka.kanagawa.jp/fukushi/page-c_01122.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   }
+  ],
   "神奈川県/横須賀市": [
    {
     "title": "パブリック・コメント",
@@ -2092,6 +2470,18 @@
     "url": "https://www.town.samukawa.kanagawa.jp/choseijoho/kocho/goiken/public_comment/reiwasannendo/13765.html",
     "deadline": "2026-12-23",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "湘南東ブロックごみ処理広域化実施計画（令和8年度改訂案）に対するパブリックコメントについて",
+    "url": "https://www.town.samukawa.kanagawa.jp/choseijoho/kocho/goiken/public_comment/boshu/20929.html",
+    "deadline": "2026-12-23",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "寒川町障がい者福祉計画（令和9年度から令和11年度まで）（案）のパブリックコメントの募集について",
+    "url": "https://www.town.samukawa.kanagawa.jp/choseijoho/kocho/goiken/public_comment/boshu/20935.html",
+    "deadline": "2027-01-07",
+    "first_seen": "2026-12-07"
    }
   ],
   "福井県/丹生郡越前町": [
@@ -2099,12 +2489,6 @@
     "title": "丹南都市計画（越前町）用途地域の変更および特別用途地区の決定（案）に関する意見募集（パブリックコメント）（令和8年11月9日から令和8年12月8日）",
     "url": "https://www.town.echizen.fukui.jp/chousei/goiken/public/p010257.html",
     "deadline": "2026-12-08",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "越前町立地適正化計画（変更原案）に関する意見募集（パブリックコメント）（令和8年11月4日から令和8年12月3日）",
-    "url": "https://www.town.echizen.fukui.jp/chousei/goiken/public/p010250.html",
-    "deadline": "2026-12-03",
     "first_seen": "2026-12-01"
    }
   ],
@@ -2176,6 +2560,18 @@
     "url": "https://www.city.fukui.lg.jp/fukusi/sfukusi/sonota/p073533.html",
     "deadline": "2026-12-25",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "えちぜん鉄道交通圏地域公共交通計画(素案)",
+    "url": "https://www.city.fukui.lg.jp/kurasi/koutu/public/p073539.html",
+    "deadline": "2026-12-18",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "福井市地域公共交通計画(改定素案)",
+    "url": "https://www.city.fukui.lg.jp/kurasi/koutu/public/public.html",
+    "deadline": "2027-01-06",
+    "first_seen": "2026-12-07"
    }
   ],
   "福井県/鯖江市": [
@@ -2196,6 +2592,18 @@
     "url": "https://www.city.sabae.fukui.jp/about_city/johokokai/publiccomment/JoGesuiPubliccomment.html",
     "deadline": "2026-12-09",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "第3期教育の振興に関する施策の大綱（案）に対する意見募集",
+    "url": "https://www.city.sabae.fukui.jp/about_city/johokokai/publiccomment/Kyoiku-Taiko3.html",
+    "deadline": "2026-12-16",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第5次鯖江市農業・林業・農村ビジョンに対する意見募集",
+    "url": "https://www.city.sabae.fukui.jp/about_city/johokokai/publiccomment/20261201.html",
+    "deadline": "2026-12-20",
+    "first_seen": "2026-12-07"
    }
   ],
   "福岡県/@": [
@@ -2204,6 +2612,40 @@
     "url": "https://www.pref.fukuoka.lg.jp/contents/6thvision-pub.html",
     "deadline": "2026-12-07",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "「福岡県行政改革審議会答申（案）」に対する意見募集（パブリックコメント）の実施について",
+    "url": "https://www.pref.fukuoka.lg.jp/contents/gyoseikaikakushingikaitoshin.html",
+    "deadline": "2026-12-15",
+    "first_seen": "2026-12-07"
+   }
+  ],
+  "福岡県/うきは市": [
+   {
+    "title": "「第２次うきは市公共施設等総合管理計画（案）」パブリックコメントの募集について",
+    "url": "https://www.city.ukiha.fukuoka.jp/kiji0038868/index.html",
+    "deadline": "2027-01-15",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "「第２次うきは市公共施設等総合管理計画（案）」パブリックコメントの募集について",
+    "url": "https://www.city.ukiha.fukuoka.jp/kiji0038868/index.html",
+    "deadline": "2027-01-15",
+    "first_seen": "2026-12-07"
+   }
+  ],
+  "福岡県/北九州市": [
+   {
+    "title": "「北九州市人権行政指針（第3次改訂版）案」に対する市民意見を募集します",
+    "url": "https://www.city.kitakyushu.lg.jp/contents/180_00024.html",
+    "deadline": "2027-01-20",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "（仮称）北九州市しあわせ長寿プラン（第2期）（素案）に対する市民意見の募集について",
+    "url": "https://www.city.kitakyushu.lg.jp/contents/17300195_00001.html",
+    "deadline": "2027-01-20",
+    "first_seen": "2026-12-07"
    }
   ],
   "福岡県/大川市": [
@@ -2212,6 +2654,30 @@
     "url": "https://www.city.okawa.lg.jp/s049/010/010/030/akiyaPlanPublic.html",
     "deadline": "2026-12-28",
     "first_seen": "2026-12-01"
+   }
+  ],
+  "福岡県/那珂川市": [
+   {
+    "title": "那珂川市空家等対策計画（案）に対する意見を募集します",
+    "url": "https://www.city.nakagawa.lg.jp/soshiki/8/akiyakeikakupubliccomment.html",
+    "deadline": "2027-01-26",
+    "first_seen": "2026-12-07"
+   }
+  ],
+  "福島県/@": [
+   {
+    "title": "第12次福島県職業能力開発計画（案）について",
+    "url": "http://www.pref.fukushima.lg.jp/sec/32021e/plan12.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   }
+  ],
+  "福島県/郡山市": [
+   {
+    "title": "第7期障がい者福祉プラン（案）",
+    "url": "https://www.city.koriyama.lg.jp/soshiki/65/195219.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
    }
   ],
   "秋田県/由利本荘市": [
@@ -2318,6 +2784,12 @@
     "url": "https://www.city.kiryu.lg.jp/shisei/koho/publiccomment/1027759.html",
     "deadline": "2026-12-25",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "桐生市観光ビジョン（案）",
+    "url": "https://www.city.kiryu.lg.jp/shisei/koho/publiccomment/1027830.html",
+    "deadline": "2027-01-20",
+    "first_seen": "2026-12-07"
    }
   ],
   "群馬県/邑楽郡大泉町": [
@@ -2346,6 +2818,12 @@
     "url": "https://www.city.tatebayashi.gunma.jp/s035/shisei/040/110/010/010/20261118170913.html",
     "deadline": "2026-12-20",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "館林市生活排水処理基本計画（案）",
+    "url": "https://www.city.tatebayashi.gunma.jp/s025/shisei/010/20221117184139.html",
+    "deadline": "2026-12-25",
+    "first_seen": "2026-12-07"
    }
   ],
   "茨城県/@": [
@@ -2375,42 +2853,6 @@
    }
   ],
   "茨城県/つくばみらい市": [
-   {
-    "title": "つくばみらい市水道事業経営戦略（案）",
-    "url": "https://www.city.tsukubamirai.lg.jp/gyousei/public-comment/r08/page007982.html",
-    "deadline": "2026-12-01",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "つくばみらい市一般廃棄物処理基本計画（案）",
-    "url": "https://www.city.tsukubamirai.lg.jp/gyousei/public-comment/r08/page008052.html",
-    "deadline": "2026-12-05",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "第3次つくばみらい市環境基本計画（案）",
-    "url": "https://www.city.tsukubamirai.lg.jp/gyousei/public-comment/r08/page008053.html",
-    "deadline": "2026-12-05",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "つくばみらい市第8期障がい福祉計画・第4期障がい児福祉計画（案）",
-    "url": "https://www.city.tsukubamirai.lg.jp/gyousei/public-comment/r08/page008054.html",
-    "deadline": "2026-12-05",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "つくばみらい市ふくふくさぽーとプラン（重層的支援体制整備事業実施計画）（案）",
-    "url": "https://www.city.tsukubamirai.lg.jp/gyousei/public-comment/r08/page008055.html",
-    "deadline": "2026-12-05",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "つくばみらい市高齢者福祉計画・第10期介護保険事業計画（案）",
-    "url": "https://www.city.tsukubamirai.lg.jp/gyousei/public-comment/r08/page008050.html",
-    "deadline": "2026-12-05",
-    "first_seen": "2026-12-01"
-   },
    {
     "title": "つくばみらい市地区計画の区域内における建築物の制限に関する条例の一部を改正する条例（案）",
     "url": "https://www.city.tsukubamirai.lg.jp/gyousei/public-comment/r08/page007995.html",
@@ -2464,19 +2906,19 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "茨城県/常総市": [
+   {
+    "title": "「常総市墓地等の経営の許可等に関する条例（案）」に対するご意見（パブリックコメント）を募集します",
+    "url": "https://www.city.joso.lg.jp/kurashi_gyousei/shisei/kouhou_kouchou/public_comment/page005327.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   }
+  ],
   "茨城県/稲敷市": [
    {
     "title": "高田地区、江戸崎2地区、柴崎地区地域計画区域内で行う営農型太陽光発電に対する意見を募集します（パブリックコメント）",
     "url": "https://www.city.inashiki.lg.jp/page/page011438.html",
     "deadline": "2026-12-09",
-    "first_seen": "2026-12-01"
-   }
-  ],
-  "茨城県/笠間市": [
-   {
-    "title": "笠間市公共施設等総合管理計画 適正配置計画第2期アクションプラン（案）",
-    "url": "https://www.city.kasama.lg.jp/page/page017689.html",
-    "deadline": "2026-12-01",
     "first_seen": "2026-12-01"
    }
   ],
@@ -2546,6 +2988,18 @@
     "url": "https://www.pref.nagano.lg.jp/gyokaku/kensei/soshiki/soshiki/gaikaku/hoshin/r8hoshin-pub.html",
     "deadline": "2026-12-26",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "令和10年度からの建設工事入札参加資格における審査項目の見直し（案）に対するご意見について",
+    "url": "https://www.pref.nagano.lg.jp/gijukan/kensei/nyusatsu/koji/2026public-comment.html",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "令和10年度からの製造の請負、物件の買入れその他の契約の入札参加資格における審査項目の見直し（案）について",
+    "url": "https://www.pref.nagano.lg.jp/kensa/kensei/nyusatsu/bukken/r101112goiken.html",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
    }
   ],
   "長野県/塩尻市": [
@@ -2600,6 +3054,18 @@
     "url": "https://www.city.iida.lg.jp/soshiki/176/public-comment-korekaranogakkou2.html",
     "deadline": "2027-02-03",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "【意見募集】飯田市しらびそ高原の美しい星空の保全に関する条例（案）へのご意見を募集します（パブリックコメント）",
+    "url": "https://www.city.iida.lg.jp/soshiki/170/shirabiso-hoshizorahogoku.html",
+    "deadline": "2027-01-06",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "【意見募集】飯田市しらびそ高原の美しい星空の保全に関する条例（案）へのご意見を募集します（パブリックコメント）",
+    "url": "https://www.city.iida.lg.jp/soshiki/170/shirabiso-hoshizorahogoku.html",
+    "deadline": "2027-01-06",
+    "first_seen": "2026-12-07"
    }
   ],
   "青森県/むつ市": [
@@ -2633,32 +3099,6 @@
     "title": "八戸市体育施設整備に関する基本方針(改定案)及び八戸市体育館の建て替えに関する基本計画(改定案)への意見募集",
     "url": "https://www.city.hachinohe.aomori.jp/gyoseijoho/koho_kocho/publiccomment/23078.html",
     "deadline": "2026-12-23",
-    "first_seen": "2026-12-01"
-   }
-  ],
-  "青森県/弘前市": [
-   {
-    "title": "パブリックコメント",
-    "url": "https://www.city.hirosaki.aomori.jp/jouhou/kocho/p_coment/",
-    "deadline": "2026-12-03",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "パブリックコメント",
-    "url": "https://www.city.hirosaki.aomori.jp/jouhou/kocho/p_coment/",
-    "deadline": "2026-12-03",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "弘前市地域福祉計画（素案）へのパブリックコメント募集",
-    "url": "https://www.city.hirosaki.aomori.jp/jouhou/kocho/p_coment/2026-1006-1933-29.html",
-    "deadline": "2026-12-01",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "第10期弘前市高齢者福祉計画・介護保険事業計画（素案）へのパブリックコメント募集",
-    "url": "https://www.city.hirosaki.aomori.jp/jouhou/kocho/p_coment/20261009dai10kishinngikai.html",
-    "deadline": "2026-12-03",
     "first_seen": "2026-12-01"
    }
   ],
@@ -2718,6 +3158,18 @@
     "url": "https://www.city.numazu.shizuoka.jp/shisei/commit/pubcom/r8/gakkoukaihou/index.htm",
     "deadline": "2027-01-15",
     "first_seen": "2026-12-01"
+   },
+   {
+    "title": "文化施設の運営の見直し（案）",
+    "url": "https://www.city.numazu.shizuoka.jp/shisei/commit/pubcom/r8/bunkashisetsu/index.htm",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-01"
+   },
+   {
+    "title": "沼津市戸田B&G海洋センターの運営の見直し（案）",
+    "url": "https://www.city.numazu.shizuoka.jp/shisei/commit/pubcom/r8/b&g/index.htm",
+    "deadline": "2027-01-05",
+    "first_seen": "2026-12-07"
    }
   ],
   "静岡県/浜松市": [
@@ -2735,12 +3187,6 @@
    }
   ],
   "静岡県/田方郡函南町": [
-   {
-    "title": "函南町配偶者等からの暴力の防止 及び被害者の保護に関する基本計画 (案）に対するパブリック・コメントを実施します",
-    "url": "https://www.town.kannami.shizuoka.jp/gyosei/koho_kocho/3/6763.html",
-    "deadline": "2026-12-01",
-    "first_seen": "2026-12-01"
-   },
    {
     "title": "ごみ処理広域化に対する意見公募（パブリック・コメント）",
     "url": "https://www.town.kannami.shizuoka.jp/gyosei/koho_kocho/3/6812.html",
@@ -2764,6 +3210,20 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "香川県/仲多度郡琴平町": [
+   {
+    "title": "第4次瀬戸内中讃定住自立圏共生ビジョン（案）に関するパブリックコメント",
+    "url": "https://www.town.kotohira.kagawa.jp/site/tyuusanteijyuu/12246.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   },
+   {
+    "title": "第4次瀬戸内中讃定住自立圏共生ビジョン（案）に関するパブリックコメント",
+    "url": "https://www.town.kotohira.kagawa.jp/site/tyuusanteijyuu/12246.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-07"
+   }
+  ],
   "香川県/高松市": [
    {
     "title": "【一覧表】意見募集中のもの",
@@ -2779,7 +3239,15 @@
     "deadline": "2026-12-14",
     "first_seen": "2026-12-01"
    }
+  ],
+  "高知県/高岡郡佐川町": [
+   {
+    "title": "佐川町高齢者福祉計画・介護保険事業計画（案）のパブリックコメントを募集します",
+    "url": "https://www.town.sakawa.lg.jp/life/dtl.php?hdnKey=1604",
+    "deadline": "2026-12-22",
+    "first_seen": "2026-12-07"
+   }
   ]
  },
- "checked": "2026-12-01"
+ "checked": "2026-12-07"
 }
