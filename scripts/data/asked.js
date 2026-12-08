@@ -1,10 +1,10 @@
 // 議会事務局に陳情の出し方を問い合わせて、まだ回答が受け付け方の DB に入っていない議会の一覧（site/data/asked.js）を作る。
-// 作成画面の議会の表で「回答待ち」と出すのに使う。元の台帳（docs/非公開/問い合わせの台帳.tsv）は公開しないので、id だけを書き出す。
+// 作成画面の議会の表で「回答待ち」と出すのに使う。元の台帳（docs/非公開/自治体と議会/問い合わせの台帳.tsv）は公開しないので、id だけを書き出す。
 //   node scripts/data/asked.js
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const LEDGER = path.join(ROOT, 'docs', '非公開', '問い合わせの台帳.tsv');
+const LEDGER = path.join(ROOT, 'docs', '非公開', '自治体と議会', '問い合わせの台帳.tsv');
 const OUT = path.join(ROOT, 'site', 'data', 'asked.js');
 if (!fs.existsSync(LEDGER)) { console.log('台帳がないので作り直しません（運営者の PC でだけ動きます）'); process.exit(0); }
 const answered = new Set(fs.readFileSync(path.join(ROOT, 'site', 'data', 'intake', 'chinjo.jsonl'), 'utf8').split('\n').filter(Boolean)

@@ -79,7 +79,7 @@ while ($true) {
       $urls | ForEach-Object { Start-Process $_ }
       continue
     }
-    'f' { Start-Process (Resolve-Path 'docs/非公開/手で送る問い合わせフォーム.html'); continue }
+    'f' { Start-Process (Resolve-Path 'docs/非公開/自治体と議会/手で送る問い合わせフォーム.html'); continue }
     's' {
       Get-Content 'supabase/schema.sql' -Raw -Encoding UTF8 | Set-Clipboard
       Start-Process 'https://supabase.com/dashboard/project/oquuysfeistgpgrpeswq/sql/new'
