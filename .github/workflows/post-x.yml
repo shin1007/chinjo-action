@@ -4,7 +4,7 @@
 # 文の確認は、予定を sns-queue.jsonl に足す PR の時点で行う。上限は1日3本・月20本（scripts/sns/post-x.js）。
 # 告知の予定がない平日（月〜金）は、陳情の項目を1つ紹介する（site/data/state/sns-evergreen.jsonl。月の上限のうち4本は告知に残す）。
 # 実行のたびに、型ごとの数字のまとめを実行結果の Summary に出す（node scripts/sns/post-x.js --report）。
-# 投稿から20時間〜30日の投稿の数字（表示回数・いいね・リンクのクリックなど）を1件につき1回取り、docs/調査/X投稿の記録.csv に足す（運営者は入れない）。
+# 投稿から20時間〜30日の投稿の数字（表示回数・いいね・リンクのクリックなど）を1件につき1回取り、docs/調査/SNS/X投稿の記録.csv に足す（運営者は入れない）。
 # 手で動かすとき：dry_run=true で送らずに確かめる／false で今すぐ出す。
 #    鍵（X_API_KEY・X_API_SECRET・X_ACCESS_TOKEN・X_ACCESS_SECRET）は、その Environment の Secrets に入れる
 name: post-x
@@ -55,5 +55,5 @@ jobs:
         run: |
           git config user.name "chinjo-action-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add site/data/state/sns-posted.jsonl docs/調査/X投稿の記録.csv
+          git add site/data/state/sns-posted.jsonl docs/調査/SNS/X投稿の記録.csv
           git diff --cached --quiet || (git commit -m "X に投稿した記録と数字を保存する" && git push)

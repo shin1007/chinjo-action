@@ -10,7 +10,7 @@ const { render, README } = require('../scripts/tools/docs-index.js');
 
 const DOCS = path.join(__dirname, '..', 'docs');
 const CANON = path.join(DOCS, '調査', '一次資料に当たれていない資料.md');
-const NUMBERS = path.join(DOCS, '調査', '項目の数字の確かめ直し.md');
+const NUMBERS = path.join(DOCS, '調査', '根拠', '項目の数字の確かめ直し.md');
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {

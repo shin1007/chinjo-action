@@ -8,7 +8,7 @@
 //   {"id":"2026-12-01-roster","text":"…","scheduled":"2026-12-01"}
 // 投稿した記録：site/data/state/sns-posted.jsonl（1行1件。id・投稿の日時・X の投稿 ID・型）
 // 予定がない平日の紹介：site/data/state/sns-evergreen.jsonl（scripts/sns/sns-evergreen.js で作る。陳情の項目を1つずつ紹介する型B）
-//   node scripts/sns/post-x.js --report  … 投稿の数字（docs/調査/X投稿の記録.csv）を型ごとにまとめて出す（API は使わない）
+//   node scripts/sns/post-x.js --report  … 投稿の数字（docs/調査/SNS/X投稿の記録.csv）を型ごとにまとめて出す（API は使わない）
 //
 // 鍵は環境変数（GitHub の Secrets）で渡す。リポジトリには書かない。
 //   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET（OAuth 1.0a の4つ）
@@ -161,7 +161,7 @@ async function postTweet(text, keys) {
 // 公式：https://docs.x.com/x-api/fundamentals/metrics （2026-12-02 確認）
 //   非公開の数字（表示回数・リンクのクリック・プロフィールのクリック）は、自分の投稿で、ユーザーの認証（OAuth 1.0a）なら取れる。投稿から30日以内のみ。
 //   料金：投稿の読み取り1件 0.005ドル（https://docs.x.com/x-api/getting-started/pricing 。変わることがある）。1件につき1回だけ取る。
-const METRICS = path.join(ROOT, 'docs', '調査', 'X投稿の記録.csv');
+const METRICS = path.join(ROOT, 'docs', '調査', 'SNS', 'X投稿の記録.csv');
 const METRICS_HEADER = '投稿日時,id,tweet_id,取得日時,経過時間,表示回数,いいね,リポスト,返信,引用,ブックマーク,リンクのクリック,プロフィールのクリック,エンゲージメント';
 const MIN_AGE_H = 20; // GitHub の定期実行が遅れるので、24時間ちょうどでなく20時間から取る
 const MAX_AGE_D = 30;
@@ -213,7 +213,7 @@ async function collectMetrics(posted, keys, dry) {
   let out = csv.endsWith('\n') ? csv : csv + '\n';
   for (const p of due) if (byId.has(p.tweet_id)) out += metricsRow(p, byId.get(p.tweet_id)) + '\n';
   fs.writeFileSync(METRICS, out);
-  console.log(`記録しました：${byId.size} 件 → docs/調査/X投稿の記録.csv`);
+  console.log(`記録しました：${byId.size} 件 → docs/調査/SNS/X投稿の記録.csv`);
 }
 
 // ---- 型ごとのまとめ（どの型・どの時間が届いているかを見る。2週間ごとに見て、予定の型を決め直す）----

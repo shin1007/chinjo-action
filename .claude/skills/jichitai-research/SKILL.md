@@ -5,7 +5,7 @@ description: 議会・自治体の情報（陳情・請願の案内ページ、�
 
 # 議会・自治体の受け付け方を調べて足す
 
-手伝う人向けの説明は [docs/調査/受け付け方の調べ方.md](../../../docs/調査/受け付け方の調べ方.md)、データの形は [site/data/intake/README.md](../../../site/data/intake/README.md)。このスキルはその手順を、Claude が同じ質でくり返せるようにまとめたもの。
+手伝う人向けの説明は [docs/調査/自治体/受け付け方の調べ方.md](../../../docs/調査/自治体/受け付け方の調べ方.md)、データの形は [site/data/intake/README.md](../../../site/data/intake/README.md)。このスキルはその手順を、Claude が同じ質でくり返せるようにまとめたもの。
 
 ## 守ること（いちばん大事）
 
@@ -54,7 +54,7 @@ node scripts/intake/intake-extract.js chinjo|yobo --apply           # unknown �
 node scripts/intake/intake.js check          # 形を確かめる
 node scripts/intake/intake.js export         # 作成画面用の site/data/intake.js を作り直す
 node scripts/data/split-pref-data.js       # 作成画面が都道府県ごとに読む site/data/pref/*.js・council-mail.js を作り直す（忘れると npm test が落ちる）
-node scripts/intake/intake.js report         # 人が読む一覧（docs/調査/陳情・要望の受け付け方の一覧.md）
+node scripts/intake/intake.js report         # 人が読む一覧（docs/調査/自治体/陳情・要望の受け付け方の一覧.md）
 npm test
 ```
 
@@ -74,11 +74,11 @@ npm test
 
 | 何が取れなかったか | 書くファイル |
 |---|---|
-| 陳情・要望の案内ページが開けない | `docs/調査/受け付け方の案内ページを取得できなかった自治体.md` |
-| 陳情の案内ページが見つからない | `docs/調査/陳情の案内ページが見つからない議会.md` |
-| 要望書の出し方のページが見つからない | `docs/調査/要望書の出し方のページが見つからない自治体.md` |
-| 寄せられた意見と回答の一覧が取れない | `docs/調査/回答の一覧を取得できなかった自治体.md` |
-| 郵送の扱いがわからない | `docs/調査/郵送の扱いが不明な議会.csv` |
+| 陳情・要望の案内ページが開けない | `docs/調査/自治体/受け付け方の案内ページを取得できなかった自治体.md` |
+| 陳情の案内ページが見つからない | `docs/調査/自治体/陳情の案内ページが見つからない議会.md` |
+| 要望書の出し方のページが見つからない | `docs/調査/自治体/要望書の出し方のページが見つからない自治体.md` |
+| 寄せられた意見と回答の一覧が取れない | `docs/調査/自治体/回答の一覧を取得できなかった自治体.md` |
+| 郵送の扱いがわからない | `docs/調査/自治体/郵送の扱いが不明な議会.csv` |
 | 法令・統計・論文などの一次資料に当たれない | `docs/調査/一次資料に当たれていない資料.md` |
 
 ## 寄せられた意見と回答（kaito）

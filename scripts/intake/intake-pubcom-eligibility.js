@@ -2,7 +2,7 @@
 // パブリックコメント（意見募集）に「誰が意見を出せるか」（住民以外・市外の人も出せるか）を、公式サイトの原文から拾う。
 // 問い合わせはしない（自治体・議会には連絡しない）。公開されているページの文だけを読む。
 //   node scripts/intake/intake-pubcom-eligibility.js [--limit 120] [--only 東京都/@]   # 結果は scripts/.intake-cache/pubcom-eligibility.json（公開しない）
-// 拾った文は「候補」。人が原文を開いて確かめてから、docs/調査/パブリックコメントを出せる人の調査.md に書く。
+// 拾った文は「候補」。人が原文を開いて確かめてから、docs/調査/意見募集/パブリックコメントを出せる人の調査.md に書く。
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');

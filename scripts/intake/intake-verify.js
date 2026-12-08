@@ -9,7 +9,7 @@
 // 結果：
 //   site/data/intake/verify.json … URL ごとの照合の結果（公開）
 //   site/data/verify-summary.json … 件数と日付（/coverage の「出典の照合」に出す）
-//   docs/調査/出典を確かめられなかったもの.md … 取れなかった・一文が見つからなかったもの。直リンクと、一文を検索するリンクつき
+//   docs/調査/根拠/出典を確かめられなかったもの.md … 取れなかった・一文が見つからなかったもの。直リンクと、一文を検索するリンクつき
 // 本文の置き場所：scripts/.intake-cache/verify/（著作物なので公開しない）
 'use strict';
 const fs = require('fs');
@@ -21,7 +21,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const DIR = path.join(ROOT, 'site', 'data', 'intake');
 const CACHE = path.join(__dirname, '..', '.intake-cache', 'verify');
 const OUT = path.join(DIR, 'verify.json');
-const LOG = path.join(ROOT, 'docs', '調査', '出典を確かめられなかったもの.md');
+const LOG = path.join(ROOT, 'docs', '調査', '根拠', '出典を確かめられなかったもの.md');
 const MAX_AGE = 30 * 864e5;
 const today = () => new Date().toISOString().slice(0, 10);
 const cacheOf = (url) => path.join(CACHE, crypto.createHash('sha1').update(url).digest('hex') + '.json');

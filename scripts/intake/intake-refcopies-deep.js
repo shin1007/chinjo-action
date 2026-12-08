@@ -2,7 +2,7 @@
 // 参考資料の提出部数の記載が、案内ページ本体ではなく、そこからリンクされた手続きのページ・様式・PDF に書かれている議会を探す。
 //   node scripts/intake/intake-refcopies-deep.js            案内ページ（chinjo.jsonl の page_url）から、同じサイトの手続き・様式・記載例のリンクを最大3つたどる
 // 本文は scripts/.intake-cache/chinjo-deep/（公開しない）に置き、候補（議会・一文・URL）を表示する。
-// 取れなかったもの（開けない・PDF が読めない）は docs/調査/参考資料の部数の調査で取れなかったページ.md に書く。
+// 取れなかったもの（開けない・PDF が読めない）は docs/調査/自治体/参考資料の部数の調査で取れなかったページ.md に書く。
 // PDF の本文は pdftotext（poppler）で読む。候補は人が原文を読んで確かめてから chinjo.jsonl に入れる。
 'use strict';
 const fs = require('fs');
@@ -13,7 +13,7 @@ const { sentences } = require('./intake-refcopies.js');
 
 const ROOT = path.join(__dirname, '..', '..');
 const CACHE = path.join(__dirname, '..', '.intake-cache', 'chinjo-deep');
-const LOG = path.join(ROOT, 'docs', '調査', '参考資料の部数の調査で取れなかったページ.md');
+const LOG = path.join(ROOT, 'docs', '調査', '自治体', '参考資料の部数の調査で取れなかったページ.md');
 const DOC = /(資料|添付|別紙|付属|参考)/;
 const NUM = /([0-9０-９]+|[一二三四五六七八九十百]+)\s*(部|通)|(議員|委員|議会)(の)?(人数|定数|数)分|人数分|全議員分|議員分/;
 const WANT = /(請願|陳情).{0,8}(手続|提出|様式|出し方|記載例|案内|取扱|取り扱い|方法)|様式|記載例|手引|ガイド|規則|傍聴|議会へのお願い/;
