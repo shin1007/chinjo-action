@@ -29,3 +29,5 @@ docs/非公開/
 # 速さの測定の結果（npm run speed）
 scripts/.speed/
 __pycache__/
+gmail_token.json
+client_secret_*.json
