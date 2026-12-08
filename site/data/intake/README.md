@@ -27,6 +27,7 @@
     "form":  {...},               // Webフォーム・電子申請
     "fax":   {...}                // FAX
   },
+  "top_url": "...",               // 議会（chinjo）・自治体（yobo）のトップページ。scripts/intake/intake-top.js で、開いて題名を確かめたものだけ入れる（題名を sources の quote に残す）
   "page_url": "...",              // 出し方の案内ページ（要望は page_title も）
   "pubcom_url": "...", "pubcom_title": "...",                    // パブリックコメント（意見募集）の案内・一覧のページ ※要望のみ。2026-11-20 に都道府県と政令市の67件、同日に人口の多い市区町村30件（--next 30）を scripts/intake/intake-pubcom.js で探し、ページの題名を見て確かめた
   "forms": [                      // Webフォーム（複数あれば全部。scripts/intake/intake-forms.js で振り分ける。2026-12-03 に form_url から移した）
