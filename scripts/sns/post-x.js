@@ -161,7 +161,7 @@ async function postTweet(text, keys) {
 // 公式：https://docs.x.com/x-api/fundamentals/metrics （2026-12-02 確認）
 //   非公開の数字（表示回数・リンクのクリック・プロフィールのクリック）は、自分の投稿で、ユーザーの認証（OAuth 1.0a）なら取れる。投稿から30日以内のみ。
 //   料金：投稿の読み取り1件 0.005ドル（https://docs.x.com/x-api/getting-started/pricing 。変わることがある）。1件につき1回だけ取る。
-const METRICS = path.join(ROOT, 'docs', '調査', 'SNS', 'X投稿の記録.csv');
+const METRICS = path.join(ROOT, 'docs', 'SNSと広報', '調査', 'X投稿の記録.csv');
 const METRICS_HEADER = '投稿日時,id,tweet_id,取得日時,経過時間,表示回数,いいね,リポスト,返信,引用,ブックマーク,リンクのクリック,プロフィールのクリック,エンゲージメント';
 const MIN_AGE_H = 20; // GitHub の定期実行が遅れるので、24時間ちょうどでなく20時間から取る
 const MAX_AGE_D = 30;

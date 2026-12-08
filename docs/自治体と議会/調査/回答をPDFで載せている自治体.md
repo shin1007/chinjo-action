@@ -1,6 +1,6 @@
 # 意見と回答を PDF・エクセルで載せている自治体
 
-scripts/intake/kaito-fetch.js で中身を読み取ってあるが、個別の回答をまだ取り出していない自治体（2026-11-13〜14）。2026-11-27 に [一次資料に当たれていない資料.md](../一次資料に当たれていない資料.md) から移した。
+scripts/intake/kaito-fetch.js で中身を読み取ってあるが、個別の回答をまだ取り出していない自治体（2026-11-13〜14）。2026-11-27 に [一次資料に当たれていない資料.md](../../調査/一次資料に当たれていない資料.md) から移した。
 
 - 【その他】PDF・エクセルで回答を載せている自治体（世田谷区・ふじみ野市・沼津市など54自治体）は、中身を読み取ってあるが、手元の生成AIで1ページずつ判定するのが遅すぎるので、個別の回答をまだ取り出していない。自治体ごとの回答の一覧と、読み取ったファイルの例：
   - 三重県/伊勢市：<https://www.city.ise.mie.jp/cgi-crm/>（ファイル 24 本・127 ページ。例：<https://www.city.ise.mie.jp/_res/projects/default_project/_page_/001/020/198/1024-1030koukaiyou.pdf>）
@@ -58,4 +58,4 @@ scripts/intake/kaito-fetch.js で中身を読み取ってあるが、個別の�
   - 鳥取県/境港市：<https://www.city.sakaiminato.lg.jp/index.php?view=115173>（ファイル 24 本・158 ページ。例：<https://www.city.sakaiminato.lg.jp/upload/user/00115227-KuZJUc.pdf>）
   - 鳥取県/東伯郡琴浦町：<https://www.town.kotoura.tottori.jp/docs/2024070100017/>（ファイル 24 本・59 ページ。例：<https://www.town.kotoura.tottori.jp/docs/2024070100017/file_contents/kaitou0810.pdf>）
 
-ほかに、取得のときにうまくいかなかったこと：栃木県（県庁）は回答の一覧のページで20秒以内に応答がなかった（https://www.pref.tochigi.lg.jp/c05/pref/kouhou/iken/chijiakusesu.html から開き直す）。検索エンジンでのサイト内検索は、DuckDuckGo・Yahoo! JAPAN が続けて使うと断る（HTTP 429）ため、一覧が見つかっていない約1400自治体は検索で調べ終えていない。証明書の不備・ホスト名が引けない自治体は [一次資料に当たれていない資料.md](../一次資料に当たれていない資料.md) の2の節。
+ほかに、取得のときにうまくいかなかったこと：栃木県（県庁）は回答の一覧のページで20秒以内に応答がなかった（https://www.pref.tochigi.lg.jp/c05/pref/kouhou/iken/chijiakusesu.html から開き直す）。検索エンジンでのサイト内検索は、DuckDuckGo・Yahoo! JAPAN が続けて使うと断る（HTTP 429）ため、一覧が見つかっていない約1400自治体は検索で調べ終えていない。証明書の不備・ホスト名が引けない自治体は [一次資料に当たれていない資料.md](../../調査/一次資料に当たれていない資料.md) の2の節。

@@ -3,7 +3,7 @@
 | 対象 | ライセンス |
 |---|---|
 | プログラム（`site/js/`・`scripts/`・`api/`・`test/`・`templates/`・`site/css/`・`supabase/`・設定ファイル） | [MIT](LICENSE) |
-| 陳情書・要望書の文面（`site/themes/*/` の件名・求めること・理由などの文、`docs/見本/`、`ai/petitions.json` の文面） | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja)（権利を放棄します。出典を書かずに写して、自分の陳情書として出してかまいません） |
+| 陳情書・要望書の文面（`site/themes/*/` の件名・求めること・理由などの文、`docs/陳情の文面/見本/`、`ai/petitions.json` の文面） | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja)（権利を放棄します。出典を書かずに写して、自分の陳情書として出してかまいません） |
 | 自治体・議会のデータ（`site/data/`）、ページの説明文、`docs/` のそのほかの文書 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)（出典の例：「陳情アクション（https://chinjo-action.vercel.app/）のデータをもとに作成」） |
 
 ## このライセンスの対象にならないもの

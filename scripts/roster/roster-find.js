@@ -4,7 +4,7 @@
 //   node scripts/roster/roster-find.js --next 200      … 市区町村は人口の多い順に200件まで（既定は100）
 //   node scripts/roster/roster-find.js --only 東京都   … その都道府県（と中の市区町村）だけ探し直す
 // 結果：site/data/roster.json（{ "東京都/@": {url, title, found_at}, ... }。/letter の郵便番号の結果に「議員名簿（公式）」として出す）
-// 見つからなかったもの：docs/調査/自治体/議員名簿のページが見つからない議会.md
+// 見つからなかったもの：docs/自治体と議会/調査/議員名簿のページが見つからない議会.md
 // 探し方：陳情の案内ページ・議会のページ・都道府県議会の名簿の URL（pref-assembly-urls.js）・公式サイトを開き、
 // 「議員名簿」「議員一覧」「議員紹介」などの文字のリンクを探す。なければ「議会」のリンクを1段たどって同じように探す。
 'use strict';
@@ -14,7 +14,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const DATA = path.join(ROOT, 'site', 'data');
 const OUT = path.join(DATA, 'roster.json');
-const LOG = path.join(ROOT, 'docs', '調査', '自治体', '議員名簿のページが見つからない議会.md');
+const LOG = path.join(ROOT, 'docs', '自治体と議会', '調査', '議員名簿のページが見つからない議会.md');
 const today = () => new Date().toISOString().slice(0, 10);
 
 const ROSTER = /議員名簿|議員一覧|議員紹介|議員の紹介|議員の一覧|議員の名簿|議員を紹介|所属議員|議員プロフィール|議員情報/;

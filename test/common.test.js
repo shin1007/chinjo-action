@@ -67,7 +67,7 @@ test('中学生にもわかる説明のページが、asks-*.js と easy.js か�
   }
 });
 
-test('docs/見本/ の文面と出し方メモが、いまの文面と食い違わない（直したら node scripts/tools/samples.js）', () => {
+test('docs/陳情の文面/見本/ の文面と出し方メモが、いまの文面と食い違わない（直したら node scripts/tools/samples.js）', () => {
   const r = require('node:child_process').spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'tools', 'samples.js'), '--check'], { encoding: 'utf8' });
   assert.strictEqual(r.status, 0, r.stderr);
 });
