@@ -36,7 +36,7 @@ async function open(url) {
       const cs = (ct.match(/charset=([\w-]+)/i) || buf.subarray(0, 3000).toString('latin1').match(/<meta[^>]+charset=["']?([\w-]+)/i) || [])[1] || 'utf-8';
       let html;
       try { html = new TextDecoder(/s(hift)?[-_]?jis/i.test(cs) ? 'shift_jis' : /euc/i.test(cs) ? 'euc-jp' : cs.toLowerCase()).decode(buf); } catch { html = buf.toString('utf8'); }
-      const strip = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+      const strip = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
       const title = strip((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
       const links = [];
       for (const [, h, tx] of html.matchAll(/<a\s[^>]*href=["']([^"'#][^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
@@ -64,7 +64,7 @@ async function topOfMunicipality(r, site) {
   if (p.status >= 400 || p.status === 0 || p.error) return { fail: p.error || p.status };
   // 題名に自治体名（「県」「市」などを除いた名前でもよい）があること
   const base = r.name.replace(/[都道府県市区町村]$/, '');
-  if (!okTitle(p.title, new RegExp(base.replace(/^.*郡/, '')))) return { fail: `題名に名前がない：${p.title}`, page: p };
+  if (!okTitle(p.title, new RegExp(base.replace(/^.*郡/, '').replace(/[ヶケ]/g, '[ヶケ]')))) return { fail: `題名に名前がない：${p.title}`, page: p };
   return { url: p.finalUrl && sameSite(p.finalUrl, url) ? p.finalUrl : url, title: p.title };
 }
 
@@ -123,7 +123,9 @@ async function main() {
       const r = rows.find((x) => x.id === id);
       const p = await open(url);
       const base = r && r.name.replace(/[都道府県市区町村]$/, '').replace(/^.*郡/, '');
-      const good = r && !p.error && p.status < 400 && p.status > 0 && (kind === 'yobo' ? okTitle(p.title, new RegExp(base)) : okTitle(p.title, /議会|[市町村県道府]会/) && !/陳情|請願|傍聴|会議録|議員名簿|検索/.test(p.title));
+      // 議会のトップは、題名に「議会」がなくても、議会らしい階層（/gikai/ など）の直下の入口で、題名に自治体名があればよい
+      const dirTop = (() => { try { const u = new URL(p.finalUrl || url); const segs = u.pathname.split('/').filter(Boolean).filter((x) => !/^index.(html?|php)$/i.test(x)); return segs.length === 1 && /gikai|council|assembly|giin|songikai|chogikai/i.test(segs[0]); } catch { return false; } })();
+      const good = r && !p.error && p.status < 400 && p.status > 0 && (kind === 'yobo' ? okTitle(p.title, new RegExp(base.replace(/[ヶケ]/g, '[ヶケ]'))) : (okTitle(p.title, /議会|[市町村県道府]会/) || (dirTop && okTitle(p.title, new RegExp(base.replace(/[ヶケ]/g, '[ヶケ]'))))) && !/陳情|請願|傍聴|会議録|議員名簿|検索/.test(p.title));
       if (!good) { console.log('不採用', id, url, p.error || p.status, p.title); continue; }
       ok++;
       if (apply) {
