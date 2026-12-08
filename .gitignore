@@ -31,3 +31,11 @@ scripts/.speed/
 __pycache__/
 gmail_token.json
 client_secret_*.json
+
+# Gmail の認証情報（公開しない）
+client_secret_*.json
+gmail_token.json
+.secrets/
+
+# 作業中に落とした PDF（ルート直下）
+/*.pdf
