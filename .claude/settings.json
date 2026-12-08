@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-in-chrome__tabs_create_mcp",
+      "ClaudeInChromeDomain(www.europarl.europa.eu)",
+      "ClaudeInChromeDomain(kaken.nii.ac.jp)",
+      "ClaudeInChromeDomain(www.mext.go.jp)",
+      "ClaudeInChromeDomain(www.sangiin.go.jp)",
+      "ClaudeInChromeDomain(cir.nii.ac.jp)",
+      "ClaudeInChromeDomain(toin.repo.nii.ac.jp)",
+      "ClaudeInChromeDomain(news.ntv.co.jp)",
+      "ClaudeInChromeDomain(ndlsearch.ndl.go.jp)",
+      "ClaudeInChromeDomain(www.moj.go.jp)",
+      "ClaudeInChromeDomain(www.google.com)",
+      "ClaudeInChromeDomain(lens.google.com)",
+      "ClaudeInChromeDomain(unece.org)",
+      "ClaudeInChromeDomain(deepblue.lib.umich.edu)",
+      "ClaudeInChromeDomain(www.who.int)"
+    ]
+  }
+}
