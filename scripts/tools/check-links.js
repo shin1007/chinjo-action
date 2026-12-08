@@ -1,4 +1,4 @@
-// テーマの項目の refs と data/archive-index.json の URL が開けるかを確かめ、結果を書き出す。
+// テーマの項目の refs と data/state/archive-index.json の URL が開けるかを確かめ、結果を書き出す。
 //   node scripts/tools/check-links.js            … すべて確かめる
 //   node scripts/tools/check-links.js --theme kenko … 1つのテーマだけ
 // 結果：scripts/.link-check.md（Git には入れない）。403 などのボット拒否は「要ブラウザ確認」として分ける。
@@ -21,7 +21,7 @@ for (const theme of THEMES) {
   }
   for (const a of window.ASKS || []) for (const r of a.refs || []) add(r.url, `${theme}/${a.id}`);
 }
-if (!only) for (const p of JSON.parse(fs.readFileSync(path.join(SITE, 'data/archive-index.json'), 'utf8')).pages || []) add(p.url, 'archive-index');
+if (!only) for (const p of JSON.parse(fs.readFileSync(path.join(SITE, 'data/state/archive-index.json'), 'utf8')).pages || []) add(p.url, 'archive-index');
 
 async function check(url) {
   for (const method of ['HEAD', 'GET']) {

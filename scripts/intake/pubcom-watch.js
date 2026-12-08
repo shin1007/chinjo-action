@@ -2,15 +2,15 @@
 // 意見募集（パブリックコメント）のページを週1回見て、前回との差分から、新しく載った案件を拾う（RSS がない自治体の分）。
 //   node scripts/intake/pubcom-watch.js [--limit N] [--only 都道府県/市区町村]
 // 読むもの：site/data/intake/yobo.jsonl の pubcom_url（RSS がある自治体＝site/data/pubcom-feeds.json は除く）
-// 前回の記録：site/data/pubcom-seen.json（各ページで見たリンク）
-// 書くもの：site/data/pubcom-open.json（いま募集中と読み取れた案件。締切が今日以降のもの）。api/local-public-comments.js が読む
+// 前回の記録：site/data/state/pubcom-seen.json（各ページで見たリンク）
+// 書くもの：site/data/state/pubcom-open.json（いま募集中と読み取れた案件。締切が今日以降のもの）。api/local-public-comments.js が読む
 // 自治体には連絡しない。1ページを週1回開くだけ（User-Agent に用途を書く）。
 'use strict';
 const fs = require('fs'), path = require('path');
 const api = require('../../api/local-public-comments.js');
 const ROOT = path.join(__dirname, '..', '..');
-const SEEN = path.join(ROOT, 'site/data/pubcom-seen.json');
-const OPEN = path.join(ROOT, 'site/data/pubcom-open.json');
+const SEEN = path.join(ROOT, 'site/data/state/pubcom-seen.json');
+const OPEN = path.join(ROOT, 'site/data/state/pubcom-open.json');
 const feeds = require('../../site/data/pubcom-feeds.json');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const limit = +arg('--limit', 99999), only = arg('--only', '');

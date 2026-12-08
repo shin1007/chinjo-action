@@ -2,7 +2,7 @@
 // 設計：docs/設計/SNS自動投稿の設計.md の「予定がない日の紹介」
 //
 //   node scripts/sns/sns-evergreen.js   … site/<テーマ>/easy/*.html と site/themes/<テーマ>/easy.js から
-//                                      site/data/sns-evergreen.jsonl を作り直す
+//                                      site/data/state/sns-evergreen.jsonl を作り直す
 //
 // 文に使うのは、サイトに載っている項目名（h1）と「この陳情が通ると」（easy.js の after）だけ。
 // 文の形は scripts/sns/post-x.js の evergreenText で決める（周回ごとに書き出しを変える）。
@@ -13,7 +13,7 @@ const vm = require('vm');
 const { evergreenText, weightedLength, MAX_WEIGHT, EVERGREEN_VARIANTS } = require('./post-x.js');
 
 const ROOT = path.join(__dirname, '..', '..');
-const OUT = path.join(ROOT, 'site', 'data', 'sns-evergreen.jsonl');
+const OUT = path.join(ROOT, 'site', 'data', 'state', 'sns-evergreen.jsonl');
 // テーマを交互に出すための順（男女平等・子どもを守る・日本人を守る・国民の健康・司法への参加・その他）
 const THEMES = ['dansei', 'kodomo', 'nihonjin', 'kenko', 'shiho', 'sonota'];
 
@@ -56,6 +56,6 @@ function build() {
 if (require.main === module) {
   const items = build();
   fs.writeFileSync(OUT, items.map((x) => JSON.stringify(x)).join('\n') + '\n');
-  console.log(`site/data/sns-evergreen.jsonl：${items.length} 件（「この陳情が通ると」なし ${items.filter((x) => !x.after).length} 件）`);
+  console.log(`site/data/state/sns-evergreen.jsonl：${items.length} 件（「この陳情が通ると」なし ${items.filter((x) => !x.after).length} 件）`);
 }
 module.exports = { build };

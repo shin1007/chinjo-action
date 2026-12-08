@@ -10,6 +10,6 @@ tools: Read, Glob, Grep
 ## きまり
 1. `Glob` と `Grep` で場所を絞ってから、要る部分だけ `Read` する。
 2. ファイルの全文を貼らない。`ファイルパス:行番号` と、その役割・要点だけを報告する。
-3. 大きなデータ（`site/data/intake/*.jsonl`・`site/data/kaito/items.jsonl`・`site/data/pubcom-seen.json`・`ai/petitions.json` など）は丸ごと読まず、Grep で要る行だけ取り出す。
+3. 大きなデータ（`site/data/intake/*.jsonl`・`site/data/kaito/items.jsonl`・`site/data/state/pubcom-seen.json`・`ai/petitions.json` など）は丸ごと読まず、Grep で要る行だけ取り出す。
 4. `docs/非公開/` と、鍵・トークンのファイル（`client_secret_*`・`gmail_token.json`・`.env*`）は読まない。
 5. 見つかったものと、探したが無かったものを分けて書く。推測で埋めない。

@@ -4,10 +4,10 @@
 //   node scripts/sns/post-x.js --dry-run   … 送らずに、投稿する文・文字数・検査の結果だけを出す
 //   node scripts/sns/post-x.js             … 予定日が来た分を、1回の実行で最大 --max 件（既定1）投稿する
 //
-// 投稿の予定：site/data/sns-queue.jsonl（1行1件）
+// 投稿の予定：site/data/state/sns-queue.jsonl（1行1件）
 //   {"id":"2026-12-01-roster","text":"…","scheduled":"2026-12-01"}
-// 投稿した記録：site/data/sns-posted.jsonl（1行1件。id・投稿の日時・X の投稿 ID・型）
-// 予定がない平日の紹介：site/data/sns-evergreen.jsonl（scripts/sns/sns-evergreen.js で作る。陳情の項目を1つずつ紹介する型B）
+// 投稿した記録：site/data/state/sns-posted.jsonl（1行1件。id・投稿の日時・X の投稿 ID・型）
+// 予定がない平日の紹介：site/data/state/sns-evergreen.jsonl（scripts/sns/sns-evergreen.js で作る。陳情の項目を1つずつ紹介する型B）
 //   node scripts/sns/post-x.js --report  … 投稿の数字（docs/調査/X投稿の記録.csv）を型ごとにまとめて出す（API は使わない）
 //
 // 鍵は環境変数（GitHub の Secrets）で渡す。リポジトリには書かない。
@@ -20,9 +20,9 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..', '..');
-const QUEUE = path.join(ROOT, 'site', 'data', 'sns-queue.jsonl');
-const POSTED = path.join(ROOT, 'site', 'data', 'sns-posted.jsonl');
-const EVERGREEN = path.join(ROOT, 'site', 'data', 'sns-evergreen.jsonl');
+const QUEUE = path.join(ROOT, 'site', 'data', 'state', 'sns-queue.jsonl');
+const POSTED = path.join(ROOT, 'site', 'data', 'state', 'sns-posted.jsonl');
+const EVERGREEN = path.join(ROOT, 'site', 'data', 'state', 'sns-evergreen.jsonl');
 const ENDPOINT = 'https://api.x.com/2/tweets';
 const MAX_WEIGHT = 280;
 const URL_WEIGHT = 23;
@@ -274,7 +274,7 @@ async function main() {
     if (eg) { due.push(eg); console.log(`告知の予定がないので、陳情の項目を紹介します（${eg.id}）`); }
   }
   const ahead = queueAhead(queue, posted, today);
-  if (ahead < 3) summary(`⚠ 明日からの告知の予定が ${ahead} 件です。機能を足したら site/data/sns-queue.jsonl に足してください（予定のない平日は、陳情の項目の紹介を出します）。`);
+  if (ahead < 3) summary(`⚠ 明日からの告知の予定が ${ahead} 件です。機能を足したら site/data/state/sns-queue.jsonl に足してください（予定のない平日は、陳情の項目の紹介を出します）。`);
   console.log(`今日（日本時間）${today}／予定 ${queue.length} 件／投稿済み ${posted.length} 件／今回の対象 ${due.length} 件${dry ? '（dry-run：送りません）' : ''}`);
   const env = (k) => (process.env[k] || "").trim(); // 貼り付けで入った前後の空白・改行を除く
   const keys = { apiKey: env("X_API_KEY"), apiSecret: env("X_API_SECRET"), accessToken: env("X_ACCESS_TOKEN"), accessSecret: env("X_ACCESS_SECRET") };

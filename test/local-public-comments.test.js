@@ -59,7 +59,7 @@ test('上流が落ちたら 502', async () => {
 test('週1回の差分の結果（pubcom-open.json）：形・自治体・URL が正しい', () => {
   const fs = require('fs'); const path = require('path');
   let open;
-  try { open = JSON.parse(fs.readFileSync(path.join(__dirname, '../site/data/pubcom-open.json'), 'utf8')); } catch { return; }
+  try { open = JSON.parse(fs.readFileSync(path.join(__dirname, '../site/data/state/pubcom-open.json'), 'utf8')); } catch { return; }
   const yobo = new Map(fs.readFileSync(path.join(__dirname, '../site/data/intake/yobo.jsonl'), 'utf8').trim().split('\n').map(JSON.parse).map((r) => [r.id, r]));
   for (const [id, list] of Object.entries(open.items)) {
     assert.ok(yobo.has(id) && yobo.get(id).pubcom_url, `${id} が意見募集のページのある自治体でない`);
@@ -74,7 +74,7 @@ test('週1回の差分の結果（pubcom-open.json）：形・自治体・URL �
 
 test('RSS がない自治体は、pubcom-open.json の案件を返す（今日以降の締切だけ）', async () => {
   const fs = require('fs'); const path = require('path');
-  const file = path.join(__dirname, '../site/data/pubcom-open.json');
+  const file = path.join(__dirname, '../site/data/state/pubcom-open.json');
   const orig = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
   try {
     fs.writeFileSync(file, JSON.stringify({ checked: '2026-12-01', items: { '東京都/足立区': [

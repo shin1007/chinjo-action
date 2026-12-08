@@ -2,7 +2,7 @@
 //   node scripts/tools/archive.js <URL> "<題名（発行元・日付）>" ["<メモ>"]
 //   node scripts/tools/archive.js --list
 // 本文は sources/archive/ に保存する（著作物の全文なので Git には入れない。.gitignore 済み）。
-// URL・取得日時・SHA-256 は data/archive-index.json に記録し、こちらは Git に入れる。
+// URL・取得日時・SHA-256 は data/state/archive-index.json に記録し、こちらは Git に入れる。
 // ボット拒否で取れないページは、Chrome で開いて「名前を付けて保存」し、--file で登録する：
 //   node scripts/tools/archive.js <URL> "<題名>" "<メモ>" --file <保存したファイル>
 const fs = require('node:fs');
@@ -11,7 +11,7 @@ const crypto = require('node:crypto');
 
 const ROOT = path.join(__dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
-const INDEX_FILE = path.join(SITE, 'data', 'archive-index.json');
+const INDEX_FILE = path.join(SITE, 'data', 'state', 'archive-index.json');
 const DIR = path.join(ROOT, 'sources', 'archive');
 const index = fs.existsSync(INDEX_FILE)
   ? JSON.parse(fs.readFileSync(INDEX_FILE, 'utf8'))

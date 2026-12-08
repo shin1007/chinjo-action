@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
-const INDEX_FILE = path.join(SITE, 'data', 'source-index.json');
+const INDEX_FILE = path.join(SITE, 'data', 'state', 'source-index.json');
 const CACHE = path.join(ROOT, 'sources', 'cache');
 const index = JSON.parse(fs.readFileSync(INDEX_FILE, 'utf8'));
 

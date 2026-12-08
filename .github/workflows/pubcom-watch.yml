@@ -1,6 +1,6 @@
 # 意見募集（パブリックコメント）のページを週1回見て、前回との差分から、新しく載った案件を拾う（scripts/intake/pubcom-watch.js）。
 # RSS がある自治体（site/data/pubcom-feeds.json）は、作成画面を開いたときに RSS から直接読むので、ここでは見ない。
-# 結果は site/data/pubcom-open.json（いま募集中と読み取れた案件）と pubcom-seen.json（前回見たリンク）。変わったら main に入れる。
+# 結果は site/data/state/pubcom-open.json（いま募集中と読み取れた案件）と pubcom-seen.json（前回見たリンク）。変わったら main に入れる。
 # 自治体のページを開くのは、1ページにつき週1回だけ。
 name: pubcom-watch
 on:
@@ -25,10 +25,10 @@ jobs:
       - run: node --test test/local-public-comments.test.js
       - name: main に入れる
         run: |
-          git diff --quiet site/data/pubcom-open.json site/data/pubcom-seen.json && exit 0
+          git diff --quiet site/data/state/pubcom-open.json site/data/state/pubcom-seen.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add site/data/pubcom-open.json site/data/pubcom-seen.json
+          git add site/data/state/pubcom-open.json site/data/state/pubcom-seen.json
           git commit -m "意見募集の差分を取る（$(date +%Y-%m-%d)、pubcom-watch）：$(tail -1 out.txt)"
           git pull --rebase origin main
           git push origin HEAD:main

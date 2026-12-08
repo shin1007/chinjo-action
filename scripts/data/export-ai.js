@@ -1,5 +1,5 @@
 // 陳情の文面・項目・参考資料を、ほかのAIに渡しやすいJSONへ書き出す。
-// 一次資料の本文は含めず、data/source-index.json のIDで必要な資料だけ参照する。
+// 一次資料の本文は含めず、data/state/source-index.json のIDで必要な資料だけ参照する。
 //   node scripts/data/export-ai.js
 const fs = require('node:fs');
 const path = require('node:path');
@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const THEMES = ['kodomo', 'dansei', 'nihonjin', 'shiho', 'kenko', 'sonota'];
 const OUT = path.join(ROOT, 'ai');
-const SOURCE_INDEX = path.join(SITE, 'data', 'source-index.json');
+const SOURCE_INDEX = path.join(SITE, 'data', 'state', 'source-index.json');
 
 const read = (file) => fs.readFileSync(file, 'utf8');
 

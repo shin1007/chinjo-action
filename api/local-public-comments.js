@@ -75,8 +75,8 @@ async function parse(xml, now = Date.now()) {
   return out.filter((i) => i.deadline && i.deadline >= t).slice(0, MAX_ITEMS);
 }
 
-// RSS がない自治体：週1回の差分の調べ（scripts/intake/pubcom-watch.js）が書く site/data/pubcom-open.json を読む
-const readOpen = () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '../site/data/pubcom-open.json'), 'utf8')); } catch { return { items: {} }; } };
+// RSS がない自治体：週1回の差分の調べ（scripts/intake/pubcom-watch.js）が書く site/data/state/pubcom-open.json を読む
+const readOpen = () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '../site/data/state/pubcom-open.json'), 'utf8')); } catch { return { items: {} }; } };
 
 const handler = async (req, res) => {
   if (req.method && req.method !== 'GET') { res.status(405).json({ error: 'Method Not Allowed' }); return; }
