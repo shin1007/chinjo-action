@@ -1621,7 +1621,7 @@
     const name = chairs[c];
     return name ? text.replace(chairRe, `$1　${name}　様`) : text;
   }
-  // 公式の議員名簿から読み取った議長（scripts/roster-chairs.js）。入っていない欄にだけ入れ、読み取ったことを添える
+  // 公式の議員名簿から読み取った議長（scripts/roster/roster-chairs.js）。入っていない欄にだけ入れ、読み取ったことを添える
   const rosterCache = {};
   const chairAuto = {};
   const loadRosterPref = (pref) => (rosterCache[pref] ||= fetch(`/data/roster/${encodeURIComponent(pref)}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
@@ -2086,7 +2086,7 @@
     });
   }
   ['wzGlobal', 'wzFilter'].forEach((id) => ['focus', 'input'].forEach((ev) => $(id).addEventListener(ev, () => needKana($(id)))));
-  // 郵便番号（7けた）から自治体を引く。表は data/zip/<上3けた>.json（scripts/zip.js で日本郵便のデータから作る）
+  // 郵便番号（7けた）から自治体を引く。表は data/zip/<上3けた>.json（scripts/data/zip.js で日本郵便のデータから作る）
   const zipCache = {};
   const chip = (id) => `<button type="button" class="wz-chip" data-global="${esc(id)}">${esc(municipalityName(id))}<small class="wz-n">${esc(prefOf(id))}</small>${state.kind === 'petition' ? chipMail(id) : ''}</button>`;
   // 郵便番号の先頭（3〜7けた）に当てはまる自治体をすべて引く
@@ -2117,7 +2117,7 @@
     if (/^\d{1,7}$/.test(zip)) {
       if (zip.length < 2) { setZipPrefs(null); $('wzGlobalHits').innerHTML = '<p class="wz-wide hint-sm">郵便番号は2けた以上入れると郵送の扱いの一覧が、3けた以上で当てはまる自治体が絞られます（例：100-0001）。</p>'; return; }
       if (zip.length === 2) {
-        // 2けたでは都道府県だけを引き、郵送の扱いの一覧を絞る（表は data/zip/p2.json、scripts/zip.js で作る）
+        // 2けたでは都道府県だけを引き、郵送の扱いの一覧を絞る（表は data/zip/p2.json、scripts/data/zip.js で作る）
         zipCache.p2 ||= fetch('/data/zip/p2.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
         const prefs = (await zipCache.p2)[zip];
         if ($('wzGlobal').value.trim() !== q) return;

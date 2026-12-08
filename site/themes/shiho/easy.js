@@ -1,4 +1,4 @@
-// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/easy.js）
+// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/tools/easy.js）
 window.EASY = Object.assign(window.EASY || {}, {
   n_family_open: {
     what: '家庭裁判所の話し合いや審理を、記者が取材し、子どもや家族の名前を伏せて報道できるようにしてほしいと、議会から国に伝えてもらう陳情です。',

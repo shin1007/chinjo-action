@@ -2,7 +2,7 @@
 // 単発の応援（donation.created・donation.refunded）の金額・通貨・手数料・日時だけを Supabase の support_payments に書く。
 // 応援した人の名前・メールアドレス・メッセージは保存しない。
 // 環境変数（Vercel）：BMC_WEBHOOK_SECRET（管理画面の Signing secret）、SUPABASE_SECRET_KEY（Supabase の secret キー）
-// 毎月の応援（recurring_donation.*）は、引き落としごとのイベントがないので数えない（scripts/support-month.js で手で足す）。
+// 毎月の応援（recurring_donation.*）は、引き落としごとのイベントがないので数えない（scripts/sns/support-month.js で手で足す）。
 const crypto = require('crypto');
 
 const SUPABASE_URL = 'https://oquuysfeistgpgrpeswq.supabase.co';

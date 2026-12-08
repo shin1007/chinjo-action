@@ -1,4 +1,4 @@
-# 意見募集（パブリックコメント）のページを週1回見て、前回との差分から、新しく載った案件を拾う（scripts/pubcom-watch.js）。
+# 意見募集（パブリックコメント）のページを週1回見て、前回との差分から、新しく載った案件を拾う（scripts/intake/pubcom-watch.js）。
 # RSS がある自治体（site/data/pubcom-feeds.json）は、作成画面を開いたときに RSS から直接読むので、ここでは見ない。
 # 結果は site/data/pubcom-open.json（いま募集中と読み取れた案件）と pubcom-seen.json（前回見たリンク）。変わったら main に入れる。
 # 自治体のページを開くのは、1ページにつき週1回だけ。
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: node scripts/pubcom-watch.js | tee out.txt
+      - run: node scripts/intake/pubcom-watch.js | tee out.txt
       - run: node --test test/local-public-comments.test.js
       - name: main に入れる
         run: |

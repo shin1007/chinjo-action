@@ -1,4 +1,4 @@
-// 国会議員の名簿。scripts/diet-members.js で公式サイトの議員一覧から作る（手で直さない）。
+// 国会議員の名簿。scripts/data/diet-members.js で公式サイトの議員一覧から作る（手で直さない）。
 // 取った日：2026-11-20
 // 出典：衆議院「議員一覧」https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/1giin.htm ／ 参議院「議員一覧」https://www.sangiin.go.jp/japanese/joho1/kousei/giin/222/giin.htm
 // 会派は公式の一覧の略称のまま。xHandle は前の名簿から引き継いだもの（公式の一覧にはない）。

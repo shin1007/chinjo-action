@@ -1,4 +1,4 @@
--- 自動で作ったファイル（node scripts/councils-sql.js）。手で直さない。
+-- 自動で作ったファイル（node scripts/data/councils-sql.js）。手で直さない。
 -- 報告を受け付ける議会の一覧を入れ直す。schema.sql のあとに実行する。
 begin;
 delete from public.councils;

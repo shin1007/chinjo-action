@@ -9,12 +9,12 @@
 | [TODO/](TODO/) | [提出までの障害](TODO/提出までの障害のTODO.md)、[要望・陳情の検索](TODO/要望・陳情の検索のTODO.md)、[開発環境](TODO/開発環境のTODO.md)、[抜けている視点](TODO/抜けている視点のTODO.md)、[SNS運営](TODO/SNS運営のTODO.md)、[陳情の文面と根拠](TODO/陳情の文面と根拠のTODO.md)。背景のメモだけを置く。**やることは [GitHub Issues](https://github.com/shin1007/chinjo-action/issues) が正本**（非公開のものだけ `非公開/運営者のTODO.md`） |
 | [提言/](提言/) | 政党などへ出した提言の記録（日付・窓口・内容） |
 | [投稿予定/](投稿予定/) | X に貼るだけの投稿の予定（日時・本文・画像・投稿前の確認）。[2026年11-12月](投稿予定/2026年11-12月.md) |
-| [見本/](見本/) | サイトが作る陳情書の文面（参考資料まで）と出し方メモ。`node scripts/samples.js` で作り直す |
+| [見本/](見本/) | サイトが作る陳情書の文面（参考資料まで）と出し方メモ。`node scripts/tools/samples.js` で作り直す |
 | `非公開/` | 運営者の手元にだけ置くもの（Git に入れない）。運営費・スポンサーの検討、ほかの AI への依頼とその返事、外部レビュー用の資料、投稿の下書き |
 
 ## ファイルの一覧
 
-<!-- docs-index:start（node scripts/docs-index.js が書く。手で直さない） -->
+<!-- docs-index:start（node scripts/tools/docs-index.js が書く。手で直さない） -->
 
 ### TODO/
 

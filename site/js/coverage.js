@@ -1,4 +1,4 @@
-// 人口カバー率（/coverage）。site/data/coverage.json（node scripts/intake.js coverage で作る）を読んで表と一覧を出す
+// 人口カバー率（/coverage）。site/data/coverage.json（node scripts/intake/intake.js coverage で作る）を読んで表と一覧を出す
 (() => {
   const $ = (id) => document.getElementById(id);
   const pct = (x) => (x.total ? (100 * x.pop / x.total) : 0).toFixed(1);
@@ -14,7 +14,7 @@
     setupList(d.rows, d.prefs);
   }).catch(() => { $('cov-asof').textContent = '読み込めませんでした。時間をおいて開き直してください。'; });
 
-  // ほかの調査の進み具合。調べきれていなくても、いまわかっている数をそのまま出す（node scripts/progress.js で作る）
+  // ほかの調査の進み具合。調べきれていなくても、いまわかっている数をそのまま出す（node scripts/intake/progress.js で作る）
   fetch('/data/progress.json').then((r) => r.json()).then((d) => {
     const box = $('cov-progress');
     if (!box) return;

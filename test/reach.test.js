@@ -1,9 +1,9 @@
-// /coverage#reach に書いた「議員に届くと確かめられた議会」の数が、データベースの数え直し（scripts/intake-reach.js）と合っているか
+// /coverage#reach に書いた「議員に届くと確かめられた議会」の数が、データベースの数え直し（scripts/intake/intake-reach.js）と合っているか
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const reach = require('../scripts/intake-reach.js');
+const reach = require('../scripts/intake/intake-reach.js');
 
 test('/coverage#reach の数字が、数え直した結果と同じ', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'site', 'coverage.html'), 'utf8');

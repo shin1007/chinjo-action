@@ -1,4 +1,4 @@
-// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/easy.js）
+// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/tools/easy.js）
 window.EASY = Object.assign(window.EASY || {}, {
   n_neutral: {
     what: '国の支援のうち、対象を女性だけに限っているものについて、本当に必要か、効果があるかを確かめ、困っている人なら性別に関係なく支援を受けられるようにしてほしいと、議会から国に伝えてもらう陳情です。',

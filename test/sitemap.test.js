@@ -3,11 +3,11 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { build, urls } = require('../scripts/sitemap.js');
+const { build, urls } = require('../scripts/tools/sitemap.js');
 
 const SITE = path.join(__dirname, '..', 'site');
 
-test('site/sitemap.xml が、各ページの canonical と食い違わない（ページを足した・消したら node scripts/sitemap.js）', () => {
+test('site/sitemap.xml が、各ページの canonical と食い違わない（ページを足した・消したら node scripts/tools/sitemap.js）', () => {
   assert.strictEqual(fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8').replace(/\r\n/g, '\n'), build());
 });
 

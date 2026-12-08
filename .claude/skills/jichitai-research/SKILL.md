@@ -22,12 +22,12 @@ description: 議会・自治体の情報（陳情・請願の案内ページ、�
 ### 1. 調べる自治体を決める
 
 ```sh
-node scripts/intake.js todo page        [都道府県]   # 陳情の案内ページが見つかっていない
-node scripts/intake.js todo mail        [都道府県]   # 郵送で出した陳情を審査するか
-node scripts/intake.js todo online      [都道府県]   # メール・電子申請で出せるか
-node scripts/intake.js todo nonresident [都道府県]   # 住民以外の陳情の扱い
-node scripts/intake.js todo yobo        [都道府県]   # 首長あての要望の出し方
-node scripts/intake.js stats                         # どこまで埋まったか
+node scripts/intake/intake.js todo page        [都道府県]   # 陳情の案内ページが見つかっていない
+node scripts/intake/intake.js todo mail        [都道府県]   # 郵送で出した陳情を審査するか
+node scripts/intake/intake.js todo online      [都道府県]   # メール・電子申請で出せるか
+node scripts/intake/intake.js todo nonresident [都道府県]   # 住民以外の陳情の扱い
+node scripts/intake/intake.js todo yobo        [都道府県]   # 首長あての要望の出し方
+node scripts/intake/intake.js stats                         # どこまで埋まったか
 ```
 
 人口の多い順に出る。1回に1つの都道府県か、10自治体くらいまでにする。
@@ -35,26 +35,26 @@ node scripts/intake.js stats                         # どこまで埋まった�
 ### 2. ページを探して取る（機械でできる分）
 
 ```sh
-node scripts/intake-find.js [--apply]          # 案内ページ（page_url）がない議会を、公式サイトのリンクから探す
-node scripts/intake-fetch.js chinjo|yobo       # 案内ページの本文を scripts/.intake-cache/ に取る
-node scripts/intake-extract.js chinjo|yobo     # 決まった言い回しで読み取れる分を数える（書かない）
-node scripts/intake-extract.js chinjo --show 東京都/墨田区   # 1件の読み取り結果と根拠の一文
-node scripts/intake-extract.js chinjo|yobo --apply           # unknown の項目だけ likely で埋める
+node scripts/intake/intake-find.js [--apply]          # 案内ページ（page_url）がない議会を、公式サイトのリンクから探す
+node scripts/intake/intake-fetch.js chinjo|yobo       # 案内ページの本文を scripts/.intake-cache/ に取る
+node scripts/intake/intake-extract.js chinjo|yobo     # 決まった言い回しで読み取れる分を数える（書かない）
+node scripts/intake/intake-extract.js chinjo --show 東京都/墨田区   # 1件の読み取り結果と根拠の一文
+node scripts/intake/intake-extract.js chinjo|yobo --apply           # unknown の項目だけ likely で埋める
 ```
 
 ### 3. 原文を読んで確かめる（人の目の分）
 
 - 機械で読めなかった自治体、`likely` のままの自治体は、案内ページを実際に開いて原文を読む。WebFetch で開けないときは `browser-drive` スキル（手元の Chromium）で開く
 - 読んだら `site/data/intake/chinjo.jsonl`（議会への陳情）か `yobo.jsonl`（首長への要望）の、その自治体の1行だけを直す
-- 住民以外の扱いをまとめて入れるときは `node scripts/intake-nonresident.js <spec.jsonl>`（形はスクリプトの先頭のコメント）
+- 住民以外の扱いをまとめて入れるときは `node scripts/intake/intake-nonresident.js <spec.jsonl>`（形はスクリプトの先頭のコメント）
 
 ### 4. 書き出して確かめる
 
 ```sh
-node scripts/intake.js check          # 形を確かめる
-node scripts/intake.js export         # 作成画面用の site/data/intake.js を作り直す
-node scripts/split-pref-data.js       # 作成画面が都道府県ごとに読む site/data/pref/*.js・council-mail.js を作り直す（忘れると npm test が落ちる）
-node scripts/intake.js report         # 人が読む一覧（docs/調査/陳情・要望の受け付け方の一覧.md）
+node scripts/intake/intake.js check          # 形を確かめる
+node scripts/intake/intake.js export         # 作成画面用の site/data/intake.js を作り直す
+node scripts/data/split-pref-data.js       # 作成画面が都道府県ごとに読む site/data/pref/*.js・council-mail.js を作り直す（忘れると npm test が落ちる）
+node scripts/intake/intake.js report         # 人が読む一覧（docs/調査/陳情・要望の受け付け方の一覧.md）
 npm test
 ```
 
@@ -83,8 +83,8 @@ npm test
 
 ## 寄せられた意見と回答（kaito）
 
-首長あての要望で、過去の意見と回答を公開しているページを集める流れは別にある：`node scripts/kaito-fetch.js` → `node scripts/kaito-build.js`（手元の Ollama を使う。`--no-llm` で使わずに作れる）。形は `site/data/kaito/README.md`。
+首長あての要望で、過去の意見と回答を公開しているページを集める流れは別にある：`node scripts/intake/kaito-fetch.js` → `node scripts/intake/kaito-build.js`（手元の Ollama を使う。`--no-llm` で使わずに作れる）。形は `site/data/kaito/README.md`。
 
 ## 消えそうなページを証拠として残す
 
-報道や個人のサイトなど、消えるおそれのあるページは `node scripts/archive.js <URL> "<題名（発行元・日付）>"`。ボットに拒否されたら、Chrome で保存して `--file` で登録する。
+報道や個人のサイトなど、消えるおそれのあるページは `node scripts/tools/archive.js <URL> "<題名（発行元・日付）>"`。ボットに拒否されたら、Chrome で保存して `--file` で登録する。

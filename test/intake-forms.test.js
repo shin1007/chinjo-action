@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { classify } = require('../scripts/intake-forms.js');
+const { classify } = require('../scripts/intake/intake-forms.js');
 
 // 陳情・要望の案内ページにあるフォームへのリンクの振り分け（2026-12-03 に form_url から forms に移したときの実例）
 test('陳情：提出用・質問用・サイト共通の入口を分ける', () => {

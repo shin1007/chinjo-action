@@ -24,7 +24,7 @@ test('kaito/lists.jsonl・items.jsonl の形が正しい', () => {
   }
 });
 
-test('site/data/kaito.js が jsonl と合っている（node scripts/kaito-build.js --no-llm で書き出し直す）', () => {
+test('site/data/kaito.js が jsonl と合っている（node scripts/intake/kaito-build.js --no-llm で書き出し直す）', () => {
   global.window = {};
   delete require.cache[require.resolve('../site/data/kaito.js')];
   require('../site/data/kaito.js');

@@ -1,4 +1,4 @@
-// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/easy.js）
+// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/tools/easy.js）
 window.EASY = Object.assign(window.EASY || {}, {
   n_welfare: {
     what: '外国人への生活保護を、法律にもとづかない行政の判断のまま続けるのではなく、続けるかどうかも含めて国会で話し合い、法律で決めてほしいと、議会から国に伝えてもらう陳情です。',

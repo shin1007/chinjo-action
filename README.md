@@ -24,12 +24,12 @@ npx serve site  # 手元で見る（ほかの静的サーバーでも可）
 | [site/js/](site/js/) | 画面の処理。作成画面は `wizard.js`・`petition.js`（文面を組み立てる）・`places.js`（自治体を選ぶ） |
 | [site/themes/](site/themes/) | テーマごとの陳情の文面と参考資料（`asks-national.js`：国への意見書、`asks-local.js`：自治体あて） |
 | [site/data/](site/data/) | 自治体・議会のデータ。多くは `scripts/` で作る。直し方は [site/data/README.md](site/data/README.md) |
-| [templates/](templates/) | テーマのページのひな形。`node scripts/pages.js` で `site/<テーマ>/make.html`・`labels.html` を作る |
+| [templates/](templates/) | テーマのページのひな形。`node scripts/tools/pages.js` で `site/<テーマ>/make.html`・`labels.html` を作る |
 | [scripts/](scripts/) | データやページを作る道具 |
 | [test/](test/) | `node --test` のテスト |
 | [api/](api/) | Vercel の関数（`/api/...`） |
 | [supabase/](supabase/) | データベースの定義（`schema.sql`） |
-| [ai/](ai/) | ほかの AI に渡すための文面データ（`node scripts/export-ai.js`） |
+| [ai/](ai/) | ほかの AI に渡すための文面データ（`node scripts/data/export-ai.js`） |
 | [docs/](docs/) | 設計・調査の記録・TODO・文面の見本。案内は [docs/README.md](docs/README.md) |
 
 ## ライセンス

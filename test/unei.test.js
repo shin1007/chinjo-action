@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { doneList } = require('../scripts/unei.js');
+const { doneList } = require('../scripts/unei/unei.js');
 
 test('unei.js done：出したものを日付順に返し、チームみらいの進みは出した項目の数と合う', () => {
   const r = doneList();

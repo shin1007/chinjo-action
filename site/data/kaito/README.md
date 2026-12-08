@@ -8,8 +8,8 @@ Supabase は容量に限りがあるので、ここ（リポジトリ）に置�
 | `lists.jsonl` | 自治体ごとの、回答の一覧のページ。1行1自治体 |
 | `items.jsonl` | 一覧から集めた個別の回答。1行1件。選んだ項目に関係がないものも全部入れる |
 
-作り方：`node scripts/kaito-fetch.js`（一覧を探してリンクを集める。手元の `scripts/.intake-cache/kaito/` に置く）→ `node scripts/kaito-build.js`（jsonl と作成画面用の `site/data/kaito.js` を書き出す）。
-関係のある項目（`asks`）は、題名に言い換えの語（scripts/search-words.js）があるものを、手元の Ollama（qwen3:8b）に「同じ話題か」を聞いて決める。日付は関係のあるものだけ、ページを開いて読み取る。
+作り方：`node scripts/intake/kaito-fetch.js`（一覧を探してリンクを集める。手元の `scripts/.intake-cache/kaito/` に置く）→ `node scripts/intake/kaito-build.js`（jsonl と作成画面用の `site/data/kaito.js` を書き出す）。
+関係のある項目（`asks`）は、題名に言い換えの語（scripts/data/search-words.js）があるものを、手元の Ollama（qwen3:8b）に「同じ話題か」を聞いて決める。日付は関係のあるものだけ、ページを開いて読み取る。
 
 将来「どの自治体でどんな要望・陳情が通ったか」を検索できるようにするため、陳情の結果（採択・不採択）もこの `items.jsonl` に `kind: "chinjo"` で足す前提にしている。
 
@@ -42,5 +42,5 @@ Supabase は容量に限りがあるので、ここ（リポジトリ）に置�
 - 一覧を JavaScript で表示しているサイト（例：福岡市）は、個別の回答を取り出せていない。
 - 一覧の見つけ方は題名の言葉で選んでいるので、違うページを選んでいることがある。計画案への意見・世論調査・意見交換会・SNSの案内などは、題名で外している（kaito-build.js の LIST_BAD）。
 - `items.jsonl` の `checked: true` は、関係のある項目（`asks`）を人が題名で確かめたもの（2026-11-14、関係ありとされた85件を見て、26件を外した）。回答の中身までは読んでいない。
-- PDF・エクセルの中身を手元の生成AIで読むのは、CPU だけでは1ページ1分ほどかかるので、`node scripts/kaito-build.js --files` を付けたときだけにした。
-- 一覧が見つからない自治体のサイト内検索は、Yahoo! JAPAN の検索を使う（DuckDuckGo はすぐ断る、Bing は site: を無視する）。Yahoo! も続けて使うと断る（429）ので、`SEARCH_GAP_MS=90000 node scripts/kaito-fetch.js --retry` のように間をあけて何日かに分けて進める。
+- PDF・エクセルの中身を手元の生成AIで読むのは、CPU だけでは1ページ1分ほどかかるので、`node scripts/intake/kaito-build.js --files` を付けたときだけにした。
+- 一覧が見つからない自治体のサイト内検索は、Yahoo! JAPAN の検索を使う（DuckDuckGo はすぐ断る、Bing は site: を無視する）。Yahoo! も続けて使うと断る（429）ので、`SEARCH_GAP_MS=90000 node scripts/intake/kaito-fetch.js --retry` のように間をあけて何日かに分けて進める。

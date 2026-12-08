@@ -10,13 +10,13 @@
 ## フォルダ構成
 
 - `site/`：公開するものすべて（Vercel の outputDirectory）。URL は `site/` からの相対（例：`site/js/wizard.js` → `/js/wizard.js`）
-  - `site/*.html`・`site/<テーマ>/`：ページ（テーマのページのうち make・labels は `templates/` から `node scripts/pages.js` で作る。ヘッダーのテーマ切り替えとフッターの GitHub への案内も、全ページ分を同じスクリプトでそろえる）
+  - `site/*.html`・`site/<テーマ>/`：ページ（テーマのページのうち make・labels は `templates/` から `node scripts/tools/pages.js` で作る。ヘッダーのテーマ切り替えとフッターの GitHub への案内も、全ページ分を同じスクリプトでそろえる）
   - `site/js/`：ページの JavaScript、`site/css/`：スタイル
   - `site/data/`：自治体・議会のデータ、`site/themes/`：テーマごとの文面・参考資料
   - `site/fonts/`・`site/vendor/`：PDF用のフォントとライブラリ
 - `api/`：Vercel の関数（`/api/...`）
 - `templates/`：テーマのページのひな形、`scripts/`：データやページを作る道具、`test/`：テスト
-- `ai/`：ほかの AI に渡すための文面データ（`node scripts/export-ai.js`）
+- `ai/`：ほかの AI に渡すための文面データ（`node scripts/data/export-ai.js`）
 - `supabase/`：データベースの定義、`sources/`：保存した資料（Git に入れない）
 - `.claude/skills/`：Claude Code 用の手順。`jichitai-research`（議会・自治体の受け付け方を公式サイトで調べて足す）、`speed`（ページを軽く・速くする）
 - `docs/`：案内は [docs/README.md](./docs/README.md)。`設計/`（設計・方針・訳）、`調査/`（調べた結果と調べきれていない一覧）、`TODO/`（背景のメモ。やることは GitHub Issues が正本）、`見本/`（文面の見本）
@@ -39,7 +39,7 @@
 ## データファイルを変更するとき
 
 - `site/data/*.js` のうち自動生成ファイルは、原則として手で編集せず、対応する `scripts/` の生成処理を使います。
-- `site/themes/*/asks-*.js` は実際の文面データです。`id` を変えず、各項目の形式、末尾のカンマ、文字列の引用符を保ちます。根拠や数字を追加・変更するときは、一次資料を確認できたものを基本とし、信頼のおける二次資料（国会の調査室・国会図書館の解説、公的機関の委託調査、査読のある系統的レビュー、国際機関・専門機関の報告など）は原文を開いて確かめたうえで、refs に `secondary: true` を付けて加えます。出どころのはっきりしない記事やまとめサイトは使いません。報道機関・個人のサイトを参照したとき（docs を含む）は、消えたときの証拠として `node scripts/archive.js <URL> "<題名>"` で保存します（本文は Git に入れない sources/archive/、記録は site/data/archive-index.json）。
+- `site/themes/*/asks-*.js` は実際の文面データです。`id` を変えず、各項目の形式、末尾のカンマ、文字列の引用符を保ちます。根拠や数字を追加・変更するときは、一次資料を確認できたものを基本とし、信頼のおける二次資料（国会の調査室・国会図書館の解説、公的機関の委託調査、査読のある系統的レビュー、国際機関・専門機関の報告など）は原文を開いて確かめたうえで、refs に `secondary: true` を付けて加えます。出どころのはっきりしない記事やまとめサイトは使いません。報道機関・個人のサイトを参照したとき（docs を含む）は、消えたときの証拠として `node scripts/tools/archive.js <URL> "<題名>"` で保存します（本文は Git に入れない sources/archive/、記録は site/data/archive-index.json）。
 - データを変更したら `npm test` を実行し、必要に応じて対象画面を最後まで操作して生成結果を確認します。データの全量をコンテキストに載せるのではなく、対象のキーや先頭コメントなど必要な範囲だけを読みます。
 - 本番で読み込むデータファイルは、トークン節約のためだけに分割・圧縮・形式変更しません。
 

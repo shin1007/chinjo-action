@@ -1,5 +1,5 @@
 // 議員への手紙：郵便番号から自治体を引き、その議会の議員を Google で調べるリンクを出す。
-// 郵便番号の表は data/zip/<上3けた>.json（scripts/zip.js で作る）。入力はこの端末の中だけで使い、サーバーには送らない。
+// 郵便番号の表は data/zip/<上3けた>.json（scripts/data/zip.js で作る）。入力はこの端末の中だけで使い、サーバーには送らない。
 (() => {
   const input = document.getElementById('letterZip');
   const out = document.getElementById('letterZipHits');
@@ -19,10 +19,10 @@
     return v && (v[2] || v[0]);
   };
   const council = (pref, muni) => (muni === '@' ? `${pref}議会` : `${pref}${muni.replace(/^.+?郡/, '')}議会`);
-  // 議員名簿の公式のページ（scripts/roster-find.js で探したもの）
+  // 議員名簿の公式のページ（scripts/roster/roster-find.js で探したもの）
   let roster;
   const loadRoster = () => (roster ||= fetch('/data/roster.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
-  // 議員の名前（scripts/roster-names.js で公式の名簿から抜き出したもの）。都道府県ごとのファイル
+  // 議員の名前（scripts/roster/roster-names.js で公式の名簿から抜き出したもの）。都道府県ごとのファイル
   const namesCache = {};
   const loadNames = (pref) => (namesCache[pref] ||= fetch(`/data/roster/${encodeURIComponent(pref)}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
   const list = (name, n) => {
