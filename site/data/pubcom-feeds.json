@@ -1,5 +1,5 @@
 {
-  "_README": "意見募集（パブリックコメント）の分類別 RSS。2026-12-01 に、意見募集のページの URL の末尾を index.rss に変えて RSS が返ることを確かめた自治体。api/local-public-comments.js が、ここにある URL だけを取りに行く。増やすときは docs/調査/自治体/調べ切れていないことと追加の調べ方.md の「追記」を見る",
+  "_README": "意見募集（パブリックコメント）の分類別 RSS。2026-12-01 に、意見募集のページの URL の末尾を index.rss に変えて RSS が返ることを確かめた自治体。api/local-public-comments.js が、ここにある URL だけを取りに行く。増やすときは docs/自治体と議会/調査/調べ切れていないことと追加の調べ方.md の「追記」を見る",
   "北海道/函館市": "https://www.city.hakodate.hokkaido.jp/category/bunya/gyoseimachizukuri/koouhou/index.rss",
   "岩手県/下閉伊郡岩泉町": "https://www.town.iwaizumi.lg.jp/category/attribute/town/public/index.rss",
   "岩手県/釜石市": "https://www.city.kamaishi.iwate.jp/category/bunya/johokokai/public-comment/index.rss",

@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-OUT = ROOT / 'docs' / '見本' / '紹介画像'
+OUT = ROOT / 'docs' / 'SNSと広報' / '見本' / '紹介画像'
 FONT_B = 'C:/Windows/Fonts/BIZ-UDGothicB.ttc'
 FONT_R = 'C:/Windows/Fonts/BIZ-UDGothicR.ttc'
 f = lambda size, bold=True: ImageFont.truetype(FONT_B if bold else FONT_R, size)

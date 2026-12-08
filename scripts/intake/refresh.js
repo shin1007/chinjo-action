@@ -15,7 +15,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const args = process.argv.slice(2);
 const run = (cmd, a) => execFileSync(cmd, a, { cwd: ROOT, stdio: 'inherit' });
 const out = (cmd, a) => execFileSync(cmd, a, { cwd: ROOT, encoding: 'utf8' }).trim();
-const FILES = ['site/data/diet-members.js', 'site/data/roster.json', 'site/data/roster', 'docs/調査/自治体/議員の名前を抜き出せなかった議会.md', 'docs/調査/自治体/議員名簿のページが見つからない議会.md', 'site/data/intake/verify.json', 'site/data/verify-summary.json', 'docs/調査/根拠/出典を確かめられなかったもの.md'];
+const FILES = ['site/data/diet-members.js', 'site/data/roster.json', 'site/data/roster', 'docs/自治体と議会/調査/議員の名前を抜き出せなかった議会.md', 'docs/自治体と議会/調査/議員名簿のページが見つからない議会.md', 'site/data/intake/verify.json', 'site/data/verify-summary.json', 'docs/陳情の文面/根拠/出典を確かめられなかったもの.md'];
 
 if (!args.includes('--no-diet')) run(process.execPath, ['scripts/data/diet-members.js']);
 if (args.includes('--roster')) {
@@ -34,5 +34,5 @@ if (args.includes('--pr')) {
   run('git', ['add', '--', ...FILES]);
   run('git', ['commit', '-m', `名簿の取り直しと出典の照合${what}（${day}）`]);
   run('git', ['push', '-u', 'origin', 'HEAD']);
-  run('gh', ['pr', 'create', '--fill', '--body', '手元で npm run refresh を走らせた結果。一文が見つからなかったもの・開けなかったものは docs/調査/根拠/出典を確かめられなかったもの.md にある。']);
+  run('gh', ['pr', 'create', '--fill', '--body', '手元で npm run refresh を走らせた結果。一文が見つからなかったもの・開けなかったものは docs/陳情の文面/根拠/出典を確かめられなかったもの.md にある。']);
 }

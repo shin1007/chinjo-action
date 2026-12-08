@@ -136,7 +136,7 @@ LAYOUTS = {
     # X（Twitter）などに投稿する紹介用。サイトには置かない。
     # タイムラインで切れずに見えるよう 4:5 にし、最初のコマはトップのカード（site/og-image.png）と同じ内容と費用の目安、
     # 最後のコマはサイトのアドレスとQRコードにする
-    'x': dict(size=(600, 750), out=OUT.parent.parent.parent / 'docs' / '見本' / '紹介GIF' / 'mail-howto-x.gif', end='url'),
+    'x': dict(size=(600, 750), out=OUT.parent.parent.parent / 'docs' / 'SNSと広報' / '見本' / '紹介GIF' / 'mail-howto-x.gif', end='url'),
 }
 
 

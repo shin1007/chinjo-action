@@ -27,14 +27,14 @@
 - 画面：対象の `*.html`、`site/css/style.css`、`site/css/labels.css`
 - UI・フロー：`site/js/` の `app.js`、`common.js`、`petition.js`、`wizard.js`、`places.js`、`shop.js`、`postage.js`、`report.js`
 - テーマの見た目・定型文：対象テーマの `theme.js`、`template.js`、`shop.js`
-- 仕様・編集案内：`site/data/README.md`、`docs/設計/` の対象資料、`package.json`
+- 仕様・編集案内：`site/data/README.md`、`docs/` の話題別フォルダ（[docs/README.md](docs/README.md)）の設計、`package.json`
 
 ## 通常読まないファイル
 
 - 大きな自動生成データ：`site/data/councils.js`、`sites.js`、`tel.js`、`offices.js`、`access.js`、`kana.js`
 - 長いテーマ別文面：`site/themes/*/asks-national.js`、`site/themes/*/asks-local.js`
 - 実行時ライブラリ：`site/vendor/`
-- 上記は構造確認や特定データの修正など、必要な作業で対象を明示された場合だけ読みます。構造の概要は [docs/設計/data-structure.md](./docs/設計/data-structure.md) を先に参照します。
+- 上記は構造確認や特定データの修正など、必要な作業で対象を明示された場合だけ読みます。構造の概要は [docs/開発/設計/data-structure.md](./docs/開発/設計/data-structure.md) を先に参照します。
 
 ## データファイルを変更するとき
 

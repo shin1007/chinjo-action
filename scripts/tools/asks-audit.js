@@ -2,7 +2,7 @@
 // 陳情の項目（site/themes/*/asks-*.js）の文面と根拠（refs）を点検する。
 //   node scripts/tools/asks-audit.js          … 点検の一覧を出す
 //   node scripts/tools/asks-audit.js --strict … 「直す」の点があれば終了コード1（「見直し」は警告だけ。npm test で確かめる）
-// 点検するのは形だけです（事実が正しいかは、人が一次資料で確かめる）。ルールは docs/設計/陳情の文面を足すときのルール.md
+// 点検するのは形だけです（事実が正しいかは、人が一次資料で確かめる）。ルールは docs/陳情の文面/設計/陳情の文面を足すときのルール.md
 'use strict';
 const fs = require('fs');
 const path = require('path');
