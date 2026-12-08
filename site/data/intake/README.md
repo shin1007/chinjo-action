@@ -10,7 +10,7 @@
 `export` で作成画面用の site/data/intake.js を書き出す（公式サイト・事務局の回答を根拠にした値だけ。npm test で書き出し忘れを見つける）。
 `coverage` で /coverage（人口カバー率と、まだわからない自治体の一覧）用の site/data/coverage.json を書き出す（npm test で書き出し忘れを見つける）。
 `population` で人口を `municipality-populations.json` から入れ直す。
-`migrate` は最初に今あるデータ（mail.js・mail-policy.js・councils.js・request-pages.js・docs/調査/郵送の扱いが不明な議会.csv）から作ったときのもので、`--force` を付けると手で足した分が消える。
+`migrate` は最初に今あるデータ（mail.js・mail-policy.js・councils.js・request-pages.js・docs/調査/自治体/郵送の扱いが不明な議会.csv）から作ったときのもので、`--force` を付けると手で足した分が消える。
 
 ## 1行の形
 
@@ -82,9 +82,9 @@
 - Supabase の `council_tips` に届いた情報は、取り込むときに route を `user_tip` にする。
 
 ## 案内ページから埋める（2026-11-12〜）
-1. `node scripts/intake/intake-fetch.js chinjo|yobo`：案内ページの本文を `scripts/.intake-cache/` に取る（公開しない）。取れなかったものは [docs/調査/受け付け方の案内ページを取得できなかった自治体.md](../../../docs/調査/受け付け方の案内ページを取得できなかった自治体.md) に書く。
+1. `node scripts/intake/intake-fetch.js chinjo|yobo`：案内ページの本文を `scripts/.intake-cache/` に取る（公開しない）。取れなかったものは [docs/調査/自治体/受け付け方の案内ページを取得できなかった自治体.md](../../../docs/調査/自治体/受け付け方の案内ページを取得できなかった自治体.md) に書く。
 2. `node scripts/intake/intake-extract.js chinjo|yobo [--list|--apply]`：本文を決まった言い回しで読み取り、`unknown` の項目だけ埋める。根拠の一文を sources に `route: official_site, confidence: likely, from: intake-extract` で残す。読み取りが食い違ったものは note に書いて値は入れない。
-3. `node scripts/intake/intake.js report`：一覧表 [docs/調査/陳情・要望の受け付け方の一覧.md](../../../docs/調査/陳情・要望の受け付け方の一覧.md) を作り直す。
+3. `node scripts/intake/intake.js report`：一覧表 [docs/調査/自治体/陳情・要望の受け付け方の一覧.md](../../../docs/調査/自治体/陳情・要望の受け付け方の一覧.md) を作り直す。
 
 機械の読み取りには間違いが混じる（例：住民の扱いだけ書いてあって住民以外は「?」のまま、内容の制限を受付の制限と取り違える）。原文を読んで確かめたら、その sources の confidence を confirmed にする。
 要望の「受け付けません」は営業・誹謗中傷など内容の制限がほとんどなので、読み取りでは「不可」にしない（「市民に限る」などの書き方だけ住民以外を「不可」にする）。
@@ -97,4 +97,4 @@
 ## 出典の照合（2026-11-20〜）
 
 `node scripts/intake/intake-verify.js` で、`sources` の `quote` が `url` のページにいまも載っているかを機械で確かめる（空白・句読点・全角半角の違いは無視する。「…」で省いた引用は、かたまりごとに確かめる）。毎月（.github/workflows/intake-verify.yml）と、議員の改選のあと（同じワークフローを手で走らせる）に行う。
-結果は `verify.json`（URL ごと）と `../verify-summary.json`（/coverage に出す件数）。確かめられなかったものは docs/調査/出典を確かめられなかったもの.md に、直リンクと一文を検索するリンクつきで並べる。手で保存したページは `--file <URL> <ファイル>` で登録する。PDF の出典はまだ照合できない。
+結果は `verify.json`（URL ごと）と `../verify-summary.json`（/coverage に出す件数）。確かめられなかったものは docs/調査/根拠/出典を確かめられなかったもの.md に、直リンクと一文を検索するリンクつきで並べる。手で保存したページは `--file <URL> <ファイル>` で登録する。PDF の出典はまだ照合できない。

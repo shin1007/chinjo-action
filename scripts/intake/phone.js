@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 議会事務局に電話で聞いた答えを入力する画面。
 //   node scripts/intake/phone.js        → http://localhost:8787 を起動して、ブラウザで自動で開く（--no-open で開かない）
-// 一覧は docs/調査/電話で聞く議会.md（人口順・電話番号）。保存すると site/data/intake/chinjo.jsonl の行を直し、
+// 一覧は docs/調査/自治体/電話で聞く議会.md（人口順・電話番号）。保存すると site/data/intake/chinjo.jsonl の行を直し、
 // 根拠に route: "office_reply" を足す。メモの原文は docs/非公開/電話の記録.jsonl（Git に入れない）に残す。
 // 保存のあとは node scripts/intake/intake.js check と export を流す（画面の「保存」でも自動で流す）。
 'use strict';
@@ -12,7 +12,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
 const FILE = path.join(ROOT, 'site/data/intake/chinjo.jsonl');
-const LIST = path.join(ROOT, 'docs/調査/電話で聞く議会.md');
+const LIST = path.join(ROOT, 'docs/調査/自治体/電話で聞く議会.md');
 // 問い合わせの台帳（Git の外）。メール・フォームで質問した（する）議会は、電話の一覧で初めは隠す
 const LEDGER = path.join(ROOT, 'docs/非公開/問い合わせの台帳.tsv');
 function asked() {

@@ -6,7 +6,7 @@
 //   node scripts/roster/roster-names.js --retry --next 600 … 前に抜き出せなかった議会もやり直す
 //   node scripts/roster/roster-names.js --show 東京都/墨田区  … 1件だけ抜き出して見せる（書かない）
 // 結果：site/data/roster/<都道府県>.json（{ "<id>": {names:[...], url, checked_at} }。/letter の郵便番号の結果に出す）
-// 抜き出せなかった・人数がおかしいもの：docs/調査/議員の名前を抜き出せなかった議会.md
+// 抜き出せなかった・人数がおかしいもの：docs/調査/自治体/議員の名前を抜き出せなかった議会.md
 // 抜き出し方：リンクの文字・表のセル・箇条書きのうち、「姓 名」の形（間に空白）か、すぐ後ろによみがなが付いた形のものを集め、
 // いちばん多く集まった並びを名簿とみなす。人数が議員の定数としてありうる範囲（都道府県 30〜130・市区町村 5〜110）でなければ使わない。
 'use strict';
@@ -16,7 +16,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const DATA = path.join(ROOT, 'site', 'data');
 const OUT = path.join(DATA, 'roster');
-const LOG = path.join(ROOT, 'docs', '調査', '議員の名前を抜き出せなかった議会.md');
+const LOG = path.join(ROOT, 'docs', '調査', '自治体', '議員の名前を抜き出せなかった議会.md');
 const today = () => new Date().toISOString().slice(0, 10);
 
 async function html(url) {
