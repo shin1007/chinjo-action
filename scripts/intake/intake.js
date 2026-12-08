@@ -8,7 +8,7 @@
 //   node scripts/intake/intake.js stats              どこまで埋まったかを数える
 //   node scripts/intake/intake.js report             人が読む一覧表を docs/自治体と議会/調査/陳情・要望の受け付け方の一覧.md に書く
 //   node scripts/intake/intake.js todo <page|mail|online|nonresident|yobo> [都道府県]  まだ調べていない自治体を人口の多い順に出す（手伝う人向け）
-//   node scripts/intake/intake.js export             作成画面で使う site/data/intake.js と、おまかせの候補 site/data/omakase.js を書く（公式サイト・事務局の回答で確かめた値だけ）。電話で聞く議会の一覧からも、郵送の扱いが決まった議会を外す（phone-list.js）
+//   node scripts/intake/intake.js export             作成画面で使う site/data/intake.js と、おまかせの候補 site/data/omakase.js を書く（公式サイト・事務局の回答で確かめた値だけ）。このあと /coverage の数字・pref データ・電話で聞く議会の一覧も作り直す（sync-coverage.js）
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -408,7 +408,7 @@ if (require.main === module) {
   else if (cmd === 'stats') stats();
   else if (cmd === 'report') require('./intake-report.js')();
   else if (cmd === 'todo') todo(opt, process.argv[4]);
-  else if (cmd === 'export') { fs.writeFileSync(EXPORT_FILE, exportText()); fs.writeFileSync(OMAKASE_FILE, omakaseText()); console.log('書いた', path.relative(ROOT, EXPORT_FILE), path.relative(ROOT, OMAKASE_FILE)); require('./phone-list.js').run(false); }
+  else if (cmd === 'export') { fs.writeFileSync(EXPORT_FILE, exportText()); fs.writeFileSync(OMAKASE_FILE, omakaseText()); console.log('書いた', path.relative(ROOT, EXPORT_FILE), path.relative(ROOT, OMAKASE_FILE)); require('./sync-coverage.js').run(); }
   else if (cmd === 'coverage') { fs.writeFileSync(COVERAGE_FILE, coverageText()); console.log('書いた', path.relative(ROOT, COVERAGE_FILE)); }
   else { console.error('使い方: node scripts/intake/intake.js migrate|check|population|stats|report|todo|export|coverage'); process.exit(1); }
 }
