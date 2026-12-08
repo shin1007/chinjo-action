@@ -1,5 +1,5 @@
 # サイト紹介用の画像（X などに投稿する。600×750 の 4:5。サイトには置かない）を、テーマごとに3枚ずつ作る。
-#   python scripts/sns/make-promo-cards.py  → docs/見本/紹介画像/<テーマ>-<番号>.png
+#   python scripts/sns/make-promo-cards.py  → docs/SNSと広報/見本/紹介画像/<テーマ>-<番号>.png
 # 1枚に同じテーマの陳情を何件も並べる。1・2枚目は国に求める陳情（最初の12件を半分ずつ）、3枚目は自治体に求める陳情。
 # 項目を直したら作り直す。
 import json
