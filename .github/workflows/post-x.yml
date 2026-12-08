@@ -1,10 +1,10 @@
-# X への告知の投稿。設計：docs/設計/SNS自動投稿の設計.md
+# X への告知の投稿。設計：docs/SNSと広報/設計/SNS自動投稿の設計.md
 # 毎朝 7:30（日本時間）に自動で動き、site/data/state/sns-queue.jsonl の今日までの予定を出す（承認なし。2026-11-29 に運営者が承認を外した）。
 # GitHub の定期実行は遅れる（昼・夜になる）ので、運営者の PC のタスク スケジューラ chinjo-post-x-daily が毎朝 7:40 に dry_run=false で起動する（2026-12-02）。予定日の来た分がなければ何も出さないので、2回動いても重ならない。
 # 文の確認は、予定を sns-queue.jsonl に足す PR の時点で行う。上限は1日3本・月20本（scripts/sns/post-x.js）。
 # 告知の予定がない平日（月〜金）は、陳情の項目を1つ紹介する（site/data/state/sns-evergreen.jsonl。月の上限のうち4本は告知に残す）。
 # 実行のたびに、型ごとの数字のまとめを実行結果の Summary に出す（node scripts/sns/post-x.js --report）。
-# 投稿から20時間〜30日の投稿の数字（表示回数・いいね・リンクのクリックなど）を1件につき1回取り、docs/調査/SNS/X投稿の記録.csv に足す（運営者は入れない）。
+# 投稿から20時間〜30日の投稿の数字（表示回数・いいね・リンクのクリックなど）を1件につき1回取り、docs/SNSと広報/調査/X投稿の記録.csv に足す（運営者は入れない）。
 # 手で動かすとき：dry_run=true で送らずに確かめる／false で今すぐ出す。
 #    鍵（X_API_KEY・X_API_SECRET・X_ACCESS_TOKEN・X_ACCESS_SECRET）は、その Environment の Secrets に入れる
 name: post-x
@@ -55,5 +55,5 @@ jobs:
         run: |
           git config user.name "chinjo-action-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add site/data/state/sns-posted.jsonl docs/調査/SNS/X投稿の記録.csv
+          git add site/data/state/sns-posted.jsonl docs/SNSと広報/調査/X投稿の記録.csv
           git diff --cached --quiet || (git commit -m "X に投稿した記録と数字を保存する" && git push)

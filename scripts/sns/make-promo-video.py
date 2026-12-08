@@ -1,9 +1,9 @@
-# X に投稿する紹介動画（MP4・音声つき・字幕つき）を作る。台本は docs/設計/紹介動画の台本案.md。
+# X に投稿する紹介動画（MP4・音声つき・字幕つき）を作る。台本は docs/SNSと広報/設計/紹介動画の台本案.md。
 # 見てほしい人：SNS で不満を書いているが、まだ行動していない人。責めず、議会に出せる道があることを伝える。
 # 音声は VOICEVOX:No.7（アナウンス）。VOICEVOX のエンジンを先に起動しておくこと
 #   （VOICEVOX を開くか、vv-engine/run.exe を実行。http://localhost:50021 で待ち受ける）。ffmpeg も要る。
 # 声の規約は docs/調査/資金と応援/宣伝動画の合成音声の規約.md。「VOICEVOX:No.7」のクレジットを画面の右下に出し、投稿の文にも書くこと。
-#   python scripts/sns/make-promo-video.py                出力：docs/見本/紹介動画/mail-howto-no7.mp4 と .srt
+#   python scripts/sns/make-promo-video.py                出力：docs/SNSと広報/見本/紹介動画/mail-howto-no7.mp4 と .srt
 #   python scripts/sns/make-promo-video.py --pattern 7|all  30案のうち1つ（all で全部。案の一覧は --list、見比べる画像は --sheet --out 出力先）
 #   python scripts/sns/make-promo-video.py --dry          エンジンなしの確認用。声のかわりに無音（長さは文字数から見積もる）。出力は --out へ
 #   python scripts/sns/make-promo-video.py --out 出力先     出力先のフォルダを指定する
@@ -149,7 +149,7 @@ MOCHIMONO = ROOT / 'site' / 'img' / 'mochimono.png'  # 持ちものの絵（/dan
 
 
 # 台本の可変部分。固定：4（262の議会）・5（署名と費用）・6（手順）・9（検索）。
-# 事実の根拠は docs/設計/紹介動画の台本30案.md の表。資料で確かめられない言い方（「議員に読まれる」「市長が確認する」「国を変えられる」）は使わない。
+# 事実の根拠は docs/SNSと広報/設計/紹介動画の台本30案.md の表。資料で確かめられない言い方（「議員に読まれる」「市長が確認する」「国を変えられる」）は使わない。
 HOOK = {  # 1コマ目：出だし
     'h1': 'その怒り、井戸端で終わらせていませんか。', 'h2': 'SNSで怒っているあなたへ。', 'h3': 'その不満、どこに届いていますか。',
     'h4': '書くだけで、満足していませんか。', 'h5': 'あなたの怒りには、届け先があります。', 'h6': '文句を言う力は、もう持っています。',
@@ -311,7 +311,7 @@ def sheets(out_dir, per=8):
 
 
 def listing():
-    """全案の文を、Markdown の表で出す（docs/設計/紹介動画の台本30案.md に貼る）"""
+    """全案の文を、Markdown の表で出す（docs/SNSと広報/設計/紹介動画の台本30案.md に貼る）"""
     print('| 案 | 名前 | 1 出だし | 2 対比 | 3 つなぎ | 7 国への道 | 8 締め |\n|---|---|---|---|---|---|---|')
     for i, (name, h, c, b, k, e) in enumerate(PATTERNS):
         print(f'| {i:02d} | {name} | {HOOK[h]} | {CONTRAST[c]} | {BRIDGE[b]} | {ARRIVE[k]} | {CLOSE[e]} |')

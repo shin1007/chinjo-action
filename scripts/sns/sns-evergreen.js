@@ -1,5 +1,5 @@
 // X のボットが、告知の予定（sns-queue.jsonl）のない平日に出す「陳情の項目の紹介」（型B）の元を作る。
-// 設計：docs/設計/SNS自動投稿の設計.md の「予定がない日の紹介」
+// 設計：docs/SNSと広報/設計/SNS自動投稿の設計.md の「予定がない日の紹介」
 //
 //   node scripts/sns/sns-evergreen.js   … site/<テーマ>/easy/*.html と site/themes/<テーマ>/easy.js から
 //                                      site/data/state/sns-evergreen.jsonl を作り直す
