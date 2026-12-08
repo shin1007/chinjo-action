@@ -182,6 +182,9 @@ function checkKind(kind) {
       else if (r.methods.mail && !['accept', 'unknown'].includes(r.methods.mail.resident)) errs.push(`${at} handling があるのに methods.mail.resident が accept でない（決まっているなら review/distribute を入れる）`);
     }
     // forms：[{ url, kind: submit|inquiry, label? }]（scripts/intake/intake-forms.js）。form_url は 2026-12-03 に forms に移した
+    // top_url：議会・自治体のトップページ（scripts/intake/intake-top.js）。開いて題名を確かめた根拠が要る
+    if (r.top_url !== undefined && !/^https?:\/\//.test(r.top_url)) errs.push(`${at} top_url が URL でない`);
+    if (r.top_url !== undefined && !(r.sources || []).some((s) => (s.fields || []).includes('top_url'))) errs.push(`${at} top_url に根拠（sources）がない`);
     if (r.form_url !== undefined) errs.push(`${at} form_url は使わない（forms に入れる）`);
     if (r.forms !== undefined && (!Array.isArray(r.forms) || !r.forms.length || r.forms.some((x) => !/^https?:\/\//.test(x.url || '') || !['submit', 'inquiry'].includes(x.kind)))) errs.push(`${at} forms が [{ url, kind: submit|inquiry }] でない`);
     if (Array.isArray(r.forms) && new Set(r.forms.map((x) => x.url)).size !== r.forms.length) errs.push(`${at} forms に同じ URL が2つある`);
