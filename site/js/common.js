@@ -141,7 +141,7 @@ window.Common = (() => {
   // 「調査中」の横から、ご意見のページを「種類・対象を自動で入れた」状態で開くリンク（利用者が種類を選ばなくてよい）
   // kind は feedback の種類（既定：根拠になる資料を知らせたい）。need='text' のときは URL でなく文章でもよい
   const askUrl = (target, ask, kind = 'missing_source', need = 'url', theme = '') => `/feedback?quick=1&kind=${kind}${theme ? `&theme=${theme}` : ''}&target=${encodeURIComponent(String(target).slice(0, 100))}&ask=${encodeURIComponent(String(ask).slice(0, 120))}${need === 'text' ? '&need=text' : ''}#fb-form`;
-  // 調べきれていない所に、いまわかっている数を添える（site/data/progress.json。node scripts/progress.js で作る）。読み込めるまでは空
+  // 調べきれていない所に、いまわかっている数を添える（site/data/progress.json。node scripts/intake/progress.js で作る）。読み込めるまでは空
   const progress = {};
   if (typeof fetch === 'function' && typeof document !== 'undefined') fetch('/data/progress.json').then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) Object.assign(progress, d); }).catch(() => {});
   const known = (group, field) => {

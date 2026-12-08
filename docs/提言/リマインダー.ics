@@ -16,7 +16,7 @@ DTSTART;TZID=Asia/Tokyo:20261203T090000
 DURATION:PT30M
 RRULE:FREQ=WEEKLY;BYDAY=TH
 SUMMARY:チームみらいへ今週の提言
-DESCRIPTION:node scripts/unei.js mirai\n予定は https://chinjo-action.vercel.app/unei
+DESCRIPTION:node scripts/unei/unei.js mirai\n予定は https://chinjo-action.vercel.app/unei
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:チームみらいへ今週の提言
@@ -29,7 +29,7 @@ DTSTAMP:20261126T093645Z
 DTSTART;TZID=Asia/Tokyo:20261126T090000
 DURATION:PT30M
 SUMMARY:議会・自治体へ陳情・要望（子どもの権利）
-DESCRIPTION:node scripts/unei.js forms
+DESCRIPTION:node scripts/unei/unei.js forms
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:議会・自治体へ陳情・要望（子どもの権利）
@@ -42,7 +42,7 @@ DTSTAMP:20261126T093645Z
 DTSTART;TZID=Asia/Tokyo:20270104T090000
 DURATION:PT30M
 SUMMARY:議会・自治体へ陳情・要望（男女平等）
-DESCRIPTION:node scripts/unei.js forms\n仮の予定。陳情番号の振り直しの時期を確かめてから決める
+DESCRIPTION:node scripts/unei/unei.js forms\n仮の予定。陳情番号の振り直しの時期を確かめてから決める
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:議会・自治体へ陳情・要望（男女平等）

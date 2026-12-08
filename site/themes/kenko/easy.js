@@ -1,4 +1,4 @@
-// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/easy.js）
+// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/tools/easy.js）
 window.EASY = Object.assign(window.EASY || {}, {
   n_tobacco: {
     what: 'たばこにかける税金を、健康を守るために少しずつ上げてほしいと、議会から国に伝えてもらう陳情です。',

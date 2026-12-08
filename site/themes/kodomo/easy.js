@@ -1,4 +1,4 @@
-// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/easy.js）
+// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/tools/easy.js）
 window.EASY = Object.assign(window.EASY || {}, {
   n_restore: {
     what: '親が別居するとき、もう一方の親の同意なく、正当な理由もなく子どもを連れて出ることを防いでほしいと、議会から国に伝えてもらう陳情です。',

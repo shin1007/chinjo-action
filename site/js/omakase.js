@@ -1,5 +1,5 @@
 // おまかせ：テーマを1つ決め（選ばなければくじ）、そのテーマの陳情を引き、住民以外の郵送を受け付ける人口の多い議会3つに
-// 同じ陳情を出す分を、1つのPDFにまとめる。議会の候補は data/omakase.js（node scripts/intake.js export が受け付け方のDBから作る）。
+// 同じ陳情を出す分を、1つのPDFにまとめる。議会の候補は data/omakase.js（node scripts/intake/intake.js export が受け付け方のDBから作る）。
 // テーマごとに文面のデータ（asks・template）が違うので、テーマのデータを読み込み、makePetition（petition.js）で文面の道具を作る。
 // サーバーには何も送らない（住所・氏名はブラウザの中だけで使う）
 (() => {

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { weightedLength, validate, pickDue, capLeft, oauthHeader, todayJst } = require('../scripts/post-x.js');
+const { weightedLength, validate, pickDue, capLeft, oauthHeader, todayJst } = require('../scripts/sns/post-x.js');
 
 test('文字数：日本語は2、英数字は1、URL は23', () => {
   assert.strictEqual(weightedLength('あいう'), 6);
@@ -54,7 +54,7 @@ test('上限：1日3本・月20本（日本時間）', () => {
 });
 
 test('post-x：数字は20時間〜30日の、まだ記録のない投稿だけ取る', () => {
-  const { metricsDue, metricsRow, METRICS_HEADER } = require('../scripts/post-x.js');
+  const { metricsDue, metricsRow, METRICS_HEADER } = require('../scripts/sns/post-x.js');
   const now = new Date('2026-12-02T12:00:00Z');
   const posted = [
     { id: 'a', tweet_id: '1', posted_at: '2026-12-02T03:00:00Z' }, // 9時間：まだ
@@ -70,7 +70,7 @@ test('post-x：数字は20時間〜30日の、まだ記録のない投稿だけ�
 });
 
 test('post-x：GET の署名は問い合わせの引数で変わる', () => {
-  const { oauthHeader } = require('../scripts/post-x.js');
+  const { oauthHeader } = require('../scripts/sns/post-x.js');
   const k = { apiKey: 'a', apiSecret: 'b', accessToken: 'c', accessSecret: 'd' };
   const a = oauthHeader('GET', 'https://api.x.com/2/tweets', k, 'n', '1', { ids: '1' });
   const b = oauthHeader('GET', 'https://api.x.com/2/tweets', k, 'n', '1', { ids: '2' });
@@ -78,7 +78,7 @@ test('post-x：GET の署名は問い合わせの引数で変わる', () => {
 });
 
 test('予定がない日の紹介：平日だけ・今日まだ出していない・月の上限のうち4本は告知に残す', () => {
-  const { pickEvergreen, MONTH_CAP, RESERVE } = require('../scripts/post-x.js');
+  const { pickEvergreen, MONTH_CAP, RESERVE } = require('../scripts/sns/post-x.js');
   const pool = [
     { id: 'eg-dansei-l_a', theme: 'dansei', scope: 'local', title: 'あ', after: '', url: 'https://chinjo-action.vercel.app/dansei/easy/l_a' },
     { id: 'eg-kodomo-n_b', theme: 'kodomo', scope: 'national', title: 'い', after: 'よくなります。', url: 'https://chinjo-action.vercel.app/kodomo/easy/n_b' },
@@ -106,11 +106,11 @@ test('予定がない日の紹介：平日だけ・今日まだ出していな�
 test('紹介の元（sns-evergreen.jsonl）：easy のページと揃っていて、どの書き出しでも送れる', () => {
   const fs = require('fs');
   const path = require('path');
-  const { evergreenText, validate, EVERGREEN_VARIANTS } = require('../scripts/post-x.js');
-  const { build } = require('../scripts/sns-evergreen.js');
+  const { evergreenText, validate, EVERGREEN_VARIANTS } = require('../scripts/sns/post-x.js');
+  const { build } = require('../scripts/sns/sns-evergreen.js');
   const file = path.join(__dirname, '..', 'site', 'data', 'sns-evergreen.jsonl');
   const saved = fs.readFileSync(file, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
-  assert.deepStrictEqual(saved, build(), 'easy のページを足した・直したら node scripts/sns-evergreen.js を動かす');
+  assert.deepStrictEqual(saved, build(), 'easy のページを足した・直したら node scripts/sns/sns-evergreen.js を動かす');
   for (const it of saved) {
     EVERGREEN_VARIANTS.forEach((_, c) => {
       assert.deepStrictEqual(validate({ id: it.id, text: evergreenText(it, c), scheduled: '2026-12-07' }, new Set()), [], it.id);
@@ -119,7 +119,7 @@ test('紹介の元（sns-evergreen.jsonl）：easy のページと揃ってい�
 });
 
 test('告知の予定の残り・型ごとのまとめ', () => {
-  const { queueAhead, report, METRICS_HEADER } = require('../scripts/post-x.js');
+  const { queueAhead, report, METRICS_HEADER } = require('../scripts/sns/post-x.js');
   const q = [{ id: 'a', scheduled: '2026-12-01' }, { id: 'b', scheduled: '2026-12-03' }, { id: 'c', scheduled: '2026-12-04' }];
   assert.strictEqual(queueAhead(q, [{ id: 'c' }], '2026-12-02'), 1);
   const posted = [{ tweet_id: '1' }, { tweet_id: '2', evergreen: 'eg-x', type: 'B' }];

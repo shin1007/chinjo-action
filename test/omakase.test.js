@@ -43,8 +43,8 @@ test('おまかせの議会の候補は、住民以外の郵送を受け付け�
   assert.ok(prefs.size >= 3, `候補の都道府県が${prefs.size}つしかない`);
 });
 
-test('site/data/omakase.js が受け付け方のDBから書き出し直してある（node scripts/intake.js export）', () => {
-  const { omakaseText, OMAKASE_FILE } = require('../scripts/intake.js');
+test('site/data/omakase.js が受け付け方のDBから書き出し直してある（node scripts/intake/intake.js export）', () => {
+  const { omakaseText, OMAKASE_FILE } = require('../scripts/intake/intake.js');
   assert.strictEqual(fs.readFileSync(OMAKASE_FILE, 'utf8').replace(/\r\n/g, '\n'), omakaseText());
 });
 

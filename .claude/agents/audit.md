@@ -14,5 +14,5 @@ tools: Read, Glob, Grep, Bash(git diff *), Bash(git status), Bash(npm test)
    - 鍵・トークン・メールアドレス・個人情報が入っていないか（`docs/非公開/` の内容が公開側へ写っていないかも）
    - 頼まれていないファイルの変更や、デバッグ用の出力の置き忘れがないか
    - 事実・数字・条文を書き足した箇所に、一次資料の出典（または `docs/調査/一次資料に当たれていない資料.md` の番号）が付いているか
-   - docs/ に .md を足した・消したのに、`node scripts/docs-index.js` で README を作り直していないか
+   - docs/ に .md を足した・消したのに、`node scripts/tools/docs-index.js` で README を作り直していないか
 4. 報告は、実行したコマンドと終了結果、見つけた問題を `ファイルパス:行番号` つきで簡潔にまとめる。問題が無ければ、無いと書く。

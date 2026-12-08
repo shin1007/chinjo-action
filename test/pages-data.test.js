@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('path');
-const { pages } = require('../scripts/pages.js');
+const { pages } = require('../scripts/tools/pages.js');
 
 const NEED = [/\/data\/prefs\.js/, /\/asks-(national|local)\.js/, /\/template\.js/, /\/data\/municipalities\.js/];
 

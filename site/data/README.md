@@ -17,7 +17,7 @@
 - [kana.js](kana.js)：市区町村名の読み（ひらがなで議会を絞り込むため）
 - [sites.js](sites.js)：公式サイトと、陳情・請願の案内ページへのリンク（自動で見つけたもの）
 - [councils.js](councils.js)：議長名・議会事務局の住所・提出方法の注意（各議会のページから自動で読み取ったもの）
-- [access.js](access.js)：議会事務局（なければ本庁舎）の位置と最寄り駅（`node scripts/access.js` で作る）
+- [access.js](access.js)：議会事務局（なければ本庁舎）の位置と最寄り駅（`node scripts/data/access.js` で作る）
 
 ## 直すときの注意
 - 文章は `'` と `'` で囲まれています。文章の中に半角の `'` を書くと壊れるので、使うときは全角の「’」にしてください。
@@ -30,5 +30,5 @@
 
 ## AI連携用の文面と一次資料
 
-- `source-index.json`：`themes/*/asks-*.js` の参考資料をまとめた索引。本文は保存せず、必要な資料だけ `node scripts/source.js <資料ID>` で `sources/cache/` に保存する。
-- `../../ai/petitions.json`：陳情の項目、求める事項、理由、定型文、参考資料IDをまとめたAI連携用データ。`node scripts/export-ai.js` で再生成する。
+- `source-index.json`：`themes/*/asks-*.js` の参考資料をまとめた索引。本文は保存せず、必要な資料だけ `node scripts/tools/source.js <資料ID>` で `sources/cache/` に保存する。
+- `../../ai/petitions.json`：陳情の項目、求める事項、理由、定型文、参考資料IDをまとめたAI連携用データ。`node scripts/data/export-ai.js` で再生成する。

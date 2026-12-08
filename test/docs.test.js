@@ -1,12 +1,12 @@
 // docs/ の書き漏れを見張るテスト。実行：npm test
 // 1. 「未確認」は正本（一次資料に当たれていない資料.md）にだけ書き、ほかは番号（U-001 など）で指す。
 // 2. 正本で解決済みにした番号・URL が、ほかのファイルで「未確認」のまま残っていない。
-// 3. docs/README.md のファイルの一覧が新しい（node scripts/docs-index.js で作り直す）。
+// 3. docs/README.md のファイルの一覧が新しい（node scripts/tools/docs-index.js で作り直す）。
 const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { render, README } = require('../scripts/docs-index.js');
+const { render, README } = require('../scripts/tools/docs-index.js');
 
 const DOCS = path.join(__dirname, '..', 'docs');
 const CANON = path.join(DOCS, '調査', '一次資料に当たれていない資料.md');
@@ -73,5 +73,5 @@ test('正本で解決済みにした番号・URL が、ほかのファイルで�
 test('docs/README.md のファイルの一覧が新しい', () => {
   // Windows の新しいワークツリーでは CRLF で取り出されるので、改行をそろえてから比べる
   const src = fs.readFileSync(README, 'utf8').replace(/\r\n/g, '\n');
-  assert.ok(render(src) === src, 'docs/ の .md を足した・消した・見出しを変えた。node scripts/docs-index.js で一覧を作り直す');
+  assert.ok(render(src) === src, 'docs/ の .md を足した・消した・見出しを変えた。node scripts/tools/docs-index.js で一覧を作り直す');
 });

@@ -10,9 +10,9 @@
 本文を毎回AIへ送らず、必要な資料だけ保存・確認します。
 
 ```powershell
-node scripts/export-ai.js
-node scripts/source.js --list
-node scripts/source.js src-xxxxxxxxxx
+node scripts/data/export-ai.js
+node scripts/tools/source.js --list
+node scripts/tools/source.js src-xxxxxxxxxx
 ```
 
 `export-ai.js` は `themes/*/asks-*.js` と `template.js` から再生成します。資料を保存した後に再生成しても、`fetchedAt` と `localPath` は保持されます。`sources/cache/` の保存物は、公開や共有の前に利用条件を確認してください。

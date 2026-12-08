@@ -1,4 +1,4 @@
-// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/easy.js）
+// 中学生にもわかる「この陳情の意義」の説明（書き方は .claude/skills/easy-explainer/SKILL.md。直したら node scripts/tools/easy.js）
 window.EASY = Object.assign(window.EASY || {}, {
   n_school_tax: {
     what: '私立学校をつくる学校法人の税金が軽くなる仕組みについて、教育に直接使わない財産や、教育と関わりの薄い事業のもうけにかける税が公平かを点検してほしいと、議会から国に伝えてもらう陳情です。',

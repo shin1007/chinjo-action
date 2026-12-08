@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { collect, searchIndex } = require('../scripts/export-ai');
+const { collect, searchIndex } = require('../scripts/data/export-ai');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = path.join(ROOT, 'site');
@@ -33,7 +33,7 @@ test('トップの検索用の一覧が最新', () => {
 });
 
 test('検索の言い換えの語が、ある項目を指している', () => {
-  const words = require('../scripts/search-words');
+  const words = require('../scripts/data/search-words');
   const ids = new Set(collect().themes.flatMap((t) => t.items.map((a) => `${t.id}/${a.id}`)));
   for (const k of Object.keys(words)) assert.ok(ids.has(k), k);
 });

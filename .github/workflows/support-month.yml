@@ -1,4 +1,4 @@
-# 毎月の応援の合計と為替の見直し（scripts/support-month.js）。
+# 毎月の応援の合計と為替の見直し（scripts/sns/support-month.js）。
 # 月の最初の営業日の三菱UFJ銀行の仲値を取り、site/data/support.json と /trouble の「1か月の運営費」の図を直して、main に入れる。
 # 単発の応援の合計は Buy Me a Coffee の Webhook の記録（Supabase の公開の support_month_totals）から取る。Secrets は要らない。
 # 毎月の応援（Webhook で数えられない分）は、運営者が手で --extra-usd を付けて動かす（Actions の画面の「Run workflow」で入れられる）。
@@ -34,7 +34,7 @@ jobs:
         run: |
           args=()
           if [ -n "$EXTRA_USD" ]; then args+=(--extra-usd "$EXTRA_USD"); fi
-          node scripts/support-month.js "${args[@]}" | tee out.txt
+          node scripts/sns/support-month.js "${args[@]}" | tee out.txt
       - run: node --test test/support.test.js test/bmc-webhook.test.js
       - name: main に入れる
         run: |

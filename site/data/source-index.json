@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "陳情の参考資料として登録した一次資料と信頼のおける二次資料（kind: secondary）の索引。本文は必要なときだけ scripts/source.js で保存する。",
+  "description": "陳情の参考資料として登録した一次資料と信頼のおける二次資料（kind: secondary）の索引。本文は必要なときだけ scripts/tools/source.js で保存する。",
   "sources": [
     {
       "id": "src-007df7e877",

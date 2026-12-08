@@ -21,7 +21,7 @@
   const m = U.mirai;
   const done = new Set(sent.filter((r) => r.to === 'チームみらい' && r.ask).map((r) => r.ask));
   const rest = m.order.filter((id) => !done.has(id));
-  // 次の予定日は、最後に出した日から4日以上あけた、いつもの曜日（scripts/unei.js の nextDue と同じ決まり）。数日遅れても、次はいつもの曜日に戻る
+  // 次の予定日は、最後に出した日から4日以上あけた、いつもの曜日（scripts/unei/unei.js の nextDue と同じ決まり）。数日遅れても、次はいつもの曜日に戻る
   const lastDone = sent.filter((r) => r.to === 'チームみらい' && r.ask).map((r) => r.date).sort().pop();
   const wd = (s) => new Date(`${s}T00:00:00Z`).getUTCDay();
   let first = lastDone ? addDays(lastDone, 4) : m.start;
