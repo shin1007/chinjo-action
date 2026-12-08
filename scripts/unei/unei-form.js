@@ -6,7 +6,7 @@
 //   node scripts/unei/unei-form.js --copy 三鷹市議会 … コピー用の画面だけを開く（ふだん使うブラウザで。自動入力が使えないときに）
 //
 // フォームを開くときは、同じウィンドウの別のタブに「コピー用の画面」も開く（欄ごとの「コピー」ボタン。CAPTCHA や自動入力が効かない欄に、手で貼る）。
-// Word の様式で出す送り先（DOCX）は、様式に文面を入れた .docx を docs/非公開/提出/ に作る（印刷して署名・郵送）。
+// Word の様式で出す送り先（DOCX）は、様式に文面を入れた .docx を docs/非公開/自治体と議会/提出/ に作る（印刷して署名・郵送）。
 //
 // 差出人は docs/非公開/差出人.json（Git に入らない）から読む。空の欄は入れない。
 // 入れ方：画面の入力欄の見出し（label・表の見出し・placeholder）から、氏名・ふりがな・郵便番号・住所・電話・メール・件名・本文を見分けて入れる。
@@ -94,7 +94,7 @@ ${rows.map(([k, v], i) => `<div class="r"><span class="k">${esc(k)}<br><small>${
 }
 const toKata = (x) => x.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 
-// Word の様式に入れて docs/非公開/提出/ に保存する
+// Word の様式に入れて docs/非公開/自治体と議会/提出/ に保存する
 async function makeDocx(t, doc, s) {
   const conf = DOCX[t.to];
   const cache = path.join(process.env.LOCALAPPDATA || require('os').tmpdir(), 'chinjo-unei-templates');
@@ -105,7 +105,7 @@ async function makeDocx(t, doc, s) {
     if (!r.ok) throw new Error(`様式を開けませんでした（HTTP ${r.status}）：${conf.url}`);
     fs.writeFileSync(tpl, Buffer.from(await r.arrayBuffer()));
   }
-  const outDir = path.join(ROOT, 'docs/非公開/提出');
+  const outDir = path.join(ROOT, 'docs/非公開/自治体と議会/提出');
   fs.mkdirSync(outDir, { recursive: true });
   const out = path.join(outDir, `${doc.date.replace(/[年月]/g, '-').replace('日', '')}_${t.to}.docx`);
   const spec = path.join(cache, 'spec.json');
