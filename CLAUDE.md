@@ -21,7 +21,7 @@
 - **始める前に、ほかのセッションが何をしているかを見る。** 元のフォルダの [docs/非公開/作業中.md](docs/非公開/作業中.md)（Git に入らない）・`git worktree list`・`gh pr list` を見て、同じ Issue・同じ自治体・同じファイル群を扱っているセッションがあれば、その話題には手を出さず、ユーザーに伝えて別の話題にするか待つ。
 - **始めたら [作業中.md](docs/非公開/作業中.md) に1行書き、終えたら（PR が取り込まれたら）その行を消す。** 書くこと：始めた日時・ワークツリーの名前・Issue の番号・主に触るファイル・使う外の資源（Gmail の送信、Supabase、X の予定、ブラウザで開くサイト、Grok への依頼など）。12時間より古い行は、`git worktree list` と PR を見て終わっていれば消してよい。
 - **ワークツリーとブランチの名前は重ねない。** `<話題>` が `git worktree list` や `git branch -a` にもうあれば、`-2` などを付ける。ほかのセッションのワークツリー・ブランチ・PR は、片付けも含めて触らない（直したいところがあれば作業中.md の持ち主に任せ、ユーザーに伝える）。
-- **ひとつしかないものは、1度に1つのセッションだけが使う。** 次のものは、作業中.md に書いたセッションだけが行う：議会・自治体へのメールとフォームの送信（送る直前に [問い合わせメールの送信記録.tsv](docs/非公開/問い合わせメールの送信記録.tsv)・[フォーム送信記録.tsv](docs/非公開/フォーム送信記録.tsv) を読み直して二重に送らない。送ったらすぐ1行足す）、Supabase への SQL の反映、`unei.js` の提出の記録、X の予定（`site/data/sns-queue.jsonl`）、Grok の依頼文と返事の照合。
+- **ひとつしかないものは、1度に1つのセッションだけが使う。** 次のものは、作業中.md に書いたセッションだけが行う：議会・自治体へのメールとフォームの送信（送る直前に [問い合わせメールの送信記録.tsv](docs/非公開/問い合わせメールの送信記録.tsv)・[フォーム送信記録.tsv](docs/非公開/フォーム送信記録.tsv) を読み直して二重に送らない。送ったらすぐ1行足す）、Supabase への SQL の反映、`unei.js` の提出の記録、X の予定（`site/data/state/sns-queue.jsonl`）、Grok の依頼文と返事の照合。
 - **元のフォルダは運営者が使う。** 元のフォルダの作業中の変更（`site/data/unei.js` など。定期の提出.cmd が書き換える）は、運営者の作業の途中なので、消したり戻したり、コミットしたりしない。
 - **みんなが書き足すファイルは、小さく直して、取り込む直前に追いつく。** `site/trouble.html`・`docs/調査/一次資料に当たれていない資料.md`・`site/data/intake/*.jsonl`・`docs/非公開/` のファイル・メモリー（MEMORY.md）は、ほかのセッションも同時に直す。ファイルを丸ごと書き直さず（Write でなく Edit）、直す直前に読み直す。U- の番号は、取り込む直前に origin/main の最大の番号を見て、重なれば付け直す（`npm test` が重なりを見つける）。
 - **取り込む直前に、main に追いつく。** `gh pr merge` の前に `git fetch origin main && git rebase origin/main` をして、`npm test` を通してから `git push --force-with-lease` する。かち合ったら、作り直すファイル（`docs/README.md`・`site/data/pref/*.js`・`site/data/intake.js` など、スクリプトが書き出すもの）は手で直さず、元のデータを合わせてからスクリプトで作り直す。ほかのセッションの変更は消さない。
@@ -31,7 +31,7 @@
 
 - 1つのセッションでは1つの話題だけを扱う。ツールの呼び出しが100回を超えたら、区切りのよいところで、新しいセッション（/clear）に切り替えるようユーザーに勧める。続きに要ることは Issue かメモリーに書いておく。
 - 過去の会話の記録（`~/.claude/projects/*.jsonl`）は Read しない。grep で要る行だけ取り出す。
-- 大きなデータ（`site/data/intake/*.jsonl`・`site/data/kaito/items.jsonl`・`site/data/pubcom-seen.json`・`ai/petitions.json` など）は丸ごと読まない。grep か node で要る行・要る項目だけ取り出す。
+- 大きなデータ（`site/data/intake/*.jsonl`・`site/data/kaito/items.jsonl`・`site/data/state/pubcom-seen.json`・`ai/petitions.json` など）は丸ごと読まない。grep か node で要る行・要る項目だけ取り出す。
 - 画像は、文字で確かめられることなら撮らない（get_page_text・find・grep を使う）。撮るときは画面に見えている範囲だけを縮小して（幅 800px まで）撮り、縦に長いページ全体の画像は Read しない。
 - Gmail は、まず search_threads で一覧を見て、要るものだけ get_message で開く。返事が10件を超えるときは、読み取りと DB への入力をサブエージェントに任せ、結果の要約だけ受け取る。
 - コマンドの出力は head・tail・grep で絞る（`npm test` は失敗した項目だけ見る）。

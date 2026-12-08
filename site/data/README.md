@@ -32,3 +32,5 @@
 
 - `source-index.json`：`themes/*/asks-*.js` の参考資料をまとめた索引。本文は保存せず、必要な資料だけ `node scripts/tools/source.js <資料ID>` で `sources/cache/` に保存する。
 - `../../ai/petitions.json`：陳情の項目、求める事項、理由、定型文、参考資料IDをまとめたAI連携用データ。`node scripts/data/export-ai.js` で再生成する。
+
+- `state/`：スクリプトや自動実行が読み書きする「状態」のファイル（サイトの画面は読まない）。X の投稿の予定・記録（`sns-*.jsonl`）、意見募集の差分（`pubcom-*.json`）、資料の索引（`source-index.json`・`archive-index.json`）。

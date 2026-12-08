@@ -29,7 +29,7 @@ async function get(url) {
 const NONE = /(現在|ただいま|今)[^。]{0,20}(募集(中)?の?(案件|意見)?[^。]{0,6}(は)?(ありません|ございません|なし)|実施(して|中)[^。]{0,6}(ありません|いません|なし))|募集中の(案件|意見募集)[^。]{0,8}(ありません|なし)|該当(する)?(案件|情報)[^。]{0,6}(ありません|なし)/;
 const NAV = /トップ|ホーム|サイトマップ|お問い合わせ|アクセス|個人情報|リンク集|English|文字サイズ|検索|メニュー|ページの先頭/;
 (async () => {
-  const open = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/pubcom-open.json'), 'utf8')).items; } catch { return {}; } })();
+  const open = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/state/pubcom-open.json'), 'utf8')).items; } catch { return {}; } })();
   const rows = fs.readFileSync(path.join(ROOT, 'site/data/intake/yobo.jsonl'), 'utf8').trim().split('\n').map(JSON.parse)
     .filter((r) => r.pubcom_url && !(r.id in feeds)).sort((a, b) => (b.population || 0) - (a.population || 0)).slice(0, limit);
   const res = {}; let i = 0;

@@ -4,7 +4,7 @@
 
 - `wording`：陳情の「求める事項」
 - `reason`：陳情の理由
-- `references[].sourceId`：[`data/source-index.json`](../data/source-index.json) の一次資料ID
+- `references[].sourceId`：[`data/state/source-index.json`](../data/state/source-index.json) の一次資料ID
 - `templates`：件名・趣旨などの定型文
 
 本文を毎回AIへ送らず、必要な資料だけ保存・確認します。

@@ -108,7 +108,7 @@ test('紹介の元（sns-evergreen.jsonl）：easy のページと揃ってい�
   const path = require('path');
   const { evergreenText, validate, EVERGREEN_VARIANTS } = require('../scripts/sns/post-x.js');
   const { build } = require('../scripts/sns/sns-evergreen.js');
-  const file = path.join(__dirname, '..', 'site', 'data', 'sns-evergreen.jsonl');
+  const file = path.join(__dirname, '..', 'site', 'data', 'state', 'sns-evergreen.jsonl');
   const saved = fs.readFileSync(file, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
   assert.deepStrictEqual(saved, build(), 'easy のページを足した・直したら node scripts/sns/sns-evergreen.js を動かす');
   for (const it of saved) {
