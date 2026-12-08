@@ -1,6 +1,6 @@
 // 陳情項目・参考資料・陳情書の文面を、外部の AI にレビューを頼むためのフォルダにまとめる。
 // 使い方：node scripts/intake/review-pack.js（themes/*/ を直接読む）
-// 出力：docs/非公開/外部レビュー/
+// 出力：docs/非公開/開発/外部レビュー/
 //   README.md                 … 全体の説明と渡し方
 //   Grokへのプロンプト.md     … 貼り付けて使う依頼文
 //   <テーマ>/項目と参考資料.md … 項目ごとの求めること・理由・資料
@@ -103,4 +103,4 @@ const R = ['# 外部レビュー用の資料', '', `作成日：${today}`, '',
 fs.writeFileSync(path.join(outDir, 'README.md'), R.join('\n'));
 
 fs.copyFileSync(path.join(__dirname, 'review-prompt-grok.md'), path.join(outDir, 'Grokへのプロンプト.md'));
-console.log(`docs/非公開/外部レビュー/ に ${themes.length} テーマ・${summary.reduce((n, s) => n + s.items, 0)} 項目を書きました`);
+console.log(`docs/非公開/開発/外部レビュー/ に ${themes.length} テーマ・${summary.reduce((n, s) => n + s.items, 0)} 項目を書きました`);
