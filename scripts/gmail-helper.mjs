@@ -4,15 +4,16 @@ import { exec } from 'node:child_process';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const CLIENT_SECRET_FILE = fs.readdirSync(ROOT).find((f) => f.startsWith('client_secret_') && f.endsWith('.json'));
-const TOKEN_PATH = path.join(ROOT, 'gmail_token.json');
+const SECRETS = path.join(ROOT, '.secrets');
+const CLIENT_SECRET_FILE = fs.readdirSync(SECRETS).find((f) => f.startsWith('client_secret_') && f.endsWith('.json'));
+const TOKEN_PATH = path.join(SECRETS, 'gmail_token.json');
 const SCOPES = ['https://www.googleapis.com/auth/gmail.modify'];
 
 function loadClientConfig() {
   if (!CLIENT_SECRET_FILE) {
-    throw new Error('client_secret_*.json not found in repository root');
+    throw new Error('client_secret_*.json not found in .secrets/');
   }
-  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, CLIENT_SECRET_FILE), 'utf8'));
+  const raw = JSON.parse(fs.readFileSync(path.join(SECRETS, CLIENT_SECRET_FILE), 'utf8'));
   return raw.installed || raw.web;
 }
 
