@@ -69,7 +69,7 @@ async function topOfMunicipality(r, site) {
 }
 
 // 議会のトップらしさ：リンクの文字が「議会」「○○議会」「議会トップ」など。事務局・議員名簿・会議録などは除く
-const COUNCIL_TEXT = /^(?:.{0,10}議会|議会(?:トップ|ホーム)(?:ページ)?|.{0,10}議会(?:トップ|ホーム)(?:ページ)?)$/;
+const COUNCIL_TEXT = /^(?:.{0,10}議会|.{1,6}[市町村県道府]会|議会(?:トップ|ホーム)(?:ページ)?|.{0,10}議会(?:トップ|ホーム)(?:ページ)?)$/;
 async function topOfCouncil(r, site, row) {
   const cands = [];
   if (site[2]) cands.push(site[2]);
@@ -78,7 +78,7 @@ async function topOfCouncil(r, site, row) {
     const u = new URL(pu);
     const segs = u.pathname.split('/').filter(Boolean);
     // /gikai/html/seigan.html → /gikai/ ・ /council/6300/d052622.html → /council/ など、議会らしい階層まで上がる
-    const i = segs.findIndex((s) => /gikai|council|assembly|giin|chogikai|sigikai|shigikai|kengikai|mgikai/i.test(s));
+    const i = segs.findIndex((s) => /gikai|shikai|council|assembly|giin|chogikai|sigikai|shigikai|kengikai|mgikai/i.test(s));
     if (i >= 0) cands.push(`${u.origin}/${segs.slice(0, i + 1).join('/')}/`);
     if (!sameSite(pu, site[0]) || /gikai|council|assembly/i.test(u.host)) cands.push(`${u.origin}/`);
   }
@@ -97,7 +97,7 @@ async function topOfCouncil(r, site, row) {
     const p = await open(c);
     if (p.status >= 400 || p.status === 0 || p.error) continue;
     // 題名に「議会」があること。案内ページ（陳情の手引きなど）は除く
-    if (okTitle(p.title, /議会/) && !/陳情|請願|傍聴|会議録|議員名簿|検索/.test(p.title)) {
+    if (okTitle(p.title, /議会|[市町村県道府]会/) && !/陳情|請願|傍聴|会議録|議員名簿|検索/.test(p.title)) {
       const finalUrl = p.finalUrl || c;
       return { url: finalUrl, title: p.title };
     }
@@ -115,6 +115,26 @@ async function main() {
   require(path.join(DATA, 'sites.js'));
   const file = path.join(DATA, 'intake', `${kind}.jsonl`);
   const rows = readJsonl(file);
+  // --from <file.tsv>：WebSearch などで見つけた「id<TAB>URL」の一覧。開いて題名を確かめたものだけ足す
+  if (args.includes('--from')) {
+    const pairs = fs.readFileSync(args[args.indexOf('--from') + 1], 'utf8').split('\n').filter(Boolean).map((l) => l.split('\t'));
+    let ok = 0;
+    for (const [id, url] of pairs) {
+      const r = rows.find((x) => x.id === id);
+      const p = await open(url);
+      const base = r && r.name.replace(/[都道府県市区町村]$/, '').replace(/^.*郡/, '');
+      const good = r && !p.error && p.status < 400 && p.status > 0 && (kind === 'yobo' ? okTitle(p.title, new RegExp(base)) : okTitle(p.title, /議会|[市町村県道府]会/) && !/陳情|請願|傍聴|会議録|議員名簿|検索/.test(p.title));
+      if (!good) { console.log('不採用', id, url, p.error || p.status, p.title); continue; }
+      ok++;
+      if (apply) {
+        r.top_url = p.finalUrl || url;
+        r.sources.push({ fields: ['top_url'], quote: p.title, url: r.top_url, checked_at: today, route: 'official_site', confidence: 'confirmed', from: 'intake-top.js --from' });
+      }
+    }
+    if (apply) writeJsonl(file, rows);
+    console.log(`${kind}: ${ok} / ${pairs.length} 件を足した${apply ? '' : '（数えただけ）'}`);
+    return;
+  }
   const todo = rows.filter((r) => !r.top_url).slice(0, lim);
   console.error(`${kind}: ${todo.length} 件`);
   const queue = todo.slice();
