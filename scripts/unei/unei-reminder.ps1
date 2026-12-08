@@ -11,7 +11,7 @@ if ($Register) {
   exit
 }
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
-$out = (& node "$root\scripts\unei\unei\unei.js" status) -join "`n"
+$out = (& node "$root\scripts\unei\unei.js" status) -join "`n"
 $todo = ($out -split "`n" | Where-Object { $_ -match '★' }) -join "`n"
 # 週の初めの知らせは、月曜に PC が切れていても、その週に初めて動いたときに出す（出した週を覚えておく）
 $weekFile = Join-Path $env:LOCALAPPDATA 'chinjo-unei-week.txt'
@@ -22,7 +22,7 @@ $isWeekday = (Get-Date).DayOfWeek -notin 'Saturday', 'Sunday'
 if ($todo -or $isMonday -or $isWeekday) {
   $msg = ''
   if ($todo) { $msg += "今日やること：`n$todo`n`n" }
-  if ($isMonday) { Set-Content -Path $weekFile -Value $monday; $msg += ((& node "$root\scripts\unei\unei\unei.js" next) -join "`n") + "`n`n" }
+  if ($isMonday) { Set-Content -Path $weekFile -Value $monday; $msg += ((& node "$root\scripts\unei\unei.js" next) -join "`n") + "`n`n" }
   $ans = (New-Object -ComObject WScript.Shell).Popup("$($msg)メニューを開きますか？（a で毎日の分をまとめて：Issues と電話の画面）", 0, '陳情アクション：定期の提出', 4 + 64)
   if ($ans -eq 6) { Start-Process -FilePath "$root\定期の提出.cmd" -WorkingDirectory $root }
 }
