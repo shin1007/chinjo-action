@@ -28,9 +28,11 @@ const parseDescription = (description) => {
   const text = plainText(description);
   const deadline = text.match(/受付締切日時：\s*([^<]+?)(?=\s*(?:カテゴリー|問合せ先|$))/);
   const agency = text.match(/問合せ先（所管省庁・部局名等）：\s*(.+)$/);
+  const category = text.match(/カテゴリー：\s*(.+?)(?=\s*問合せ先|$)/);
   return {
     deadline: deadline ? deadline[1].trim() : '',
     agency: agency ? agency[1].trim() : '',
+    category: category ? category[1].trim() : '',
     text,
   };
 };
@@ -38,6 +40,7 @@ const parseDescription = (description) => {
 // 利用者が決められるのは絞り込みの語だけ。個数と長さを抑え、上流（e-Gov）へは数分に1回しか取りに行かない
 const MAX_KEYWORDS = 10;
 const MAX_KEYWORD_LENGTH = 30;
+const MAX_ALL = 100;
 const FETCH_TIMEOUT_MS = 8000;
 const XML_TTL_MS = 5 * 60 * 1000;
 let cache = { xml: '', at: 0 };
@@ -62,6 +65,12 @@ const loadXml = async () => {
   return cache.xml;
 };
 
+// 受付締切日時（2027/01/08 15:00）を日付（2027-01-08）にする。読めなければ空
+const deadlineDate = (value) => {
+  const m = String(value || '').match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+  return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : '';
+};
+
 const handler = async (req, res) => {
   if (req.method && req.method !== 'GET') {
     res.status(405).json({ error: 'Method Not Allowed' });
@@ -71,6 +80,8 @@ const handler = async (req, res) => {
   try {
     const xml = await loadXml();
     const keywords = parseKeywords(req.query?.keywords);
+    // all=1：語で絞らず、RSS にある案件を全部返す（/public-comment のページ用）
+    const all = req.query?.all === '1';
     const items = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
       .map((match) => {
         const body = match[1];
@@ -83,9 +94,9 @@ const handler = async (req, res) => {
           ...details,
         };
       })
-      .filter((item) => item.title && isWebUrl(item.url) && keywords.some((word) => `${item.title} ${item.text}`.includes(word)))
-      .slice(0, 8)
-      .map(({ text, ...item }) => item);
+      .filter((item) => item.title && isWebUrl(item.url) && (all || keywords.some((word) => `${item.title} ${item.text}`.includes(word))))
+      .slice(0, all ? MAX_ALL : 8)
+      .map(({ text, ...item }) => (all ? { ...item, date: deadlineDate(item.deadline) } : item));
 
     res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=3600');
     res.status(200).json({ items });
