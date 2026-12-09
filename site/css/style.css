@@ -1161,3 +1161,25 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 /* /coverage の表は、読み込んでから入る。後から入って下の文が押し下がらないよう、表の高さを先に取っておく */
 #cov-table { min-height: 33rem; }
 @media (min-width: 640px) { #cov-table { min-height: 26rem; } }
+
+/* 文面確認：PC は左に文面・右にまとめと設定の2段にする。スマホは1段で、文面の欄は短く見せてタップで全画面にする */
+@media (min-width: 900px) {
+  .wizard:has(.wz-step[data-step="done"]:not([hidden])) { max-width: 1040px; }
+  .wz-step[data-step="done"]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 0 24px; align-items: start; }
+  .wz-step[data-step="done"] > h2 { grid-column: 1 / -1; }
+  .wz-step[data-step="done"] > .wz-side { grid-column: 2; grid-row: 2; position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; }
+  .wz-step[data-step="done"] > #wzCheck { grid-column: 1; grid-row: 2; margin-top: 0; }
+}
+.wz-doc:not(.wz-full) .wz-paper { max-height: 13em; overflow: hidden; cursor: zoom-in; }
+.wz-fullbar { display: none; }
+.wz-doc.wz-full { position: fixed; inset: 0; z-index: 1000; overflow: auto; border: 0; border-radius: 0; margin: 0; padding: 0 12px 16px; background: var(--surface); }
+.wz-doc.wz-full > summary { display: none; }
+.wz-doc.wz-full .wz-fullbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 1; padding: 8px 0; background: var(--surface); border-bottom: 1px solid var(--line); }
+.wz-doc.wz-full .wz-paper { max-width: 52rem; min-height: 70vh; margin: 12px auto 0; cursor: text; }
+.wz-doc.wz-full [data-doc-full] { display: none; }
+body.wz-noscroll { overflow: hidden; }
+.wz-callinfo { list-style: none; margin: .4em 0; padding: 0; display: grid; gap: 6px; }
+.wz-callinfo li { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 0.9rem; }
+.wz-picks { margin: 8px 0; }
+.wz-picks summary { cursor: pointer; font-size: 0.92rem; }
+.wz-doc { max-width: none; margin: 0; }
