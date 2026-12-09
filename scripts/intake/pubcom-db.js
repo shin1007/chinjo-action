@@ -11,6 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const tags = require('./pubcom-tags.js');
 
 const ROOT = path.join(__dirname, '..', '..');
 const DB = path.join(ROOT, 'site/data/pubcom/items.jsonl');
@@ -21,7 +22,7 @@ const LEVELS = ['国', '都道府県', '市区町村', 'その他'];
 const SOURCES = ['egov', 'local-page', 'local-rss', 'local-news', 'manual'];
 
 // 案件の題名ではなく、一覧・説明のページの題名（「パブリックコメント一覧」「現在意見募集中の案件」など）
-const GENERIC = /一覧|実施状況|パブリック・?コメントの状況|今年度の状況|現在.*(?:案件|パブリック)|募集中の案件|募集中のもの|募集中の計画|募集予定|今後実施|実施中の案件|募集終了案件|パブリック・?コメント案件$|意見募集中$|^パブリック・?コメント(?:の募集|について)?$|^パブリック・?コメント（|^市民コメントの募集$/;
+const GENERIC = /一覧|実施状況|パブリック・?コメントの状況|今年度の状況|現在.*(?:案件|パブリック)|募集中の案件|募集中のもの|募集中の計画|募集予定|今後実施|実施中の案件|募集終了案件|パブリック・?コメント案件$|意見募集中$|^パブリック・?コメント(?:の募集|について)?$|^パブリック・?コメント（|^市民コメントの募集$|募集中または/;
 // 「いま募集中」ではないもの（予告・準備中・実施予定）
 const NOT_YET = /予告|【準備中】|実施予定/;
 // 締切が半年より先のものは、日付の読み違いの疑いがある
@@ -47,6 +48,12 @@ function save(items, file = DB) {
   fs.writeFileSync(file, sorted.map((i) => JSON.stringify(i)).join('\n') + '\n');
 }
 
+// 分野（field。複数）と種類（type）を付け直す（規則は pubcom-tags.js）
+function tagAll(items) {
+  for (const i of items) Object.assign(i, tags.tag(i));
+  return items;
+}
+
 // 状態を決める：closed（締切が過ぎた）／excluded（載せないもの。理由つき）／open（いま募集中）。同じ機関・同じ題名は、先に見たほうだけ残す
 function classify(items, now = today()) {
   const seen = new Set();
@@ -64,7 +71,7 @@ function classify(items, now = today()) {
     seen.add(key);
     i.status = 'open';
   }
-  return items;
+  return tagAll(items);
 }
 
 // 1案件を書き足す（URL が同じなら更新）。item：{ source, level, pref?, org, org_id?, title, url, deadline, [kind], [agency] }
@@ -82,7 +89,7 @@ function upsert(items, item, now = today()) {
 // 公開用のファイルを作る
 function buildOpen(items, now = today()) {
   const open = items.filter((i) => i.status === 'open');
-  const list = open.map((i) => ({ level: i.level, pref: i.pref || '', org: i.org, title: i.title, url: i.url, deadline: i.deadline, ...(i.kind ? { kind: i.kind } : {}) }))
+  const list = open.map((i) => ({ level: i.level, pref: i.pref || '', org: i.org, title: i.title, url: i.url, deadline: i.deadline, field: i.field || [], type: i.type || 'その他', ...(i.kind ? { kind: i.kind } : {}) }))
     .sort((a, b) => a.deadline.localeCompare(b.deadline) || a.org.localeCompare(b.org, 'ja'));
   const byOrg = {};
   for (const i of open) if (i.org_id) (byOrg[i.org_id] ||= []).push({ title: i.title, url: i.url, deadline: i.deadline, first_seen: i.first_seen });
@@ -99,7 +106,7 @@ function exportAll(now = today()) {
   return { items, open, byOrg };
 }
 
-module.exports = { LEVELS, SOURCES, GENERIC, NOT_YET, MAX_DAYS, DB, OPEN, OPEN_BY_ORG, today, makeId, fromOrgId, load, save, classify, upsert, buildOpen, exportAll };
+module.exports = { tags, LEVELS, SOURCES, GENERIC, NOT_YET, MAX_DAYS, DB, OPEN, OPEN_BY_ORG, today, makeId, fromOrgId, load, save, classify, upsert, buildOpen, exportAll };
 
 if (require.main === module) {
   const cmd = process.argv[2];
