@@ -1337,7 +1337,7 @@
     if (!t) return '';
     const [kind, no, src] = t;
     const who = kind === 'gikai' ? '議会事務局' : '役所（「議会事務局につないでください」と伝える）';
-    return `<span class="wz-tel">📞 ${who}：<a href="tel:${esc(no.replace(/-/g, ''))}">${esc(no)}</a>（<a href="${esc(src)}" target="_blank" rel="noopener">載っていたページ</a>）</span>
+    return `<span class="wz-tel">📞 ${who}：<a href="tel:${esc(no.replace(/-/g, ''))}">${esc(no)}</a>（${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">載っていたページ</a>` : '議会事務局からのメールの署名'}）</span>
         ${ask ? '<span class="hint-sm">電話では「陳情を出したいので、出し方と次の締切、郵送でも審査されるか教えてください」と聞けば足ります。平日の昼間につながります。</span>' : ''}`;
   }
 
