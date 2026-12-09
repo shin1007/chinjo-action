@@ -1006,6 +1006,7 @@
 
   // 内容ごとに1つの欄で直す。2つ目以降の議会には、宛名と自治体名を差し替えて同じ文面を使う
   // 直した文面は内容ごとに、そのとき宛てた議会・立場と一緒に端末の中にだけ残す（再読み込み・選び直しで消えないように）
+  let fullDoc = null; // 全画面で開いている文面（下の openFull）
   const EDITS_KEY = window.THEME.key('wz-edits');
   let edits = {};
   try { edits = JSON.parse(localStorage.getItem(EDITS_KEY)) || {}; } catch { edits = {}; }
@@ -1030,6 +1031,7 @@
     $('wzIkensho').closest('label').hidden = state.kind === 'request' || !keys.some((k) => keysOf(k).some((x) => P.ITEMS[x] && P.isNational(P.ITEMS[x])));
     // 差出人が空なら、入れるとそのまま出せる形になることを知らせる
     $('wzNoSender').hidden = !!(sender.address || sender.name);
+    closeFull();
     $('wzDocs').innerHTML = keys.map((k, i) => {
       const it = { label: docLabel(k) };
       const e = edits[ek(k)];
@@ -1038,11 +1040,12 @@
       const others = state.councils.slice(1).map(label);
       return `<details class="wz-doc" ${i === 0 || keys.length <= 3 ? 'open' : ''}>
         <summary><b>${i + 1}. ${esc(it.label)}</b><span><i class="wz-edited"${e ? '' : ' hidden'}>直した文面・</i>${state.councils.length}通</span></summary>
+        <div class="wz-fullbar"><b>${i + 1}. ${esc(it.label)}</b><button type="button" class="btn btn-small btn-primary" data-doc-close>閉じる</button></div>
         ${e && e.role !== state.role ? '<p class="hint-sm warn">立場を選び直す前に直した文面です。最後の一文があなたの立場に合っているか確かめてください。</p>' : ''}
         ${others.length ? `<p class="hint-sm">下は${esc(first)}あての文面です。${others.map(esc).join('・')}あてにも、同じ内容で1通ずつ作ります。ここで直すと、宛名と自治体名を差し替えてすべての議会に反映されます。</p>` : ''}
-        <textarea class="wz-paper" rows="4" spellcheck="false" data-key="${esc(k)}" aria-label="${esc(it.label)}の文面">${esc(text)}</textarea>
+        <textarea class="wz-paper" rows="4" spellcheck="false" readonly title="タップすると全画面で読めます" data-key="${esc(k)}" aria-label="${esc(it.label)}の文面">${esc(text)}</textarea>
         <p class="wz-docstat hint-sm" aria-live="polite"></p>
-        <div class="out-toolbar"><button type="button" class="btn btn-small" data-doc-ai="${i}">生成AIで自分の言葉に直す</button><button type="button" class="btn btn-small" data-doc-reset="${esc(k)}"${e ? '' : ' hidden'}>元の文面に戻す</button></div>
+        <div class="out-toolbar"><button type="button" class="btn btn-small" data-doc-full>全画面で読む・直す</button><button type="button" class="btn btn-small" data-doc-ai="${i}">生成AIで自分の言葉に直す</button><button type="button" class="btn btn-small" data-doc-reset="${esc(k)}"${e ? '' : ' hidden'}>元の文面に戻す</button></div>
       </details>`;
     }).join('');
     areas().forEach((ta) => { fit(ta); docStat(ta); });
@@ -1177,7 +1180,39 @@
   $('wzDocs').addEventListener('toggle', (e) => { if (e.target.open) fit(e.target.querySelector('textarea')); }, true);
   // 閉じた中では高さが測れないので、開いたときに合わせ直す
   $('wzCheck').addEventListener('toggle', (e) => { if (e.target.open) areas().forEach(fit); });
+  // 1通ずつ全画面で読む・直す（画面が狭くても広くても）。欄そのものを画面いっぱいに広げるので、直したあとの処理はそのまま使える
+  const openFull = (d) => {
+    closeFull();
+    fullDoc = d;
+    d.classList.add('wz-full');
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    document.body.classList.add('wz-noscroll');
+    const ta = d.querySelector('textarea');
+    ta.readOnly = false;
+    fit(ta);
+    ta.focus({ preventScroll: true });
+    ta.setSelectionRange(0, 0);
+    d.scrollTop = 0;
+  };
+  function closeFull() {
+    if (!fullDoc) return;
+    const d = fullDoc;
+    fullDoc = null;
+    d.classList.remove('wz-full');
+    d.removeAttribute('role');
+    d.removeAttribute('aria-modal');
+    document.body.classList.remove('wz-noscroll');
+    const ta = d.querySelector('textarea');
+    if (ta) ta.readOnly = true;
+    const b = d.querySelector('[data-doc-full]');
+    if (b) b.focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && fullDoc) closeFull(); });
   $('wzDocs').addEventListener('click', (e) => {
+    const doc = e.target.closest('.wz-doc');
+    if (doc && !doc.classList.contains('wz-full') && (e.target.matches('textarea') || e.target.dataset.docFull !== undefined)) { openFull(doc); return; }
+    if (e.target.dataset.docClose !== undefined) { closeFull(); return; }
     const a = e.target.dataset.docAi;
     if (a !== undefined) openRewrite(areas()[a]);
     const k = e.target.dataset.docReset;
@@ -1777,6 +1812,20 @@
 
   const reqNotes = (id) => { const n = [...intakeNotes(id, 'yobo'), ...((intakeOf(id, 'yobo') || {}).mail ? [] : [`📮 郵送で受け付けるかは、このサイトではまだ確かめられていません（調査中${window.Common.known('yobo', 'mail')}）。郵送するなら、上の案内ページか代表電話で確かめてください。<a href="${esc(window.Common.askUrl(`${municipalityName(id)}の要望の郵送の扱い`, '郵送で受け付けるかが分かる公式の案内ページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">分かる方は、ご意見で教えてください</a>`]), ...kaitoNotes(id)]; return n.length ? `<ul class="wz-notes">${n.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''; };
   // 「今やること」の1つ目：議会ごとに、分かっている扱いか、電話で聞くことを出す
+  // 「電話で聞くこと」の上に、選んだ議会の電話番号と公式サイトを並べる（data/tel.js・data/sites.js にあるものだけ）
+  function renderCallInfo() {
+    const ul = $('wzCallInfo');
+    if (!ul) return;
+    ul.innerHTML = real().map((id) => {
+      const [pref, key] = officeKeys[id] || [];
+      if (!pref) return '';
+      const [site, page, council] = (window.SITES[pref] || {})[key] || [];
+      const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+      const links = [page && a(page, '陳情の案内ページ'), council && a(council, '議会のページ'), site && a(site, '公式サイト')].filter(Boolean).join('／');
+      const tel = telHtml(pref, key, false);
+      return `<li><b>${esc(label(id))}</b>${tel || '<span class="hint-sm">電話番号は、このサイトではまだ見つけられていません。公式サイトで確かめてください。</span>'}${links ? `<span class="hint-sm">${links}</span>` : ''}</li>`;
+    }).join('');
+  }
   function renderNowAsk() {
     const list = real();
     let html;
@@ -1814,6 +1863,7 @@
       }).join('');
     }
     $('wzNowAsk').innerHTML = html;
+    renderCallInfo();
     renderKindParts();
   }
   // ---------- 印刷用のPDF（陳情書・送付状・宛名・出し方メモ） ----------
