@@ -12,7 +12,9 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const DATA = path.join(ROOT, 'site', 'data');
 const CACHE = path.join(__dirname, '..', '.intake-cache');
-const OUT = path.join(CACHE, 'find.json');
+// --deep：前の探し方で見つからなかった議会を、議会のトップ（top_url）からも始めて、たどるページを増やして探し直す（結果は find-deep.json）
+const DEEP = process.argv.includes('--deep');
+const OUT = path.join(CACHE, DEEP ? 'find-deep.json' : 'find.json');
 
 const strip = (s) => s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, ' ')
   .replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -39,9 +41,9 @@ const PET = /陳情|請願/;
 const BADTEXT = /会議録|議案|一般質問|傍聴|議員名簿|委員会名簿|審議結果|結果一覧|採択|不採択|[令平]和\d+年.*(陳情|請願)(一覧|文書表)|文書表/;
 const sameSite = (a, b) => { try { const x = new URL(a).host.replace(/^www\d?\./, ''), y = new URL(b).host.replace(/^www\d?\./, ''); return x.split('.').slice(-3).join('.') === y.split('.').slice(-3).join('.'); } catch { return false; } };
 
-async function findFor(starts) {
+async function findFor(starts, maxBudget = 14) {
   const seen = new Set();
-  let budget = 14;
+  let budget = maxBudget;
   const score = (l) => {
     let s = 0;
     if (/(陳情|請願).{0,6}(の(出し方|提出|手続|方法|受付|受け付け|流れ)|について|を(出|提出)|する(方|場合)|案内)/.test(l.text) || /(出し方|提出|手続).{0,8}(陳情|請願)/.test(l.text)) s += 6;
@@ -98,7 +100,7 @@ async function main() {
       const r = queue.shift();
       if (!r) return;
       const s = ((window.SITES[r.pref] || {})[r.level === 'pref' ? '@' : r.name]) || [];
-      const res = await findFor([s[2], s[0]]);
+      const res = DEEP ? await findFor([r.top_url, s[2], s[0]], 40) : await findFor([s[2], s[0]]);
       found[r.id] = res || null;
       if (++n % 40 === 0) { console.error(`  ${n}/${todo.length}`); fs.writeFileSync(OUT, JSON.stringify(found)); }
     }
