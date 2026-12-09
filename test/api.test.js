@@ -42,6 +42,16 @@ test('パブリックコメント：語に合う案件だけを返し、http(s) 
   assert.match(r.headers['Cache-Control'], /s-maxage/);
 });
 
+test('パブリックコメント：all=1 は語で絞らず全件を返し、締切を日付（date）にする。http(s) 以外の URL は除く', async () => {
+  stubFetch(() => ok(feed(
+    item('無関係な案件', 'https://example.go.jp/a', '案の公示日：2026/12/08<br/>受付締切日時：2027/01/08 15:00<br/>カテゴリー：金融、保険<br/>問合せ先（所管省庁・部局名等）：金融庁'),
+    item('悪いリンク', 'javascript:alert(1)'),
+  )));
+  const r = await run(publicComments, { method: 'GET', query: { all: '1' } });
+  assert.strictEqual(r.code, 200);
+  assert.deepStrictEqual(r.body.items.map((i) => [i.url, i.date, i.category]), [['https://example.go.jp/a', '2027-01-08', '金融、保険']]);
+});
+
 test('パブリックコメント：キーワードを変えて何度呼んでも、上流へは取りに行き直さない', async () => {
   stubFetch(() => ok(feed(item('児童', 'https://example.go.jp/a'))));
   for (const k of ['a', 'b', 'c', '児童']) await run(publicComments, { method: 'GET', query: { keywords: k } });
