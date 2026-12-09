@@ -411,7 +411,7 @@ if (require.main === module) {
   else if (cmd === 'stats') stats();
   else if (cmd === 'report') require('./intake-report.js')();
   else if (cmd === 'todo') todo(opt, process.argv[4]);
-  else if (cmd === 'export') { fs.writeFileSync(EXPORT_FILE, exportText()); fs.writeFileSync(OMAKASE_FILE, omakaseText()); console.log('書いた', path.relative(ROOT, EXPORT_FILE), path.relative(ROOT, OMAKASE_FILE)); require('./sync-coverage.js').run(); }
+  else if (cmd === 'export') { fs.writeFileSync(EXPORT_FILE, exportText()); fs.writeFileSync(OMAKASE_FILE, omakaseText()); console.log('書いた', path.relative(ROOT, EXPORT_FILE), path.relative(ROOT, OMAKASE_FILE)); require('./sync-coverage.js').run(); try { process.stdout.write(require('child_process').execFileSync(process.execPath, [path.join(__dirname, '..', 'data', 'tel-list.js')], { stdio: ['ignore', 'pipe', 'ignore'] })); } catch { /* 元のフォルダに確認リストがなければ何もしない */ } }
   else if (cmd === 'coverage') { fs.writeFileSync(COVERAGE_FILE, coverageText()); console.log('書いた', path.relative(ROOT, COVERAGE_FILE)); }
   else { console.error('使い方: node scripts/intake/intake.js migrate|check|population|stats|report|todo|export|coverage'); process.exit(1); }
 }

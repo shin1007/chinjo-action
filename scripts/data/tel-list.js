@@ -10,7 +10,8 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..');
 const CACHE = path.join(ROOT, 'scripts', '.intake-cache', 'tel');
 // docs/非公開/ は Git に入らないので、ワークツリーでなく元のフォルダにある。環境変数 PRIVATE_DOCS があればそれを使う
-const OUT = path.join(process.env.PRIVATE_DOCS || path.join(ROOT, 'docs', '非公開'), '自治体と議会', '議会事務局の電話番号の確認リスト.md');
+const mainDir = () => { try { return path.dirname(path.resolve(ROOT, require('child_process').execSync('git rev-parse --git-common-dir', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim())); } catch { return ROOT; } };
+const OUT = path.join(process.env.PRIVATE_DOCS || path.join(mainDir(), 'docs', '非公開'), '自治体と議会', '議会事務局の電話番号の確認リスト.md');
 
 const SITES = {}; const TEL = {}; const MAIN = {};
 const ctx = { PrefData: { put: (p, d) => { SITES[p] = d.SITES || {}; TEL[p] = d.TEL || {}; MAIN[p] = d.TEL_MAIN || {}; } } };
@@ -25,6 +26,33 @@ const readTsv = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n'
 const cand = {}; for (const c of readTsv(path.join(CACHE, 'candidates.tsv'))) cand[c[0]] = c;
 const rep = {}; for (const c of readTsv(path.join(CACHE, 'report.tsv'))) rep[c[0]] = c;
 
+// 巡回の記録（.intake-cache/tel）がないときは、いまあるリストから「番号が分かった議会」の行を外すだけにする（intake.js export から自動で呼ぶ）
+if (!fs.existsSync(path.join(CACHE, 'report.tsv')) && fs.existsSync(OUT)) {
+  const have = new Set(); let haveN = 0;
+  for (const pref of Object.keys(SITES)) {
+    for (const key of Object.keys(SITES[pref])) {
+      const t = (TEL[pref] || {})[key];
+      if (t && t[0] === 'gikai') { haveN++; have.add(key === '@' ? `${pref}議会` : `${pref} ${key.replace(/^.*郡/, '')}議会`); }
+    }
+  }
+  const keep = []; const cnt = {};
+  let sec = ''; let removed = 0; let a = 0; let b = 0;
+  for (const l of fs.readFileSync(OUT, 'utf8').split('\n')) {
+    if (l.startsWith('## A')) sec = 'A'; else if (l.startsWith('## B')) sec = 'B';
+    const c = l.split(' | ');
+    const isRow = sec && l.startsWith('| ') && c.length > 3 && /^\| [\d,]*$/.test(c[0]);
+    if (isRow && have.has(c[1])) { removed++; continue; }
+    if (isRow) { if (sec === 'A') a++; else { b++; const k = c[3].replace(/（.*/, ''); cnt[k] = (cnt[k] || 0) + 1; } }
+    keep.push(l);
+  }
+  const out = keep.join('\n')
+    .replace(/現在、議会事務局の番号が分かっているのは \d+ 議会。足りないのは \d+ 議会。/, `現在、議会事務局の番号が分かっているのは ${haveN} 議会。足りないのは ${a + b} 議会。`)
+    .replace(/\*\*A（\d+）\*\*/, `**A（${a}）**`).replace(/\*\*B（\d+）\*\*/, `**B（${b}）**`)
+    .replace(/(\*\*B（\d+）\*\*[^\n]*\n {2}- )[^\n]*/, (m, p) => p + Object.entries(cnt).map(([k, v]) => `${k}：${v}`).join('、'));
+  fs.writeFileSync(OUT, out);
+  console.log(`確認リスト：番号が分かった ${removed} 議会の行を外した（A ${a} / B ${b}）`);
+  process.exit(0);
+}
 const A = []; const B = [];
 for (const pref of Object.keys(SITES)) {
   for (const key of Object.keys(SITES[pref])) {
