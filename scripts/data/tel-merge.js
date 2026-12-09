@@ -18,7 +18,7 @@ const TEL = load('tel.js', 'TEL');
 const MAIN = fs.existsSync(path.join(DATA, 'tel-main.js')) ? load('tel-main.js', 'TEL_MAIN') : {};
 
 const officialHost = (u) => { try { const h = new URL(u).hostname; return /\.lg\.jp$|^(www\d?\.)?(city|town|vill|village)\.|\.go\.jp$/.test(h) && !/gijiroku\.com|sblo\.jp/.test(h); } catch { return false; } };
-const rows = fs.readFileSync(CAND, 'utf8').split('\n').slice(1).filter(Boolean).map((l) => l.split('\t'));
+const rows = (fs.existsSync(CAND) ? fs.readFileSync(CAND, 'utf8') : 'id').split('\n').slice(1).filter(Boolean).map((l) => l.split('\t'));
 let added = 0; let skipped = 0;
 // 役所の代表番号（main）を tel-main.js へ移す
 for (const p of Object.keys(TEL)) for (const k of Object.keys(TEL[p])) if (TEL[p][k][0] === 'main') { (MAIN[p] = MAIN[p] || {})[k] = TEL[p][k]; }
@@ -42,6 +42,24 @@ if (fs.existsSync(CM)) {
   }
 }
 console.log(`役所の代表番号を ${addedMain} 件足す`);
+// 要望の出し方のページにあった担当課の直通番号（scripts/data/tel-crawl.js --direct）。代表番号と同じもの・議会・夜間受付などは除く
+// 形：["direct", 直通の番号, 載っていたページ, 課の名前, 代表の番号（あれば）, 代表の載っていたページ（あれば）]
+const CD = path.join(path.dirname(CAND), 'candidates-direct.tsv');
+let addedDirect = 0;
+if (fs.existsSync(CD)) {
+  for (const l of fs.readFileSync(CD, 'utf8').split('\n').slice(1).filter(Boolean)) {
+    const [id, no, url, quote, , dept] = l.split('\t');
+    const [p, k] = id.split('/');
+    const cur = (MAIN[p] || {})[k] || [];
+    const main = cur[0] === 'main' ? cur : cur[0] === 'direct' ? [cur[0], cur[4], cur[5]] : null;
+    if (main && main[1] === no) continue;
+    if (!/広聴|広報|秘書|市民の声|市長|公室|企画|政策|相談|総務/.test(dept) || /議会|警備|事務所|夜間|休日|福祉|国道|教育/.test(dept) || /代表|夜間|休日/.test(quote)) continue;
+    if (!officialHost(url) && !/\.(jp|com)$/.test(new URL(url).hostname)) continue;
+    (MAIN[p] = MAIN[p] || {})[k] = main && main[1] ? ['direct', no, url, dept, main[1], main[2]] : ['direct', no, url, dept];
+    addedDirect++;
+  }
+}
+console.log(`担当課の直通番号を ${addedDirect} 件足す`);
 console.log(`議会事務局の番号を ${added} 件足す（見送り ${skipped} 件：番号が2つ以上・公式サイトでない）`);
 if (!apply) process.exit(0);
 

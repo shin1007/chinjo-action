@@ -24,8 +24,13 @@ for (const l of fs.readFileSync(path.join(ROOT, 'site/data/intake/chinjo.jsonl')
   if (r.top_url) tops[`${r.pref}/${r.level === 'pref' ? '@' : r.name}`] = r.top_url;
 }
 
+const yobo = {};
+for (const l of fs.readFileSync(path.join(ROOT, 'site/data/intake/yobo.jsonl'), 'utf8').split('\n').filter(Boolean)) { const r = JSON.parse(l); if (r.page_url) yobo[`${r.pref}/${r.level === 'pref' ? '@' : r.name}`] = r.page_url; }
+const window_ = {};
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'site/data/request-pages.js'), 'utf8'), { window: window_ });
 const args = process.argv.slice(2);
 const limit = args.includes('--limit') ? Number(args[args.indexOf('--limit') + 1]) : Infinity;
+const DIRECTMODE = args.includes('--direct'); // 要望の出し方のページにある、担当課の直通番号を拾う（要望書用）
 const MAINMODE = args.includes('--main'); // 役所の代表番号を拾う（要望書用）
 const onlyPref = args.includes('--pref') ? args[args.indexOf('--pref') + 1] : '';
 
@@ -103,6 +108,32 @@ function mainTels(text) {
   }
   return found.sort((a, b) => b.rep - a.rep);
 }
+// 要望・意見の出し方のページ：番号の直前にある課・室・係の名前と一緒に拾う（FAX は除く）
+const DEPT = /([一-龥ぁ-んァ-ヶー・]{2,16}(?:課|室|係|局|センター|窓口|班|部))[\s:：【】（）()　〒\-0-9a-zA-Z.,、。\/]*$/;
+function directTels(text) {
+  const t = norm(text);
+  const found = [];
+  for (const x of t.matchAll(TELRE)) {
+    const before = t.slice(Math.max(0, x.index - 90), x.index);
+    if (/FAX|ＦＡＸ|ファックス|ファクス|fax/i.test(before.slice(-12))) continue;
+    const n = clean(x[0]);
+    if (!valid(n)) continue;
+    // 番号のあとに「(総務課直通)」と書いてあるとき
+    const af = t.slice(x.index + x[0].length, x.index + x[0].length + 20).match(/^\s*[（(]\s*([^）)]{2,16}?)\s*(?:直通|担当)/);
+    if (af) { found.push({ n, dept: af[1], quote: (before.slice(-30) + x[0] + af[0]).replace(/\s+/g, ' ').trim(), score: 4 }); continue; }
+    const d = before.replace(/(電話番号|電話|TEL|Tel|tel|直通|代表|〒[\d-]+|[都道府県市区町村郡][^\s]{0,12}[0-9]+[^\s]*)/g, ' ').match(DEPT);
+    if (d) {
+      const quote = (before.slice(-40) + x[0]).replace(/\s+/g, ' ').trim();
+      found.push({ n, dept: d[1], quote, score: (/直通/.test(quote) ? 3 : 0) + (/お問い合わせ|問い合わせ先|担当/.test(quote) ? 2 : 0) + (/広聴|広報|秘書|市民の声|相談|企画|政策|総務/.test(d[1]) ? 1 : 0) });
+    }
+  }
+  return found.sort((a, b) => b.score - a.score);
+}
+async function oneDirect(id, top) {
+  const p = await open(top);
+  if (p.error || !p.text) return { id, fail: p.error || p.status };
+  return { id, hits: directTels(p.text).map((h) => ({ ...h, url: p.finalUrl || top })) };
+}
 async function oneMain(id, top) {
   const p = await open(top);
   if (p.error || !p.text) return { id, fail: p.error || p.status };
@@ -131,6 +162,11 @@ async function one(id, top) {
     if (onlyPref && pref !== onlyPref) continue;
     for (const key of Object.keys(SITES[pref])) {
       const t = (TEL[pref] || {})[key];
+      if (DIRECTMODE) {
+        const yp = yobo[`${pref}/${key}`] || (window_.REQUEST_PAGES || {})[`${pref}/${key}`] && window_.REQUEST_PAGES[`${pref}/${key}`][0];
+        if (yp) todo.push({ id: `${pref}/${key}`, top: yp });
+        continue;
+      }
       if (MAINMODE) {
         if (t && t[0] === 'main') continue;
         if (SITES[pref][key][0]) todo.push({ id: `${pref}/${key}`, top: SITES[pref][key][0] });
@@ -147,16 +183,16 @@ async function one(id, top) {
   const worker = async () => {
     while (i < list.length) {
       const e = list[i++];
-      const r = await (MAINMODE ? oneMain : one)(e.id, e.top).catch((x) => ({ id: e.id, fail: String(x) }));
+      const r = await (DIRECTMODE ? oneDirect : MAINMODE ? oneMain : one)(e.id, e.top).catch((x) => ({ id: e.id, fail: String(x) }));
       if (r.hits && r.hits.length) {
         ok++;
         const best = r.hits[0];
-        out.push([e.id, best.n, best.url, best.quote, new Set(r.hits.map((h) => h.n)).size].join('\t'));
+        out.push([e.id, best.n, best.url, best.quote, new Set(r.hits.map((h) => h.n)).size, best.dept || ''].join('\t'));
       }
       if (i % 50 === 0) console.error(`${i}/${list.length} 見つけた ${ok}`);
     }
   };
   await Promise.all(Array.from({ length: 10 }, worker));
-  fs.writeFileSync(path.join(CACHE, MAINMODE ? 'candidates-main.tsv' : 'candidates.tsv'), ['id\t番号\tページ\t近くの文\t別の番号の数', ...out].join('\n') + '\n');
+  fs.writeFileSync(path.join(CACHE, DIRECTMODE ? 'candidates-direct.tsv' : MAINMODE ? 'candidates-main.tsv' : 'candidates.tsv'), ['id\t番号\tページ\t近くの文\t別の番号の数\t課', ...out].join('\n') + '\n');
   console.error(`候補 ${out.length} 件 → scripts/.intake-cache/tel/candidates.tsv`);
 })();
