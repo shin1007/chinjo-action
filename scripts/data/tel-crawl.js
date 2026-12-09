@@ -140,20 +140,45 @@ async function oneMain(id, top) {
   const hits = mainTels(p.text).map((h) => ({ ...h, url: p.finalUrl || top }));
   return { id, hits };
 }
+// 結果に、開いたページの記録（trace）と、見つからなかった理由（reason）を付ける
+//   開けなかった：議会のページを開けなかった（接続できない・拒否された・時間切れ・404 など）
+//   リンクなし：開けたが、「事務局」「お問い合わせ」などのリンクがなかった
+//   番号なし：開けて、リンク先も見たが、議会事務局の近くに番号がなかった
+const reasonOf = (trace) => {
+  if (!trace[0] || !trace[0].ok) return `開けなかった（${trace[0] ? trace[0].why : ''}）`;
+  if (trace.length === 1) return 'リンクなし（トップだけ見た）';
+  return `番号なし（${trace.filter((t) => t.ok).length}ページ見た・開けなかった${trace.filter((t) => !t.ok).length}ページ）`;
+};
+// ページにある電話番号（FAX は除く）。議会事務局の近くになかったときに、人が選べるよう残す
+const anyTels = (text) => {
+  const t = norm(text || '');
+  const out = [];
+  for (const x of t.matchAll(TELRE)) {
+    const before = t.slice(Math.max(0, x.index - 28), x.index);
+    if (/FAX|ＦＡＸ|ファックス|ファクス|fax/i.test(before.slice(-12))) continue;
+    const n = clean(x[0]);
+    if (valid(n) && !out.some((o) => o.n === n)) out.push({ n, before: before.replace(/\s+/g, ' ').trim() });
+  }
+  return out.slice(0, 4);
+};
+const mark = (p, u) => ({ url: u, ok: !!p.text, tels: anyTels(p.text), why: p.error || (p.status >= 400 ? `HTTP ${p.status}` : p.status === 0 ? '接続できない' : '') });
 async function one(id, top) {
+  const trace = [];
   const p = await open(top);
-  if (p.error || !p.text) return { id, fail: p.error || p.status };
+  trace.push(mark(p, top));
+  if (p.error || !p.text) return { id, fail: p.error || p.status, trace, reason: reasonOf(trace) };
   let hits = gikaiTels(p.text, p.finalUrl || top).map((h) => ({ ...h, url: p.finalUrl || top }));
   if (!hits.length) {
     const host = new URL(p.finalUrl || top).host;
-    const next = [...new Set((p.links || []).filter((l) => LINKRE.test(l.text) && new URL(l.href).host === host && !/\.(pdf|docx?|xlsx?)$/i.test(l.href)).map((l) => l.href))].slice(0, 4);
+    const next = [...new Set((p.links || []).filter((l) => LINKRE.test(l.text) && new URL(l.href).host === host && !/.(pdf|docx?|xlsx?)$/i.test(l.href)).map((l) => l.href))].slice(0, 8);
     for (const u of next) {
       const q = await open(u);
+      trace.push(mark(q, u));
       if (q.text) hits = hits.concat(gikaiTels(q.text, q.finalUrl || u).map((h) => ({ ...h, url: q.finalUrl || u })));
       if (hits.length) break;
     }
   }
-  return { id, hits };
+  return { id, hits, trace, reason: hits.length ? '' : reasonOf(trace) };
 }
 
 (async () => {
@@ -179,11 +204,13 @@ async function one(id, top) {
   }
   const list = todo.slice(0, limit);
   console.error(`対象 ${list.length} 件（議会事務局の番号がまだない議会のうち、議会のページがあるもの）`);
-  const out = []; let i = 0; let ok = 0;
+  const out = []; const reports = []; let i = 0; let ok = 0;
   const worker = async () => {
     while (i < list.length) {
       const e = list[i++];
       const r = await (DIRECTMODE ? oneDirect : MAINMODE ? oneMain : one)(e.id, e.top).catch((x) => ({ id: e.id, fail: String(x) }));
+      const seen = (r.trace || []).flatMap((t) => (t.tels || []).map((x) => `${x.n}（${x.before}）`)).slice(0, 5).join(' / ');
+      reports.push([e.id, e.top, r.reason || (r.hits && r.hits.length ? '見つけた' : `エラー（${r.fail}）`), (r.trace || []).length, (r.trace || []).filter((t) => !t.ok).map((t) => t.url).join(' '), seen].join('\t'));
       if (r.hits && r.hits.length) {
         ok++;
         const best = r.hits[0];
@@ -194,5 +221,6 @@ async function one(id, top) {
   };
   await Promise.all(Array.from({ length: 10 }, worker));
   fs.writeFileSync(path.join(CACHE, DIRECTMODE ? 'candidates-direct.tsv' : MAINMODE ? 'candidates-main.tsv' : 'candidates.tsv'), ['id\t番号\tページ\t近くの文\t別の番号の数\t課', ...out].join('\n') + '\n');
+  fs.writeFileSync(path.join(CACHE, 'report.tsv'), ['id\t開いたページ\t結果\t見たページ数\t開けなかったページ\tページにあった番号', ...reports].join('\n') + '\n');
   console.error(`候補 ${out.length} 件 → scripts/.intake-cache/tel/candidates.tsv`);
 })();
