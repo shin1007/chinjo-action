@@ -48,27 +48,27 @@
     </ul>
   </div>
 
-  <form id="pcFilter" class="find-card" aria-label="絞り込み">
-    <label>区分
-      <select id="pcLevel">
-        <option value="">すべて</option>
-        <option value="国">国（e-Gov）</option>
-        <option value="都道府県">都道府県</option>
-        <option value="市区町村">市区町村</option>
-      </select>
-    </label>
-    <label>都道府県
-      <select id="pcPref"><option value="">すべて</option></select>
-    </label>
-    <label>ことば（題名に含む語）
-      <input id="pcWord" type="search" placeholder="例：子ども、総合計画">
-    </label>
-  </form>
+  <details id="pcBox" class="pc-box" open>
+    <summary id="pcSummary">絞り込み</summary>
+    <p class="hint-sm">同じ項目の中は「どれか」に当てはまるもの、項目が違うときは「すべてに」当てはまるものを出します。何も選ばなければ、全部出します。括弧の数字は、いまの条件で出る件数です。</p>
+    <fieldset class="pc-group"><legend>区分</legend><div id="pcLevels"></div></fieldset>
+    <fieldset class="pc-group"><legend>分野（案件の内容）</legend><div id="pcFields"></div></fieldset>
+    <fieldset class="pc-group"><legend>種類</legend><div id="pcTypes"></div></fieldset>
+    <form id="pcFilter" class="find-card" aria-label="都道府県とことばで絞り込む">
+      <label>都道府県
+        <select id="pcPref"><option value="">すべて</option></select>
+      </label>
+      <label>ことば（題名に含む語）
+        <input id="pcWord" type="search" placeholder="例：子ども、総合計画">
+      </label>
+    </form>
+    <p><button type="button" id="pcReset" class="btn btn-small">条件をすべて解除</button></p>
+  </details>
 
   <p id="pcStatus" class="hint-sm" role="status">読み込んでいます…</p>
   <div class="table-scroll">
     <table class="compare" id="pcTable" hidden>
-      <thead><tr><th>締切</th><th>区分</th><th>募集している機関</th><th>案件（元のページへ）</th></tr></thead>
+      <thead><tr><th>締切</th><th>区分</th><th>募集している機関</th><th>案件（元のページへ）と、分野・種類</th></tr></thead>
       <tbody id="pcRows"></tbody>
     </table>
   </div>

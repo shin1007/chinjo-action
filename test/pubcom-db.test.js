@@ -107,3 +107,18 @@ test('公開用 site/data/pubcom/open.json：台帳の状態を作り直して�
   const { open: rebuilt } = db.buildOpen(db.classify(db.load(), open.checked), open.checked);
   assert.deepStrictEqual(rebuilt.items.map((i) => i.url), open.items.map((i) => i.url), 'node scripts/intake/pubcom-db.js export を実行してください');
 });
+
+test('公開用 open.json：絞り込みの選択肢と、テーマへのリンク（作成画面が実在する）を持ち、案件には分野と種類がある', () => {
+  const open = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site/data/pubcom/open.json'), 'utf8'));
+  assert.deepStrictEqual(open.fields, db.tags.FIELD_NAMES);
+  assert.deepStrictEqual(open.types, db.tags.TYPE_NAMES);
+  for (const [f, t] of Object.entries(open.themes)) {
+    assert.ok(open.fields.includes(f), f);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', t.path + '.html')), `${t.path} の画面がない`);
+    assert.ok(t.name, f);
+  }
+  for (const i of open.items) {
+    assert.ok(Array.isArray(i.field) && i.field.every((f) => open.fields.includes(f)), i.url);
+    assert.ok(open.types.includes(i.type), i.url);
+  }
+});
