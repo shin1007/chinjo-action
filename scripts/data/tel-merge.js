@@ -22,9 +22,9 @@ const rows = (fs.existsSync(CAND) ? fs.readFileSync(CAND, 'utf8') : 'id').split(
 let added = 0; let skipped = 0;
 // 役所の代表番号（main）を tel-main.js へ移す
 for (const p of Object.keys(TEL)) for (const k of Object.keys(TEL[p])) if (TEL[p][k][0] === 'main') { (MAIN[p] = MAIN[p] || {})[k] = TEL[p][k]; }
-for (const [id, no, url, , n] of rows) {
+for (const [id, no, url, quote, n] of rows) {
   const [p, k] = id.split('/');
-  if (n !== '1' || !officialHost(url)) { skipped++; continue; }
+  if (n !== '1' || !officialHost(url) || /^【画像】/.test(quote) || /農業委員会|選挙管理委員会|監査委員|教育委員会/.test(quote)) { skipped++; continue; }
   (TEL[p] = TEL[p] || {})[k] = ['gikai', no, url];
   added++;
 }
@@ -66,6 +66,6 @@ if (!apply) process.exit(0);
 const dump = (obj, g, head) => `${head}\nwindow.${g} = {\n${Object.keys(obj).map((p) => `${JSON.stringify(p)}:{\n${Object.keys(obj[p]).map((k) => `${JSON.stringify(k)}:${JSON.stringify(obj[p][k])}`).join(',\n')}}`).join(',\n')}};\n`.replace(/\n/g, '\r\n');
 const oldHead = fs.readFileSync(path.join(DATA, 'tel.js'), 'utf8').split(/\r?\n/).slice(0, 2);
 const today = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(path.join(DATA, 'tel.js'), dump(TEL, 'TEL', `${oldHead[0].replace(/（2026-11-05。/, `（2026-11-05。${today} に scripts/data/tel-crawl.js で議会のページから足した分もある。`)}\r\n${oldHead[1]}`).replace(/\r\n(?=window)/, '\r\n'));
+fs.writeFileSync(path.join(DATA, 'tel.js'), dump(TEL, 'TEL', `${oldHead[0].replace(/（2026-11-05。(?:\d{4}-\d{2}-\d{2} に scripts\/data\/tel-crawl\.js で議会のページから足した分もある。)*/,`（2026-11-05。${today} に scripts/data/tel-crawl.js で議会のページから足した分もある。`)}\r\n${oldHead[1]}`).replace(/\r\n(?=window)/, '\r\n'));
 fs.writeFileSync(path.join(DATA, 'tel-main.js'), dump(MAIN, 'TEL_MAIN', `// 自治体（都道府県庁・市区町村役場）の代表番号。要望書の宛先（知事・市区町村長）の窓口を探すときに使う。\r\n// キー：data/sites.js と同じ → ["main", 番号, 載っていたページ]。tel.js（議会事務局の番号）から移した分と、scripts/data/tel-crawl.js --main で足した分。`));
 console.log('書き出しました：site/data/tel.js・site/data/tel-main.js');

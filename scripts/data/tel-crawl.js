@@ -19,9 +19,11 @@ ctx.window = ctx; vm.createContext(ctx);
 for (const f of fs.readdirSync(path.join(ROOT, 'site/data/pref'))) vm.runInContext(fs.readFileSync(path.join(ROOT, 'site/data/pref', f), 'utf8'), ctx);
 
 const tops = {};
+const pages = {};
 for (const l of fs.readFileSync(path.join(ROOT, 'site/data/intake/chinjo.jsonl'), 'utf8').split('\n').filter(Boolean)) {
   const r = JSON.parse(l);
   if (r.top_url) tops[`${r.pref}/${r.level === 'pref' ? '@' : r.name}`] = r.top_url;
+  if (r.page_url) pages[`${r.pref}/${r.level === 'pref' ? '@' : r.name}`] = r.page_url; // 陳情の案内ページ。最初に見る
 }
 
 const yobo = {};
@@ -60,8 +62,15 @@ async function open(url) {
         let href; try { href = new URL(m[1].replace(/&amp;/g, '&'), r.url).href; } catch { return null; }
         return { href, text: m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() };
       }).filter(Boolean);
-      const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/[ \t\r\n]+/g, ' ');
-      out = { url, finalUrl: r.url, status: r.status, text: text.slice(0, 60000), links: links.slice(0, 400) };
+      // 画像の代わりの文（alt）も本文として読む。電話番号の画像は、あとで文字に直す（OCR）ために一覧にしておく
+      const imgs = [...html.matchAll(/<img\s[^>]*>/gi)].map((m) => {
+        const src = (m[0].match(/\ssrc=["']([^"']+)["']/i) || [])[1];
+        const alt = ((m[0].match(/\salt=["']([^"']*)["']/i) || [])[1] || '').trim();
+        let href; try { href = src && new URL(src.replace(/&amp;/g, '&'), r.url).href; } catch { href = null; }
+        return href ? { src: href, alt } : null;
+      }).filter(Boolean);
+      const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<img\s[^>]*\salt=["']([^"']+)["'][^>]*>/gi, ' $1 ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/[ \t\r\n]+/g, ' ');
+      out = { url, finalUrl: r.url, status: r.status, text: text.slice(0, 60000), links: links.slice(0, 400), imgs: imgs.slice(0, 200) };
     }
   } catch (e) { out = { url, status: 0, error: String(e.message || e) }; } finally { clearTimeout(t); }
   fs.writeFileSync(f, JSON.stringify(out));
@@ -144,9 +153,9 @@ async function oneMain(id, top) {
 //   開けなかった：議会のページを開けなかった（接続できない・拒否された・時間切れ・404 など）
 //   リンクなし：開けたが、「事務局」「お問い合わせ」などのリンクがなかった
 //   番号なし：開けて、リンク先も見たが、議会事務局の近くに番号がなかった
-const reasonOf = (trace) => {
-  if (!trace[0] || !trace[0].ok) return `開けなかった（${trace[0] ? trace[0].why : ''}）`;
-  if (trace.length === 1) return 'リンクなし（トップだけ見た）';
+const reasonOf = (trace, nFirst = 1) => {
+  if (!trace.some((t) => t.ok)) return `開けなかった（${trace[0] ? trace[0].why : ''}）`;
+  if (trace.length <= nFirst) return `リンクなし（${trace.filter((t) => t.ok).length}ページだけ見た）`;
   return `番号なし（${trace.filter((t) => t.ok).length}ページ見た・開けなかった${trace.filter((t) => !t.ok).length}ページ）`;
 };
 // ページにある電話番号（FAX は除く）。議会事務局の近くになかったときに、人が選べるよう残す
@@ -162,23 +171,68 @@ const anyTels = (text) => {
   return out.slice(0, 4);
 };
 const mark = (p, u) => ({ url: u, ok: !!p.text, tels: anyTels(p.text), why: p.error || (p.status >= 400 ? `HTTP ${p.status}` : p.status === 0 ? '接続できない' : '') });
+// 画像に書いてある電話番号を、tesseract（日本語・英語）で文字に直す。直した番号は確かめが要るので、足す前に人が見る
+const { execFileSync } = require('child_process');
+const IMGRE = /tel|phone|denwa|contact|inquiry|footer|jimukyoku|電話|連絡|問い合わせ|問合せ|事務局/i;
+async function ocrImages(page) {
+  const host = (() => { try { return new URL(page.finalUrl || page.url).host; } catch { return ''; } })();
+  const pics = (page.imgs || []).filter((m) => IMGRE.test(`${m.alt} ${m.src}`) && /\.(png|jpe?g|gif)(\?|$)/i.test(m.src) && new URL(m.src).host === host).slice(0, 4);
+  const out = [];
+  for (const m of pics) {
+    const file = path.join(CACHE, 'img-' + slug(m.src));
+    try {
+      if (!fs.existsSync(file)) {
+        const wait = (lastAt[host] || 0) + 1200 - Date.now();
+        lastAt[host] = Date.now() + Math.max(0, wait);
+        if (wait > 0) await sleep(wait);
+        const r = await fetch(m.src, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; petition-guide-checker)' }, signal: AbortSignal.timeout(20000) });
+        if (!r.ok) continue;
+        fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+      }
+      const txt = execFileSync('tesseract', [file, 'stdout', '-l', 'jpn+eng', '--psm', '6'], { encoding: 'utf8', timeout: 60000, stdio: ['ignore', 'pipe', 'ignore'] });
+      out.push({ src: m.src, text: txt.replace(/\s+/g, ' ') });
+    } catch { /* 読めない画像は飛ばす */ }
+  }
+  return out;
+}
+
+// 見る順：陳情の案内ページ（page_url）→ 議会のトップ → そこからのリンク（最大8）。どれかで見つかったら止める。
+// 見つからなかったら、見たページにある電話番号の画像を文字に直して探す（結果の quote の先頭に【画像】を付ける）
 async function one(id, top) {
   const trace = [];
-  const p = await open(top);
-  trace.push(mark(p, top));
-  if (p.error || !p.text) return { id, fail: p.error || p.status, trace, reason: reasonOf(trace) };
-  let hits = gikaiTels(p.text, p.finalUrl || top).map((h) => ({ ...h, url: p.finalUrl || top }));
+  const first = [...new Set([pages[id], top].filter(Boolean))];
+  let hits = [];
+  const seenPages = [];
+  const look = async (u) => {
+    const q = await open(u);
+    trace.push(mark(q, u));
+    if (q.text) {
+      seenPages.push(q);
+      hits = hits.concat(gikaiTels(q.text, q.finalUrl || u).map((h) => ({ ...h, url: q.finalUrl || u })));
+    }
+    return q;
+  };
+  let topPage = null;
+  for (const u of first) { const q = await look(u); if (!topPage && q.text) topPage = q; if (hits.length) break; }
+  if (!topPage) return { id, fail: trace[0] && trace[0].why, trace, reason: reasonOf(trace, first.length) };
   if (!hits.length) {
-    const host = new URL(p.finalUrl || top).host;
-    const next = [...new Set((p.links || []).filter((l) => LINKRE.test(l.text) && new URL(l.href).host === host && !/.(pdf|docx?|xlsx?)$/i.test(l.href)).map((l) => l.href))].slice(0, 8);
-    for (const u of next) {
-      const q = await open(u);
-      trace.push(mark(q, u));
-      if (q.text) hits = hits.concat(gikaiTels(q.text, q.finalUrl || u).map((h) => ({ ...h, url: q.finalUrl || u })));
+    const host = new URL(topPage.finalUrl || topPage.url || first[0]).host;
+    const pool = seenPages.flatMap((p) => p.links || []);
+    const next = [...new Set(pool.filter((l) => LINKRE.test(l.text) && new URL(l.href).host === host && !/\.(pdf|docx?|xlsx?)$/i.test(l.href)).map((l) => l.href))].filter((u) => !first.includes(u)).slice(0, 8);
+    for (const u of next) { await look(u); if (hits.length) break; }
+  }
+  if (!hits.length && !args.includes('--no-ocr')) {
+    for (const p of seenPages.slice(0, 3)) {
+      for (const o of await ocrImages(p)) {
+        const hs = gikaiTels(o.text, p.finalUrl || p.url);
+        // 画像の文字の中に議会事務局の文字がないときも、番号があれば拾う（議会のページの電話の画像なので）
+        const any = hs.length ? hs : anyTels(o.text).slice(0, 1).map((x) => ({ n: x.n, quote: o.text.slice(0, 80) }));
+        for (const h of any) hits.push({ n: h.n, quote: `【画像】${h.quote}`, url: p.finalUrl || p.url });
+      }
       if (hits.length) break;
     }
   }
-  return { id, hits, trace, reason: hits.length ? '' : reasonOf(trace) };
+  return { id, hits, trace, reason: hits.length ? '' : reasonOf(trace, first.length) };
 }
 
 (async () => {
