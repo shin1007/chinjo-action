@@ -1812,14 +1812,17 @@
 
   const reqNotes = (id) => { const n = [...intakeNotes(id, 'yobo'), ...((intakeOf(id, 'yobo') || {}).mail ? [] : [`📮 郵送で受け付けるかは、このサイトではまだ確かめられていません（調査中${window.Common.known('yobo', 'mail')}）。郵送するなら、上の案内ページか代表電話で確かめてください。<a href="${esc(window.Common.askUrl(`${municipalityName(id)}の要望の郵送の扱い`, '郵送で受け付けるかが分かる公式の案内ページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">分かる方は、ご意見で教えてください</a>`]), ...kaitoNotes(id)]; return n.length ? `<ul class="wz-notes">${n.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''; };
   // 「今やること」の1つ目：議会ごとに、分かっている扱いか、電話で聞くことを出す
-  // 要望書の宛先の窓口：自治体（役所）の代表番号。data/tel-main.js（なければ tel.js にある役所の番号）
+  // 要望書の宛先の窓口：自治体（役所）の担当課の直通番号か代表番号。data/tel-main.js（なければ tel.js にある役所の番号）
   function telMainHtml(id) {
     const [pref, key] = officeKeys[id] || [];
     if (!pref) return '';
     const old = ((window.TEL || {})[pref] || {})[key];
     const t = ((window.TEL_MAIN || {})[pref] || {})[key] || (old && old[0] === 'main' ? old : null);
     if (!t) return '';
-    return `<span class="wz-tel">📞 役所の代表：<a href="tel:${esc(t[1].replace(/-/g, ''))}">${esc(t[1])}</a>（<a href="${esc(t[2])}" target="_blank" rel="noopener">載っていたページ</a>）。「要望を出したいので、担当の課につないでください」と伝えます</span>`;
+    const link = (u) => `（<a href="${esc(u)}" target="_blank" rel="noopener">載っていたページ</a>）`;
+    // 直通：要望の出し方のページに載っていた担当課の番号。代表番号も分かっていれば添える
+    if (t[0] === 'direct') return `<span class="wz-tel">📞 ${esc(t[3])}（直通）：<a href="tel:${esc(t[1].replace(/-/g, ''))}">${esc(t[1])}</a>${link(t[2])}${t[4] ? `／役所の代表：<a href="tel:${esc(t[4].replace(/-/g, ''))}">${esc(t[4])}</a>${link(t[5])}` : ''}</span>`;
+    return `<span class="wz-tel">📞 役所の代表：<a href="tel:${esc(t[1].replace(/-/g, ''))}">${esc(t[1])}</a>${link(t[2])}。「要望を出したいので、担当の課につないでください」と伝えます</span>`;
   }
   // 「電話で聞くこと」の上に、選んだ議会の電話番号と公式サイトを並べる（data/tel.js・data/sites.js にあるものだけ）
   function renderCallInfo() {
