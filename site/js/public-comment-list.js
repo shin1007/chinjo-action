@@ -1,4 +1,5 @@
 // /public-comment：いま募集中のパブリックコメントの一覧。site/data/pubcom/open.json（案件の台帳 items.jsonl から scripts/intake/pubcom-db.js export が作る）を読む
+// 絞り込み：区分・分野・種類はチェックボックス（同じ項目の中は「どれか」、項目が違えば「すべてに」）。都道府県とことばは別。条件は URL（?level=&field=&type=&pref=&q=）に入れる
 (() => {
   const $ = (id) => document.getElementById(id);
   const rowsEl = $('pcRows');
@@ -10,23 +11,98 @@
   const jpDate = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d); return m ? `${m[1]}年${+m[2]}月${+m[3]}日` : ''; };
   const daysLeft = (d) => Math.round((Date.parse(`${d}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86400000);
   const PREFS = '北海道,青森県,岩手県,宮城県,秋田県,山形県,福島県,茨城県,栃木県,群馬県,埼玉県,千葉県,東京都,神奈川県,新潟県,富山県,石川県,福井県,山梨県,長野県,岐阜県,静岡県,愛知県,三重県,滋賀県,京都府,大阪府,兵庫県,奈良県,和歌山県,鳥取県,島根県,岡山県,広島県,山口県,徳島県,香川県,愛媛県,高知県,福岡県,佐賀県,長崎県,熊本県,大分県,宮崎県,鹿児島県,沖縄県'.split(',');
+  const NONE = '分類なし'; // 分野が1つも付いていない案件
 
   let all = [];
-  let checked = '';
+  let meta = { checked: '', fields: [], types: [], themes: {} };
+  let levels = [];
+  const sel = { level: new Set(), field: new Set(), type: new Set(), pref: '', q: '' };
 
+  // ---- 絞り込みの判定 ----
+  const has = {
+    level: (i, set) => set.has(i.level),
+    field: (i, set) => (i.field.length ? i.field.some((f) => set.has(f)) : set.has(NONE)),
+    type: (i, set) => set.has(i.type),
+  };
+  // skip の項目を除いた条件で絞る（各選択肢の件数を数えるため）
+  const matches = (i, skip) => (skip === 'level' || !sel.level.size || has.level(i, sel.level))
+    && (skip === 'field' || !sel.field.size || has.field(i, sel.field))
+    && (skip === 'type' || !sel.type.size || has.type(i, sel.type))
+    && (!sel.pref || i.pref === sel.pref)
+    && (!sel.q || i.title.includes(sel.q) || i.org.includes(sel.q));
+
+  // ---- URL ----
+  const readUrl = () => {
+    const p = new URLSearchParams(location.search);
+    for (const k of ['level', 'field', 'type']) sel[k] = new Set((p.get(k) || '').split(',').filter(Boolean));
+    sel.pref = p.get('pref') || '';
+    sel.q = p.get('q') || '';
+  };
+  const writeUrl = () => {
+    const p = new URLSearchParams();
+    for (const k of ['level', 'field', 'type']) if (sel[k].size) p.set(k, [...sel[k]].join(','));
+    if (sel.pref) p.set('pref', sel.pref);
+    if (sel.q) p.set('q', sel.q);
+    const s = p.toString();
+    history.replaceState(null, '', s ? `?${s}` : location.pathname);
+  };
+
+  // ---- 画面 ----
   const addCell = (tr, text, node) => {
     const td = document.createElement('td');
     if (node) td.appendChild(node); else td.textContent = text;
     tr.appendChild(td);
+    return td;
+  };
+
+  const chip = (group, value, label) => {
+    const l = document.createElement('label');
+    l.className = 'pc-chip';
+    const input = document.createElement('input');
+    input.type = 'checkbox'; input.value = value; input.dataset.group = group;
+    const name = document.createElement('span'); name.textContent = label || value;
+    const n = document.createElement('small'); n.className = 'pc-n';
+    l.append(input, name, n);
+    return l;
+  };
+
+  const buildChips = () => {
+    const add = (box, group, values) => { for (const v of values) $(box).appendChild(chip(group, v)); };
+    add('pcLevels', 'level', levels);
+    add('pcFields', 'field', [...meta.fields, NONE]);
+    add('pcTypes', 'type', meta.types);
+    for (const p of PREFS.filter((x) => all.some((i) => i.pref === x))) {
+      const o = document.createElement('option'); o.value = p; o.textContent = p; $('pcPref').appendChild(o);
+    }
+  };
+
+  const syncControls = () => {
+    document.querySelectorAll('.pc-chip input').forEach((input) => {
+      const g = input.dataset.group;
+      input.checked = sel[g].has(input.value);
+      // 件数：その項目を除いた条件で絞り、この選択肢に当てはまる案件の数
+      const n = all.filter((i) => matches(i, g) && has[g](i, new Set([input.value]))).length;
+      input.parentElement.querySelector('.pc-n').textContent = `（${n}）`;
+      input.parentElement.classList.toggle('pc-zero', n === 0 && !input.checked);
+    });
+    $('pcPref').value = sel.pref;
+    $('pcWord').value = sel.q;
+    const count = sel.level.size + sel.field.size + sel.type.size + (sel.pref ? 1 : 0) + (sel.q ? 1 : 0);
+    $('pcSummary').textContent = count ? `絞り込み（${count}項目を選択中）` : '絞り込み';
+  };
+
+  const themeLinks = (i) => {
+    const seen = new Set();
+    const out = [];
+    for (const f of i.field) {
+      const t = meta.themes[f];
+      if (t && !seen.has(t.path)) { seen.add(t.path); out.push(t); }
+    }
+    return out;
   };
 
   const render = () => {
-    const level = $('pcLevel').value;
-    const pref = $('pcPref').value;
-    const word = $('pcWord').value.trim();
-    const list = all.filter((i) => (!level || i.level === level)
-      && (!pref || i.pref === pref)
-      && (!word || i.title.includes(word) || i.org.includes(word)));
+    const list = all.filter((i) => matches(i));
     rowsEl.textContent = '';
     for (const i of list) {
       const tr = document.createElement('tr');
@@ -34,39 +110,66 @@
       addCell(tr, `${jpDate(i.deadline)}（${n <= 0 ? '今日まで' : `あと${n}日`}）`);
       addCell(tr, i.level);
       addCell(tr, i.org);
+      const cell = document.createElement('div');
       const a = document.createElement('a');
       a.href = i.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = i.title;
-      addCell(tr, '', a);
+      const tags = document.createElement('div');
+      tags.className = 'pc-tags hint-sm';
+      tags.textContent = `${i.field.length ? i.field.join('・') : NONE}／${i.type}`;
+      cell.append(a, tags);
+      for (const t of themeLinks(i)) {
+        const p = document.createElement('div');
+        p.className = 'pc-tags hint-sm';
+        const l = document.createElement('a');
+        l.href = t.path; l.textContent = `同じテーマの陳情・要望をつくる（${t.name}）`;
+        p.appendChild(l);
+        cell.appendChild(p);
+      }
+      addCell(tr, '', cell);
       rowsEl.appendChild(tr);
     }
     $('pcTable').hidden = !list.length;
     $('pcStatus').textContent = all.length
-      ? `${list.length}件を出しています（全${all.length}件。締切が近い順。データの更新：${jpDate(checked)}）`
+      ? (list.length
+        ? `${list.length}件を出しています（全${all.length}件。締切が近い順。データの更新：${jpDate(meta.checked)}）`
+        : `条件に合う案件がありません（全${all.length}件）。条件を減らしてみてください。`)
       : '募集中の案件を読み取れませんでした。しばらくしてからもう一度開くか、元のページ（e-Gov・各自治体）で探してください。';
+    syncControls();
   };
+
+  const change = () => { writeUrl(); render(); };
 
   const load = async () => {
     try {
       const r = await fetch('/data/pubcom/open.json');
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
-      checked = data.checked || '';
-      all = (data.items || []).filter((i) => i.deadline >= today && isWebUrl(i.url));
+      meta = { checked: data.checked || '', fields: data.fields || [], types: data.types || [], themes: data.themes || {} };
+      all = (data.items || []).filter((i) => i.deadline >= today && isWebUrl(i.url)).map((i) => ({ ...i, field: i.field || [], type: i.type || 'その他' }));
     } catch (e) {
       all = [];
     }
-    const sel = $('pcPref');
-    for (const p of PREFS.filter((x) => all.some((i) => i.pref === x))) {
-      const o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o);
-    }
-    // 「その他」の案件が入ったら、区分に出す
-    if (all.some((i) => i.level === 'その他')) {
-      const o = document.createElement('option'); o.value = 'その他'; o.textContent = 'その他'; $('pcLevel').appendChild(o);
-    }
+    levels = ['国', '都道府県', '市区町村', ...(all.some((i) => i.level === 'その他') ? ['その他'] : [])];
+    buildChips();
+    readUrl();
+    // スマホでは、条件を選んでいなければ、絞り込みを閉じて始める
+    if (window.matchMedia('(max-width: 640px)').matches && !location.search) $('pcBox').open = false;
     render();
   };
 
-  ['pcLevel', 'pcPref', 'pcWord'].forEach((id) => $(id).addEventListener('input', render));
+  document.addEventListener('change', (e) => {
+    const input = e.target.closest && e.target.closest('.pc-chip input');
+    if (!input) return;
+    const set = sel[input.dataset.group];
+    if (input.checked) set.add(input.value); else set.delete(input.value);
+    change();
+  });
+  $('pcPref').addEventListener('change', () => { sel.pref = $('pcPref').value; change(); });
+  $('pcWord').addEventListener('input', () => { sel.q = $('pcWord').value.trim(); change(); });
   $('pcFilter').addEventListener('submit', (e) => e.preventDefault());
+  $('pcReset').addEventListener('click', () => {
+    sel.level.clear(); sel.field.clear(); sel.type.clear(); sel.pref = ''; sel.q = '';
+    change();
+  });
   load();
 })();

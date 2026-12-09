@@ -94,7 +94,9 @@ function buildOpen(items, now = today()) {
   const byOrg = {};
   for (const i of open) if (i.org_id) (byOrg[i.org_id] ||= []).push({ title: i.title, url: i.url, deadline: i.deadline, first_seen: i.first_seen });
   const ordered = Object.fromEntries(Object.entries(byOrg).sort(([a], [b]) => a.localeCompare(b)));
-  return { open: { checked: now, items: list }, byOrg: { items: ordered, checked: now } };
+  // 画面の絞り込みの選択肢と、サイトのテーマ（陳情・要望をつくる画面）へのリンクも、open.json に入れる
+  const themes = Object.fromEntries(Object.entries(tags.FIELD_THEME).map(([f, code]) => [f, { name: tags.THEME_NAMES[code], path: `/${code}/make` }]));
+  return { open: { checked: now, fields: tags.FIELD_NAMES, types: tags.TYPE_NAMES, themes, items: list }, byOrg: { items: ordered, checked: now } };
 }
 
 function exportAll(now = today()) {

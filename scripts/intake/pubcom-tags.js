@@ -32,6 +32,9 @@ const FIELD_THEME = {
 
 const FIELD_NAMES = FIELDS.map(([n]) => n);
 
+// サイトのテーマの名前（/<テーマ>/make が、そのテーマの陳情・要望の作成画面）
+const THEME_NAMES = { kodomo: '子どもを守る', dansei: '男女平等', nihonjin: '日本人を守る', shiho: '司法への参加', kenko: '国民の健康' };
+
 const TYPES = [
   ['条例・法令の案', /条例|省令|政令|告示|施行規則|施行令|法律|法の一部|規則|命令|規格基準|基準の一部|制限措置|不利益処分|一部を改正する|要綱|基準を定める|府令|規程/],
   ['料金・施設・事業', /料金|使用料|手数料|改定|廃止|統合|再編|移転|新庁舎|指定管理|運営の見直し|整備事業|整備基本|整備計画|施設整備|建て替え|建替え|解体|取り壊し/],
@@ -52,4 +55,4 @@ function tag(item) {
 }
 
 const TYPE_NAMES = [...TYPES.map(([n]) => n), 'その他'];
-module.exports = { FIELDS, FIELD_THEME, TYPES, tag, FIELD_NAMES, TYPE_NAMES };
+module.exports = { FIELDS, FIELD_THEME, THEME_NAMES, TYPES, tag, FIELD_NAMES, TYPE_NAMES };
