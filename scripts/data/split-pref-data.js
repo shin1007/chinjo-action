@@ -13,7 +13,7 @@ const DATA = path.join(__dirname, '..', '..', 'site', 'data');
 const OUT = path.join(DATA, 'pref');
 
 // 都道府県 → 市区町村 の形のもの
-const NESTED = { SITES: 'sites.js', TEL: 'tel.js', OFFICES: 'offices.js', ACCESS: 'access.js', COUNCILS: 'councils.js', MAIL: 'mail.js' };
+const NESTED = { SITES: 'sites.js', TEL: 'tel.js', TEL_MAIN: 'tel-main.js', OFFICES: 'offices.js', ACCESS: 'access.js', COUNCILS: 'councils.js', MAIL: 'mail.js' };
 // "都道府県/市区町村" の鍵のもの
 const FLAT = { KAITO: 'kaito.js', REQUEST_PAGES: 'request-pages.js' };
 
