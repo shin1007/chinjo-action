@@ -40,7 +40,6 @@ const parseDescription = (description) => {
 // 利用者が決められるのは絞り込みの語だけ。個数と長さを抑え、上流（e-Gov）へは数分に1回しか取りに行かない
 const MAX_KEYWORDS = 10;
 const MAX_KEYWORD_LENGTH = 30;
-const MAX_ALL = 100;
 const FETCH_TIMEOUT_MS = 8000;
 const XML_TTL_MS = 5 * 60 * 1000;
 let cache = { xml: '', at: 0 };
@@ -71,6 +70,20 @@ const deadlineDate = (value) => {
   return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : '';
 };
 
+// RSS の本文から、案件の一覧を作る（全件。締切 deadline と、日付にした date を含む）。scripts/intake/pubcom-egov.js も使う
+const parseItems = (xml) => [...String(xml).matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
+  .map((match) => {
+    const body = match[1];
+    const details = parseDescription(tagValue(body, 'description'));
+    return {
+      title: tagValue(body, 'title'),
+      url: tagValue(body, 'link') || decodeXml((body.match(/rdf:about="([^"]+)"/i) || [])[1]),
+      ...details,
+      date: deadlineDate(details.deadline),
+    };
+  })
+  .filter((item) => item.title && isWebUrl(item.url));
+
 const handler = async (req, res) => {
   if (req.method && req.method !== 'GET') {
     res.status(405).json({ error: 'Method Not Allowed' });
@@ -80,23 +93,10 @@ const handler = async (req, res) => {
   try {
     const xml = await loadXml();
     const keywords = parseKeywords(req.query?.keywords);
-    // all=1：語で絞らず、RSS にある案件を全部返す（/public-comment のページ用）
-    const all = req.query?.all === '1';
-    const items = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
-      .map((match) => {
-        const body = match[1];
-        const title = tagValue(body, 'title');
-        const description = tagValue(body, 'description');
-        const details = parseDescription(description);
-        return {
-          title,
-          url: tagValue(body, 'link') || decodeXml((body.match(/rdf:about="([^"]+)"/i) || [])[1]),
-          ...details,
-        };
-      })
-      .filter((item) => item.title && isWebUrl(item.url) && (all || keywords.some((word) => `${item.title} ${item.text}`.includes(word))))
-      .slice(0, all ? MAX_ALL : 8)
-      .map(({ text, ...item }) => (all ? { ...item, date: deadlineDate(item.deadline) } : item));
+    const items = parseItems(xml)
+      .filter((item) => keywords.some((word) => `${item.title} ${item.text}`.includes(word)))
+      .slice(0, 8)
+      .map(({ text, ...item }) => item);
 
     res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=3600');
     res.status(200).json({ items });
@@ -108,4 +108,6 @@ const handler = async (req, res) => {
 
 module.exports = handler;
 module.exports.parseKeywords = parseKeywords;
+module.exports.parseItems = parseItems;
+module.exports.RSS_URL = RSS_URL;
 module.exports.resetCache = () => { cache = { xml: '', at: 0 }; };

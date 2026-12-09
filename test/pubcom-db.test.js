@@ -1,0 +1,75 @@
+// 意見募集の案件の台帳（scripts/intake/pubcom-db.js・pubcom-egov.js）のテスト。ネットワークには出ない。実行：npm test
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const db = require('../scripts/intake/pubcom-db.js');
+const { cleanAgency } = require('../scripts/intake/pubcom-egov.js');
+
+const NOW = '2026-12-09';
+const mk = (o) => ({ source: 'local-page', level: '市区町村', pref: '三重県', org: '三重県 熊野市', org_id: '三重県/熊野市', title: '熊野市都市マスタープラン（改定素案）', url: 'https://example.lg.jp/a', deadline: '2026-12-20', first_seen: '2026-12-01', ...o });
+
+test('classify：募集中・終了・除外（理由つき）に分ける', () => {
+  const items = [
+    mk({ id: 'a' }),
+    mk({ id: 'b', url: 'https://example.lg.jp/b', title: '別の案件（案）', deadline: '2026-12-01' }),
+    mk({ id: 'c', url: 'https://example.lg.jp/c', title: 'パブリックコメント一覧' }),
+    mk({ id: 'd', url: 'https://example.lg.jp/d', title: '【予告】第10期計画（素案）' }),
+    mk({ id: 'e', url: 'https://example.lg.jp/e', title: '遠い締切の案件（案）', deadline: '2028-04-01' }),
+    mk({ id: 'f', url: 'https://example.lg.jp/f', first_seen: '2026-12-02' }), // 同じ機関・同じ題名（URL だけ違う）
+    mk({ id: 'g', url: 'javascript:alert(1)', title: '悪いリンク（案）' }),
+    mk({ id: 'h', url: 'https://example.lg.jp/h', title: '締切が読めない案件（案）', deadline: '' }),
+  ];
+  db.classify(items, NOW);
+  const s = Object.fromEntries(items.map((i) => [i.id, i.reason ? `${i.status}:${i.reason}` : i.status]));
+  assert.deepStrictEqual(s, { a: 'open', b: 'closed', c: 'excluded:generic-title', d: 'excluded:not-yet-open', e: 'excluded:far-deadline', f: 'excluded:duplicate', g: 'excluded:bad-url-or-title', h: 'excluded:no-deadline' });
+});
+
+test('upsert：同じ URL は1件にまとまり、first_seen は変わらず last_seen が進む', () => {
+  const items = [];
+  db.upsert(items, { source: 'egov', level: '国', pref: '', org: '金融庁', title: 'X（案）', url: 'https://e.go.jp/1', deadline: '2026-12-20' }, '2026-12-01');
+  db.upsert(items, { source: 'egov', level: '国', pref: '', org: '金融庁', title: 'X（案）', url: 'https://e.go.jp/1', deadline: '2026-12-25' }, '2026-12-08');
+  assert.strictEqual(items.length, 1);
+  assert.deepStrictEqual([items[0].first_seen, items[0].last_seen, items[0].deadline], ['2026-12-01', '2026-12-08', '2026-12-25']);
+  assert.throws(() => db.upsert(items, { source: 'egov', level: '会社', org: 'x', title: 'x', url: 'https://e.go.jp/2' }), /level/);
+});
+
+test('buildOpen：公開用は募集中だけ、締切順。自治体ごとの形（旧 pubcom-open.json）も作る', () => {
+  const items = db.classify([
+    mk({ id: 'a', deadline: '2026-12-25' }),
+    mk({ id: 'b', url: 'https://example.lg.jp/b', title: '終わった案件（案）', deadline: '2026-12-01' }),
+    { id: 'c', source: 'egov', level: '国', pref: '', org: '金融庁', title: '国の案件（案）', url: 'https://e.go.jp/1', deadline: '2026-12-10', first_seen: NOW },
+  ], NOW);
+  const { open, byOrg } = db.buildOpen(items, NOW);
+  assert.deepStrictEqual(open.items.map((i) => i.level), ['国', '市区町村']);
+  assert.deepStrictEqual(Object.keys(byOrg.items), ['三重県/熊野市']);
+  assert.ok(!('status' in open.items[0]) && !('id' in open.items[0]));
+});
+
+test('cleanAgency：問合せ先から電話番号を取る', () => {
+  assert.strictEqual(cleanAgency('金融庁 Tel：03-3506-6000（代表） 銀行・証券監督局'), '金融庁');
+  assert.strictEqual(cleanAgency('厚生労働省健康・生活衛生局感染症対策部感染症対策課 03-5253-1111 内線8055'), '厚生労働省健康・生活衛生局感染症対策部感染症対策課');
+  assert.strictEqual(cleanAgency('消費者庁 食品衛生基準審査課 電話：03-3507-9351'), '消費者庁 食品衛生基準審査課');
+  assert.strictEqual(cleanAgency(''), '国の省庁');
+});
+
+test('台帳 site/data/pubcom/items.jsonl：id は URL と対応し重ならず、区分・出どころ・状態が決まった値', () => {
+  const items = db.load();
+  assert.ok(items.length > 0);
+  const ids = new Set();
+  for (const i of items) {
+    assert.strictEqual(i.id, db.makeId(i.url), i.url);
+    assert.ok(!ids.has(i.id), `id が重なっている：${i.url}`);
+    ids.add(i.id);
+    assert.ok(db.LEVELS.includes(i.level) && db.SOURCES.includes(i.source), i.id);
+    assert.ok(['open', 'closed', 'excluded'].includes(i.status), i.id);
+    assert.ok(i.first_seen && i.last_seen, i.id);
+  }
+});
+
+test('公開用 site/data/pubcom/open.json：台帳の状態を作り直しても、募集中の案件の URL が変わらない（export し忘れを見つける）', () => {
+  const open = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site/data/pubcom/open.json'), 'utf8'));
+  // 日付で状態が変わるので、open.json を作った日に合わせて判定する
+  const { open: rebuilt } = db.buildOpen(db.classify(db.load(), open.checked), open.checked);
+  assert.deepStrictEqual(rebuilt.items.map((i) => i.url), open.items.map((i) => i.url), 'node scripts/intake/pubcom-db.js export を実行してください');
+});

@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// 意見募集（パブリックコメント）の案件の台帳。国・都道府県・市区町村・その他の案件を 1 案件 1 行で持つ。
+//   node scripts/intake/pubcom-db.js migrate   # 旧 site/data/state/pubcom-open.json から台帳を作る（最初の1回）
+//   node scripts/intake/pubcom-db.js export    # 台帳から公開用のファイルを作り直す
+//   node scripts/intake/pubcom-db.js stats
+// 台帳：site/data/pubcom/items.jsonl（終わった案件・除外した案件も残す。公開しない）
+// 公開用：site/data/pubcom/open.json（いま募集中のものだけ。/public-comment が読む）
+//         site/data/state/pubcom-open.json（自治体ごとの形。api/local-public-comments.js が読む）
+// 取り込む側（pubcom-watch.js・pubcom-egov.js など）は upsert() で書き足すだけ。除外の規則はここ（classify）にだけ置く。
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const ROOT = path.join(__dirname, '..', '..');
+const DB = path.join(ROOT, 'site/data/pubcom/items.jsonl');
+const OPEN = path.join(ROOT, 'site/data/pubcom/open.json');
+const OPEN_BY_ORG = path.join(ROOT, 'site/data/state/pubcom-open.json');
+
+const LEVELS = ['国', '都道府県', '市区町村', 'その他'];
+const SOURCES = ['egov', 'local-page', 'local-rss', 'local-news', 'manual'];
+
+// 案件の題名ではなく、一覧・説明のページの題名（「パブリックコメント一覧」「現在意見募集中の案件」など）
+const GENERIC = /一覧|実施状況|パブリック・?コメントの状況|今年度の状況|現在.*(?:案件|パブリック)|募集中の案件|募集中のもの|募集中の計画|募集予定|今後実施|実施中の案件|募集終了案件|パブリック・?コメント案件$|意見募集中$|^パブリック・?コメント(?:の募集|について)?$|^パブリック・?コメント（|^市民コメントの募集$/;
+// 「いま募集中」ではないもの（予告・準備中・実施予定）
+const NOT_YET = /予告|【準備中】|実施予定/;
+// 締切が半年より先のものは、日付の読み違いの疑いがある
+const MAX_DAYS = 180;
+
+const today = (now = Date.now()) => new Date(now + 9 * 3600 * 1000).toISOString().slice(0, 10);
+const daysBetween = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
+const isWebUrl = (u) => /^https?:\/\/[^\s]+$/i.test(String(u || ''));
+const makeId = (url) => `u${crypto.createHash('sha1').update(String(url)).digest('hex').slice(0, 12)}`;
+
+// 自治体ID（「三重県/熊野市」「北海道/@」）から、区分・都道府県・機関名
+function fromOrgId(id) {
+  const [pref, name] = String(id).split('/');
+  return name === '@' ? { level: '都道府県', pref, org: pref } : { level: '市区町村', pref, org: `${pref} ${name}` };
+}
+
+function load(file = DB) {
+  try { return fs.readFileSync(file, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l)); } catch { return []; }
+}
+function save(items, file = DB) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const sorted = [...items].sort((a, b) => (a.first_seen || '').localeCompare(b.first_seen || '') || a.id.localeCompare(b.id));
+  fs.writeFileSync(file, sorted.map((i) => JSON.stringify(i)).join('\n') + '\n');
+}
+
+// 状態を決める：closed（締切が過ぎた）／excluded（載せないもの。理由つき）／open（いま募集中）。同じ機関・同じ題名は、先に見たほうだけ残す
+function classify(items, now = today()) {
+  const seen = new Set();
+  const ordered = [...items].sort((a, b) => (a.first_seen || '').localeCompare(b.first_seen || '') || a.id.localeCompare(b.id));
+  for (const i of ordered) {
+    delete i.reason;
+    if (!isWebUrl(i.url) || !i.title) { i.status = 'excluded'; i.reason = 'bad-url-or-title'; continue; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(i.deadline || '')) { i.status = 'excluded'; i.reason = 'no-deadline'; continue; }
+    if (i.deadline < now) { i.status = 'closed'; continue; }
+    if (GENERIC.test(i.title)) { i.status = 'excluded'; i.reason = 'generic-title'; continue; }
+    if (NOT_YET.test(i.title)) { i.status = 'excluded'; i.reason = 'not-yet-open'; continue; }
+    if (daysBetween(now, i.deadline) > MAX_DAYS) { i.status = 'excluded'; i.reason = 'far-deadline'; continue; }
+    const key = `${i.org}\n${i.title}`;
+    if (seen.has(key)) { i.status = 'excluded'; i.reason = 'duplicate'; continue; }
+    seen.add(key);
+    i.status = 'open';
+  }
+  return items;
+}
+
+// 1案件を書き足す（URL が同じなら更新）。item：{ source, level, pref?, org, org_id?, title, url, deadline, [kind], [agency] }
+function upsert(items, item, now = today()) {
+  if (!LEVELS.includes(item.level)) throw new Error(`level: ${item.level}`);
+  if (!SOURCES.includes(item.source)) throw new Error(`source: ${item.source}`);
+  const id = makeId(item.url);
+  const old = items.find((i) => i.id === id);
+  if (old) { Object.assign(old, item, { id, first_seen: old.first_seen, last_seen: now }); return old; }
+  const rec = { id, ...item, first_seen: item.first_seen || now, last_seen: now };
+  items.push(rec);
+  return rec;
+}
+
+// 公開用のファイルを作る
+function buildOpen(items, now = today()) {
+  const open = items.filter((i) => i.status === 'open');
+  const list = open.map((i) => ({ level: i.level, pref: i.pref || '', org: i.org, title: i.title, url: i.url, deadline: i.deadline, ...(i.kind ? { kind: i.kind } : {}) }))
+    .sort((a, b) => a.deadline.localeCompare(b.deadline) || a.org.localeCompare(b.org, 'ja'));
+  const byOrg = {};
+  for (const i of open) if (i.org_id) (byOrg[i.org_id] ||= []).push({ title: i.title, url: i.url, deadline: i.deadline, first_seen: i.first_seen });
+  const ordered = Object.fromEntries(Object.entries(byOrg).sort(([a], [b]) => a.localeCompare(b)));
+  return { open: { checked: now, items: list }, byOrg: { items: ordered, checked: now } };
+}
+
+function exportAll(now = today()) {
+  const items = classify(load(), now);
+  save(items);
+  const { open, byOrg } = buildOpen(items, now);
+  fs.writeFileSync(OPEN, JSON.stringify(open) + '\n');
+  fs.writeFileSync(OPEN_BY_ORG, JSON.stringify(byOrg, null, 1) + '\n');
+  return { items, open, byOrg };
+}
+
+module.exports = { LEVELS, SOURCES, GENERIC, NOT_YET, MAX_DAYS, DB, OPEN, OPEN_BY_ORG, today, makeId, fromOrgId, load, save, classify, upsert, buildOpen, exportAll };
+
+if (require.main === module) {
+  const cmd = process.argv[2];
+  if (cmd === 'migrate') {
+    const old = JSON.parse(fs.readFileSync(OPEN_BY_ORG, 'utf8'));
+    const items = load();
+    for (const [id, list] of Object.entries(old.items || {})) {
+      for (const x of list) upsert(items, { source: 'local-page', ...fromOrgId(id), org_id: id, title: x.title, url: x.url, deadline: x.deadline, first_seen: x.first_seen }, old.checked || today());
+    }
+    save(items);
+    console.log('台帳に', items.length, '件');
+  } else if (cmd === 'export') {
+    const { items, open } = exportAll();
+    console.log('台帳', items.length, '件、募集中', open.items.length, '件');
+  } else if (cmd === 'stats') {
+    const items = classify(load());
+    const c = {};
+    for (const i of items) { const k = `${i.status}${i.reason ? `:${i.reason}` : ''}`; c[k] = (c[k] || 0) + 1; }
+    console.log(items.length, c);
+  } else {
+    console.error('使い方: node scripts/intake/pubcom-db.js migrate|export|stats');
+    process.exit(1);
+  }
+}
