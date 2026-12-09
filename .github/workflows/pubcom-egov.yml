@@ -1,0 +1,33 @@
+# 国（e-Gov のパブリック・コメント）の新着の一覧（RSS）を、毎日 1 回、案件の台帳（site/data/pubcom/items.jsonl）に書き足す（scripts/intake/pubcom-egov.js）。
+# RSS には新着の十数件しかないので、毎日取り込む。あわせて、台帳から公開用のファイル（site/data/pubcom/open.json・site/data/state/pubcom-open.json）を作り直す（終わった案件が落ちる）。
+# 変わったら main に入れる。e-Gov のページを開くのは、1日1回だけ。
+name: pubcom-egov
+on:
+  schedule:
+    - cron: '30 19 * * *'   # 毎日 4:30（日本時間）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pubcom-db          # pubcom-watch と同じ台帳を書くので、同時には動かさない
+  cancel-in-progress: false
+jobs:
+  egov:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/intake/pubcom-egov.js | tee out.txt
+      - run: node --test test/pubcom-db.test.js
+      - name: main に入れる
+        run: |
+          git diff --quiet site/data/pubcom site/data/state/pubcom-open.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add site/data/pubcom site/data/state/pubcom-open.json
+          git commit -m "意見募集の台帳に e-Gov の新着を足す（$(date +%Y-%m-%d)、pubcom-egov）：$(tail -1 out.txt)"
+          git pull --rebase origin main
+          git push origin HEAD:main

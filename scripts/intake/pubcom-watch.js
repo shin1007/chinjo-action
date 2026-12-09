@@ -10,7 +10,7 @@ const fs = require('fs'), path = require('path');
 const api = require('../../api/local-public-comments.js');
 const ROOT = path.join(__dirname, '..', '..');
 const SEEN = path.join(ROOT, 'site/data/state/pubcom-seen.json');
-const OPEN = path.join(ROOT, 'site/data/state/pubcom-open.json');
+const db = require('./pubcom-db.js');
 const feeds = require('../../site/data/pubcom-feeds.json');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const limit = +arg('--limit', 99999), only = arg('--only', '');
@@ -40,8 +40,12 @@ async function getList(url) {
     .filter((r) => r.pubcom_url && !(r.id in feeds) && (!only || r.id === only))
     .sort((a, b) => (b.population || 0) - (a.population || 0)).slice(0, limit);
   const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
-  const seen = read(SEEN, { pages: {} }), open = read(OPEN, { items: {} });
+  const seen = read(SEEN, { pages: {} });
   const now = api.today(); const t = now;
+  // 募集中として覚えている案件は、台帳（site/data/pubcom/items.jsonl）から読む
+  const ledger = db.load();
+  const open = { items: {} };
+  for (const x of ledger) if (x.source === 'local-page' && x.org_id) (open.items[x.org_id] ||= []).push({ title: x.title, url: x.url, deadline: x.deadline, first_seen: x.first_seen });
   let i = 0, errs = 0, fresh = 0;
   await Promise.all(Array.from({ length: 8 }, async () => {
     while (i < rows.length) {
@@ -68,13 +72,14 @@ async function getList(url) {
         if (deadline) e.ok = 1; else e.r = (e.r || 0) + 1;
         if (deadline && deadline >= t) { keep.push({ title: l.title, url: l.url, deadline, first_seen: e.s }); fresh++; }
       }
-      if (keep.length) open.items[r.id] = keep; else delete open.items[r.id];
+      for (const x of keep) db.upsert(ledger, { source: 'local-page', ...db.fromOrgId(r.id), org_id: r.id, title: x.title, url: x.url, deadline: x.deadline, first_seen: x.first_seen }, now);
       if (i % 50 === 0) console.error(i + '/' + rows.length);
     }
   }));
-  open.checked = now;
   const ord = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
-  seen.pages = ord(seen.pages); open.items = ord(open.items);
-  fs.writeFileSync(SEEN, JSON.stringify(seen)); fs.writeFileSync(OPEN, JSON.stringify(open, null, 1) + '\n');
-  console.log('調べた', rows.length, '開けず', errs, '新しく募集中と読めた案件', fresh, '募集中の案件がある自治体', Object.keys(open.items).length);
+  seen.pages = ord(seen.pages);
+  fs.writeFileSync(SEEN, JSON.stringify(seen));
+  db.save(ledger);
+  const out = db.exportAll(now); // 公開用のファイル（pubcom/open.json・state/pubcom-open.json）も、台帳から作り直す
+  console.log('調べた', rows.length, '開けず', errs, '新しく募集中と読めた案件', fresh, '募集中の案件', out.open.items.length);
 })();
