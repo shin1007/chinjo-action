@@ -57,11 +57,21 @@ test('tag：題名とカテゴリから、分野（複数可）と種類（1つ�
   const t = db.tags.tag;
   assert.deepStrictEqual(t({ title: '東久留米市こども計画（素案）へのパブリックコメント' }), { field: ['子ども・教育'], type: '計画・方針' });
   assert.deepStrictEqual(t({ title: '鯖江市水道事業 水道料金改定（案）に対する意見募集' }), { field: ['行財政・DX・料金'], type: '料金・施設・事業' });
-  assert.deepStrictEqual(t({ title: '矢板市ケアラー支援条例に係るパブリックコメント募集について' }), { field: ['福祉・介護・障がい'], type: '条例・法令の案' });
+  assert.deepStrictEqual(t({ title: '矢板市ケアラー支援条例に係るパブリックコメント募集について' }), { field: ['高齢者・介護'], type: '条例・法令の案' });
   assert.deepStrictEqual(t({ title: '食品衛生法施行規則の一部を改正する省令案に関する御意見の募集について', kind: '厚生' }).type, '条例・法令の案');
   assert.ok(t({ title: '食品衛生法施行規則の一部を改正する省令案', kind: '厚生' }).field.includes('健康・医療'));
   assert.ok(t({ title: '外国人の土地取得に関する意見募集' }).field.includes('外国人・国籍・安全保障'));
   assert.ok(t({ title: '共同親権に関する民法の改正（案）' }).field.includes('司法・法制度'));
+  // 福祉の3分野：高齢者・障がいは分け、どちらでもない福祉は地域福祉・生活支援
+  assert.deepStrictEqual(t({ title: '第10期高齢者福祉計画・介護保険事業計画（案）' }).field, ['高齢者・介護']);
+  assert.deepStrictEqual(t({ title: '第8期障害福祉計画・第4期障害児福祉計画（素案）' }).field, ['障がい者福祉']);
+  assert.deepStrictEqual(t({ title: '第4期地域福祉計画（案）' }).field, ['地域福祉・生活支援']);
+  assert.deepStrictEqual(t({ title: '港区地域保健福祉計画（素案）についてのご意見募集' }).field, ['地域福祉・生活支援', '健康・医療']);
+  assert.deepStrictEqual(t({ title: '手話言語条例（案）に関する意見募集' }).field, ['障がい者福祉']);
+  // 長寿命化は高齢者ではない／ヤングケアラーは子ども／担当部署（保健福祉部）の語は使わない
+  assert.ok(!t({ title: '市営住宅等長寿命化計画（素案）' }).field.includes('高齢者・介護'));
+  assert.deepStrictEqual(t({ title: 'ヤングケアラー支援計画（案）' }).field, ['子ども・教育']);
+  assert.ok(!t({ title: '北海道医療計画（中間見直し）素案に係る道民意見の募集について 保健福祉部地域医療課' }).field.some((f) => /福祉|介護/.test(f)));
   assert.deepStrictEqual(t({ title: '全く分類できない題名' }), { field: [], type: 'その他' });
   // 介護保険は「保険」でも産業・金融にはしない／教育振興は産業にはしない
   assert.ok(!t({ title: '第10期介護保険事業計画（案）' }).field.includes('産業・農林水産・観光'));
