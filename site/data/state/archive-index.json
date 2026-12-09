@@ -1758,6 +1758,22 @@
       "fetchedAt": "2026-12-02T06:06:56.041Z",
       "sha256": "0713066959f1bbadbffca84d86b81cd5d4b72de54b9403c0ce4732d2a6ea81bd",
       "localPath": "sources/archive/2026-12-02-0713066959f1.html"
+    },
+    {
+      "url": "https://www.city.sanjo.niigata.jp/shisei/shigikai/5507.html",
+      "title": "請願・陳情について（三条市議会・2019-04-01更新）",
+      "note": "事務局の回答（2026-12-10保存）と照合した案内ページ",
+      "fetchedAt": "2026-12-09T23:55:06.724Z",
+      "sha256": "e0181eb44dab31e4253862c44715be47ff63a779887f226f342b8d223fd6237e",
+      "localPath": "sources/archive/2026-12-09-e0181eb44dab.html"
+    },
+    {
+      "url": "https://www.city.sanjo.niigata.jp/material/images/group/30/000051040.jpg",
+      "title": "請願・陳情の書き方（例）の画像（三条市議会）",
+      "note": "案内ページ5507の記入例",
+      "fetchedAt": "2026-12-09T23:55:08.119Z",
+      "sha256": "e4a71d89271849f8f9e296ca88f7b4e9fbf037806d421a202182d7b81fd69d36",
+      "localPath": "sources/archive/2026-12-09-e4a71d892718.jpg"
     }
   ]
 }
