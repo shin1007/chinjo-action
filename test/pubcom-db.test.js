@@ -53,11 +53,35 @@ test('cleanAgency：問合せ先から電話番号を取る', () => {
   assert.strictEqual(cleanAgency(''), '国の省庁');
 });
 
+test('tag：題名とカテゴリから、分野（複数可）と種類（1つ）を付ける', () => {
+  const t = db.tags.tag;
+  assert.deepStrictEqual(t({ title: '東久留米市こども計画（素案）へのパブリックコメント' }), { field: ['子ども・教育'], type: '計画・方針' });
+  assert.deepStrictEqual(t({ title: '鯖江市水道事業 水道料金改定（案）に対する意見募集' }), { field: ['行財政・DX・料金'], type: '料金・施設・事業' });
+  assert.deepStrictEqual(t({ title: '矢板市ケアラー支援条例に係るパブリックコメント募集について' }), { field: ['福祉・介護・障がい'], type: '条例・法令の案' });
+  assert.deepStrictEqual(t({ title: '食品衛生法施行規則の一部を改正する省令案に関する御意見の募集について', kind: '厚生' }).type, '条例・法令の案');
+  assert.ok(t({ title: '食品衛生法施行規則の一部を改正する省令案', kind: '厚生' }).field.includes('健康・医療'));
+  assert.ok(t({ title: '外国人の土地取得に関する意見募集' }).field.includes('外国人・国籍・安全保障'));
+  assert.ok(t({ title: '共同親権に関する民法の改正（案）' }).field.includes('司法・法制度'));
+  assert.deepStrictEqual(t({ title: '全く分類できない題名' }), { field: [], type: 'その他' });
+  // 介護保険は「保険」でも産業・金融にはしない／教育振興は産業にはしない
+  assert.ok(!t({ title: '第10期介護保険事業計画（案）' }).field.includes('産業・農林水産・観光'));
+  assert.ok(!t({ title: '第4期教育振興基本計画（素案）' }).field.includes('産業・農林水産・観光'));
+});
+
+test('分野とサイトのテーマの対応：分野の名前が実在し、テーマは作成画面のあるもの', () => {
+  for (const [f, theme] of Object.entries(db.tags.FIELD_THEME)) {
+    assert.ok(db.tags.FIELD_NAMES.includes(f), f);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', theme, 'make.html')) || fs.existsSync(path.join(__dirname, '..', 'site', theme)), `${theme} がない`);
+  }
+});
+
 test('台帳 site/data/pubcom/items.jsonl：id は URL と対応し重ならず、区分・出どころ・状態が決まった値', () => {
   const items = db.load();
   assert.ok(items.length > 0);
   const ids = new Set();
   for (const i of items) {
+    assert.ok(Array.isArray(i.field) && i.field.every((f) => db.tags.FIELD_NAMES.includes(f)), `field：${i.id}`);
+    assert.ok(db.tags.TYPE_NAMES.includes(i.type), `type：${i.id}`);
     assert.strictEqual(i.id, db.makeId(i.url), i.url);
     assert.ok(!ids.has(i.id), `id が重なっている：${i.url}`);
     ids.add(i.id);
