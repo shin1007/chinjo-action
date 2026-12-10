@@ -1,7 +1,7 @@
 // 1. templates/ のページから、テーマごとのページ（kodomo/labels.html など）を作る。
 //    テーマの間で名前と URL しか違わないページだけをここで作る。index.html・guide.html・refs.html は中身がテーマごとに違うので、直接直す。
-// 2. 全ページに共通の部品（ヘッダーのテーマ切り替えメニュー、フッターの GitHub への案内）を、ここに書いた1つの形にそろえる。
-//    部品を直すときは、このファイルの themeNav・GITHUB を直して実行する（HTML を1ページずつ直さない）。
+// 2. 全ページに共通の部品（ヘッダーのテーマ切り替えメニュー、フッターの下の段のリンク）を、ここに書いた1つの形にそろえる。
+//    部品を直すときは、このファイルの themeNav・FOOTER を直して実行する（HTML を1ページずつ直さない）。
 //   node scripts/tools/pages.js         … 作り直して書き出す
 //   node scripts/tools/pages.js --check … 書き出さずに、templates/ と食い違うページがあれば知らせる（npm test でも確かめる）
 const fs = require('fs');
@@ -49,8 +49,8 @@ function render(page, theme) {
 `);
 }
 
-// フッターの、ソースコードへの案内
-const GITHUB = '  <div class="wrap"><p class="small"><a href="/privacy">サイトの情報の扱い（外部送信・Cookie）</a>　<a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">ソースコード（GitHub）</a>　このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>';
+// フッターの下の段（全ページ共通）
+const FOOTER = '  <div class="wrap"><p class="small"><a href="/public-comment">募集中のパブリックコメント（試作版）</a>　<a href="/privacy">サイトの情報の扱い（外部送信・Cookie）</a>　<a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">ソースコード（GitHub）</a>　このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>';
 
 // テーマのページのヘッダーの右側（つくる・出し方・しくみ・支える）。いま開いているページに印を付ける
 // 「しくみ・支える」はテーマの外のページ（トップ・/about など）と同じ。どのページからも行けるようにそろえる
@@ -72,7 +72,7 @@ function withParts(html, themeId, page) {
     .replace(/<!-- part:before[\s\S]*?<!-- \/part:before -->/, () => BEFORE())
     .replace(/ {4}<details class="theme-menu">[\s\S]*?<\/details>/, () => themeNav(themeId))
     .replace(navRe, () => primaryNav(themeId, page))
-    .replace(/^ *<div class="wrap"><p class="small"><a href="https:\/\/github\.com\/shin1007\/chinjo-action"[^\n]*<\/div>$/m, () => GITHUB)
+    .replace(/^ *<div class="wrap"><p class="small">(?:<a [^>]*>[^<]*<\/a>　)*<a href="https:\/\/github\.com\/shin1007\/chinjo-action"[^\n]*<\/div>$/m, () => FOOTER)
     // 本文へ移動（キーボード・読み上げで使う人が、毎回ヘッダーを通らずに済むように。Tab を押したときだけ見える）
     .replace(/(<body[^>]*>)\n(?:<a class="skip-link"[^\n]*\n)?/, (_, body) => `${body}\n${SKIP}\n`)
     .replace(/<main(?! id="main")([^>]*)>/, '<main id="main"$1>')
@@ -108,7 +108,7 @@ if (require.main === module) {
   const check = process.argv.includes('--check');
   const stale = pages().filter(({ file, html }) => !fs.existsSync(file) || read(file) !== html);
   if (check) {
-    stale.forEach(({ file }) => console.error(`templates/ か共通の部品（ヘッダーのテーマ切り替え・フッターの GitHub）と違います：${path.relative(ROOT, file)}`));
+    stale.forEach(({ file }) => console.error(`templates/ か共通の部品（ヘッダーのテーマ切り替え・フッターの下の段）と違います：${path.relative(ROOT, file)}`));
     process.exitCode = stale.length ? 1 : 0;
   } else {
     stale.forEach(({ file, html }) => fs.writeFileSync(file, html));
