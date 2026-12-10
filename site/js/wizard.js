@@ -1696,11 +1696,13 @@
       if (chairs[c0]) areas().forEach((ta) => { ta.value = ta.value.replace(chairRe, `$1　${chairs[c0]}　様`); });
     }
   }
+  // 議長は交代するので、読み取ってから半年を超えた氏名には、確かめるように添える
+  const chairOld = (a) => Date.now() - new Date(a.chair_checked_at).getTime() > 183 * 86400000;
   function renderChairs(filled) {
     const list = real();
     $('wzChairs').innerHTML = list.map((c) => {
       const a = chairAuto[c];
-      const note = a && chairs[c] === a.chair ? `<small class="wz-checked">（${esc(ymd(a.chair_checked_at))}に<a href="${esc(a.url)}" target="_blank" rel="noopener">議会の公式の議員名簿</a>から自動で読み取りました）</small>` : '';
+      const note = a && chairs[c] === a.chair ? `<small class="wz-checked">（${esc(ymd(a.chair_checked_at))}に<a href="${esc(a.url)}" target="_blank" rel="noopener">議会の公式の議員名簿</a>から自動で読み取りました${chairOld(a) ? '。半年以上たっていて、交代しているかもしれないので、出す前に公式サイトで確かめてください' : ''}）</small>` : '';
       return `<label>${esc(label(c))}の議長の氏名
       <input data-chair="${esc(c)}" value="${esc(chairs[c] || '')}" maxlength="20" autocomplete="off" placeholder="例：山田 太郎">
       <a href="https://www.google.com/search?q=${encodeURIComponent(`${label(c)} 議長`)}" target="_blank" rel="noopener">議長を調べる</a>${note}</label>`;
