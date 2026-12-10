@@ -251,7 +251,7 @@ function stats() {
 // 「自動で読み取り」と分かる形で出す（auto に項目名を入れる）。利用者からの情報（user_tip）は出さない
 const SURE = new Set(['official_site', 'office_reply']);
 const EXPORT_FIELDS = {
-  chinjo: ['page_url', 'forms', 'email_addr', 'deadline', 'copies', 'ref_copies', 'ref_limit', 'conditions', 'format', 'format_url', 'format_title', 'name_published', 'statement', 'result_notice'],
+  chinjo: ['page_url', 'forms', 'email_addr', 'deadline', 'copies', 'ref_copies', 'ref_limit', 'conditions', 'format', 'format_url', 'format_title', 'name_published', 'statement', 'result_notice', 'handling'],
   yobo: ['page_url', 'forms', 'email_addr', 'reply', 'anonymous_ok', 'pubcom_url', 'mail_to', 'mail_zip', 'mail_address', 'eligible'],
 };
 const newest = (list) => list.sort((x, y) => (y.checked_at || '').localeCompare(x.checked_at || ''))[0];
@@ -284,7 +284,8 @@ function exportData() {
         // 案内ページの URL は根拠の出どころそのものなので、根拠の欄がなくても出す
         const urlSrc = r.sources.find((x) => SURE.has(x.route) && x.url === v && x.checked_at);
         const hit = sourceFor(r, f) || (f === 'page_url' && urlSrc ? { s: urlSrc, auto: false } : null);
-        if (hit) use(f, v, hit);
+        // handling は、作成画面で出どころ（公式案内か事務局の回答か）と確認日を添えて出す
+        if (hit) use(f, f === 'handling' ? { ...v, ...(hit.s.route === 'official_site' ? { official: true } : {}), at: hit.s.checked_at } : v, hit);
       }
       // 郵送の扱いも出す（陳情は mail.js・mail-policy.js にない議会のときだけ作成画面で使う）
       for (const m of ['hand', 'email', 'form', 'fax', 'mail']) {

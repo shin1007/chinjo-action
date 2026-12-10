@@ -312,9 +312,25 @@
   // 「郵送でも受け付ける」とだけ書いてある議会（accept）は、審査か配付か分からない。郵送の陳情は配付だけという議会も多いので、審査されるとは言わない
   // 審査されない扱いのうち、議員に配付されるとは限らないもの
   const HELD = { as_request: '要望書として扱われます', chair_hold: '「議長預かり」になります' };
-  function mailFromIntake(im) {
+  // 審査するかどうかを案件ごとに決める議会（data/intake.js の handling＝{ by, note, at }）の、決める人
+  const HANDLING_WHO = { chair: '議長が', steering: '議会運営委員会などの協議で', members: '議員の意向で', mixed: '議長や委員会が' };
+  // other は決める人が議会ごとに違う（提出者に確かめる議会もある）ので、人を書かない
+  const handlingRule = (h) => `審査するかどうかは、${HANDLING_WHO[h.by] ? `${HANDLING_WHO[h.by]}案件ごとに決めます` : '案件ごとに決まります'}`;
+  const handlingNote = (h) => `扱いの決め方（${h.official ? '公式案内' : '議会事務局の回答'}の要点。${esc(ymd(h.at))}に確認${isStale(h.at) ? '。3か月以上前なので、出す前に確かめてください' : ''}）：${esc(h.note)}`;
+  function mailFromIntake(im, handling) {
     const [r, o] = im;
     const NOT_YET = 'まだ確かめられていません';
+    if (handling && r === 'accept') {
+      const rest = {
+        accept: '',
+        distribute: '。住民以外の郵送は議員に配付だけです',
+        no: '。住民以外は郵送では出せません',
+        unknown: `。住民以外の郵送の扱いは${NOT_YET}`,
+        ...Object.fromEntries(Object.entries(HELD).map(([k, t]) => [k, `。住民以外の郵送は${t}`])),
+      }[o];
+      const who = o === 'accept' ? '' : '住民の陳情を';
+      return { c: 'accept', handled: true, label: `📮 郵送で受け付けます（${who}${handlingRule(handling)}${rest}）` };
+    }
     const held = HELD[r] && (HELD[o] || o === 'unknown') ? HELD[r] : '';
     if (held) return { c: 'jisan', label: `郵送した陳情は${held}（審査はされません。審査してもらうには持参します）` };
     if (r === 'review' && o === 'review') return { c: 'ok', label: '📮 郵送でも審査されます（住民以外も）' };
@@ -331,7 +347,7 @@
     return null;
   }
   function mailRule(info) {
-    if (info.im) { const r = mailFromIntake(info.im); if (r) return r; }
+    if (info.im) { const r = mailFromIntake(info.im, info.handling); if (r) return r; }
     const fixed = { ok: '📮 郵送でも審査されます', jisan: '🚶 審査してもらうには持参が必要です（郵送すると議員に配付されます）', outside: '🚶 住民以外が審査してもらうには持参が必要です（郵送すると議員に配付されます）', none: 'この議会の陳情は、持参でも郵送でも議員に配付されます（委員会の審査はありません）' };
     if (info.policy) {
       const { mail_resident: resident, mail_nonresident: nonresident } = info.policy;
@@ -345,6 +361,7 @@
     }
     if (info.mail === 'ok') return mailFromIntake(['accept', 'unknown']);
     if (info.mail) return { c: info.mail === 'outside' ? 'jisan' : info.mail, label: fixed[info.mail] };
+    if (info.handling && !info.im) return { c: 'unknown', label: `${handlingRule(info.handling)}（郵送の扱いは、まだ確かめられていません）` };
     const t = [info.yusoNote, info.outsideNote].filter((x) => x && /郵送/.test(x)).join(' ');
     if (!t) return null;
     if (/関わらず|持参（または郵送）/.test(t)) return { c: 'none', label: 'この議会の陳情は、持参でも郵送でも議員に配付されるようです（委員会の審査はありません）' };
@@ -370,7 +387,7 @@
   }
   const checkedDate = (info) => { const p = info.policy; if ((p && /^旧 mail\.js/.test(p.note)) || (!p && info.mail)) return '2026-11-05'; if (p && p.verified_at) return p.verified_at; return (info.yusoNote || info.outsideNote) ? '2026-11-04' : ''; };
   const checkedTag = (info) => { const t = checkedOn(info); return t ? `<small class="wz-checked">（${esc(t)}${isStale(checkedDate(info)) ? '。3か月以上前なので、出す前に公式の案内で確かめてください' : ''}）</small>` : ''; };
-  const mailBadge = (info) => { const r = mailRule(info); return r ? `<span class="wz-mail ${r.c === 'ok' ? 'ok' : r.c === 'none' ? 'none' : r.c === 'unknown' || r.c === 'accept' ? 'unknown' : 'jisan'}">${esc(r.label)}</span>${r.c === 'unknown' ? '' : checkedTag(info)}` : ''; };
+  const mailBadge = (info) => { const r = mailRule(info); return r ? `<span class="wz-mail ${r.c === 'ok' ? 'ok' : r.c === 'none' ? 'none' : r.c === 'unknown' || r.c === 'accept' ? 'unknown' : 'jisan'}">${esc(r.label)}</span>${r.c === 'unknown' || r.handled ? '' : checkedTag(info)}` : ''; };
   const ONLY_HANDOUT = /配布|配付|参考資料/;
   // 受け付け方のデータベース（data/intake.js）の陳情の郵送の扱い。mail.js・mail-policy.js にない議会で使う
   // 値：review 審査する／distribute 配付だけ／accept 受け付けるが扱いは書いていない／no 受け付けない／unknown
@@ -400,6 +417,7 @@
     else if (im) n.push(im);
     // 扱いが分からない議会も多いので、分からないことを控えめに伝える（出すのをためらわせないよう、警告の形にはしない）
     else n.push('<span class="wz-mail unknown">郵送や、住民以外が出した陳情の扱いは、まだこのサイトで確かめられていません。審査されず議員に配付される議会もあるので、気になるときは議会事務局に聞いてみてください。</span>');
+    if (info.handling) n.push(handlingNote(info.handling));
     if (info.denshi) n.push('✅ 電子申請でも出せるようです（紙・封筒・切手は要りません）。');
     if (info.policy) {
       const q = clip(info.policy.source_quote);
@@ -992,7 +1010,8 @@
     const policy = window.MailPolicy && window.MailPolicy.get(pref, key);
     const d = (((window.INTAKE || {}).chinjo) || {})[`${pref}/${key}`];
     const im = d ? (d.mail && !(d.auto || []).includes('mail') ? d.mail : undefined) : info.im;
-    return m ? { ...info, mail: m[0], yusoNote: m[1], policy, im } : { ...info, policy, im };
+    const handling = d && d.handling;
+    return m ? { ...info, mail: m[0], yusoNote: m[1], policy, im, handling } : { ...info, policy, im, handling };
   };
 
   function formData() {
@@ -1414,6 +1433,7 @@
       // 所在地は宛名の用紙・ラベルに入るので、ここには出さない
       return `<li><b>${esc(label(c))}事務局</b>
         <span class="wz-row"><b>郵送</b>（<a href="guide#send">送り方</a>）${badge || '<span class="wz-mail none">郵送で審査してもらえるかは載っていませんでした（事務局に確認を）</span>'}</span>
+        ${info.handling ? `<span class="hint-sm">${handlingNote(info.handling)}</span>` : ''}
         ${badge ? '' : `<span class="wz-check-how">確認方法</span><ul class="wz-check-list">${check}</ul>`}
         ${accessHtml(pref, key) && `<span class="wz-row"><b>持参</b></span>${accessHtml(pref, key)}`}
         ${notes(info)}
@@ -1595,7 +1615,7 @@
         const r = state.kind === 'petition' ? mailRule(infoOf(id)) : null;
         const label = state.kind === 'request' ? '要望書の受付窓口（秘書課・担当課など）を自治体の公式サイトで確かめてください'
           : r ? r.label : '';
-        if (label) return `<li><b>${esc(municipalityName(id))}</b>：${esc(label)}${r ? checkedTag(infoOf(id)) : ''}${state.kind === 'petition' ? tipForm(id, true) : ''}</li>`;
+        if (label) return `<li><b>${esc(municipalityName(id))}</b>：${esc(label)}${r && !r.handled ? checkedTag(infoOf(id)) : ''}${state.kind === 'petition' ? tipForm(id, true) : ''}</li>`;
         const [pref, key] = officeKeys[id] || [];
         return `<li><b>${esc(municipalityName(id))}</b>：このサイトではまだ扱いを調べられていません。議会事務局に電話で次のことを聞くと確実です。${telHtml(pref, key, false)}
           <ul class="wz-ask">
@@ -1861,6 +1881,9 @@
         const info = infoOf(id);
         const r = mailRule(info);
         const name = `<b>${esc(municipalityName(id))}</b>`;
+        if (r && r.handled) {
+          return `<li>${name}：<b>${esc(r.label)}</b>${info.denshi ? '（電子申請でも出せるようです）' : ''}${more(`${handlingNote(info.handling)}<br>どちらになるかは、出したあとに決まります。このまま出してかまいません。`)}</li>`;
+        }
         if (r && r.c !== 'unknown') {
           // 公式案内で確かめた扱いだけを「電話は要らない」とする。自動で読み取っただけの扱いは確かめてもらう
           const sure = /公式案内で確認/.test(checkedOn(info)) && (!info.policy || info.policy.confidence === 'confirmed');
@@ -1871,7 +1894,7 @@
         const [pref, key] = officeKeys[id] || [];
         const denshi = info && info.denshi ? '<b>電子申請でも出せるようなので、それがいちばん手軽です。紙・封筒・切手は要りません</b>（出し方は下の「くわしい手順」の②）。' : '';
         const head = info && info.denshi ? '<b>電子申請で出すのがいちばん手軽です</b>（紙・封筒・切手は要りません）' : '<b>住んでいる議会なら、持参がいちばん確実です。</b>郵送でも届きます';
-        return `<li>${name}：${head}${more(`郵送の扱いはまだ分かっていません。電話しなくても出せます。${denshi}住んでいる議会なら持参すると、審査される見込みがいちばん高くなります。郵送でも届きますが、議会によっては審査されず議員に配るだけになります。審査まで確実にしたいときは、下の「電話で聞くこと」を議会事務局に聞きます（数分）。`)}${telHtml(pref, key, false)}</li>`;
+        return `<li>${name}：${head}${more(`${info.handling ? `${handlingNote(info.handling)}<br>` : ''}郵送の扱いはまだ分かっていません。電話しなくても出せます。${denshi}住んでいる議会なら持参すると、審査される見込みがいちばん高くなります。郵送でも届きますが、議会によっては審査されず議員に配るだけになります。審査まで確実にしたいときは、下の「電話で聞くこと」を議会事務局に聞きます（数分）。`)}${telHtml(pref, key, false)}</li>`;
       }).join('');
     }
     // 要望書は、宛先の自治体（役所）の代表番号も出す
