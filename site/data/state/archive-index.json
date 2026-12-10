@@ -1774,6 +1774,22 @@
       "fetchedAt": "2026-12-09T23:55:08.119Z",
       "sha256": "e4a71d89271849f8f9e296ca88f7b4e9fbf037806d421a202182d7b81fd69d36",
       "localPath": "sources/archive/2026-12-09-e4a71d892718.jpg"
+    },
+    {
+      "url": "https://www.town.aizumi.lg.jp/gikai/information/",
+      "title": "藍住町議会への請願・陳情（藍住町議会）",
+      "note": "事務局の返事で案内されたページ",
+      "fetchedAt": "2026-12-10T00:47:44.024Z",
+      "sha256": "3b0b12d08eabf0ea390cfd422bf8c80cfd7ffd78da2600b7c4ac8dc9d6b79117",
+      "localPath": "sources/archive/2026-12-10-3b0b12d08eab.html"
+    },
+    {
+      "url": "https://www.town.aizumi.lg.jp/_files/00575850/toriatukaikijun.pdf",
+      "title": "藍住町議会陳情書等取扱基準（令和6年7月11日 藍住町議会告示第1号）",
+      "note": "事務局の返事で案内された基準",
+      "fetchedAt": "2026-12-10T00:47:44.567Z",
+      "sha256": "6b75ebd88b91064b2cc580bf04459b7c0010bbff514094c90d670567c25930a2",
+      "localPath": "sources/archive/2026-12-10-6b75ebd88b91.pdf"
     }
   ]
 }
