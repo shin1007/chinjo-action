@@ -139,7 +139,7 @@
   // 都道府県を選んだときの一覧・現在地から近い議会・自治体名や郵便番号で探した結果で使う。attr は押したときの data-〇〇、sub は議会名の下の小さな字
   // 記号の説明（凡例）。記号はマスと同じ色で見せ、説明は短く。パソコンの幅では横に並び、スマホの幅では2列になる
   const RES_LEGEND = `<caption class="wz-legend"><span class="wz-legend-lead">住んでいる人が出したときの扱い</span><ul>${[
-    ['ok', '審査', '委員会で審査'], ['jisan', '配布', '議員に配るだけ'], ['jisan', '要望扱い', '要望書として扱う（審査しない）'], ['jisan', '議長預かり', '議長が預かる（審査しない）'], ['unknown', '可', '審査か配布か未確認'], ['none', '×', '受け付けない'],
+    ['ok', '審査', '委員会で審査'], ['jisan', '配布', '議員に配るだけ'], ['jisan', '要望扱い', '要望書として扱う（審査しない）'], ['jisan', '議長預かり', '議長が預かる（審査しない）'], ['unknown', '可', '審査か配布か未確認'], ['none', '×', '受け付けない・扱わない'],
     ['none', '－', 'まだ分からない'], ['unknown', '住民のみ', '住民以外は出せない'], ['none', '回答待ち', '議会に問い合わせ中'], ['none', '未調査', 'まだ調べていない'],
   ].map(([c, k, t]) => `<li><b class="${c}">${k}</b>${t}</li>`).join('')}</ul></caption>`;
   function resTable(ids, attr, sub) {
@@ -390,7 +390,7 @@
   const mailBadge = (info) => { const r = mailRule(info); return r ? `<span class="wz-mail ${r.c === 'ok' ? 'ok' : r.c === 'none' ? 'none' : r.c === 'unknown' || r.c === 'accept' ? 'unknown' : 'jisan'}">${esc(r.label)}</span>${r.c === 'unknown' || r.handled ? '' : checkedTag(info)}` : ''; };
   const ONLY_HANDOUT = /配布|配付|参考資料/;
   // 受け付け方のデータベース（data/intake.js）の陳情の郵送の扱い。mail.js・mail-policy.js にない議会で使う
-  // 値：review 審査する／distribute 配付だけ／accept 受け付けるが扱いは書いていない／no 受け付けない／unknown
+  // 値：review 審査する／distribute 配付だけ／accept 受け付けるが扱いは書いていない／no 受け付けない・陳情として扱わない／unknown
   function intakeMail(id) {
     const d = intakeOf(id, 'chinjo');
     if (!d || !d.mail) return '';
@@ -471,7 +471,7 @@
     if (kind === 'yobo' && d.mail && d.mail.some(OK)) push('mail', `📮 郵送で出せます${viaText(d.mail)}${d.mail_address ? `。送り先：〒${esc(d.mail_zip || '')}　${esc(d.mail_address)}${d.mail_to ? `　${esc(d.mail_to)}` : ''}` : '（送り先の部署は案内ページで確かめます）'}。`);
     if (kind === 'yobo' && d.mail && !d.mail.some(OK) && d.mail.includes('no')) push('mail', '郵送では受け付けていません。');
     if (d.form && !d.form.some(OK) && d.form.includes('no')) push('form', 'Webフォーム・電子申請では受け付けていません。');
-    if (d.email && !d.email.some(OK) && d.email.includes('no')) push('email', 'メールでは受け付けていません。');
+    if (d.email && !d.email.some(OK) && d.email.includes('no')) push('email', kind === 'yobo' ? 'メールでは受け付けていません。' : 'メールでは受け付けていないか、送っても陳情として扱われません。');
     if (d.name_published === 'yes') push('name_published', '⚠ 陳情者の氏名は、会議録や文書表などで公開されます。');
     if (d.name_published === 'no') push('name_published', '陳情者の氏名は公開されないと案内されています。');
     if (d.statement === 'yes') push('statement', '委員会で陳情者が趣旨を説明（意見陳述）できます。');

@@ -19,7 +19,7 @@ const DIR = path.join(DATA, 'intake');
 const FILES = { chinjo: path.join(DIR, 'chinjo.jsonl'), yobo: path.join(DIR, 'yobo.jsonl') };
 
 const METHODS = ['hand', 'mail', 'email', 'form', 'fax'];
-// 陳情：review 審査する／distribute 配付・閲覧だけ／as_request 審査せず要望書として扱う／chair_hold 審査せず「議長預かり」／accept 受け付けるが扱いは書いていない／no 受け付けない／unknown
+// 陳情：review 審査する／distribute 配付・閲覧だけ／as_request 審査せず要望書として扱う／chair_hold 審査せず「議長預かり」／accept 受け付けるが扱いは書いていない／no 受け付けない（受け取っても陳情として扱わず配付もしないものを含む）／unknown
 // 要望：accept 受け付ける／no 受け付けない／unknown
 const VALUES = {
   chinjo: new Set(['review', 'distribute', 'as_request', 'chair_hold', 'accept', 'no', 'unknown']),

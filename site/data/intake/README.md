@@ -68,7 +68,7 @@
 ```
 
 ### methods の値
-- 陳情：`review` 審査する／`distribute` 配付・閲覧だけ／`accept` 受け付けるが扱いは書いていない／`no` 受け付けない／`unknown`
+- 陳情：`review` 審査する／`distribute` 配付・閲覧だけ／`accept` 受け付けるが扱いは書いていない／`no` 受け付けない（受け取っても陳情として扱わず、議員への配付もしないものを含む）／`unknown`
 - 要望：`accept` 受け付ける／`no` 受け付けない／`unknown`
 
 例：「持参のみ」は hand=review・mail=no、「住民以外の郵送は配付だけ」は mail={review, distribute}。
