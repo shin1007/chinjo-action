@@ -313,8 +313,9 @@
   // 審査されない扱いのうち、議員に配付されるとは限らないもの
   const HELD = { as_request: '要望書として扱われます', chair_hold: '「議長預かり」になります' };
   // 審査するかどうかを案件ごとに決める議会（data/intake.js の handling＝{ by, note, at }）の、決める人
-  const HANDLING_WHO = { chair: '議長が', steering: '議会運営委員会などの協議で', members: '議員の意向で', mixed: '議長や委員会が', other: '議会が' };
-  const handlingRule = (h) => `審査するかどうかは、${HANDLING_WHO[h.by]}案件ごとに決めます`;
+  const HANDLING_WHO = { chair: '議長が', steering: '議会運営委員会などの協議で', members: '議員の意向で', mixed: '議長や委員会が' };
+  // other は決める人が議会ごとに違う（提出者に確かめる議会もある）ので、人を書かない
+  const handlingRule = (h) => `審査するかどうかは、${HANDLING_WHO[h.by] ? `${HANDLING_WHO[h.by]}案件ごとに決めます` : '案件ごとに決まります'}`;
   const handlingNote = (h) => `扱いの決め方（${h.official ? '公式案内' : '議会事務局の回答'}の要点。${esc(ymd(h.at))}に確認${isStale(h.at) ? '。3か月以上前なので、出す前に確かめてください' : ''}）：${esc(h.note)}`;
   function mailFromIntake(im, handling) {
     const [r, o] = im;
@@ -347,7 +348,6 @@
   }
   function mailRule(info) {
     if (info.im) { const r = mailFromIntake(info.im, info.handling); if (r) return r; }
-    else if (info.handling) return { c: 'unknown', label: `${handlingRule(info.handling)}（郵送の扱いは、まだ確かめられていません）` };
     const fixed = { ok: '📮 郵送でも審査されます', jisan: '🚶 審査してもらうには持参が必要です（郵送すると議員に配付されます）', outside: '🚶 住民以外が審査してもらうには持参が必要です（郵送すると議員に配付されます）', none: 'この議会の陳情は、持参でも郵送でも議員に配付されます（委員会の審査はありません）' };
     if (info.policy) {
       const { mail_resident: resident, mail_nonresident: nonresident } = info.policy;
@@ -361,6 +361,7 @@
     }
     if (info.mail === 'ok') return mailFromIntake(['accept', 'unknown']);
     if (info.mail) return { c: info.mail === 'outside' ? 'jisan' : info.mail, label: fixed[info.mail] };
+    if (info.handling && !info.im) return { c: 'unknown', label: `${handlingRule(info.handling)}（郵送の扱いは、まだ確かめられていません）` };
     const t = [info.yusoNote, info.outsideNote].filter((x) => x && /郵送/.test(x)).join(' ');
     if (!t) return null;
     if (/関わらず|持参（または郵送）/.test(t)) return { c: 'none', label: 'この議会の陳情は、持参でも郵送でも議員に配付されるようです（委員会の審査はありません）' };
@@ -1881,7 +1882,7 @@
         const r = mailRule(info);
         const name = `<b>${esc(municipalityName(id))}</b>`;
         if (r && r.handled) {
-          return `<li>${name}：<b>${esc(r.label)}</b>${more(`${handlingNote(info.handling)}<br>どちらになるかは、出したあとに決まります。このまま出してかまいません。`)}</li>`;
+          return `<li>${name}：<b>${esc(r.label)}</b>${info.denshi ? '（電子申請でも出せるようです）' : ''}${more(`${handlingNote(info.handling)}<br>どちらになるかは、出したあとに決まります。このまま出してかまいません。`)}</li>`;
         }
         if (r && r.c !== 'unknown') {
           // 公式案内で確かめた扱いだけを「電話は要らない」とする。自動で読み取っただけの扱いは確かめてもらう
