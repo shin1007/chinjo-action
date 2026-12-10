@@ -1805,6 +1805,14 @@
       "fetchedAt": "2026-12-10T00:51:18.365Z",
       "sha256": "a2688edad6529dac2ff721164c6835f357a5f1fbf98e202d625a0bc604ca3953",
       "localPath": "sources/archive/2026-12-10-a2688edad652.pdf"
+    },
+    {
+      "url": "https://www.rikubetsu.jp/gikai/seigan/",
+      "title": "陳情・請願の方法（陸別町議会）",
+      "note": "事務局の回答と照合した案内ページ",
+      "fetchedAt": "2026-12-10T00:54:01.872Z",
+      "sha256": "4b38b719e63f87215ad95562cff820c7b620034838ebc67ca5d529e969399ee3",
+      "localPath": "sources/archive/2026-12-10-4b38b719e63f.html"
     }
   ]
 }
