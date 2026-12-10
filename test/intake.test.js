@@ -35,7 +35,7 @@ test('電話で聞く議会の一覧と DB の件数が合う（郵送の扱い�
   assert.ok(unknown - listed >= 0 && unknown - listed <= 3, `DB ${unknown} と一覧 ${listed} の差が大きい`);
 });
 
-test('受け付け方のDBの全部の行に人口がある（総務省の表と表記が違う「ヶ・ケ」「恵・惠」などは、サイトの名前で municipality-populations.json に入れる）', () => {
+test('受け付け方のDBの全部の行に人口がある（総務省の表と表記が違う「ヶ・ケ」「恵・惠」などの表記は総務省の表に合わせ、 municipality-populations.json に入れる）', () => {
   for (const kind of ['chinjo', 'yobo']) {
     const missing = fs.readFileSync(require('path').join(__dirname, `../site/data/intake/${kind}.jsonl`), 'utf8').split('\n').filter(Boolean)
       .map((l) => JSON.parse(l)).filter((r) => !r.population).map((r) => r.id);

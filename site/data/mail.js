@@ -116,7 +116,7 @@ window.MAIL = {
 "船橋市":["ok", "市議会事務局までご持参されるか、郵送によりご提出ください。", "https://www.city.funabashi.lg.jp/assembly/006/001/p062980.html"],
 "千葉市":["outside", "市外から提出・郵送されたもの（近隣市等の住民から提出・郵送された陳情で、願意が本市に関わる内容であると議長が認めたものを除く。）", "https://www.city.chiba.jp/shigikai/seitin-goannai.html"],
 "@":["none", "陳情書が提出された場合、写しを各議員に配付するとともに、知事やその他の関係執行機関にその内容を通知します。", "https://www.pref.chiba.lg.jp/gikai/giji/aramashi/seigan.html"],
-"袖ヶ浦市":["jisan","郵送の場合で、提出期限までに議会事務局へ説明に来られない、または常任委員会で趣旨説明ができない場合は、本会議での審議は行わず、参考配布のみとさせていただきます。","https://www.city.sodegaura.lg.jp/site/shigikai/tinnjyou.html"],
+"袖ケ浦市":["jisan","郵送の場合で、提出期限までに議会事務局へ説明に来られない、または常任委員会で趣旨説明ができない場合は、本会議での審議は行わず、参考配布のみとさせていただきます。","https://www.city.sodegaura.lg.jp/site/shigikai/tinnjyou.html"],
 "白井市":["ok","提出方法は郵送でも受け付けますが、特に市内の方が陳情を提出される場合は、審査をスムーズに行うにあたり、持参書類及び次の事項を確認させていただくため、ご持参下さるようにお願いします。","https://www.city.shiroi.chiba.jp/soshiki/gikai/gjk001/gjk004/gjk014/1596610217400.html"],
 "長生郡長南町":["jisan","※郵送による陳情については、委員会及び本会議での審査は行わず、議員への配付のみの取り扱いとなります。","https://www.town.chonan.chiba.jp/chousei/gikai/6734/"]},
 "東京都":{
