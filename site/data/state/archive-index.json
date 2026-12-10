@@ -1790,6 +1790,21 @@
       "fetchedAt": "2026-12-10T00:47:44.567Z",
       "sha256": "6b75ebd88b91064b2cc580bf04459b7c0010bbff514094c90d670567c25930a2",
       "localPath": "sources/archive/2026-12-10-6b75ebd88b91.pdf"
+    },
+    {
+      "url": "https://www.pref.gunma.jp/site/gikai/25700.html",
+      "title": "請願・陳情の手引き（群馬県議会）",
+      "note": "議事課の回答で案内されたページ",
+      "fetchedAt": "2026-12-10T00:51:17.888Z",
+      "sha256": "bc47c5a74cae0f6498ef3d2c1f04263de4878fc7f3c819d35fb23ad1498bf3a9",
+      "localPath": "sources/archive/2026-12-10-bc47c5a74cae.html"
+    },
+    {
+      "url": "https://www.pref.gunma.jp/uploaded/attachment/51398.pdf",
+      "title": "陳情書様式例（群馬県議会）",
+      "fetchedAt": "2026-12-10T00:51:18.365Z",
+      "sha256": "a2688edad6529dac2ff721164c6835f357a5f1fbf98e202d625a0bc604ca3953",
+      "localPath": "sources/archive/2026-12-10-a2688edad652.pdf"
     }
   ]
 }
