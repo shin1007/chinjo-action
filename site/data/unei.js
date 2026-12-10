@@ -450,8 +450,8 @@ window.UNEI = {
    },
    {
     "kind": "yobo",
-    "id": "青森県/東津軽郡外ケ浜町",
-    "to": "東津軽郡外ケ浜町長",
+    "id": "青森県/東津軽郡外ヶ浜町",
+    "to": "東津軽郡外ヶ浜町長",
     "handling": "accept",
     "page": "https://www.town.sotogahama.lg.jp/gyosei/koutyou/",
     "form": ""

@@ -77,7 +77,6 @@
 - mail.js `ok` → mail 住民 accept・住民以外 unknown（案内は「郵送でも受け付ける」とだけで、審査か配付かは書いていない。2026-12-01 に「両方 review」から直した）。`outside` → mail 住民 review・住民以外 distribute。`jisan` → mail 両方 distribute・hand 住民 review。`none` → mail・hand とも distribute。
 - councils.js の `denshi` → form 住民 accept（route は auto_extract。公式サイトで確かめ直す）。`deadline`・`yusoNote`・`outsideNote` は sources に auto_extract として残した。
 - request-pages.js → 要望の page_url・page_title（auto_extract）。出し方はまだ全部 unknown。
-- 人口が入っていないもの（人口のデータにない）：外ケ浜町・龍ケ崎市・鎌ケ谷市・袖ケ浦市・須恵町。
 
 ## まだ反映していないもの
 - サイト（wizard.js など）はまだ mail.js・councils.js を読んでいる。こちらへ切り替えるのは別の作業。

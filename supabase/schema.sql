@@ -384,3 +384,10 @@ drop view if exists public.support_month_totals;
 create view public.support_month_totals with (security_invoker = true) as select * from private.support_month_totals;
 revoke all on public.support_month_totals from anon, authenticated;
 grant select on public.support_month_totals to anon;
+
+-- 2026-12-10：5つの議会の名前を総務省の表の表記にそろえた。前の表記で届いた報告を新しい名前に移す（何度実行してもよい）
+update public.reports set council = '外ヶ浜町議会' where pref = '青森県' and council = '外ケ浜町議会';
+update public.reports set council = '龍ケ崎市議会' where pref = '茨城県' and council = '龍ヶ崎市議会';
+update public.reports set council = '鎌ケ谷市議会' where pref = '千葉県' and council = '鎌ヶ谷市議会';
+update public.reports set council = '袖ケ浦市議会' where pref = '千葉県' and council = '袖ヶ浦市議会';
+update public.reports set council = '須惠町議会' where pref = '福岡県' and council = '須恵町議会';

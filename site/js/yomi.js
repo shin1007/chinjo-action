@@ -77,7 +77,7 @@ window.Yomi = (() => {
   }
 
   // 漢字の名前の書き方の違いをそろえる：鎌ケ谷／鎌ヶ谷／鎌が谷、全角・半角、空白、末尾の「議会」「市」など
-  const plain = (t) => t.normalize('NFKC').replace(/\s+/g, '').replace(/[ヶヵケが]/g, 'ケ').replace(/[ノの之]/g, 'ノ').replace(/[竜龍]/g, '竜');
+  const plain = (t) => t.normalize('NFKC').replace(/\s+/g, '').replace(/[ヶヵケが]/g, 'ケ').replace(/[ノの之]/g, 'ノ').replace(/[竜龍]/g, '竜').replace(/惠/g, '恵');
   const plainQuery = (q) => plain(q).replace(/(議会)$/, '').replace(/(都|道|府|県|市|区|町|村)$/, '') || plain(q);
 
   // 入力 q が、名前 name または読み kana にどれだけ当てはまるか：2＝そのまま含む、1＝打ち間違いを許せば当たる、0＝当たらない
