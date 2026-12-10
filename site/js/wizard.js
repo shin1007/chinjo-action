@@ -1697,7 +1697,7 @@
     }
   }
   // 議長は交代するので、読み取ってから半年を超えた氏名には、確かめるように添える
-  const chairOld = (a) => Date.now() - new Date(a.chair_checked_at).getTime() > 183 * 86400000;
+  function chairOld(a) { return Date.now() - new Date(a.chair_checked_at).getTime() > 183 * 86400000; }
   function renderChairs(filled) {
     const list = real();
     $('wzChairs').innerHTML = list.map((c) => {
