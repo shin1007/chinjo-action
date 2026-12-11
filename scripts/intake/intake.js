@@ -174,6 +174,8 @@ function checkKind(kind) {
     if (r.ref_copies !== undefined && (!Number.isInteger(r.ref_copies) || r.ref_copies < 2 || !String(r.copies || '').normalize('NFKC').includes(String(r.ref_copies)))) errs.push(`${at} ref_copies が整数でないか、copies の文に書かれていない`);
     // conditions：事務局が課す特別な条件（文の配列）。ref_limit：参考資料の枚数などの決まり（文）
     if (r.conditions !== undefined && (!Array.isArray(r.conditions) || !r.conditions.length || r.conditions.some((c) => typeof c !== 'string' || !c.trim()))) errs.push(`${at} conditions が文の配列でない`);
+    // email_addr：アドレスそのもの。mailto: のリンクから拾った文字参照（&#…;）や ?subject= を残さない
+    if (r.email_addr !== undefined && !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(r.email_addr)) errs.push(`${at} email_addr がメールアドレスでない（${String(r.email_addr).slice(0, 40)}）`);
     if (r.ref_limit !== undefined && (typeof r.ref_limit !== 'string' || !r.ref_limit.trim())) errs.push(`${at} ref_limit が文でない`);
     // handling：受理した陳情を、審査にするか配付だけにするかを案件ごとに決める議会の、決め方（methods は accept のまま）。by＝決める人、note＝返事の要点（文）
     if (r.handling !== undefined) {

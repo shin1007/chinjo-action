@@ -98,7 +98,7 @@ function read(kind, row, page) {
   // フォーム・メールのリンク
   const formLinks = [];
   for (const l of page.links || []) {
-    if (/^mailto:/i.test(l.href)) { if (!row.email_addr) setF('email_addr', l.href.replace(/^mailto:/i, '').split('?')[0], `リンク：${l.text}`); }
+    if (/^mailto:/i.test(l.href)) { const addr = l.href.replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/^mailto:/i, '').split(/[?%]/)[0]; if (!row.email_addr && addr.includes('@')) setF('email_addr', addr, `リンク：${l.text}`); }
     else if (/form|shinsei|e-?apply|graffer|logoform|inquiry|contact|toiawase/i.test(l.href) && /フォーム|送信|投稿|電子申請|オンライン|入力|申請|問い?合わ?せ|問合せ/.test(l.text)) formLinks.push(l);
   }
   // フォームは全部集めて、提出用（submit）・質問用（inquiry）に分ける。サイト共通の入口や関係のないフォームは入れない（scripts/intake/intake-forms.js）
