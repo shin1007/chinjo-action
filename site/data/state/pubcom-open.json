@@ -270,12 +270,6 @@
   ],
   "千葉県/@": [
    {
-    "title": "印旛沼及び手賀沼に係る湖沼水質保全計画（第9期）【素案】に関する意見募集について",
-    "url": "https://www.pref.chiba.lg.jp/suiho/iken/r8/dai9ki-ikenboshuu.html",
-    "deadline": "2026-12-10",
-    "first_seen": "2026-12-01"
-   },
-   {
     "title": "千葉県国民保護計画変更（案）に関する意見募集",
     "url": "https://www.pref.chiba.lg.jp/bousaik/iken/2026/kokuhokeikaku.html",
     "deadline": "2026-12-11",
@@ -438,24 +432,10 @@
     "first_seen": "2026-12-01"
    },
    {
-    "title": "鎌ケ谷市総合基本計画後期基本計画第2次実施計画（案）",
-    "url": "https://www.city.kamagaya.chiba.jp/sesakumidashi/sesaku-jyouhou/public-index/2jijikkeibosyu.html",
-    "deadline": "2026-12-10",
-    "first_seen": "2026-12-01"
-   },
-   {
     "title": "第4期鎌ケ谷市教育振興基本計画（案）",
     "url": "https://www.city.kamagaya.chiba.jp/sesakumidashi/sesaku-jyouhou/public-index/dai4kikeikakuann.html",
     "deadline": "2027-01-04",
     "first_seen": "2026-12-07"
-   }
-  ],
-  "和歌山県/和歌山市": [
-   {
-    "title": "和歌山市都市計画マスタープランの一部変更に対する市民意見募集について",
-    "url": "https://www.city.wakayama.wakayama.jp/kurashi/douro_kouen_machi/1009501/1068784.html",
-    "deadline": "2026-12-10",
-    "first_seen": "2026-12-01"
    }
   ],
   "和歌山県/橋本市": [
@@ -786,12 +766,6 @@
   ],
   "宮崎県/@": [
    {
-    "title": "「第8次宮崎県医療計画中間見直し(素案)」に関する意見募集について",
-    "url": "https://www.pref.miyazaki.lg.jp/iryoseisaku/press/2026/11/20261105130754.html",
-    "deadline": "2026-12-10",
-    "first_seen": "2026-12-01"
-   },
-   {
     "title": "「宮崎県高齢者保健福祉計画」素案の意見公募（パブリック・コメント）について",
     "url": "https://www.pref.miyazaki.lg.jp/choju/press/2026/11/20261109102321.html",
     "deadline": "2026-12-16",
@@ -899,12 +873,6 @@
     "title": "「岐阜県住生活基本計画（案）」",
     "url": "https://www.pref.gifu.lg.jp/page/525706.html",
     "deadline": "2026-12-24",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "岐阜県土地利用基本計画（第六次）（案）",
-    "url": "https://www.pref.gifu.lg.jp/page/522423.html",
-    "deadline": "2026-12-10",
     "first_seen": "2026-12-01"
    }
   ],
@@ -1994,14 +1962,6 @@
     "first_seen": "2026-12-07"
    }
   ],
-  "群馬県/利根郡川場村": [
-   {
-    "title": "農業経営基盤の強化の促進に関する基本的な構想の見直しに係るパブリックコメント（意見募集）について",
-    "url": "https://www.vill.kawaba.gunma.jp/kurashi/pub-comment/001422.html",
-    "deadline": "2026-12-10",
-    "first_seen": "2026-12-01"
-   }
-  ],
   "群馬県/前橋市": [
    {
     "title": "【募集中】第6次前橋市男女共同参画基本計画（案）に関するパブリックコメント（意見募集）の実施について",
@@ -2282,14 +2242,6 @@
     "first_seen": "2026-12-07"
    }
   ],
-  "青森県/むつ市": [
-   {
-    "title": "むつ市総合経営計画（素案）",
-    "url": "https://www.city.mutsu.lg.jp/government/katsudou/kyoudou/2026-1110-1702-27.html",
-    "deadline": "2026-12-10",
-    "first_seen": "2026-12-01"
-   }
-  ],
   "青森県/八戸市": [
    {
     "title": "第6次八戸市男女共同参画基本計画（案）に対するパブリックコメントの実施について",
@@ -2329,12 +2281,6 @@
     "title": "「富士宮市下水道事業経営戦略(案)」に係るパブリック・コメント(募集)",
     "url": "https://www.city.fujinomiya.lg.jp/1015310000/p004227.html",
     "deadline": "2026-12-25",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "「第4次富士宮市こども読書活動推進計画(案)」に係るパブリック・コメント(募集)",
-    "url": "https://www.city.fujinomiya.lg.jp/1015310000/p004224.html",
-    "deadline": "2026-12-10",
     "first_seen": "2026-12-01"
    }
   ],
@@ -2435,5 +2381,5 @@
    }
   ]
  },
- "checked": "2026-12-10"
+ "checked": "2026-12-11"
 }
