@@ -235,7 +235,7 @@ window.UNEI = {
     "to": "鶴ヶ島市議会",
     "handling": "distribute",
     "page": "https://www.city.tsurugashima.lg.jp/gikai/page001144.html",
-    "form": ""
+    "form": "https://logoform.jp/form/chro/958143"
    },
    {
     "kind": "chinjo",
@@ -333,7 +333,7 @@ window.UNEI = {
     "to": "横浜市長",
     "handling": "accept",
     "page": "https://www.city.yokohama.lg.jp/kocho/teian.html",
-    "form": "",
+    "form": "https://shinsei.city.yokohama.lg.jp/cu/141003/ea/residents/procedures/apply/43e04da1-b2d8-4e4b-b1d3-27ab820f9c3d/start",
     "skip": "フォームが横浜市民だけのもの（2026年11月26日に運営者が確かめた）"
    },
    {
@@ -358,7 +358,7 @@ window.UNEI = {
     "to": "成田市議会",
     "handling": "distribute",
     "page": "https://www.city.narita.chiba.jp/gikai/index0087.html",
-    "form": ""
+    "form": "https://logoform.jp/form/kR3j/633403"
    },
    {
     "kind": "chinjo",
@@ -374,7 +374,7 @@ window.UNEI = {
     "to": "浜田市議会",
     "handling": "review",
     "page": "https://www.city.hamada.shimane.jp/www/gikai/contents/1731023779477/index.html",
-    "form": ""
+    "form": "https://ttzk.graffer.jp/city-hamada/smart-apply/apply-procedure-alias/tinzyou"
    },
    {
     "kind": "yobo",
@@ -390,7 +390,7 @@ window.UNEI = {
     "to": "成田市長",
     "handling": "accept",
     "page": "https://www.city.narita.chiba.jp/shisei/page101500.html",
-    "form": ""
+    "form": "https://logoform.jp/form/kR3j/1871104"
    },
    {
     "kind": "yobo",
@@ -398,7 +398,7 @@ window.UNEI = {
     "to": "佐倉市長",
     "handling": "accept",
     "page": "https://www.city.sakura.lg.jp/soshiki/hishoka/96/4696.html",
-    "form": ""
+    "form": "https://www.city.sakura.lg.jp/cgi-bin/inquiry.php/9?page_no=4696"
    },
    {
     "kind": "yobo",
@@ -406,7 +406,7 @@ window.UNEI = {
     "to": "狛江市長",
     "handling": "accept",
     "page": "https://www.city.komae.tokyo.jp/index.cfm/50,0,413,html",
-    "form": ""
+    "form": "https://www.city.komae.tokyo.jp/index.cfm/50,73918,413,html"
    },
    {
     "kind": "yobo",
@@ -438,7 +438,7 @@ window.UNEI = {
     "to": "新居浜市長",
     "handling": "accept",
     "page": "https://www.city.niihama.lg.jp/soshiki/hisyokouhou/siminnokoe.html",
-    "form": ""
+    "form": "https://www.city.niihama.lg.jp/ques/questionnaire.php?openid=7"
    },
    {
     "kind": "yobo",
@@ -446,7 +446,7 @@ window.UNEI = {
     "to": "根室市長",
     "handling": "accept",
     "page": "https://www.city.nemuro.hokkaido.jp/lifeinfo/kakuka/soumubu/soumu/kouhoukoutyou/4711.html",
-    "form": ""
+    "form": "https://www.city.nemuro.hokkaido.jp/cgi-bin/inquiry.php/49?page_no=4711"
    },
    {
     "kind": "yobo",
@@ -454,7 +454,7 @@ window.UNEI = {
     "to": "東津軽郡外ヶ浜町長",
     "handling": "accept",
     "page": "https://www.town.sotogahama.lg.jp/gyosei/koutyou/",
-    "form": ""
+    "form": "https://apply.e-tumo.jp/town-sotogahama-aomori-u/offer/offerList_detail?tempSeq=10136"
    },
    {
     "kind": "yobo",
@@ -462,7 +462,7 @@ window.UNEI = {
     "to": "上尾市長",
     "handling": "accept",
     "page": "https://www.city.ageo.lg.jp/page/4-hagaki.html",
-    "form": ""
+    "form": "https://www.city.ageo.lg.jp/ques/questionnaire.php?openid=309"
    },
    {
     "kind": "yobo",
@@ -470,7 +470,7 @@ window.UNEI = {
     "to": "茅ヶ崎市長",
     "handling": "accept",
     "page": "https://www.city.chigasaki.kanagawa.jp/1052150/soudan/1003933.html",
-    "form": ""
+    "form": "https://www.city.chigasaki.kanagawa.jp/cgi-bin/enquetes/83a27c88f0df4cd787a44c8b6cbef9d6"
    },
    {
     "kind": "yobo",
@@ -478,7 +478,7 @@ window.UNEI = {
     "to": "富士宮市長",
     "handling": "accept",
     "page": "https://www.city.fujinomiya.lg.jp/municipal_government/llti2b000000271s.html",
-    "form": ""
+    "form": "https://logoform.jp/form/GgrE/shichohenotegami"
    },
    {
     "kind": "yobo",
@@ -542,7 +542,7 @@ window.UNEI = {
     "to": "佐倉市議会",
     "handling": "distribute",
     "page": "https://sakurashigikai.gijiroku.com/seiganchinjo.asp",
-    "form": ""
+    "form": "https://apply.e-tumo.jp/city-sakura-chiba-u/offer/offerList_detail?tempSeq=61436"
    },
    {
     "kind": "chinjo",
@@ -582,7 +582,7 @@ window.UNEI = {
     "to": "倉吉市議会",
     "handling": "accept",
     "page": "https://www.city.kurayoshi.lg.jp/6589.htm",
-    "form": ""
+    "form": "https://apply.e-tumo.jp/city-kurayoshi-tottori-u/offer/offerList_detail?tempSeq=12946"
    },
    {
     "kind": "chinjo",
@@ -590,15 +590,15 @@ window.UNEI = {
     "to": "長崎県議会",
     "handling": "accept",
     "page": "https://www.pref.nagasaki.jp/gikai/5030.html",
-    "form": ""
+    "form": "https://apply.e-tumo.jp/pref-nagasaki-u/offer/offerList_detail?tempSeq=4232"
    },
    {
     "kind": "yobo",
     "id": "宮城県/宮城郡松島町",
     "to": "宮城郡松島町長",
     "handling": "accept",
-    "page": "",
-    "form": ""
+    "page": "https://www.town.miyagi-matsushima.lg.jp/soshiki/4/index.html",
+    "form": "https://www.town.miyagi-matsushima.lg.jp/form/detail.php?sec_sec1=4"
    },
    {
     "kind": "yobo",
@@ -606,7 +606,7 @@ window.UNEI = {
     "to": "山武郡芝山町長",
     "handling": "accept",
     "page": "https://www.town.shibayama.lg.jp/0000001876.html",
-    "form": ""
+    "form": "https://www.town.shibayama.lg.jp/module/shareform.php?so_cd=5-2-0-0-0"
    },
    {
     "kind": "yobo",
@@ -614,7 +614,7 @@ window.UNEI = {
     "to": "知多市長",
     "handling": "accept",
     "page": "https://www.city.chita.lg.jp/contact/shichou/",
-    "form": ""
+    "form": "https://www.city.chita.lg.jp/contact/shichou/88/"
    },
    {
     "kind": "yobo",
@@ -646,7 +646,7 @@ window.UNEI = {
     "to": "旭市議会",
     "handling": "accept",
     "page": "https://www.city.asahi.lg.jp/soshiki/23/1156.html",
-    "form": ""
+    "form": "https://app.oss.myna.go.jp/Application/procdetail/initGet?UF/1HFrjVEs8dbwpl5WMs6zsgAR+yY1WSR6K0HAqSWy6ZsLglxMK8IYK52z6GP4WYvQn2cxulz4ZMYpDjahB65WsLuJo/hvqfL4YSfu0Hzd6jzrSCLeuruXAP1pmUolqdI2yjZdboigHrLa4GYTTFA=="
    },
    {
     "kind": "chinjo",
@@ -686,7 +686,7 @@ window.UNEI = {
     "to": "神栖市長",
     "handling": "accept",
     "page": "https://www.city.kamisu.ibaraki.jp/shisei/kocho/1003094.html",
-    "form": ""
+    "form": "https://apply.e-tumo.jp/city-kamisu-ibaraki-u/profile/userLogin_initDisplay?nextURL=CqTLFdO4voYB3vHIqvg0wt7dRrdLP0zYtUINsUzZVMsQBNjlCWSX%2B6KcodZhSel4hX9vxWkQF8Ip%0D%0AEvl9vw8Cg4hSjU7mMy7xIOxt9fj%2FTi%2B%2FOrIgvVUkkw%3D%3D%2FFG4CDiBoKY%3D%0D%0A"
    },
    {
     "kind": "yobo",
@@ -694,7 +694,7 @@ window.UNEI = {
     "to": "下野市長",
     "handling": "accept",
     "page": "https://www.city.shimotsuke.lg.jp/0031/info-0000002490-3.html",
-    "form": ""
+    "form": "https://lgpos.task-asp.net/cu/092169/ea/residents/procedures/apply/2e449eb5-fc67-408f-9ac1-3f011dbc73b9/start"
    },
    {
     "kind": "yobo",
@@ -702,7 +702,7 @@ window.UNEI = {
     "to": "宿毛市長",
     "handling": "accept",
     "page": "https://www.city.sukumo.kochi.jp/docs-05/p0101240601.html",
-    "form": ""
+    "form": "https://apply.e-tumo.jp/city-sukumo-kochi-u/offer/offerList_detail?tempSeq=22659"
    },
    {
     "kind": "yobo",
@@ -710,7 +710,7 @@ window.UNEI = {
     "to": "四万十市長",
     "handling": "accept",
     "page": "https://www.city.shimanto.lg.jp/soshiki/4/4455.html",
-    "form": ""
+    "form": "https://www.city.shimanto.lg.jp/ques/questionnaire.php?openid=11"
    },
    {
     "kind": "yobo",
@@ -750,7 +750,7 @@ window.UNEI = {
     "to": "石川県議会",
     "handling": "accept",
     "page": "https://www.pref.ishikawa.lg.jp/gikai/hirakareta/seigan.html",
-    "form": ""
+    "form": "https://ttzk.graffer.jp/pref-ishikawa/smart-apply/apply-procedure/2703911075288598420"
    },
    {
     "kind": "chinjo",
@@ -806,7 +806,7 @@ window.UNEI = {
     "to": "池田市議会",
     "handling": "accept",
     "page": "https://www.city.ikeda.osaka.jp/shisei_info/gikai/21043.html",
-    "form": ""
+    "form": "https://logoform.jp/form/7xtY/1527128"
    },
    {
     "kind": "chinjo",
@@ -838,7 +838,7 @@ window.UNEI = {
     "to": "高知県議会",
     "handling": "accept",
     "page": "https://gikai.pref.kochi.lg.jp/procedure/petition.html",
-    "form": ""
+    "form": "https://apply.e-tumo.jp/pref-kochi-u/offer/offerList_detail?tempSeq=19298"
    },
    {
     "kind": "chinjo",
@@ -862,7 +862,7 @@ window.UNEI = {
     "to": "東彼杵郡東彼杵町議会",
     "handling": "accept",
     "page": "https://www.town.higashisonogi.lg.jp/gyoseijoho/gikai/798.html",
-    "form": ""
+    "form": "https://apply.e-tumo.jp/town-higashisonogi-nagasaki-u/offer/offerList_detail?tempSeq=5002"
    },
    {
     "kind": "chinjo",
@@ -886,7 +886,7 @@ window.UNEI = {
     "to": "気仙郡住田町長",
     "handling": "accept",
     "page": "",
-    "form": ""
+    "form": "https://www.town.sumita.iwate.jp/inquiry/1/"
    },
    {
     "kind": "yobo",
@@ -918,7 +918,7 @@ window.UNEI = {
     "to": "栃木県知事",
     "handling": "accept",
     "page": "https://www.pref.tochigi.lg.jp/c05/pref/kouhou/iken/chijiakusesu.html",
-    "form": ""
+    "form": "https://www.kocho.pref.tochigi.lg.jp/kenminkoe/client"
    },
    {
     "kind": "yobo",
@@ -926,7 +926,7 @@ window.UNEI = {
     "to": "邑楽郡邑楽町長",
     "handling": "accept",
     "page": "https://www.town.ora.gunma.jp/form/contact/index.html",
-    "form": ""
+    "form": "https://www.town.ora.gunma.jp/form/contact/index.html"
    },
    {
     "kind": "yobo",
@@ -958,7 +958,7 @@ window.UNEI = {
     "to": "中野区長",
     "handling": "accept",
     "page": "https://www.city.tokyo-nakano.lg.jp/cgi-bin/formmail/formmail.cgi?d=kuminnokoe",
-    "form": ""
+    "form": "https://www.city.tokyo-nakano.lg.jp/cgi-bin/formmail/formmail.cgi?d=kuminnokoe"
    },
    {
     "kind": "yobo",
@@ -966,7 +966,7 @@ window.UNEI = {
     "to": "調布市長",
     "handling": "accept",
     "page": "https://www.city.chofu.lg.jp/030060/p019032.html",
-    "form": ""
+    "form": "https://www.city.chofu.lg.jp/030060/p019056.html"
    },
    {
     "kind": "yobo",
@@ -974,7 +974,7 @@ window.UNEI = {
     "to": "越前市長",
     "handling": "accept",
     "page": "https://www.city.echizen.lg.jp/other/shicho/iken/index.html",
-    "form": ""
+    "form": "https://www.city.echizen.lg.jp/other/shicho/iken/index.html"
    },
    {
     "kind": "yobo",
@@ -982,7 +982,7 @@ window.UNEI = {
     "to": "伊豆の国市長",
     "handling": "accept",
     "page": "https://www.city.izunokuni.shizuoka.jp/shiminnokoe.html",
-    "form": ""
+    "form": "https://www.city.izunokuni.shizuoka.jp/nyuryokuform/nyuryokuform/ssl2.html"
    },
    {
     "kind": "yobo",
@@ -990,15 +990,15 @@ window.UNEI = {
     "to": "清須市長",
     "handling": "accept",
     "page": "https://www.city.kiyosu.aichi.jp/cgi-bin/form_enq/formmail.cgi?d=goikenbako",
-    "form": ""
+    "form": "https://www.city.kiyosu.aichi.jp/cgi-bin/form_enq/formmail.cgi?d=goikenbako"
    },
    {
     "kind": "yobo",
     "id": "愛知県/みよし市",
     "to": "みよし市長",
     "handling": "accept",
-    "page": "",
-    "form": ""
+    "page": "https://www.city.aichi-miyoshi.lg.jp/soshiki/shichokoshitsu/hisho/15/11152.html",
+    "form": "https://www.city.aichi-miyoshi.lg.jp/cgi-bin/inquiry.php/1?page_no=11152"
    },
    {
     "kind": "yobo",
@@ -1006,7 +1006,7 @@ window.UNEI = {
     "to": "蒲生郡日野町長",
     "handling": "accept",
     "page": "https://www.town.shiga-hino.lg.jp/mailform/opinion.cgi",
-    "form": ""
+    "form": "https://www.town.shiga-hino.lg.jp/mailform/opinion.cgi"
    },
    {
     "kind": "yobo",
@@ -1014,7 +1014,7 @@ window.UNEI = {
     "to": "池田市長",
     "handling": "accept",
     "page": "https://www.city.ikeda.osaka.jp/shisei_info/comment/goiken/1418446491929.html",
-    "form": ""
+    "form": "https://www.city.ikeda.osaka.jp/cgi-bin/inquiry.php/1"
    },
    {
     "kind": "yobo",
@@ -1022,7 +1022,7 @@ window.UNEI = {
     "to": "阪南市長",
     "handling": "accept",
     "page": "https://www.city.hannan.lg.jp/cgi-bin/inquiry.php/1?page_no=1",
-    "form": ""
+    "form": "https://www.city.hannan.lg.jp/cgi-bin/inquiry.php/1?page_no=1"
    },
    {
     "kind": "yobo",
@@ -1030,7 +1030,7 @@ window.UNEI = {
     "to": "泉南郡田尻町長",
     "handling": "accept",
     "page": "https://www.town.tajiri.osaka.jp/gyoseijoho/koho_kocho/meyasubako/1564.html",
-    "form": ""
+    "form": "https://www.town.tajiri.osaka.jp/cgi-bin/inquiry.php/1?page_no=1617"
    },
    {
     "kind": "yobo",
@@ -1038,7 +1038,7 @@ window.UNEI = {
     "to": "天理市長",
     "handling": "accept",
     "page": "https://www.city.tenri.nara.jp/cgi-bin/inquiry.php/59",
-    "form": ""
+    "form": "https://www.city.tenri.nara.jp/cgi-bin/inquiry.php/59"
    },
    {
     "kind": "yobo",
@@ -1046,7 +1046,7 @@ window.UNEI = {
     "to": "鳥取県知事",
     "handling": "accept",
     "page": "https://www.pref.tottori.lg.jp/koe/",
-    "form": ""
+    "form": "https://apply.e-tumo.jp/pref-tottori-u/offer/offerList_detail?tempSeq=11796"
    },
    {
     "kind": "yobo",
@@ -1054,7 +1054,7 @@ window.UNEI = {
     "to": "高松市長",
     "handling": "accept",
     "page": "https://www.city.takamatsu.kagawa.jp/homepage/otoiawase.html",
-    "form": ""
+    "form": "https://www.city.takamatsu.kagawa.jp/udopen/teigen/teigen_uketuke.html"
    },
    {
     "kind": "yobo",
@@ -1078,7 +1078,7 @@ window.UNEI = {
     "to": "雲仙市長",
     "handling": "accept",
     "page": "https://www.city.unzen.nagasaki.jp/dynamic/entry/pub/ansform.aspx?c_id=39&entry_ins=1",
-    "form": ""
+    "form": "https://www.city.unzen.nagasaki.jp/dynamic/entry/pub/ansform.aspx?c_id=39&entry_ins=1"
    },
    {
     "kind": "yobo",
@@ -1086,7 +1086,7 @@ window.UNEI = {
     "to": "中津市長",
     "handling": "accept",
     "page": "https://www.city-nakatsu.jp/contact/mayorform/",
-    "form": ""
+    "form": "https://www.city-nakatsu.jp/contact/mayorform/"
    },
    {
     "kind": "yobo",
@@ -1102,7 +1102,143 @@ window.UNEI = {
     "to": "宜野湾市長",
     "handling": "accept",
     "page": "https://www.city.ginowan.lg.jp/site/iken_yobo/3058.html",
+    "form": "https://www.city.ginowan.lg.jp/cgi-bin/inquiry.php/161?page_no=3058"
+   },
+   {
+    "kind": "chinjo",
+    "id": "福島県/@",
+    "to": "福島県議会",
+    "handling": "distribute",
+    "page": "https://www.pref.fukushima.lg.jp/site/gikai/seigan-tinjyou.html",
+    "form": "https://apply.e-tumo.jp/pref-fukushima-u/offer/offerList_detail?tempSeq=937"
+   },
+   {
+    "kind": "chinjo",
+    "id": "栃木県/@",
+    "to": "栃木県議会",
+    "handling": "accept",
+    "page": "https://www.pref.tochigi.lg.jp/kengikai/oshirase/seigan/index.html",
+    "form": "https://apply.e-tumo.jp/pref-tochigi-u/offer/offerList_detail?tempSeq=7911"
+   },
+   {
+    "kind": "chinjo",
+    "id": "群馬県/@",
+    "to": "群馬県議会",
+    "handling": "distribute",
+    "page": "https://www.pref.gunma.jp/site/gikai/25700.html",
+    "form": "https://logoform.jp/form/9cfD/1165801"
+   },
+   {
+    "kind": "chinjo",
+    "id": "千葉県/銚子市",
+    "to": "銚子市議会",
+    "handling": "accept",
+    "page": "https://www.city.choshi.chiba.jp/gikai/index0187.html",
+    "form": "https://myna.go.jp/applications/general-purpose/procedure?applicationCode=006000020122025yj8afyzx-pk7j-mh8j-jpwn-3txfui8ik5rx001"
+   },
+   {
+    "kind": "chinjo",
+    "id": "福井県/坂井市",
+    "to": "坂井市議会",
+    "handling": "review",
+    "page": "https://www.city.fukui-sakai.lg.jp/gikai/teirei/seigan-chinjo/index.html",
+    "form": "https://logoform.jp/form/vZNt/970725"
+   },
+   {
+    "kind": "chinjo",
+    "id": "滋賀県/米原市",
+    "to": "米原市議会",
+    "handling": "accept",
+    "page": "https://www.city.maibara.lg.jp/soshiki/gikai/gikai/seigan/index.html",
     "form": ""
+   },
+   {
+    "kind": "chinjo",
+    "id": "山口県/周南市",
+    "to": "周南市議会",
+    "handling": "distribute",
+    "page": "https://www.city.shunan.lg.jp/site/gk/4718.html",
+    "form": ""
+   },
+   {
+    "kind": "yobo",
+    "id": "青森県/三戸郡三戸町",
+    "to": "三戸郡三戸町長",
+    "handling": "accept",
+    "page": "https://www.town.sannohe.aomori.jp/about/index.html",
+    "form": "https://www.town.sannohe.aomori.jp/cgi-bin/inquiry.php/5?page_no=275"
+   },
+   {
+    "kind": "yobo",
+    "id": "茨城県/ひたちなか市",
+    "to": "ひたちなか市長",
+    "handling": "accept",
+    "page": "https://www.city.hitachinaka.lg.jp/shisei/koho/1003299.html",
+    "form": ""
+   },
+   {
+    "kind": "yobo",
+    "id": "埼玉県/入間郡越生町",
+    "to": "入間郡越生町長",
+    "handling": "accept",
+    "page": "https://www.town.ogose.saitama.jp/chousei/1453290415756.html",
+    "form": ""
+   },
+   {
+    "kind": "yobo",
+    "id": "千葉県/銚子市",
+    "to": "銚子市長",
+    "handling": "accept",
+    "page": "https://www.city.choshi.chiba.jp/shisei/index0397.html",
+    "form": "https://www.city.choshi.chiba.jp/form/?f=mayor.html"
+   },
+   {
+    "kind": "yobo",
+    "id": "千葉県/袖ケ浦市",
+    "to": "袖ケ浦市長",
+    "handling": "accept",
+    "page": "https://www.city.sodegaura.lg.jp/site/mayor/densi-siminnokoe.html",
+    "form": "https://logoform.jp/form/tSXa/106925"
+   },
+   {
+    "kind": "yobo",
+    "id": "静岡県/@",
+    "to": "静岡県知事",
+    "handling": "accept",
+    "page": "https://www.pref.shizuoka.jp/kensei/pr/hiroba/index.html",
+    "form": "https://apply.e-tumo.jp/pref-shizuoka-u/offer/offerList_detail?tempSeq=18961"
+   },
+   {
+    "kind": "yobo",
+    "id": "三重県/津市",
+    "to": "津市長",
+    "handling": "accept",
+    "page": "https://www.info.city.tsu.mie.jp/shisei/kouhou_kouchou_kouhou/1007591/1007595.html",
+    "form": "https://logoform.jp/f/o7OJa"
+   },
+   {
+    "kind": "yobo",
+    "id": "兵庫県/@",
+    "to": "兵庫県知事",
+    "handling": "accept",
+    "page": "https://web.pref.hyogo.lg.jp/kk04/teianbako/teiannbako-goikennshokai.html",
+    "form": "https://web.pref.hyogo.lg.jp/sawayaka/teianbako_goiken.html"
+   },
+   {
+    "kind": "yobo",
+    "id": "鳥取県/八頭郡八頭町",
+    "to": "八頭郡八頭町長",
+    "handling": "accept",
+    "page": "https://www.town.yazu.tottori.jp/site/voice/",
+    "form": "https://www.town.yazu.tottori.jp/ques/questionnaire.php?openid=2"
+   },
+   {
+    "kind": "yobo",
+    "id": "福岡県/@",
+    "to": "福岡県知事",
+    "handling": "accept",
+    "page": "https://www.pref.fukuoka.lg.jp/life/8/72/395/",
+    "form": "https://shinsei.pref.fukuoka.lg.jp/SksJuminWeb/EntryForm?id=kXe4dOmF"
    }
   ]
  }
