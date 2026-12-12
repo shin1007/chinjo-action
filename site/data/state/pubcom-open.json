@@ -270,21 +270,9 @@
   ],
   "千葉県/@": [
    {
-    "title": "千葉県国民保護計画変更（案）に関する意見募集",
-    "url": "https://www.pref.chiba.lg.jp/bousaik/iken/2026/kokuhokeikaku.html",
-    "deadline": "2026-12-11",
-    "first_seen": "2026-12-01"
-   },
-   {
     "title": "千葉県一般廃棄物処理長期広域化・集約化計画（素案）に関する意見募集について",
     "url": "https://www.pref.chiba.lg.jp/shigen/iken/2026/kouikikakeikaku-iken.html",
     "deadline": "2026-12-28",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "手繰第3種漁業の制限措置及び許可又は起業の認可を申請すべき期間（案）に関する意見募集について",
-    "url": "https://www.pref.chiba.lg.jp/suisan/iken/r8/teguri3.html",
-    "deadline": "2026-12-11",
     "first_seen": "2026-12-01"
    }
   ],
@@ -692,14 +680,6 @@
     "first_seen": "2026-12-01"
    }
   ],
-  "奈良県/御所市": [
-   {
-    "title": "「いきいきプランGOSE（健康増進計画・食育推進計画・自殺対策計画）（案）」の策定に係る意見公募（パブリックコメント）を実施します",
-    "url": "https://www.city.gose.nara.jp/0000001295.html",
-    "deadline": "2026-12-11",
-    "first_seen": "2026-12-01"
-   }
-  ],
   "宮城県/多賀城市": [
    {
     "title": "第10期介護保険事業計画（素案）に関するパブリックコメントを募集します",
@@ -1076,12 +1056,6 @@
   ],
   "岩手県/奥州市": [
    {
-    "title": "奥州市ジェンダー平等推進プラン（第3次奥州市男女共同参画計画）（案）に対する意見を募集します（パブリックコメント）",
-    "url": "https://www.city.oshu.iwate.jp/gyosei/koho_kocho/3/19466.html",
-    "deadline": "2026-12-11",
-    "first_seen": "2026-12-01"
-   },
-   {
     "title": "「第3次奥州市生涯学習基本計画（案）」についてのご意見を募集します（パブリックコメント）",
     "url": "https://www.city.oshu.iwate.jp/gyosei/koho_kocho/3/19551.html",
     "deadline": "2027-01-08",
@@ -1263,14 +1237,6 @@
     "title": "長岡市地域防災計画（本編） 令和8年度修正（案）について",
     "url": "https://www.city.nagaoka.niigata.jp/shisei/cate07/public-comment/bousai-r08.html",
     "deadline": "2026-12-17",
-    "first_seen": "2026-12-01"
-   }
-  ],
-  "東京都/文京区": [
-   {
-    "title": "文京区男女平等参画推進計画（素案）について",
-    "url": "https://www.city.bunkyo.lg.jp/b005/p006206.html",
-    "deadline": "2026-12-11",
     "first_seen": "2026-12-01"
    }
   ],
@@ -1478,12 +1444,6 @@
     "url": "https://www.city.minato.tokyo.jp/kankyouseisaku/kankyoukihonkeikakuikenbosyu.html",
     "deadline": "2026-12-21",
     "first_seen": "2026-12-01"
-   },
-   {
-    "title": "MINATOビジョン（素案）についてのご意見募集",
-    "url": "https://www.city.minato.tokyo.jp/kikaku/minatovision/soan.html",
-    "deadline": "2026-12-11",
-    "first_seen": "2026-12-01"
    }
   ],
   "東京都/荒川区": [
@@ -1615,12 +1575,6 @@
    }
   ],
   "滋賀県/近江八幡市": [
-   {
-    "title": "第2期近江八幡市生涯学習社会づくり推進計画【素案】の策定に係るパブリックコメントについて",
-    "url": "https://www.city.omihachiman.lg.jp/gyosei/public/21970.html",
-    "deadline": "2026-12-11",
-    "first_seen": "2026-12-01"
-   },
    {
     "title": "第3期近江八幡市教育振興基本計画(素案)のパブリックコメントを実施します",
     "url": "https://www.city.omihachiman.lg.jp/gyosei/public/42744.html",
@@ -1773,12 +1727,6 @@
    }
   ],
   "神奈川県/海老名市": [
-   {
-    "title": "海老名市立スポーツ施設設置条例及び同施行規則等一部改正に係るパブリックコメントの実施について",
-    "url": "https://www.city.ebina.kanagawa.jp/koho/public/1019409.html",
-    "deadline": "2026-12-11",
-    "first_seen": "2026-12-01"
-   },
    {
     "title": "えびな高齢者プラン21【第10期】（案）の策定に係るパブリックコメントの実施について",
     "url": "https://www.city.ebina.kanagawa.jp/koho/public/1016015.html",
@@ -2381,5 +2329,5 @@
    }
   ]
  },
- "checked": "2026-12-11"
+ "checked": "2026-12-12"
 }
