@@ -39,3 +39,9 @@ test('長い文は判定のもとになった語のまわりを引く', () => {
   const long = 'あ'.repeat(200) + '案内板を交換しました。';
   assert.match(judge(answerPart(toText(`<h2>ご意見</h2><p>x</p><h2>回答</h2><p>${long}</p>`))).quote, /交換しました/);
 });
+
+test('お礼のあいさつだけ・回答の後ろの案内では判定しない', () => {
+  assert.strictEqual(judge(answerPart(page('x', '貴重なご意見をいただき、ありがとうございます。'))).result, null);
+  const t = page('x', '道路の改良は国の所管です。［この回答に対する意見募集］ご意見を送ることはできません。');
+  assert.strictEqual(judge(answerPart(t)).result, null);
+});
