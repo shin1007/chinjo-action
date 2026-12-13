@@ -1380,6 +1380,16 @@
         ${ask ? '<span class="hint-sm">電話では「陳情を出したいので、出し方と次の締切、郵送でも審査されるか教えてください」と聞けば足ります。平日の昼間につながります。</span>' : ''}`;
   }
 
+  // FAX：data/fax.js → { c：議会事務局, y：役所 } = [番号, 載っていたページ]。受け付け方の DB で FAX で受け付けると確かめた議会・自治体だけ出す（#877）
+  function faxHtml(pref, key, kind) {
+    const f = ((((window.FAX || {})[pref] || {})[key]) || {})[kind];
+    const d = (((window.INTAKE || {})[kind === 'c' ? 'chinjo' : 'yobo']) || {})[`${pref}/${key}`] || {};
+    const ok = (d.fax || []).some((v) => ['accept', 'review', 'distribute'].includes(v)) && !(d.auto || []).includes('fax');
+    if (!f || !ok) return '';
+    const [no, src] = f;
+    return `<span class="wz-tel">📠 ${kind === 'c' ? '議会事務局' : '役所'}の FAX：${esc(no)}（${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">載っていたページ</a>` : '事務局からのメールの署名'}。機械で読み取った番号なので、送る前に載っていたページで確かめてください）</span>`;
+  }
+
   // 提出の記録：選んだ内容（「テーマ/項目id」）と、その議会に同じ内容の記録があるか
   const askIds = () => [...new Set(cur().flatMap(keysOf))].map((k) => `${window.THEME.id}/${k}`);
   const sameAsks = (c) => {
@@ -1459,6 +1469,7 @@
         ${notes(info)}
         ${sameHtml(c)}
         ${badge ? telHtml(pref, key, !page) : ''}
+        ${faxHtml(pref, key, 'c')}
         ${page ? '' : `<span>陳情の出し方のページが見つかりませんでした（調査中${window.Common.known('chinjo', 'page_url')}）。小さな議会では案内ページを置いていないことも多いので、議会事務局に電話で出し方と締切を聞くのが確実です。<a href="${esc(window.Common.askUrl(`${label(c)}の陳情の出し方`, '出し方の案内ページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">案内ページを知っていれば、ご意見で教えてください</a></span>`}
         ${badge && !partial ? '' : `<span class="hint-sm">郵送の扱い${partial ? '（分かっていない分）' : ''}：調査中${window.Common.known('chinjo', 'mail')}。<a href="${esc(window.Common.askUrl(`${label(c)}の陳情の郵送の扱い`, '郵送で審査されるかが分かる公式の案内ページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">分かる方は、ご意見で教えてください</a></span>`}
         <span class="wz-links">${links}</span>
@@ -1922,7 +1933,7 @@
       }).join('');
     }
     // 要望書は、宛先の自治体（役所）の代表番号も出す
-    if (state.kind === 'request') html += list.map((id) => { const t = telMainHtml(id); return t ? `<li>${esc(municipalityName(id))}：${t}</li>` : ''; }).join('');
+    if (state.kind === 'request') html += list.map((id) => { const [pf, ky] = officeKeys[id] || []; const t = telMainHtml(id) + (pf ? faxHtml(pf, ky, 'y') : ''); return t ? `<li>${esc(municipalityName(id))}：${t}</li>` : ''; }).join('');
     $('wzNowAsk').innerHTML = html;
     renderCallInfo();
     renderKindParts();

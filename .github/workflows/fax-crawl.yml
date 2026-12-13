@@ -1,0 +1,34 @@
+# FAX で陳情・要望を出せる議会・自治体の FAX 番号を、公式の案内ページと公式サイトのトップから読み取る（scripts/data/fax-crawl.js、#877）。
+# 結果は site/data/fax.js と都道府県ごとのファイル（site/data/pref）。作成画面の出し方メモに出る。変わったら main に入れる。
+# 対象は FAX で受け付けると分かっている200ほどの議会・自治体だけ。1つにつき案内ページとトップページを開くだけで、議会・自治体には連絡しない。
+name: fax-crawl
+on:
+  schedule:
+    - cron: '0 22 1 */3 *'   # 3か月に1回（1・4・7・10月の2日 7:00、日本時間）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fax-crawl
+  cancel-in-progress: false
+jobs:
+  fax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/data/fax-crawl.js --fetch | tee out.txt
+      - run: node scripts/data/split-pref-data.js
+      - run: npm test
+      - name: main に入れる
+        run: |
+          git diff --quiet site/data && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add site/data/fax.js site/data/pref
+          git commit -m "FAX の番号を読み取り直す（$(date +%Y-%m-%d)、fax-crawl）：$(tail -1 out.txt)"
+          git pull --rebase origin main
+          git push origin HEAD:main
