@@ -8,6 +8,7 @@ Supabase は容量に限りがあるので、ここ（リポジトリ）に置�
 | `lists.jsonl` | 自治体ごとの、回答の一覧のページ。1行1自治体 |
 | `items.jsonl` | 一覧から集めた個別の回答。1行1件。選んだ項目に関係がないものも全部入れる |
 | `result.jsonl` | 回答のページの本文を開いて、回答の部分の文から結果を判定し直したもの（`node scripts/intake/kaito-result.js --fetch`、GitHub の kaito-result で3か月に1回）。items.jsonl と kaito-build.js がこれを使う |
+| `result-review.jsonl` | result.jsonl の判定を、引いた文を読んで見直したもの。1行：`{url, result, by, at, why}`。機械の判定より優先する |
 
 作り方：`node scripts/intake/kaito-fetch.js`（一覧を探してリンクを集める。手元の `scripts/.intake-cache/kaito/` に置く）→ `node scripts/intake/kaito-build.js`（jsonl と作成画面用の `site/data/kaito.js` を書き出す）。
 関係のある項目（`asks`）は、題名に言い換えの語（scripts/data/search-words.js）があるものを、手元の Ollama（qwen3:8b）に「同じ話題か」を聞いて決める。日付は関係のあるものだけ、ページを開いて読み取る。
@@ -31,7 +32,7 @@ Supabase は容量に限りがあるので、ここ（リポジトリ）に置�
  "date": "2026-01-28",            // 年月日。読み取れなければ null
  "date_kind": "掲載",             // 回答／受付／掲載（掲載・更新・見出しの後の日付）
  "result": "reflected",           // reflected 反映した／considering 検討する／noted 参考にする／not_reflected できない／陳情では adopted 採択・rejected 不採択など／null
- "result_by": "body",             // body 回答の本文から判定した（result.jsonl）／title 題名だけから推し量った
+ "result_by": "body",             // body 回答の本文から判定した（result.jsonl）／checked 引いた文を読んで見直した（result-review.jsonl）／title 題名だけから推し量った
  "result_quote": "…増設しました。", // body のとき、判定のもとにした回答の文
  "asks": ["kenko/l_smoke_free"],  // 関係のある項目（テーマ/項目ID）
  "found_at": "2026-11-13",

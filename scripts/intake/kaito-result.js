@@ -15,6 +15,8 @@ const { execFileSync } = require('child_process');
 const DIR = path.join(__dirname, '..', '..', 'site', 'data', 'kaito');
 const IF = path.join(DIR, 'items.jsonl');
 const RF = path.join(DIR, 'result.jsonl');
+// 人（または Claude）が引いた文を読んで見直した結果。1行：{url, title?, result, by, at, why}。機械の判定より優先する
+const VF = path.join(DIR, 'result-review.jsonl');
 const readJsonl = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(JSON.parse) : []);
 const writeJsonl = (f, rows) => fs.writeFileSync(f, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
 
@@ -26,15 +28,17 @@ const RESULTS = ['reflected', 'considering', 'noted', 'not_reflected'];
 
 // 回答の見出し（短い行）
 const ANS_HEAD = /^[\s【［\[〔<＜◆◇■□●○・(（]*(?:\d+\s*)?(?:(?:市|町|区|県|村|府|都|道|当局|担当課|担当部署|所管課|担当)(?:から)?の?)?(?:回答|お答え|ご回答|回答内容|回答要旨|考え方|対応(?:状況|結果|内容)?)(?:\s*[(（][^)）]{0,20}[)）])?[\s】］\]〕>＞:：)）]*$/;
-// 行の途中の「回答：」「【回答】」
-const ANS_INLINE = /(?:【(?:市|町|区|県|村|府|都|道)?の?回答】|(?:^|\s)(?:市|町|区|県|村)?の?(?:回答|お答え|考え方)\s*[:：])/;
+// 行の途中の「回答：」「【回答】」、行の頭の「市の回答」
+const ANS_INLINE = /(?:【(?:市|町|区|県|村|府|都|道)?の?回答】|(?:^|\s)(?:市|町|区|県|村)?の?(?:回答|お答え|考え方)\s*[:：]|^(?:市|町|区|県|村|府|都|道)の(?:回答|考え方))/;
+// 意見の見出し（回答の見出しは、これより後ろにあるものを選ぶ。上のメニューなどの「回答」を拾わないため）
+const Q_HEAD = /^[\s【［\[〔<＜◆◇■□●○・(（]*(?:\d+\s*)?(?:お寄せいただいた|いただいた|寄せられた)?(?:ご意見|ご質問|ご提言|ご提案|ご要望|意見|質問|提言|提案|要望|お便り|手紙)(?:の?(?:内容|要旨|概要))?[\s】］\]〕>＞:：)）]*$/;
 // 回答の終わり（問い合わせ先・ページの下の部分）
 const ANS_END = /^(?:このページ|お問い合わせ|問い合わせ先|問合せ先|このページに関する|担当課|担当部署|所管課|掲載日|更新日|アンケート|PDFファイル|Adobe|より良いウェブ|ページの先頭)/;
 
-const DONE_WORD = '(?:設置|改善|修繕|変更|見直|追加|開始|実施|導入|反映|対応|掲載|整備|補修|撤去|改修|修正|更新|拡大|延長|増設|増便|配置|作成|記載|改め|交換|移設|新設|明記|周知|改定|拡充|充実|設け|始め|取り入れ|盛り込|改良|塗り直|清掃|剪定|伐採|設定|再開|運行|開設|表示|貼|張り替|植え替)';
+const DONE_WORD = '(?:設置|改善|修繕|変更|見直|追加|開始|実施|導入|反映|対応|掲載|整備|補修|撤去|改修|修正|更新|拡大|延長|増設|増便|配置|作成|記載|改め|交換|移設|新設|明記|周知|改定|拡充|充実|設け|始め|取り入れ|盛り込|改良|塗り直|清掃|剪定|伐採|設定|再開|運行|開設|表示|貼|張り替|植え替|調整|指導|徹底|掲出|伝達|是正|削除|訂正|点検|撤廃|廃止|要望|依頼|申し入れ)';
 const DONE = new RegExp(`${DONE_WORD}[^。、]{0,14}(?:しました|いたしました|致しました|行いました|おこないました|始めました|ました)(?:[。！!]|$)|(?:する|行う|いたす)こと(?:と|に)(?:しました|いたしました|致しました|なりました)`);
 const NOT_DONE_SENT = /予定|検討|今後|将来|できれば|すでに|既に|従来から|以前から|これまでも|ところですが|まいりました|参りました|てきました|ていました|されていました/;
-const REJECT = /困難|考えておりません|考えていません|予定はありません|予定はございません|予定しておりません|できません|いたしかねます|致しかねます|しかねます|見送|難しい|行っておりません|ございません。|変更する考えはありません|理解(?:を)?(?:いただ|賜)/;
+const REJECT = /困難|考えておりません|考えていません|予定はありません|予定はございません|予定しておりません|できません|いたしかねます|致しかねます|しかねます|見送|難しい|行っておりません|考えはありません|考えはございません/;
 const CONSIDER = /検討(?:して(?:まいり|参り|いき|行き)ます|いたします|致します|します|を進めて|を行って|してまいりたい|していきたい)|研究して(?:まいり|参り|いき)ます|協議して(?:まいり|参り|いき)ます/;
 const NOTED = /参考に(?:させて|して)(?:いただ|まいり|参り)|参考と(?:させて|して)|今後の.{0,10}(?:参考|取組|事業)に|受け止め|貴重なご意見/;
 
@@ -57,12 +61,14 @@ function answerPart(text, title) {
     lines = text.slice(i, i + 2500).split('\n');
   }
   let start = -1;
-  for (let i = 0; i < lines.length; i++) {
-    if (lines[i].length <= 24 && ANS_HEAD.test(lines[i])) { start = i + 1; break; }
-  }
+  const qi = lines.findIndex((l) => l.length <= 24 && Q_HEAD.test(l));
+  const heads = lines.map((l, i) => (l.length <= 24 && ANS_HEAD.test(l) ? i : -1)).filter((i) => i >= 0);
+  // 意見の見出しの後ろの最初の回答の見出し。意見の見出しがなければ最後の回答の見出し
+  const h = qi >= 0 ? heads.find((i) => i > qi) : heads[heads.length - 1];
+  if (h !== undefined) start = h + 1;
   let first = '';
   if (start < 0) {
-    for (let i = 0; i < lines.length; i++) {
+    for (let i = Math.max(qi, 0); i < lines.length; i++) {
       const m = lines[i].match(ANS_INLINE);
       if (m) { start = i + 1; first = lines[i].slice(m.index + m[0].length); break; }
     }
@@ -80,7 +86,14 @@ function answerPart(text, title) {
 }
 
 const sentences = (s) => s.replace(/\n/g, '').split(/(?<=[。！!])/).map((x) => x.trim()).filter(Boolean);
-const cut = (s) => (s.length > 120 ? s.slice(0, 119) + '…' : s);
+// 長い文は、判定のもとになった語のまわりを残す
+const cut = (s, re) => {
+  if (s.length <= 120) return s;
+  const m = re && s.match(re);
+  const end = m ? Math.min(s.length, m.index + m[0].length + 10) : 119;
+  const from = Math.max(0, end - 118);
+  return (from ? '…' : '') + s.slice(from, end) + (end < s.length ? '…' : '');
+};
 
 // 回答の部分の文から判定する
 function judge(answer) {
@@ -88,22 +101,26 @@ function judge(answer) {
   const S = sentences(answer);
   const find = (re, not) => S.find((x) => re.test(x) && !(not && not.test(x)));
   let q;
-  if ((q = find(DONE, NOT_DONE_SENT))) return { result: 'reflected', quote: cut(q) };
-  if ((q = find(REJECT))) return { result: 'not_reflected', quote: cut(q) };
-  if ((q = find(CONSIDER))) return { result: 'considering', quote: cut(q) };
-  if ((q = find(NOTED))) return { result: 'noted', quote: cut(q) };
+  if ((q = find(DONE, NOT_DONE_SENT))) return { result: 'reflected', quote: cut(q, DONE) };
+  if ((q = find(REJECT))) return { result: 'not_reflected', quote: cut(q, REJECT) };
+  if ((q = find(CONSIDER))) return { result: 'considering', quote: cut(q, CONSIDER) };
+  if ((q = find(NOTED))) return { result: 'noted', quote: cut(q, NOTED) };
   return { result: null, quote: null };
 }
 
 // result.jsonl を items にあてる（kaito-build.js からも使う）
 function applyResults(items) {
   const R = new Map(readJsonl(RF).map((r) => [r.url + '\t' + (r.title || ''), r]));
+  const V = new Map(readJsonl(VF).map((r) => [r.url + '\t' + (r.title || ''), r]));
   for (const it of items) {
-    const r = R.get(it.url + '\t' + (it.file_title ? it.title : '')) || R.get(it.url + '\t');
+    const k = it.url + '\t' + (it.file_title ? it.title : '');
+    const r = R.get(k) || R.get(it.url + '\t');
+    const v = V.get(k) || V.get(it.url + '\t');
     if (r && r.by === 'body') { it.result = r.result; it.result_quote = r.quote; it.result_by = 'body'; } else {
       delete it.result_quote;
       if (it.result) it.result_by = 'title'; else delete it.result_by;
     }
+    if (v) { it.result = v.result; it.result_by = 'checked'; it.result_checked = v.by; } else delete it.result_checked;
   }
   return items;
 }
