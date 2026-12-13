@@ -15,6 +15,12 @@ const feeds = require('../../site/data/pubcom-feeds.json');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const limit = +arg('--limit', 99999), only = arg('--only', '');
 const MAX_LINKS = 30; // 1ページから覚える案件らしいリンクの数
+const MAX_INDEX = 3; // 1ページから開く、案件の一覧のページの数
+const MAX_CHILD = 8; // 一覧のページ1つから読む案件の数
+// 案件ではなく、案件の一覧のページの題名（台帳の除外の規則 GENERIC と、「募集中・実施中・令和N年度・今年度」）
+const CASE_WORD = /（案）|\(案\)|素案|計画|条例|方針|プラン|ビジョン|指針|改正|改定|について/; // 個々の案件の題名にある語
+const isIndex = (t) => db.GENERIC.test(t) || (/募集中|実施中|(?:令和\d+|\d{4})年度|今年度|現在/.test(t) && !CASE_WORD.test(t));
+const PAST_YEAR = /令和[1-7]年度|平成|昨年度|過去|前年度/; // 終わった年度の一覧は開かない
 const UA = 'chinjo-action (weekly public comment check; https://chinjo-action.vercel.app)';
 const strip = (s) => s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 async function getList(url) {
@@ -55,7 +61,19 @@ async function getList(url) {
       const old = seen.pages[r.id] || {};
       const nextSeen = {};
       const list = [];
-      for (const l of p.links.slice(0, MAX_LINKS)) {
+      // 1段下：リンクの題名が一覧型（「意見募集中の案件」「令和8年度パブリック・コメント」など）のときは、案件ではなく案件の一覧のページ。
+      // 開いて、中の案件リンクを同じ方法で読む（深さ2まで。1ページにつき一覧のページは3つ、そこから案件は8件まで）
+      const top = p.links.slice(0, MAX_LINKS);
+      const idx = top.filter((l) => isIndex(l.title));
+      const rest = top.filter((l) => !isIndex(l.title));
+      const children = [];
+      for (const ix of idx.filter((l) => !PAST_YEAR.test(l.title)).slice(0, MAX_INDEX)) {
+        const c = await getList(ix.url);
+        if (c.err) continue;
+        for (const l of c.links.filter((x) => !isIndex(x.title) && x.url !== ix.url && x.url !== r.pubcom_url).slice(0, MAX_CHILD)) children.push(l);
+      }
+      for (const l of idx) { nextSeen[l.url] = old[l.url] || { t: l.title, s: now, ok: 1 }; } // 一覧のページ自体は案件として読まない
+      for (const l of [...rest, ...children.filter((c) => !rest.some((x) => x.url === c.url))]) {
         const prev = old[l.url];
         nextSeen[l.url] = prev || { t: l.title, s: now };
         // 前回なかったもの（新しく載った案件）と、締切が読めなかったもの（最大4週まで、読み取りを直したあとや、案件ページに期間が載ったあとのため）

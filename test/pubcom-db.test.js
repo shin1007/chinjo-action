@@ -19,10 +19,12 @@ test('classify：募集中・終了・除外（理由つき）に分ける', () 
     mk({ id: 'f', url: 'https://example.lg.jp/f', first_seen: '2026-12-02' }), // 同じ機関・同じ題名（URL だけ違う）
     mk({ id: 'g', url: 'javascript:alert(1)', title: '悪いリンク（案）' }),
     mk({ id: 'h', url: 'https://example.lg.jp/h', title: '締切が読めない案件（案）', deadline: '' }),
+    mk({ id: 'i', url: 'https://example.lg.jp/i', title: '2026年度 パブリックコメント' }),
+    mk({ id: 'j', url: 'https://example.lg.jp/j', title: '熊野市のパブリックコメント' }),
   ];
   db.classify(items, NOW);
   const s = Object.fromEntries(items.map((i) => [i.id, i.reason ? `${i.status}:${i.reason}` : i.status]));
-  assert.deepStrictEqual(s, { a: 'open', b: 'closed', c: 'excluded:generic-title', d: 'excluded:not-yet-open', e: 'excluded:far-deadline', f: 'excluded:duplicate', g: 'excluded:bad-url-or-title', h: 'excluded:no-deadline' });
+  assert.deepStrictEqual(s, { a: 'open', b: 'closed', c: 'excluded:generic-title', d: 'excluded:not-yet-open', e: 'excluded:far-deadline', f: 'excluded:duplicate', g: 'excluded:bad-url-or-title', h: 'excluded:no-deadline', i: 'excluded:generic-title', j: 'excluded:generic-title' });
 });
 
 test('upsert：同じ URL は1件にまとまり、first_seen は変わらず last_seen が進む', () => {
