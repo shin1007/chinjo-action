@@ -104,6 +104,20 @@
     "first_seen": "2026-12-13"
    }
   ],
+  "京都府/城陽市": [
+   {
+    "title": "城陽市高齢者保健福祉計画・第１０期城陽市介護保険事業計画（原案）に対する市民意見募集について",
+    "url": "https://www.city.joyo.kyoto.jp/0000012839.html",
+    "deadline": "2027-01-08",
+    "first_seen": "2026-12-13"
+   },
+   {
+    "title": "城陽市一般廃棄物処理基本計画（中間見直し版）（原案）についての意見を募集します（パブリック・コメント）",
+    "url": "https://www.city.joyo.kyoto.jp/0000012808.html",
+    "deadline": "2027-01-08",
+    "first_seen": "2026-12-13"
+   }
+  ],
   "京都府/木津川市": [
    {
     "title": "「第11次木津川市高齢者福祉計画・第10期木津川市介護保険事業計画（中間案）」に対する意見募集について（パブリックコメント） [2026年12月1日]",
@@ -230,6 +244,26 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "兵庫県/南あわじ市": [
+   {
+    "title": "第３次南あわじ市総合計画（素案）の意見募集",
+    "url": "https://www.city.minamiawaji.hyogo.jp/soshiki/furusato/daisanzisougoukeikaku.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-13"
+   },
+   {
+    "title": "健康南あわじ21（案）に係る意見募集（パブリックコメント）について",
+    "url": "https://www.city.minamiawaji.hyogo.jp/soshiki/kenkou/kenkouminamiawaji21-public-comment.html",
+    "deadline": "2027-02-02",
+    "first_seen": "2026-12-13"
+   },
+   {
+    "title": "第３期南あわじ市まち・ひと・しごと創生総合戦略（素案）の意見募集",
+    "url": "https://www.city.minamiawaji.hyogo.jp/soshiki/furusato/daisankisougousenryaku.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-13"
+   }
+  ],
   "兵庫県/姫路市": [
    {
     "title": "姫路市自治会振興条例（素案）の市民意見（パブリック・コメント）の募集 自治会の維持及び活動の活性化に関する基本理念と関係者の役割を定める姫路市自治会振興条例の制定を進めています。この素案に対する皆さんの意見を募集します。",
@@ -277,6 +311,14 @@
     "title": "第2次西宮市都市交通計画（素案）",
     "url": "https://www.nishi.or.jp/kotsu/kotsu/kotsukeikaku/kotsukeikaku/publiccomment.html",
     "deadline": "2027-01-13",
+    "first_seen": "2026-12-13"
+   }
+  ],
+  "兵庫県/赤穂市": [
+   {
+    "title": "赤穂市障がい福祉計画等（案）に対するパブリックコメント（意見募集）を実施します",
+    "url": "https://www.city.ako.lg.jp/kenkou/shougai_fukushi/jiritusien_kyougikai26/pibliccom.html",
+    "deadline": "2027-01-12",
     "first_seen": "2026-12-13"
    }
   ],
@@ -451,6 +493,14 @@
     "title": "第６期芽室町総合計画（案）",
     "url": "https://www.memuro.net/administration/sanka/jissi/public/R8/dai6kisougoukeikakuan.html",
     "deadline": "2027-01-11",
+    "first_seen": "2026-12-13"
+   }
+  ],
+  "北海道/滝川市": [
+   {
+    "title": "滝川第一小学校建替整備基本計画（案）に係るパブリックコメントの実施について",
+    "url": "https://www.city.takikawa.lg.jp/page/23942.html",
+    "deadline": "2026-12-25",
     "first_seen": "2026-12-13"
    }
   ],
@@ -652,6 +702,14 @@
     "first_seen": "2026-12-01"
    }
   ],
+  "千葉県/銚子市": [
+   {
+    "title": "銚子市公立保育所再編基本計画（案）に対するパブリックコメント（意見募集）の実施",
+    "url": "https://www.city.choshi.chiba.jp/kurashi/page080006_00003.html",
+    "deadline": "2027-01-04",
+    "first_seen": "2026-12-13"
+   }
+  ],
   "千葉県/鎌ケ谷市": [
    {
     "title": "【募集中】第12次鎌ケ谷市交通安全計画（案）",
@@ -678,6 +736,14 @@
     "url": "https://www.city.hashimoto.lg.jp/guide/sogoseisakubu/seisaku_kikaku/comment/17273.html",
     "deadline": "2027-01-05",
     "first_seen": "2026-12-01"
+   }
+  ],
+  "和歌山県/紀の川市": [
+   {
+    "title": "第3次紀の川市障害者基本計画、第8期紀の川市障害福祉計画・第4期紀の川市障害児福祉計画（案）に対するパブリックコメント（意見公募）について",
+    "url": "https://www.city.kinokawa.lg.jp/025/keikakupabukome.html",
+    "deadline": "2026-12-28",
+    "first_seen": "2026-12-13"
    }
   ],
   "埼玉県/@": [
@@ -965,6 +1031,26 @@
     "title": "【募集中】鴻巣市地域公共交通計画（案）に対する意見公募を実施します",
     "url": "https://www.city.kounosu.saitama.jp/page/45714.html",
     "deadline": "2027-01-12",
+    "first_seen": "2026-12-13"
+   }
+  ],
+  "大分県/豊後大野市": [
+   {
+    "title": "「第３期豊後大野市障がい者基本計画・第８期豊後大野市障がい福祉計画・第４期豊後大野市障がい児福祉計画」（素案）に対するご意見を募集します",
+    "url": "https://www.bungo-ohno.jp/docs/2026120300064/",
+    "deadline": "2027-01-08",
+    "first_seen": "2026-12-13"
+   },
+   {
+    "title": "「第５期豊後大野市地域福祉計画」（素案）に対するご意見を募集します",
+    "url": "https://www.bungo-ohno.jp/docs/2026120700048/",
+    "deadline": "2027-01-08",
+    "first_seen": "2026-12-13"
+   },
+   {
+    "title": "「一般廃棄物処理基本計画」に関するパブリックコメントの募集について",
+    "url": "https://www.bungo-ohno.jp/docs/2026102900084/",
+    "deadline": "2026-12-18",
     "first_seen": "2026-12-13"
    }
   ],
@@ -4130,6 +4216,20 @@
     "first_seen": "2026-12-13"
    }
   ],
+  "福岡県/春日市": [
+   {
+    "title": "史跡須玖岡本遺跡整備基本計画案への意見を募集します（パブリックコメント）",
+    "url": "https://www.city.kasuga.fukuoka.jp/bunka_sports/history/historymuseum/1002227/1019549.html",
+    "deadline": "2026-12-18",
+    "first_seen": "2026-12-13"
+   },
+   {
+    "title": "12月11日 春日市公共施設等総合管理計画・春日市公共施設等マネジメント計画改訂に対する意見を募集します（パブリックコメント）",
+    "url": "https://www.city.kasuga.fukuoka.jp/shisei/plan/soumukeiei/1019357.html",
+    "deadline": "2027-01-11",
+    "first_seen": "2026-12-13"
+   }
+  ],
   "福岡県/遠賀郡芦屋町": [
    {
     "title": "「第2期芦屋町町営住宅等長寿命化計画（改訂）」（素案）に対する皆さんの意見を募集します（実施のお知らせ）",
@@ -4158,6 +4258,14 @@
    {
     "title": "会津美里町第5次男女共同参画推進まちづくり行動計画の策定（案）",
     "url": "https://www.town.aizumisato.fukushima.jp/gyosei/gyoseijoho/4/8/1/5/8262.html",
+    "deadline": "2026-12-24",
+    "first_seen": "2026-12-13"
+   }
+  ],
+  "福島県/白河市": [
+   {
+    "title": "白河市多文化共生推進プラン（案）に対する意見公募（パブリックコメント）を実施します",
+    "url": "https://www.city.shirakawa.fukushima.jp/page/page011139.html",
     "deadline": "2026-12-24",
     "first_seen": "2026-12-13"
    }

@@ -1,0 +1,314 @@
+{
+ "orgs": {
+  "京都府/八幡市": {
+   "via": "rss",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "京都府/城陽市": {
+   "via": "rss",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.city.joyo.kyoto.jp/0000012839.html": {
+     "t": "城陽市高齢者保健福祉計画・第１０期城陽市介護保険事業計画（原案）に対する市民意見募集について",
+     "s": "2026-12-13",
+     "ok": 1
+    },
+    "https://www.city.joyo.kyoto.jp/0000012808.html": {
+     "t": "城陽市一般廃棄物処理基本計画（中間見直し版）（原案）についての意見を募集します（パブリック・コメント）",
+     "s": "2026-12-13",
+     "ok": 1
+    }
+   }
+  },
+  "佐賀県/武雄市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "兵庫県/南あわじ市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.city.minamiawaji.hyogo.jp/soshiki/furusato/daisanzisougoukeikaku.html": {
+     "t": "第３次南あわじ市総合計画（素案）の意見募集",
+     "s": "2026-12-13",
+     "ok": 1
+    },
+    "https://www.city.minamiawaji.hyogo.jp/soshiki/furusato/daisankisougousenryaku.html": {
+     "t": "第３期南あわじ市まち・ひと・しごと創生総合戦略（素案）の意見募集",
+     "s": "2026-12-13",
+     "ok": 1
+    },
+    "https://www.city.minamiawaji.hyogo.jp/soshiki/kenkou/kenkouminamiawaji21-public-comment.html": {
+     "t": "健康南あわじ21（案）に係る意見募集（パブリックコメント）について",
+     "s": "2026-12-13",
+     "ok": 1
+    }
+   }
+  },
+  "兵庫県/淡路市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.city.awaji.lg.jp/soshiki/kikaku/57599.html": {
+     "t": "淡路市の各種計画及び方針案へのご意見募集の実施について",
+     "s": "2026-12-13",
+     "r": 1
+    }
+   },
+   "cand": [
+    "https://www.city.awaji.lg.jp/life/4/47/118/"
+   ]
+  },
+  "兵庫県/赤穂市": {
+   "via": "rss",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.city.ako.lg.jp/kenkou/shougai_fukushi/jiritusien_kyougikai26/pibliccom.html": {
+     "t": "赤穂市障がい福祉計画等（案）に対するパブリックコメント（意見募集）を実施します",
+     "s": "2026-12-13",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/滝川市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.city.takikawa.lg.jp/page/23942.html": {
+     "t": "滝川第一小学校建替整備基本計画（案）に係るパブリックコメントの実施について",
+     "s": "2026-12-13",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/網走市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "千葉県/匝瑳市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.city.sosa.lg.jp/page/page001271.html": {
+     "t": "行政へのご意見募集",
+     "s": "2026-12-13",
+     "r": 1
+    }
+   }
+  },
+  "千葉県/銚子市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.city.choshi.chiba.jp/kurashi/page080006_00003.html": {
+     "t": "銚子市公立保育所再編基本計画（案）に対するパブリックコメント（意見募集）の実施",
+     "s": "2026-12-13",
+     "ok": 1
+    }
+   }
+  },
+  "和歌山県/紀の川市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.city.kinokawa.lg.jp/025/keikakupabukome.html": {
+     "t": "第3次紀の川市障害者基本計画、第8期紀の川市障害福祉計画・第4期紀の川市障害児福祉計画（案）に対するパブリックコメント（意見公募）について",
+     "s": "2026-12-13",
+     "ok": 1
+    }
+   }
+  },
+  "埼玉県/鶴ヶ島市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "大分県/別府市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "大分県/由布市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "大分県/臼杵市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "大分県/豊後大野市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.bungo-ohno.jp/docs/2026120700048/": {
+     "t": "「第５期豊後大野市地域福祉計画」（素案）に対するご意見を募集します",
+     "s": "2026-12-13",
+     "ok": 1
+    },
+    "https://www.bungo-ohno.jp/docs/2026120300064/": {
+     "t": "「第３期豊後大野市障がい者基本計画・第８期豊後大野市障がい福祉計画・第４期豊後大野市障がい児福祉計画」（素案）に対するご意見を募集します",
+     "s": "2026-12-13",
+     "ok": 1
+    },
+    "https://www.bungo-ohno.jp/docs/2026102900084/": {
+     "t": "「一般廃棄物処理基本計画」に関するパブリックコメントの募集について",
+     "s": "2026-12-13",
+     "ok": 1
+    }
+   }
+  },
+  "宮城県/亘理郡亘理町": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "山梨県/富士吉田市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "岡山県/津山市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "岡山県/浅口市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "沖縄県/うるま市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "沖縄県/中頭郡読谷村": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "沖縄県/南城市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "沖縄県/宮古島市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "沖縄県/島尻郡八重瀬町": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "沖縄県/豊見城市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "熊本県/宇城市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "福岡県/八女市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "福岡県/春日市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.city.kasuga.fukuoka.jp/shisei/plan/soumukeiei/1019357.html": {
+     "t": "12月11日 春日市公共施設等総合管理計画・春日市公共施設等マネジメント計画改訂に対する意見を募集します（パブリックコメント）",
+     "s": "2026-12-13",
+     "ok": 1
+    },
+    "https://www.city.kasuga.fukuoka.jp/bunka_sports/history/historymuseum/1002227/1019549.html": {
+     "t": "史跡須玖岡本遺跡整備基本計画案への意見を募集します（パブリックコメント）",
+     "s": "2026-12-13",
+     "ok": 1
+    }
+   }
+  },
+  "福岡県/柳川市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "福岡県/遠賀郡岡垣町": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.town.okagaki.lg.jp/s001/060/040/20201118115940.html": {
+     "t": "岡垣町公共施設等総合管理計画【第2期改訂版】（素案）に対する意見を募集します",
+     "s": "2026-12-13",
+     "r": 1
+    }
+   }
+  },
+  "福岡県/飯塚市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "福島県/田村市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "福島県/白河市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {
+    "https://www.city.shirakawa.fukushima.jp/page/page011139.html": {
+     "t": "白河市多文化共生推進プラン（案）に対する意見公募（パブリックコメント）を実施します",
+     "s": "2026-12-13",
+     "ok": 1
+    },
+    "https://www.city.shirakawa.fukushima.jp/page/page010569.html": {
+     "t": "「史跡小峰城跡整備基本計画書（第1次 第2期）（案）」のパブリックコメント",
+     "s": "2026-12-13",
+     "ok": 1
+    }
+   }
+  },
+  "福島県/相馬市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "茨城県/稲敷郡阿見町": {
+   "via": "rss",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "長崎県/西彼杵郡長与町": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "長野県/伊那市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "静岡県/湖西市": {
+   "via": "page",
+   "checked": "2026-12-13",
+   "links": {}
+  },
+  "鹿児島県/奄美市": {
+   "via": "rss",
+   "checked": "2026-12-13",
+   "links": {}
+  }
+ }
+}
