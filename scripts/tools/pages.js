@@ -50,7 +50,7 @@ function render(page, theme) {
 }
 
 // フッターの下の段（全ページ共通）
-const FOOTER = '  <div class="wrap"><p class="small"><a href="/public-comment">募集中のパブリックコメント（試作版）</a>　<a href="/privacy">サイトの情報の扱い（外部送信・Cookie）</a>　<a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">ソースコード（GitHub）</a>　このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>';
+const FOOTER = '  <div class="wrap"><p class="small"><a href="/public-comment">募集中のパブリックコメント（試作版）</a>　<a href="/kaito">通った要望を探す</a>　<a href="/privacy">サイトの情報の扱い（外部送信・Cookie）</a>　<a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">ソースコード（GitHub）</a>　このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>';
 
 // テーマのページのヘッダーの右側（つくる・出し方・しくみ・支える）。いま開いているページに印を付ける
 // 「しくみ・支える」はテーマの外のページ（トップ・/about など）と同じ。どのページからも行けるようにそろえる

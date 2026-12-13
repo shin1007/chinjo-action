@@ -125,6 +125,18 @@ function applyResults(items) {
   return items;
 }
 
+// 検索の画面（/kaito）用。本文で判定したか見直したもので、結果のあるものだけ
+// { asOf, rows: [[自治体, 題名, URL, 年月日, 結果, 回答の文, 見直したか], ...] }
+const SF = path.join(__dirname, '..', '..', 'site', 'data', 'kaito-search.json');
+function writeSearch(items) {
+  const rows = items.filter((x) => x.result && RESULTS.includes(x.result) && (x.result_by === 'body' || x.result_by === 'checked'))
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.muni.localeCompare(b.muni, 'ja'))
+    .map((x) => [x.muni, x.title.slice(0, 100), x.url, x.date || '', x.result, x.result_quote || '', x.result_by === 'checked' ? 1 : 0]);
+  const asOf = readJsonl(RF).reduce((m, r) => (r.at > m ? r.at : m), '');
+  fs.writeFileSync(SF, JSON.stringify({ asOf, rows }) + '\n');
+  return rows.length;
+}
+
 const lastAt = {};
 async function get(url) {
   const host = new URL(url).host;
@@ -189,10 +201,11 @@ async function main() {
   }
   applyResults(items);
   writeJsonl(IF, items);
+  writeSearch(items);
   const body = items.filter((x) => x.result_by === 'body');
   const c = (k) => body.filter((x) => x.result === k).length;
   console.log(`本文で判定 ${body.length} 件：反映 ${c('reflected')}・検討 ${c('considering')}・参考 ${c('noted')}・できない ${c('not_reflected')}・読めない ${c(null)}`);
 }
 
-module.exports = { answerPart, judge, toText, applyResults, RESULTS };
+module.exports = { answerPart, judge, toText, applyResults, writeSearch, RESULTS };
 if (require.main === module) main();

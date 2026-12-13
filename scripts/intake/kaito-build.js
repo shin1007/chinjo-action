@@ -253,10 +253,12 @@ async function main() {
     it.reviewed = r.by;
   }
   // 結果（result）は、本文を読んで判定し直したもの（scripts/intake/kaito-result.js の result.jsonl）があればそれを使う（#726）
-  require('./kaito-result').applyResults([...items.values()]);
+  const KR = require('./kaito-result');
+  KR.applyResults([...items.values()]);
   const I = [...items.values()].sort((a, b) => a.muni.localeCompare(b.muni, 'ja') || (b.date || '').localeCompare(a.date || ''));
   writeJsonl(LF, L);
   writeJsonl(IF, I);
+  KR.writeSearch(I);
   // 作成画面用は、一覧のページと、項目に関係のある個別の回答だけ（全件は検索の機能を作るときに別に書き出す）
   // { "都道府県/市区町村": { l: [url, 題名, 見つけた日, 人が確かめたか], i: [[題名, url, 年月日, 日付の種類, [項目...]], ...] } }
   const web = {};
