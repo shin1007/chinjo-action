@@ -181,7 +181,8 @@ function checkKind(kind) {
     if (r.handling !== undefined) {
       const h = r.handling;
       if (!h || typeof h !== 'object' || !HANDLING_BY.has(h.by) || typeof h.note !== 'string' || !h.note.trim()) errs.push(`${at} handling が { by: ${[...HANDLING_BY].join('|')}, note } でない`);
-      else if (r.methods.mail && !['accept', 'unknown'].includes(r.methods.mail.resident)) errs.push(`${at} handling があるのに methods.mail.resident が accept でない（決まっているなら review/distribute を入れる）`);
+      // 郵送を受け付けない議会（no。持参だけ）は、持参の陳情の決め方として handling を持てる
+      else if (r.methods.mail && !['accept', 'unknown', 'no'].includes(r.methods.mail.resident)) errs.push(`${at} handling があるのに methods.mail.resident が accept でない（決まっているなら review/distribute を入れる）`);
     }
     // forms：[{ url, kind: submit|inquiry, label? }]（scripts/intake/intake-forms.js）。form_url は 2026-12-03 に forms に移した
     // top_url：議会・自治体のトップページ（scripts/intake/intake-top.js）。開いて題名を確かめた根拠が要る
