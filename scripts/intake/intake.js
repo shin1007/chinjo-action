@@ -253,7 +253,7 @@ function stats() {
 // 「自動で読み取り」と分かる形で出す（auto に項目名を入れる）。利用者からの情報（user_tip）は出さない
 const SURE = new Set(['official_site', 'office_reply']);
 const EXPORT_FIELDS = {
-  chinjo: ['page_url', 'forms', 'email_addr', 'deadline', 'copies', 'ref_copies', 'ref_limit', 'conditions', 'format', 'format_url', 'format_title', 'name_published', 'statement', 'result_notice', 'handling'],
+  chinjo: ['page_url', 'forms', 'email_addr', 'deadline', 'sessions', 'copies', 'ref_copies', 'ref_limit', 'conditions', 'format', 'format_url', 'format_title', 'name_published', 'statement', 'result_notice', 'handling'],
   yobo: ['page_url', 'forms', 'email_addr', 'reply', 'anonymous_ok', 'pubcom_url', 'mail_to', 'mail_zip', 'mail_address', 'eligible'],
 };
 const newest = (list) => list.sort((x, y) => (y.checked_at || '').localeCompare(x.checked_at || ''))[0];
