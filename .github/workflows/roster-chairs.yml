@@ -1,0 +1,39 @@
+# 議会の議長の氏名を、公式の議員名簿と議会のトップページ（「議長あいさつ」などのページ）から読み取り直す（scripts/roster/roster-chairs.js、#721）。
+# 結果は site/data/roster/<都道府県>.json の chair・chair_checked_at・chair_url。作成画面の「議長の氏名」の欄に入る。変わったら main に入れる。
+# 議長は選挙や交代で変わるので、月に1回読み直す。1議会につき名簿と、見つからなければトップページとそこからのページ3つまでを開くだけ。議会には連絡しない。
+name: roster-chairs
+on:
+  schedule:
+    - cron: '0 21 1 * *'   # 毎月2日 6:00（日本時間）
+  workflow_dispatch:
+    inputs:
+      only:
+        description: '都道府県だけ（例：東京都。空なら全部）'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: roster-chairs
+  cancel-in-progress: false
+jobs:
+  chairs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/roster/roster-chairs.js ${ONLY:+--only "$ONLY"} | tee out.txt
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+      - name: main に入れる
+        run: |
+          git diff --quiet site/data/roster && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add site/data/roster
+          git commit -m "議長の氏名を読み取り直す（$(date +%Y-%m-%d)、roster-chairs）：$(tail -1 out.txt)"
+          git pull --rebase origin main
+          git push origin HEAD:main
