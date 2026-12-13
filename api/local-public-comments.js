@@ -86,9 +86,11 @@ const handler = async (req, res) => {
     const open = readOpen();
     const t = today();
     const own = Object.prototype.hasOwnProperty.call(open.items || {}, id) ? open.items[id] : [];
-    const items = own.filter((i) => i.deadline >= t && isWebUrl(i.url)).slice(0, MAX_ITEMS);
+    const all = own.filter((i) => i.deadline >= t && isWebUrl(i.url));
+    const items = all.slice(0, MAX_ITEMS);
     res.setHeader('Cache-Control', 's-maxage=3600');
-    res.status(items.length ? 200 : 404).json({ items, via: 'weekly', checked: open.checked || '' });
+    // total：いま募集中の案件の数（items は最大5件。5件を超えるときは、画面から /public-comment の一覧へ案内する）
+    res.status(items.length ? 200 : 404).json({ items, total: all.length, via: 'weekly', checked: open.checked || '' });
     return;
   }
   try {

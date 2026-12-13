@@ -85,6 +85,7 @@ test('RSS がない自治体は、pubcom-open.json の案件を返す（今日�
     assert.strictEqual(res.code, 200);
     assert.strictEqual(res.body.via, 'weekly');
     assert.deepStrictEqual(res.body.items.map((i) => i.title), ['A']);
+    assert.strictEqual(res.body.total, 1);
   } finally { if (orig === null) fs.unlinkSync(file); else fs.writeFileSync(file, orig); }
 });
 
@@ -93,4 +94,17 @@ test('締切の読み取り：(2026年)・(2026) の併記、提出期間・実�
   assert.strictEqual(api.findDeadline('意見募集期間 令和8(2026)年4月1日(水曜日)~令和8(2026)年4月30日(木曜日)'), '2026-04-30');
   assert.strictEqual(api.findDeadline('ご意見の提出期間 令和8年11月26日木曜日から令和8年12月8日火曜日までとします。'), '2026-12-08');
   assert.strictEqual(api.findDeadline('実施期間 令和8年(2026年)12月25日(金曜日)から令和9年(2027年)1月25日(月曜日)まで'), '2027-01-25');
+});
+
+test('募集中が5件を超える自治体は、items は5件で total に全件の数を返す', async () => {
+  const fs = require('fs'); const path = require('path');
+  const f = path.join(__dirname, '../site/data/state/pubcom-open.json');
+  const orig = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
+  try {
+    const many = Array.from({ length: 8 }, (_, n) => ({ title: `案件${n}`, url: `https://example.lg.jp/${n}`, deadline: '2999-01-01' }));
+    fs.writeFileSync(f, JSON.stringify({ checked: '2026-12-13', items: { '大阪府/吹田市': many } }));
+    const res = await run({ method: 'GET', query: { id: '大阪府/吹田市' } });
+    assert.strictEqual(res.body.items.length, 5);
+    assert.strictEqual(res.body.total, 8);
+  } finally { if (orig === null) fs.unlinkSync(f); else fs.writeFileSync(f, orig); }
 });
