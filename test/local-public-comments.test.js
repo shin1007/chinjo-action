@@ -62,7 +62,8 @@ test('週1回の差分の結果（pubcom-open.json）：形・自治体・URL �
   try { open = JSON.parse(fs.readFileSync(path.join(__dirname, '../site/data/state/pubcom-open.json'), 'utf8')); } catch { return; }
   const yobo = new Map(fs.readFileSync(path.join(__dirname, '../site/data/intake/yobo.jsonl'), 'utf8').trim().split('\n').map(JSON.parse).map((r) => [r.id, r]));
   for (const [id, list] of Object.entries(open.items)) {
-    assert.ok(yobo.has(id) && yobo.get(id).pubcom_url, `${id} が意見募集のページのある自治体でない`);
+    // 意見募集のページがない自治体も、新着のお知らせから拾った分（scripts/intake/pubcom-news.js）が入る
+    assert.ok(yobo.has(id) && (yobo.get(id).pubcom_url || yobo.get(id).top_url), `${id} が意見募集のページか、トップページのわかる自治体でない`);
     assert.ok(!(id in feeds), `${id} は RSS で読む自治体`);
     for (const i of list) {
       assert.match(i.url, /^https?:\/\/[^\s]+$/);
