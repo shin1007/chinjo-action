@@ -37,7 +37,7 @@ const ANS_END = /^(?:このページ|お問い合わせ|問い合わせ先|問�
 
 const DONE_WORD = '(?:設置|改善|修繕|変更|見直|追加|開始|実施|導入|反映|対応|掲載|整備|補修|撤去|改修|修正|更新|拡大|延長|増設|増便|配置|作成|記載|改め|交換|移設|新設|明記|周知|改定|拡充|充実|設け|始め|取り入れ|盛り込|改良|塗り直|清掃|剪定|伐採|設定|再開|運行|開設|表示|貼|張り替|植え替|調整|指導|徹底|掲出|伝達|是正|削除|訂正|点検|撤廃|廃止|要望|依頼|申し入れ)';
 const DONE = new RegExp(`${DONE_WORD}[^。、]{0,14}(?:しました|いたしました|致しました|行いました|おこないました|始めました|ました)(?:[。！!]|$)|(?:する|行う|いたす)こと(?:と|に)(?:しました|いたしました|致しました|なりました)`);
-const NOT_DONE_SENT = /予定|検討|今後|将来|できれば|すでに|既に|従来から|以前から|これまでも|ところですが|まいりました|参りました|てきました|ていました|されていました/;
+const NOT_DONE_SENT = /予定|検討|今後|将来|できれば|すでに|既に|従来から|以前から|これまでも|ところですが|まいりました|参りました|てきました|ていました|ておりました|されていました|継続|をいただきました|を頂きました|がありました|ございました/;
 const REJECT = /困難|考えておりません|考えていません|予定はありません|予定はございません|予定しておりません|できません|いたしかねます|致しかねます|しかねます|見送|難しい|行っておりません|考えはありません|考えはございません/;
 const CONSIDER = /検討(?:して(?:まいり|参り|いき|行き)ます|いたします|致します|します|を進めて|を行って|してまいりたい|していきたい)|研究して(?:まいり|参り|いき)ます|協議して(?:まいり|参り|いき)ます/;
 const NOTED = /参考に(?:させて|して)(?:いただ|まいり|参り)|参考と(?:させて|して)|今後の.{0,10}(?:参考|取組|事業)に|受け止め|貴重なご意見/;
@@ -125,6 +125,18 @@ function applyResults(items) {
   return items;
 }
 
+// 検索の画面（/kaito）用。本文で判定したか見直したもので、結果のあるものだけ
+// { asOf, rows: [[自治体, 題名, URL, 年月日, 結果, 回答の文, 見直したか], ...] }
+const SF = path.join(__dirname, '..', '..', 'site', 'data', 'kaito-search.json');
+function writeSearch(items) {
+  const rows = items.filter((x) => x.result && RESULTS.includes(x.result) && (x.result_by === 'body' || x.result_by === 'checked'))
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.muni.localeCompare(b.muni, 'ja'))
+    .map((x) => [x.muni, x.title.slice(0, 100), x.url, x.date || '', x.result, x.result_quote || '', x.result_by === 'checked' ? 1 : 0]);
+  const asOf = readJsonl(RF).reduce((m, r) => (r.at > m ? r.at : m), '');
+  fs.writeFileSync(SF, JSON.stringify({ asOf, rows }) + '\n');
+  return rows.length;
+}
+
 const lastAt = {};
 async function get(url) {
   const host = new URL(url).host;
@@ -189,10 +201,11 @@ async function main() {
   }
   applyResults(items);
   writeJsonl(IF, items);
-  const body = items.filter((x) => x.result_by === 'body');
+  writeSearch(items);
+  const body = items.filter((x) => x.result_by === 'body' || x.result_by === 'checked');
   const c = (k) => body.filter((x) => x.result === k).length;
-  console.log(`本文で判定 ${body.length} 件：反映 ${c('reflected')}・検討 ${c('considering')}・参考 ${c('noted')}・できない ${c('not_reflected')}・読めない ${c(null)}`);
+  console.log(`本文で判定 ${body.length} 件（うち見直し ${items.filter((x) => x.result_by === 'checked').length} 件）：反映 ${c('reflected')}・検討 ${c('considering')}・参考 ${c('noted')}・できない ${c('not_reflected')}・読めない ${c(null)}`);
 }
 
-module.exports = { answerPart, judge, toText, applyResults, RESULTS };
+module.exports = { answerPart, judge, toText, applyResults, writeSearch, RESULTS };
 if (require.main === module) main();
