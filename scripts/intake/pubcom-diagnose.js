@@ -54,17 +54,21 @@ const NAV = /トップ|ホーム|サイトマップ|お問い合わせ|アクセ
       o.cls = 'has_case';
       if ((open[r.id] || []).length) o.sub = 'open_found';
       else {
-        const sub = { future: 0, past: 0, period_unparsed: 0, no_period: 0, pdf_only: 0, fail: 0 };
-        for (const c of caseLinks.slice(0, 3)) {
+        const sub = { future: 0, past: 0, period_unparsed: 0, no_period: 0, pdf_only: 0, result_page: 0, fail: 0 };
+        o.noPeriodUrls = [];
+        // 一覧の上から最大8件の案件ページを見る（前は3件で、解説・結果のページに当たって漏れていた）
+        for (const c of caseLinks.slice(0, 8)) {
           const g = await get(c.url);
           if (g.err) { sub.fail++; continue; }
           const t = strip(g.html); const d = api.findDeadline(c.title + ' ' + t);
           if (d) { if (d >= api.today()) sub.future++; else sub.past++; }
-          else if (/(募集|公募|受付|意見)[^。]{0,6}期間|締切|締め切り|期限/.test(t)) sub.period_unparsed++;
-          else if (/\.pdf/i.test(g.html)) sub.pdf_only++; else sub.no_period++;
+          else if (/(募集|公募|受付|意見|提出)[^。]{0,6}期間|締切|締め切り|期限/.test(t)) sub.period_unparsed++;
+          else if (/結果|公表|ご意見と(市|町|村|県|区)の|意見の概要|実施状況|実施結果/.test(c.title + ' ' + t.slice(0, 600))) sub.result_page++;
+          else if (/\.pdf/i.test(g.html)) sub.pdf_only++;
+          else { sub.no_period++; if (o.noPeriodUrls.length < 2) o.noPeriodUrls.push(c.url); }
         }
         o.sample = sub;
-        o.sub = sub.future ? 'future_unseen' : sub.period_unparsed ? 'period_unparsed' : sub.pdf_only ? 'pdf_only' : sub.no_period ? 'no_period' : sub.past ? 'all_past' : 'fetch_failed';
+        o.sub = sub.future ? 'future_unseen' : sub.period_unparsed ? 'period_unparsed' : sub.pdf_only ? 'pdf_only' : sub.no_period ? 'no_period' : sub.result_page ? 'result_page' : sub.past ? 'all_past' : 'fetch_failed';
       }
     }
     res[r.id] = o; if (i % 50 === 0) console.error(i + '/' + rows.length);
