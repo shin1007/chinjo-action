@@ -1,0 +1,41 @@
+# 集めた「寄せられた意見と回答」のうち、題名から「反映した」と推し量ったものと項目に関係のあるものの本文を開き、
+# 回答の部分の文から結果（反映した・検討する・参考にする・できない）を判定し直す（scripts/intake/kaito-result.js、#726）。
+# 結果は site/data/kaito/result.jsonl と items.jsonl。変わったら main に入れる。
+# 回答のページ（500件ほど）を開くだけで、自治体には連絡しない。
+name: kaito-result
+on:
+  schedule:
+    - cron: '0 23 2 */3 *'   # 3か月に1回（1・4・7・10月の3日 8:00、日本時間）。新しく集めた分だけ開く
+  workflow_dispatch:
+    inputs:
+      refetch:
+        description: 判定し直したものも開き直す
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: kaito-result
+  cancel-in-progress: false
+jobs:
+  result:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: sudo apt-get install -y -q poppler-utils >/dev/null
+      - run: node scripts/intake/kaito-result.js --fetch ${{ inputs.refetch && '--refetch' || '' }} 2> log.txt | tee out.txt
+      - run: tail -40 log.txt
+      - run: npm test
+      - name: main に入れる
+        run: |
+          [ -z "$(git status --porcelain site/data/kaito)" ] && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add site/data/kaito
+          git commit -m "回答の結果を本文から判定し直す（$(date +%Y-%m-%d)、kaito-result）：$(tail -1 out.txt)"
+          git pull --rebase origin main
+          git push origin HEAD:main

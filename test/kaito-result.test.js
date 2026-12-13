@@ -1,0 +1,29 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const { answerPart, judge, toText } = require('../scripts/intake/kaito-result');
+
+const page = (q, a) => toText(`<h1>市長への手紙</h1><h2>ご意見</h2><p>${q}</p><h2>市の回答</h2><p>${a}</p><h2>このページに関するお問い合わせ</h2><p>広報課</p>`);
+
+test('回答の部分だけを読んで判定する', () => {
+  // 質問の側に「設置しました」があっても、回答の側で判定する
+  const t = page('公園にベンチを設置しましたが足りません。', 'ご意見ありがとうございます。ご指摘の公園には、令和7年4月にベンチを2基増設しました。');
+  const a = answerPart(t);
+  assert.ok(a && !a.includes('足りません'));
+  assert.strictEqual(judge(a).result, 'reflected');
+  assert.match(judge(a).quote, /増設しました/);
+});
+
+test('できない・検討する・参考にする', () => {
+  assert.strictEqual(judge(answerPart(page('信号を', '現時点では設置の予定はありません。ご理解をお願いします。'))).result, 'not_reflected');
+  assert.strictEqual(judge(answerPart(page('図書館を', '開館時間の延長については、今後検討してまいります。'))).result, 'considering');
+  assert.strictEqual(judge(answerPart(page('広報を', '貴重なご意見として、今後の参考にさせていただきます。'))).result, 'noted');
+  // 前からしていることは反映にしない
+  assert.strictEqual(judge(answerPart(page('清掃を', '公園の清掃は、これまでも月に1回実施してまいりました。'))).result, null);
+});
+
+test('回答の部分のないページ（お知らせなど）は判定しない', () => {
+  const t = toText('<h1>ケーブルテレビの番組を更新しました</h1><p>今月の番組表を掲載しました。</p>');
+  assert.strictEqual(answerPart(t), null);
+  assert.strictEqual(judge(answerPart(t)).result, null);
+});
