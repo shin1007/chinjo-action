@@ -63,7 +63,7 @@ window.REQUEST_PAGES = {
   "愛知県/@": ["http://www.pref.aichi.jp/soshiki/koho/0000043404.html","県政への御提言"],
   "埼玉県/@": ["https://www.pref.saitama.lg.jp/a0301/ken-teian.html","県政への提案制度"],
   "千葉県/@": ["https://www.pref.chiba.lg.jp/kouhou/goiken/chiji.html","わたしの提言"],
-  "兵庫県/@": ["https://web.pref.hyogo.lg.jp/kk04/teianbako/teiannbako-goikennshokai.html","さわやか提案箱にお寄せいただいたご意見"],
+  "兵庫県/@": ["https://web.pref.hyogo.lg.jp/ac20/sawayakateian.html","さわやか提案箱"],
   "福岡県/@": ["https://www.pref.fukuoka.lg.jp/life/8/72/395/","県政提案メール"],
   "北海道/@": ["https://www.pref.hokkaido.lg.jp/ss/tkk/a0003/b0001/","道民の声"],
   "静岡県/@": ["https://www.pref.shizuoka.jp/kensei/pr/hiroba/index.html","県民の広場（ご意見・ご要望）"],
