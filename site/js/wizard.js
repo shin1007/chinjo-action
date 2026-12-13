@@ -288,6 +288,24 @@
       ${rest.length ? `<button type="button" class="btn btn-small" data-mail-all="1">この${ids.length}つをまとめて選ぶ</button>` : ''}`;
   }
 
+  // 定例会の月（'3・6・9・12'）。受け付け方DB（公式の案内の一文から読み取ったもの）を先に、なければ data/sessions.js
+  function sessionsOf(c) {
+    const i = intakeOf(c, 'chinjo');
+    if (i && i.sessions) return { months: i.sessions, auto: (i.auto || []).includes('sessions') };
+    const [pref, key] = officeKeys[c] || [];
+    const m = ((((window.SESSIONS || {})[pref] || {})[key]) || [])[0] || '';
+    return m ? { months: m, auto: false } : null;
+  }
+  // 今日から見た、次の定例会の月。今月が定例会の月なら、締切を過ぎていることが多いので、その次の月も添える
+  function nextSessionText(months, now = new Date()) {
+    const list = String(months).split('・').map(Number).filter((n) => n >= 1 && n <= 12).sort((a, b) => a - b);
+    if (!list.length) return '';
+    const m = now.getMonth() + 1;
+    const after = (x) => list.find((n) => n > x) || list[0];
+    if (list.includes(m)) return `今月（${m}月）が定例会です。今月の分の締切を過ぎていれば、次は${after(m)}月の定例会に回ります`;
+    return `次は${after(m)}月の定例会です（開会日と締切の日は、議会の日程のページか議会事務局で確かめてください）`;
+  }
+
   // 出し方と締切の目安を、議会を選んだ時点で出す（締切を過ぎても次の定例会に回るだけなので、強くは求めない）
   function renderDeadline() {
     const el = $('wzDeadline');
@@ -300,7 +318,9 @@
         const d = clip((i && i.deadline) || infoOf(c).deadline || '');
         const q = encodeURIComponent(`${search(c)} 陳情 提出 締切`);
         const how = i && (i.auto || []).includes('deadline') ? '<small class="wz-checked">（公式ページから自動で読み取り）</small>' : '';
-        return `<li><b>${esc(label(c))}</b>：${d ? `「${esc(d)}」${how}` : ''}<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">締切を調べる</a>${howTo(infoOf(c), c)}</li>`;
+        const ss = sessionsOf(c);
+        const sess = ss ? `<br><small>定例会：${esc(ss.months)}月${ss.auto ? '（公式ページから自動で読み取り）' : '（公式の案内による）'}。${esc(nextSessionText(ss.months))}。</small>` : '';
+        return `<li><b>${esc(label(c))}</b>：${d ? `「${esc(d)}」${how}` : ''}<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">締切を調べる</a>${sess}${howTo(infoOf(c), c)}</li>`;
       }).join('')}</ul>`;
   }
 
@@ -1998,7 +2018,7 @@
       address: o.address ? `〒${o.zip}　${o.address}${o.main ? '（役所の本庁舎。議会事務局が別の建物のこともある）' : ''}` : '',
       access: a ? `${a[2]}駅（${a[3]}）から${a[4] <= 2500 ? `徒歩約${Math.ceil((a[4] * 1.3) / 80)}分` : `約${km(a[4])}。バスかタクシーが便利`}` : '',
       deadline: info.deadline ? clip(info.deadline) : '',
-      sessions: ((((window.SESSIONS || {})[pref] || {})[key]) || [])[0] || '',
+      sessions: (sessionsOf(c) || {}).months || '',
       refCopies: ((intakeOf(c, 'chinjo') || {}).ref_copies && state.kind !== 'request') ? `参考資料を添える（議員に配ってもらう）ときは${intakeOf(c, 'chinjo').ref_copies}部（コピー）を求める議会です（${refCopiesCost(intakeOf(c, 'chinjo').ref_copies)}）。公式案内：「${clip(intakeOf(c, 'chinjo').copies || '')}」` : '',
       stamp: p ? (p.yen ? `${sheets}枚・約${p.g}g → ${p.safe ? `${p.safe}円（${p.yen}円の境目に近いので1つ上の料金）` : `${p.yen}円`}` : `${sheets}枚・約${p.g}g → 郵便局の窓口で出す`) : '',
     };
