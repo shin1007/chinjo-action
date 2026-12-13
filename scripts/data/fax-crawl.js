@@ -42,7 +42,6 @@ function gikaiFax(text) {
   return '';
 }
 
-const keyOf = (r) => `${r.pref}/${r.level === 'pref' ? '@' : r.name}`;
 const accepts = (r) => r.methods && r.methods.fax && (OK.includes(r.methods.fax.resident) || OK.includes(r.methods.fax.nonresident));
 const rowsOf = (t) => fs.readFileSync(path.join(ROOT, 'site/data/intake', `${t}.jsonl`), 'utf8').split('\n').filter(Boolean).map(JSON.parse);
 
