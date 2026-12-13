@@ -1,15 +1,20 @@
 (() => {
   // 自治体の意見募集の案内（wizard.js の .pubcom-local）：分類別 RSS がある自治体だけ、いま募集中の案件を出す。なければ何も出さない
   const escLocal = (v) => String(v || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // /public-comment の絞り込み（?level=&pref=&q=）。都道府県は区分と都道府県で、市区町村は「都道府県 市区町村」の名前で絞る
+  const listUrl = (id) => {
+    const [pref, key] = String(id).split('/');
+    return key === '@' ? `/public-comment?level=${encodeURIComponent('都道府県')}&pref=${encodeURIComponent(pref)}` : `/public-comment?q=${encodeURIComponent(`${pref} ${key}`)}`;
+  };
   const fillLocal = async (el) => {
     if (el.dataset.done) return;
     el.dataset.done = '1';
     try {
       const r = await fetch(`/api/local-public-comments?id=${encodeURIComponent(el.dataset.id)}`);
       if (!r.ok) return;
-      const { items, via, checked } = await r.json();
+      const { items, via, checked, total } = await r.json();
       if (!Array.isArray(items) || !items.length) return;
-      el.innerHTML = `<br><small>いま募集中の案件（${via === 'weekly' ? `週1回、意見募集のページの更新を機械で調べています（${escLocal(checked)}時点）` : '自治体の RSS から自動で読み取り'}。締切は案件のページの記載。出す前に必ずページで確かめてください）：</small><ul class="pubcom-results">${items.map((i) => `<li><a href="${escLocal(i.url)}" target="_blank" rel="noopener">${escLocal(i.title)}</a><small>締切：${escLocal(i.deadline)}</small></li>`).join('')}</ul>`;
+      el.innerHTML = `<br><small>いま募集中の案件（${via === 'weekly' ? `週1回、意見募集のページの更新を機械で調べています（${escLocal(checked)}時点）` : '自治体の RSS から自動で読み取り'}。締切は案件のページの記載。出す前に必ずページで確かめてください）：</small><ul class="pubcom-results">${items.map((i) => `<li><a href="${escLocal(i.url)}" target="_blank" rel="noopener">${escLocal(i.title)}</a><small>締切：${escLocal(i.deadline)}</small></li>`).join('')}</ul>${total > items.length ? `<small><a href="${listUrl(el.dataset.id)}" target="_blank" rel="noopener">この自治体の募集中の案件を、あと${total - items.length}件ふくめて一覧で見る（${total}件）</a></small>` : ''}`;
     } catch (e) { /* 出せなければ何も出さない */ }
   };
   const scanLocal = () => document.querySelectorAll('.pubcom-local:not([data-done])').forEach(fillLocal);
