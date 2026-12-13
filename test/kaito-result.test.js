@@ -27,3 +27,15 @@ test('回答の部分のないページ（お知らせなど）は判定しな�
   assert.strictEqual(answerPart(t), null);
   assert.strictEqual(judge(answerPart(t)).result, null);
 });
+
+test('上のメニューの「回答」ではなく、意見の後ろの回答を読む', () => {
+  const t = toText('<ul><li>回答</li></ul><h2>ご意見</h2><p>開設はそんなに難しいのですか。</p><h2>回答</h2><p>検討委員会の報告を踏まえ、方針を決めてまいります。</p>');
+  assert.ok(!answerPart(t).includes('難しい'));
+  const u = toText('<h2>ご意見</h2><p>表示がわかりにくい。</p><p>市の回答ご指摘を受け、案内の表示を修正しました。</p>');
+  assert.strictEqual(judge(answerPart(u)).result, 'reflected');
+});
+
+test('長い文は判定のもとになった語のまわりを引く', () => {
+  const long = 'あ'.repeat(200) + '案内板を交換しました。';
+  assert.match(judge(answerPart(toText(`<h2>ご意見</h2><p>x</p><h2>回答</h2><p>${long}</p>`))).quote, /交換しました/);
+});
