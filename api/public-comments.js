@@ -94,7 +94,8 @@ const handler = async (req, res) => {
     const xml = await loadXml();
     const keywords = parseKeywords(req.query?.keywords);
     const items = parseItems(xml)
-      .filter((item) => keywords.some((word) => `${item.title} ${item.text}`.includes(word)))
+      // 件名だけで絞る（本文のカテゴリー「医療・健康」や所管の部局名で合うと、関係の薄い案件まで出るため）
+      .filter((item) => keywords.some((word) => item.title.includes(word)))
       .slice(0, 8)
       .map(({ text, ...item }) => item);
 

@@ -36,11 +36,12 @@
   }[char]));
 
   const render = (feed, items) => {
+    // 件名がテーマの語に合う案件がないときは、欄ごと出さない
     if (!items.length) {
-      feed.innerHTML = '<p class="pubcom-empty">いま、このテーマに関係する国の募集中の意見募集は見つかりませんでした。<a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Govの意見募集の一覧</a>で探せます。</p>';
+      feed.hidden = true;
       return;
     }
-    feed.innerHTML = `<p class="pubcom-label">いま意見を出せる、国の意見募集（e-Gov。テーマの語で自動で絞っているので、関係の薄いものも出ます）</p><ul class="pubcom-results">${
+    feed.innerHTML = `<p class="pubcom-label">いま意見を出せる、国の意見募集（e-Gov。件名にテーマの語がある案件を自動で出しています）</p><ul class="pubcom-results">${
       items.map((item) => `<li><a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.title)}</a>${
         item.deadline || item.agency
           ? `<small>${item.deadline ? `締切：${esc(item.deadline)}` : ''}${item.deadline && item.agency ? ' ／ ' : ''}${item.agency ? `所管：${esc(item.agency)}` : ''}</small>`
