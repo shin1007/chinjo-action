@@ -81,7 +81,7 @@
       <div class="wz-step" data-step="items">
         <h2>求める内容を選んでください</h2>
         <p class="wz-order" data-order-switch><button type="button" id="wzCouncilFirst" class="wz-order-link">出す先の自治体が決まっているなら、先に自治体を選ぶ</button></p>
-        <details class="wz-kindbox"><summary>出す先：<b data-doc-name>陳情書</b>　<span id="wzRouteCount" class="hint-sm"></span>　<span class="wz-kindbox-change">変える・迷ったら</span></summary>
+        <details class="wz-kindbox"><summary>つくるもの：<b data-doc-name>陳情書</b>　<span id="wzRouteCount" class="hint-sm"></span>　<span class="wz-kindbox-change">変える・迷ったら</span></summary>
         <p id="wzRouteNote" class="hint-sm wz-routenote" hidden></p>
         <fieldset class="wz-kind">
           <legend>だれに動いてほしいですか</legend>
@@ -135,7 +135,7 @@
         <p class="wz-picked" id="wzPrefPicked"></p>
         <div id="wzCouncilBox" class="wz-council-box" hidden>
           <h3 id="wzCouncilTitle" class="wz-sub"></h3>
-          <p class="hint-sm"><span id="wzCountHint" hidden>「出した人 ○人」はこのサイトで提出を報告した人の数です。まだ誰も出していない議会に出すと、全国に広がります。</span></p>
+          <p class="hint-sm"><span id="wzCountHint" hidden>議会名の下の「提出報告 ○件」は、このサイトで提出を報告した人の数です（「まだ報告なし」は、まだ誰も報告していない議会）。まだ誰も出していない議会に出すと、全国に広がります。</span></p>
           <div id="wzMailOk" class="wz-mailok" hidden></div>
           <input type="search" id="wzFilter" class="wz-filter" placeholder="自治体名で絞り込む（ひらがな・ローマ字でも）" aria-label="この都道府県の自治体を名前で絞り込む" autocomplete="off">
           <div id="wzCouncils" class="wz-grid wz-scroll"></div>
@@ -219,10 +219,6 @@
 
       <div class="wz-step" data-step="send" hidden>
         <h2>署名して出す</h2>
-        <div id="wzHotline" class="wz-hotline" hidden>
-          <p><b>国にも直接届けられます。</b>選んだ内容には、国の法律や省令を変えるものがあります。陳情書とは別に、内閣府の「規制改革・行政改革ホットライン」のフォームから、個人で国に直接提案できます。所管の省庁が検討し、回答が<a href="https://www8.cao.go.jp/kisei-kaikaku/kisei/hotline/h_index.html" target="_blank" rel="noopener">内閣府のサイト</a>で公開されます（氏名は公表されません）。陳情書の文面をそのまま貼り付けて使えます。</p>
-          <a class="btn btn-primary" href="https://form.cao.go.jp/kokumin_koe/opinion-0016.html" target="_blank" rel="noopener">国への提案のフォームを開く ↗</a>
-        </div>
         <section class="wz-now" aria-labelledby="wzNowH">
           <h3 id="wzNowH">今やること</h3>
           <ol class="wz-now-steps">
@@ -265,6 +261,11 @@
           <div id="wzAlso" class="wz-also" hidden></div>
           <p class="hint-sm" data-request-html="下は、出す前に確かめることです。このサイトは法的助言をするものではありません。受け付け方は自治体ごとに違い、変わることもあります。">確かめることやくわしい手順は、下を開くと見られます。このサイトは法的助言をするものではありません。</p>
         </section>
+        <!-- 国への提案は陳情書とは別の、任意のもうひと手間。印刷して出す「今やること」を先に見せるため、その下に置く -->
+        <div id="wzHotline" class="wz-hotline" hidden>
+          <p><b>国にも直接届けられます。</b>選んだ内容には、国の法律や省令を変えるものがあります。陳情書とは別に、内閣府の「規制改革・行政改革ホットライン」のフォームから、個人で国に直接提案できます。所管の省庁が検討し、回答が<a href="https://www8.cao.go.jp/kisei-kaikaku/kisei/hotline/h_index.html" target="_blank" rel="noopener">内閣府のサイト</a>で公開されます（氏名は公表されません）。陳情書の文面をそのまま貼り付けて使えます。</p>
+          <a class="btn btn-small" href="https://form.cao.go.jp/kokumin_koe/opinion-0016.html" target="_blank" rel="noopener">国への提案のフォームを開く ↗</a>
+        </div>
         <div id="wzPubcom" class="pubcom-feed" hidden></div>
         <aside id="wzParty" class="pubcom-feed">
           <p class="pubcom-label">政党の政策の窓口にも出せます（任意）</p>
@@ -397,7 +398,7 @@
     <p>男女平等を求める陳情アクション</p>
     <p class="small"><a href="/">トップページ</a>　｜　<a href="/dansei/guide">陳情の出し方ガイド</a></p>
     <p class="small credit">市区町村の一覧：<a href="https://github.com/geolonia/japanese-addresses" target="_blank" rel="noopener">Geolonia 住所データ</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）を加工して作成。最寄り駅：<a href="https://nlftp.mlit.go.jp/ksj/" target="_blank" rel="noopener">国土数値情報</a>（鉄道データ）（国土交通省）を加工して作成。位置：<a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener">地理院地図</a>の住所検索</p></div>
-  <div class="wrap"><p class="small"><a href="/public-comment">募集中のパブリックコメント（試作版）</a>　<a href="/kaito">通った要望を探す</a>　<a href="/privacy">サイトの情報の扱い（外部送信・Cookie）</a>　<a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">ソースコード（GitHub）</a>　このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>
+  <div class="wrap"><p class="small"><a href="/about">しくみと運営者</a>　<a href="/trouble">困っていること</a>　<a href="/feedback">ご意見・質問</a>　<a href="/public-comment">募集中のパブリックコメント（試作版）</a>　<a href="/kaito">通った要望を探す</a>　<a href="/privacy">サイトの情報の扱い（外部送信・Cookie）</a>　<a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">ソースコード（GitHub）</a>　このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>
 </footer>
 <p id="toast" class="toast" role="status" aria-live="polite" hidden>コピーしました</p>
 
