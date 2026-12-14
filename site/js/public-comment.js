@@ -27,7 +27,8 @@
     own.dataset.keywords = window.THEME.pubcomKeywords.join(',');
     own.hidden = false;
   }
-  const feeds = document.querySelectorAll('.pubcom-feed:not([hidden])');
+  // 案件で埋めるのは、テーマの語を持つ欄だけ（同じ見た目の #wzParty 政党の窓口の案内は書き換えない）
+  const feeds = document.querySelectorAll('.pubcom-feed[data-keywords]:not([hidden])');
   if (!feeds.length) return;
 
   const esc = (value) => String(value || '').replace(/[&<>"']/g, (char) => ({

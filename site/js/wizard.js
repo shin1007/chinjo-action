@@ -275,6 +275,7 @@
   }
 
   // 郵送でも審査される議会は家から出せて行動しやすいので、都道府県ごとにまとめて勧める
+  // ここで勧めるのは住民以外の郵送も審査される議会だけ（議会の一覧の「郵送」は住民の扱いなので、数が合わないと見えないよう見出しで分ける）
   const mailOk = (pref) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => (mailRule(infoOf(id)) || {}).c === 'ok');
   function renderMailOk() {
     const ids = mailOk(state.pref);
@@ -283,7 +284,7 @@
     el.hidden = !ids.length;
     if (el.hidden) return;
     const rest = ids.filter((id) => !state.councils.includes(id));
-    el.innerHTML = `<p><b>📮 ${esc(state.pref)}で郵送でも審査される議会（${ids.length}）</b><br><span class="hint-sm">出向かなくても、家からまとめて送れます。</span></p>
+    el.innerHTML = `<p><b>📮 ${esc(state.pref)}で、住んでいなくても郵送で審査される議会（${ids.length}）</b><br><span class="hint-sm">出向かなくても、家からまとめて送れます。住民なら郵送で審査される議会は、議会の一覧の「郵送」の欄で見られます。</span></p>
       <div class="wz-grid">${ids.map((id) => { const on = state.councils.includes(id); return `<button type="button" class="wz-chip ${on ? 'on' : ''}" data-council="${esc(id)}" aria-pressed="${on}">${esc(nameOf(id))}</button>`; }).join('')}</div>
       ${rest.length ? `<button type="button" class="btn btn-small" data-mail-all="1">この${ids.length}つをまとめて選ぶ</button>` : ''}`;
   }
