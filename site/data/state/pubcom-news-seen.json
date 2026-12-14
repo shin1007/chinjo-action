@@ -1,13 +1,121 @@
 {
  "orgs": {
+  "三重県/北牟婁郡紀北町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "三重県/南牟婁郡御浜町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "三重県/南牟婁郡紀宝町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.kiho.lg.jp/news/54597/": {
+     "t": "紀南地区地域公共交通会議紀宝町運賃協議会に対するパブリックコメントについて",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "三重県/多気郡多気町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "三重県/多気郡大台町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "三重県/多気郡明和町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "三重県/度会郡度会町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "三重県/度会郡玉城町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://kizuna.town.tamaki.mie.jp/bosaibohan/bosai/R83bousaikeikakupubliccomment.html": {
+     "t": "玉城町地域防災計画（案）のパブリックコメント募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://kizuna.town.tamaki.mie.jp/news/2026-0216-0907-10.html": {
+     "t": "玉城町新型インフルエンザ等対策行動計画（案）のパブリックコメントを募集します",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://kizuna.town.tamaki.mie.jp/chosei/gyokaku/shisaku/seinenkouken_riyousokushinkeikaku.html": {
+     "t": "第2期玉城町成年後見制度利用促進基本計画（案）についての意見募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://kizuna.town.tamaki.mie.jp/news/2025-0423-1303-10.html": {
+     "t": "玉城町地域防災計画（案）のパブリックコメント募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://kizuna.town.tamaki.mie.jp/chosei/gyokaku/shisaku/kodomokosodatesien_3.html": {
+     "t": "第3期玉城町子ども・子育て支援事業計画（案）に対するパブリックコメント（意見募集）の実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://kizuna.town.tamaki.mie.jp/chosei/gyokaku/shisaku/akiya_paburikku.html": {
+     "t": "第2次玉城町空家等対策計画（案）に対するパブリックコメント（意見募集）の実施について",
+     "s": "2026-12-14"
+    }
+   }
+  },
+  "三重県/桑名郡木曽岬町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.kisosaki.lg.jp/0000003225.html": {
+     "t": "木曽岬町健康増進計画及び食育推進計画（案）に関する意見を募集します",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "京都府/与謝郡伊根町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "京都府/久世郡久御山町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.kumiyama.lg.jp/0000006817.html": {
+     "t": "久御山町あたたかい絆の人権尊重まちづくり条例(案)への意見を募集しています",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "京都府/乙訓郡大山崎町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
   "京都府/八幡市": {
    "via": "rss",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {}
   },
   "京都府/城陽市": {
    "via": "rss",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.city.joyo.kyoto.jp/0000012839.html": {
      "t": "城陽市高齢者保健福祉計画・第１０期城陽市介護保険事業計画（原案）に対する市民意見募集について",
@@ -21,14 +129,73 @@
     }
    }
   },
+  "京都府/宮津市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {},
+   "cand": [
+    "https://www.city.miyazu.kyoto.jp/soshiki/3/3335.html"
+   ]
+  },
+  "京都府/相楽郡和束町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "京都府/相楽郡笠置町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "京都府/綴喜郡井手町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "京都府/綴喜郡宇治田原町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "佐賀県/三養基郡上峰町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.kamimine.lg.jp/list00212.html": {
+     "t": "意見募集・町への提案",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "佐賀県/杵島郡江北町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "佐賀県/杵島郡白石町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
   "佐賀県/武雄市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "佐賀県/神埼郡吉野ヶ里町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "兵庫県/佐用郡佐用町": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "兵庫県/南あわじ市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.city.minamiawaji.hyogo.jp/soshiki/furusato/daisanzisougoukeikaku.html": {
      "t": "第３次南あわじ市総合計画（素案）の意見募集",
@@ -49,21 +216,36 @@
   },
   "兵庫県/淡路市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.city.awaji.lg.jp/soshiki/kikaku/57599.html": {
      "t": "淡路市の各種計画及び方針案へのご意見募集の実施について",
      "s": "2026-12-13",
-     "r": 1
+     "r": 2
     }
    },
    "cand": [
     "https://www.city.awaji.lg.jp/life/4/47/118/"
    ]
   },
+  "兵庫県/神崎郡市川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "兵庫県/神崎郡神河町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "兵庫県/神崎郡福崎町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
   "兵庫県/赤穂市": {
    "via": "rss",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.city.ako.lg.jp/kenkou/shougai_fukushi/jiritusien_kyougikai26/pibliccom.html": {
      "t": "赤穂市障がい福祉計画等（案）に対するパブリックコメント（意見募集）を実施します",
@@ -72,9 +254,407 @@
     }
    }
   },
+  "兵庫県/養父市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {},
+   "cand": [
+    "https://www.city.yabu.hyogo.jp/iken/5394.html"
+   ]
+  },
+  "北海道/三笠市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/上川郡上川町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/上川郡下川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.shimokawa.hokkaido.jp/section/2026/12/6-12.html": {
+     "t": "第６期下川町総合計画基本計画（後期）策定における意見募集の終了について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/上川郡剣淵町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/上川郡和寒町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/上川郡当麻町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/上川郡愛別町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/上川郡東川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/上川郡東神楽町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/上川郡比布町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/上川郡清水町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.shimizu.hokkaido.jp/section/04/details/12.html": {
+     "t": "2026/11/27 募集 第12次清水町交通安全計画（案）に対するパブリックコメントの募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/上川郡鷹栖町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.takasu.hokkaido.jp/page/9152.html": {
+     "t": "鷹栖町水道料金及び公共下水道使用料等の 改定（案）に関するパブリックコメントによる意見募集",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/上磯郡木古内町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.kikonai.hokkaido.jp/pabukome.html": {
+     "t": "南北海道連携中枢都市圏ビジョン（素案）に対するパブリックコメントの実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/上磯郡知内町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.shiriuchi.hokkaido.jp/chosei/hasshin/public-comment.html": {
+     "t": "南北海道連携中枢都市圏ビジョン（素案）に対するパブリックコメント（意見公募）手続きの実施について（募集期間：令和8年11月10日～12月28日）",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/中川郡本別町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/中川郡美深町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/中川郡音威子府村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/久遠郡せたな町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/余市郡仁木町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/余市郡赤井川村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/勇払郡むかわ町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/勇払郡占冠村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/厚岸郡厚岸町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/厚岸郡浜中町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.townhamanaka.jp/gyousei/2025-1130-1224-51.html": {
+     "t": "浜中町過疎地域持続的発展市町村計画に対する意見（パブリックコメント）を募集します（募集終了）",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.townhamanaka.jp/kakuka/juuminkankyouka/kankyouseisaku/2024-0813-1306-52.html": {
+     "t": "浜中町景観計画（案）等に係るパブリックコメントの実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.townhamanaka.jp/kakuka/juuminkankyouka/kankyouseisaku/kuikisesakupabucome.html": {
+     "t": "浜中町地球温暖化対策実行計画（区域施策編）（案）に対する意見（パブリックコメント）を募集します。",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.townhamanaka.jp/kakuka/soumuka/soumu/2017-0709-1444-32.html": {
+     "t": "浜中町役場新庁舎建設基本計画（案）意見募集",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.townhamanaka.jp/kakuka/soumuka/soumu/2017-0330-tyousya.html": {
+     "t": "浜中町役場新庁舎建設基本構想（素案）意見募集",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "北海道/古宇郡泊村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/古宇郡神恵内村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/古平郡古平町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/増毛郡増毛町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/夕張市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/夕張郡由仁町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.yuni.lg.jp/newstopics/15047": {
+     "t": "デマンドバスの運行に関するご意見を募集しています",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "北海道/天塩郡天塩町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/天塩郡豊富町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/天塩郡遠別町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/奥尻郡奥尻町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.okushiri.lg.jp/hotnews/detail/00004474.html": {
+     "t": "南北海道連携中枢都市圏ビジョン（素案）に対する意見を募集します。",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "北海道/宗谷郡猿払村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/寿都郡寿都町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/寿都郡黒松内町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/島牧郡島牧村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/川上郡弟子屈町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/川上郡標茶町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/常呂郡佐呂間町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/常呂郡置戸町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/幌泉郡えりも町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/広尾郡大樹町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/日高郡新ひだか町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.shinhidaka-hokkaido.jp/hotnews/detail/00009612.html": {
+     "t": "新ひだか町新総合体育施設整備基本構想（素案）に対する意見募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/有珠郡壮瞥町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/枝幸郡中頓別町": {
+   "err": "HTTP 503",
+   "err_at": "2026-12-14"
+  },
+  "北海道/枝幸郡枝幸町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/枝幸郡浜頓別町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/様似郡様似町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/樺戸郡新十津川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/樺戸郡月形町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.tsukigata.hokkaido.jp/site/tsukigatachounokoukyoukoutsuu/8143.html": {
+     "t": "路線バス岩見沢月形線の運賃改定に係るパブリックコメントついて",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/檜山郡上ノ国町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/檜山郡江差町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/歌志内市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/沙流郡平取町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/沙流郡日高町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/河東郡上士幌町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.kamishihoro.jp/entry/00007141": {
+     "t": "(仮称)上士幌町こどもまんなか条例・第2期上士幌町教育推進計画・第3期子どもの読書推進計画のパブリックコメントについて",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "北海道/河東郡鹿追町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/河西郡更別村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/浦河郡浦河町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
   "北海道/滝川市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.city.takikawa.lg.jp/page/23942.html": {
      "t": "滝川第一小学校建替整備基本計画（案）に係るパブリックコメントの実施について",
@@ -83,25 +663,250 @@
     }
    }
   },
+  "北海道/瀬棚郡今金町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.imakane.lg.jp/gyousei/gyousei_info/post_4986.html": {
+     "t": "2026年11月10日 南北海道連携中枢都市圏ビジョン（素案）に対するパブリックコメント（意見公募）の募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/爾志郡乙部町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.otobe.lg.jp/section/kikaku/t78m4u0000000ap7.html": {
+     "t": "[お知らせ]南北海道連携中枢都市圏ビジョンに対するパブリックコメントの募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/留萌市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/留萌郡小平町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/白糠郡白糠町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/目梨郡羅臼町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/石狩郡新篠津村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/礼文郡礼文町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/積丹郡積丹町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/空知郡上砂川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/空知郡中富良野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/空知郡奈井江町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/紋別郡滝上町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/紋別郡興部町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/紋別郡西興部村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/紋別郡遠軽町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
   "北海道/網走市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/苫前郡初山別村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/苫前郡羽幌町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/苫前郡苫前町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "http://www.town.tomamae.lg.jp/section/hoken/kaigo-shogai_pubcomme.html": {
+     "t": "2026年12月11日 募集 【パブコメ】苫前町介護保険事業計画及び障がい者計画に係る意見募集中(1月18日まで)",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "北海道/虻田郡ニセコ町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/虻田郡京極町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/虻田郡倶知安町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/虻田郡喜茂別町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/虻田郡洞爺湖町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/虻田郡留寿都村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/虻田郡真狩村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/足寄郡足寄町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/足寄郡陸別町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/阿寒郡鶴居村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/雨竜郡北竜町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/雨竜郡妹背牛町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/雨竜郡幌加内町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "北海道/雨竜郡沼田町": {
+   "via": "rss",
+   "checked": "2026-12-14",
    "links": {}
   },
   "千葉県/匝瑳市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.city.sosa.lg.jp/page/page001271.html": {
      "t": "行政へのご意見募集",
      "s": "2026-12-13",
+     "r": 2
+    }
+   }
+  },
+  "千葉県/印旛郡栄町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "千葉県/印旛郡酒々井町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "千葉県/夷隅郡大多喜町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "千葉県/山武郡九十九里町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.kujukuri.chiba.jp/0000009160.html": {
+     "t": "山武郡市広域水道企業団水道料金改定（案）に関するパブリックコメントの実施について",
+     "s": "2026-12-14",
      "r": 1
+    }
+   }
+  },
+  "千葉県/山武郡芝山町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.shibayama.lg.jp/0000006706.html": {
+     "t": "芝山町高齢者保健福祉計画・第10期介護保険事業計画（素案）に対する意見募集（パブリックコメント）の実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.shibayama.lg.jp/0000006669.html": {
+     "t": "地域計画の変更に係る意見募集について",
+     "s": "2026-12-14",
+     "ok": 1
     }
    }
   },
   "千葉県/銚子市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.city.choshi.chiba.jp/kurashi/page080006_00003.html": {
      "t": "銚子市公立保育所再編基本計画（案）に対するパブリックコメント（意見募集）の実施",
@@ -110,9 +915,175 @@
     }
    }
   },
+  "千葉県/長生郡一宮町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.ichinomiya.chiba.jp/machizukuri/3/25.html": {
+     "t": "第３期一宮町まち・ひと・しごと創生総合戦略パブリックコメントに対する町の考え方について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "千葉県/長生郡白子町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "千葉県/長生郡長南町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "千葉県/長生郡長柄町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "千葉県/長生郡長生村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "千葉県/香取郡神崎町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/伊都郡九度山町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/伊都郡高野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/新宮市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/日高郡みなべ町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/日高郡印南町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/日高郡日高町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/日高郡由良町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/日高郡美浜町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.wakayama-mihama.lg.jp/kosodate/03/2026112000019.html": {
+     "t": "新しい美浜の学校教育に関する説明会及びパブリックコメントの実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.wakayama-mihama.lg.jp/tyousei/02/02/2026112400024.html": {
+     "t": "「第2次美浜町男女共同参画計画（案）」パブリックコメントの募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "和歌山県/有田市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/有田郡広川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.hirogawa.wakayama.jp/soumu/2022-0307-1358-18.html": {
+     "t": "広川町地域公共交通計画（案）へのパブリックコメントを実施します。（企画政策課・総務課）",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.hirogawa.wakayama.jp/soumu/2026-0417-0802-18.html": {
+     "t": "令和９年度広川町地域内フィーダー系統確保維持計画（案）へのパブリックコメントを実施します。（企画政策課・総務課）",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.hirogawa.wakayama.jp/soumu/2022-0601-1656-18.html": {
+     "t": "令和８年度広川町地域内フィーダー系統確保維持計画(案)へのパブリックコメントの実施について（企画政策課・総務課）",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.hirogawa.wakayama.jp/soumu/2024-0405-0900-18.html": {
+     "t": "令和７年度広川町地域内フィーダー系統確保維持計画（案）へのパブリックコメントの実施について（企画政策課・総務課）",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.hirogawa.wakayama.jp/soumu/publiccomment_240112.html": {
+     "t": "「第３次広川町男女共同参画基本計画」パブリックコメント実施について（企画政策課・総務課）",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.hirogawa.wakayama.jp/soumu/publiccomment_teibouhozon.html": {
+     "t": "「史跡広村堤防保存活用計画（案）」へのパブリックコメントの実施について（企画政策課・総務課）",
+     "s": "2026-12-14"
+    },
+    "https://www.town.hirogawa.wakayama.jp/soumu/2023-0523-1440-18.html": {
+     "t": "令和6年度広川町地域内フィーダー系統確保維持計画（案）へのパブリックコメントを実施します。（企画政策課・総務課）",
+     "s": "2026-12-14"
+    }
+   }
+  },
+  "和歌山県/有田郡湯浅町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/東牟婁郡串本町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/東牟婁郡北山村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/東牟婁郡古座川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/東牟婁郡太地町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/東牟婁郡那智勝浦町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "和歌山県/海草郡紀美野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
   "和歌山県/紀の川市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.city.kinokawa.lg.jp/025/keikakupabukome.html": {
      "t": "第3次紀の川市障害者基本計画、第8期紀の川市障害福祉計画・第4期紀の川市障害児福祉計画（案）に対するパブリックコメント（意見公募）について",
@@ -121,29 +1092,90 @@
     }
    }
   },
+  "和歌山県/西牟婁郡すさみ町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.susami.lg.jp/kenkofukushi/01/2026-0507-1331-20.html": {
+     "t": "新型インフルエンザ等対策行動計画（素案）の意見募集（パブッリックコメント）",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "和歌山県/西牟婁郡白浜町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "埼玉県/比企郡川島町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.kawajima.saitama.jp/1236.htm": {
+     "t": "川島町民コメント制度",
+     "s": "2026-12-14",
+     "r": 1
+    },
+    "https://www.town.kawajima.saitama.jp/2059.htm": {
+     "t": "町民コメント制度",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "埼玉県/比企郡滑川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "埼玉県/秩父郡横瀬町": {
+   "err": "HTTP 403",
+   "err_at": "2026-12-14"
+  },
+  "埼玉県/秩父郡皆野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "埼玉県/秩父郡長瀞町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
   "埼玉県/鶴ヶ島市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {}
   },
   "大分県/別府市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "大分県/東国東郡姫島村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "大分県/玖珠郡九重町": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "大分県/由布市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {}
   },
   "大分県/臼杵市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {}
   },
   "大分県/豊後大野市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.bungo-ohno.jp/docs/2026120700048/": {
      "t": "「第５期豊後大野市地域福祉計画」（素案）に対するご意見を募集します",
@@ -162,69 +1194,1136 @@
     }
    }
   },
+  "大分県/豊後高田市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "大分県/速見郡日出町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/吉野郡下北山村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/吉野郡下市町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/吉野郡十津川村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/吉野郡天川村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/吉野郡川上村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/吉野郡東吉野村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/吉野郡野迫川村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/吉野郡黒滝村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/宇陀市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/宇陀郡御杖村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/宇陀郡曽爾村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/生駒郡安堵町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "奈良県/高市郡明日香村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.asukamura.jp/kurashi_sumaitokurashi_road_bus.html": {
+     "t": "かしはらしコミュニティバスの運賃に関する意見募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.asukamura.jp/news_zaitakuiryo_pubcome.html": {
+     "t": "明日香村在宅医療と介護を含めた拠点整備基本計画策定に関する意見を募集します",
+     "s": "2026-12-14",
+     "r": 1
+    },
+    "https://www.asukamura.jp/gyosei_ippan_daigoji_about.html": {
+     "t": "第5次明日香村総合計画後期基本計画（案）についてパブリックコメントを実施します",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "奈良県/高市郡高取町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "http://www.town.takatori.nara.jp/contents_detail.php?frmId=2734": {
+     "t": "「高取町健康増進計画・食育推進計画（案）」に係るパブリックコメントの募集について",
+     "s": "2026-12-14",
+     "r": 1
+    },
+    "https://www.town.takatori.nara.jp/contents_detail.php?co=new&frmId=2734": {
+     "t": "「高取町健康増進・食育推進計画（案）」に係るパブリックコメントの募集について",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
   "宮城県/亘理郡亘理町": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮城県/刈田郡七ヶ宿町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮城県/刈田郡蔵王町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮城県/宮城郡七ヶ浜町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮城県/白石市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮城県/黒川郡大衡村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮城県/黒川郡大郷町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.miyagi-osato.lg.jp/soshiki/hoken/syougaifukushikeikaku-pabukome.html": {
+     "t": "「第8期障害福祉計画(案)」「第4期障害児福祉計画(案)」パブリックコメントの実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "宮崎県/児湯郡新富町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮崎県/児湯郡西米良村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮崎県/児湯郡都農町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮崎県/東臼杵郡椎葉村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮崎県/東臼杵郡美郷町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮崎県/東臼杵郡諸塚村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮崎県/東臼杵郡門川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮崎県/東諸県郡国富町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮崎県/東諸県郡綾町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮崎県/西臼杵郡五ヶ瀬町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮崎県/西臼杵郡日之影町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "宮崎県/西臼杵郡高千穂町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "富山県/下新川郡朝日町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "富山県/中新川郡立山町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "富山県/中新川郡舟橋村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山口県/大島郡周防大島町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山口県/熊毛郡上関町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山口県/熊毛郡田布施町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.tabuse.lg.jp/soshiki/8/11799.html": {
+     "t": "田布施町こども計画（素案）に対するパブリックコメント（意見募集）を実施します",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "山口県/玖珂郡和木町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山口県/阿武郡阿武町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山形県/上山市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山形県/最上郡最上町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山形県/最上郡戸沢村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山形県/最上郡真室川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山形県/東置賜郡川西町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山形県/東置賜郡高畠町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山形県/西村山郡大江町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山形県/西村山郡朝日町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山形県/西置賜郡小国町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山形県/長井市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山形県/飽海郡遊佐町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.yuza.yamagata.jp/archive/p20261124154526": {
+     "t": "第12次遊佐町交通安全計画（案）のパブリックコメント募集",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "山梨県/北都留郡小菅村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山梨県/南巨摩郡早川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山梨県/南都留郡富士河口湖町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山梨県/南都留郡山中湖村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山梨県/南都留郡道志村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山梨県/南都留郡鳴沢村": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "山梨県/富士吉田市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "山梨県/西八代郡市川三郷町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岐阜県/加茂郡東白川村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岐阜県/大野郡白川村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岐阜県/安八郡神戸町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岐阜県/安八郡輪之内町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岐阜県/揖斐郡大野町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town-ono.jp/0000002753.html": {
+     "t": "大野町第8期障害者計画・第8期障害福祉計画 ・第4期障害児福祉計画（案）に関する意見募集 （パブリックコメント）について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "岐阜県/揖斐郡揖斐川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岐阜県/羽島郡岐南町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岐阜県/羽島郡笠松町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岡山県/久米郡久米南町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岡山県/加賀郡吉備中央町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岡山県/小田郡矢掛町": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "岡山県/津山市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {}
   },
   "岡山県/浅口市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岡山県/真庭郡新庄村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岡山県/英田郡西粟倉村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岡山県/都窪郡早島町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岩手県/上閉伊郡大槌町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岩手県/下閉伊郡普代村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岩手県/下閉伊郡田野畑村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岩手県/九戸郡九戸村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岩手県/九戸郡洋野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岩手県/九戸郡野田村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岩手県/二戸郡一戸町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岩手県/岩手郡岩手町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岩手県/岩手郡葛巻町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岩手県/気仙郡住田町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.sumita.iwate.jp/docs/2026120300019/": {
+     "t": "投票区再編基本方針（案）の改訂に対する意見募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "岩手県/紫波郡矢巾町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "岩手県/胆沢郡金ケ崎町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.kanegasaki.iwate.jp/articles/2026112700032/": {
+     "t": "金ケ崎町成年後見制度利用促進基本計画（案）に係るパブリックコメントの募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "岩手県/遠野市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "島根県/邑智郡川本町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "島根県/隠岐郡知夫村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "島根県/隠岐郡西ノ島町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "島根県/飯石郡飯南町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "島根県/鹿足郡津和野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "広島県/世羅郡世羅町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "広島県/大竹市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "広島県/安芸郡坂町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "広島県/安芸郡海田町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "広島県/安芸郡熊野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "広島県/安芸高田市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.akitakata.jp/ja/shisei/section/siminseikatu/y132/": {
+     "t": "第2次安芸高田市環境基本計画見直し計画（案）に対するパブリックコメント募集",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.akitakata.jp/ja/shisei/section/syakaihukusi/x136/": {
+     "t": "第４次安芸高田市障害者プラン・障害福祉計画（第8期）・障害児福祉計画（第4期）素案の意見募集（パブリックコメント）について",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "広島県/江田島市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "広島県/神石郡神石高原町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "徳島県/三好郡東みよし町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "徳島県/勝浦郡上勝町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "徳島県/勝浦郡勝浦町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "徳島県/名西郡石井町": {
+   "err": "TimeoutError",
+   "err_at": "2026-12-14"
+  },
+  "徳島県/板野郡上板町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "徳島県/板野郡北島町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "徳島県/板野郡松茂町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "徳島県/板野郡板野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "徳島県/海部郡牟岐町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "徳島県/海部郡美波町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "徳島県/美馬郡つるぎ町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "徳島県/那賀郡那賀町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "愛媛県/北宇和郡松野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "愛媛県/西宇和郡伊方町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "愛媛県/越智郡上島町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.kamijima.lg.jp/soshiki/6/23654.html": {
+     "t": "上島町高齢者保健福祉計画・第10期介護保険事業計画（案）に関する意見募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "愛知県/丹羽郡大口町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "愛知県/北設楽郡東栄町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.toei.aichi.jp/item/7856.htm#itemid7856": {
+     "t": "東栄町権利擁護支援推進計画・成年後見制度利用促進計画パブリックコメントの実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "愛知県/北設楽郡豊根村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "新潟県/三島郡出雲崎町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "新潟県/加茂市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "新潟県/北蒲原郡聖籠町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "新潟県/南蒲原郡田上町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "新潟県/岩船郡粟島浦村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "新潟県/東蒲原郡阿賀町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "東京都/三宅村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "東京都/八丈町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.hachijo.tokyo.jp/articles/oshirase-20261211-2/": {
+     "t": "2026年12月11日 おしらせ 八丈町エネルギービジョン（案）への意見を募集します 町では、八丈島の地域特性を踏まえ、将来のエネルギーのあり方や取組の方向性を示す「八丈町エネルギービジョン」の策定を進めています。この度、ビジョン案を取りま",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   },
+   "cand": [
+    "https://www.town.hachijo.tokyo.jp/search?s=%E3%83%91%E3%83%96%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88"
+   ]
+  },
+  "東京都/利島村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "東京都/小笠原村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "東京都/御蔵島村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "東京都/新島村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "東京都/神津島村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "東京都/西多摩郡奥多摩町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "東京都/青ヶ島村": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "沖縄県/うるま市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {}
+  },
+  "沖縄県/中頭郡中城村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/中頭郡北中城村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/中頭郡嘉手納町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.kadena.okinawa.jp/info/n8741.html": {
+     "t": "「第２次嘉手納町墓地整備基本計画」（素案）に関するパブリックコメント（皆様の御意見）の募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.kadena.okinawa.jp/info/n8202.html": {
+     "t": "「嘉手納町地球温暖化防止実行計画（区域施策編）」（素案）に関するパブリックコメント（皆様の御意見）の募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.kadena.okinawa.jp/info/n8200.html": {
+     "t": "「第２次健康・食育かでな２１（素案）」に関するパブリックコメント（意見公募）の募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.kadena.okinawa.jp/info/n7735.html": {
+     "t": "「第３期嘉手納町デジタル田園都市構想総合戦略（素案）」に関するパブリックコメントの募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.kadena.okinawa.jp/info/n7732.html": {
+     "t": "「第5次嘉手納町総合計画後期基本計画」に関するパブリックコメント（意見公募）の募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.kadena.okinawa.jp/info/n7228.html": {
+     "t": "「嘉手納町地域防災計画」の素案に関するパブリックコメント（意見公募）の募集について",
+     "s": "2026-12-14"
+    },
+    "https://www.town.kadena.okinawa.jp/info/n7215.html": {
+     "t": "「第２次嘉手納町男女共同参画計画（案）」に関するパブリックコメント（意見公募）の募集について",
+     "s": "2026-12-14"
+    },
+    "https://www.town.kadena.okinawa.jp/info/n6547.html": {
+     "t": "「嘉手納町公共施設個別施設計画」の素案に関するパブリックコメント（意見公募）の募集について",
+     "s": "2026-12-14"
+    }
+   }
   },
   "沖縄県/中頭郡読谷村": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {}
+  },
+  "沖縄県/八重山郡与那国町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.yonaguni.okinawa.jp/docs/2026050100024/": {
+     "t": "第５次与那国町総合戦略に対するパブリックコメントの実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.yonaguni.okinawa.jp/docs/2025051900015/": {
+     "t": "「第２次与那国町地域福祉活動計画」の住民意見募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "沖縄県/八重山郡竹富町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.taketomi.lg.jp/sp/guide/kenkou_fukushi/kaigo_fukushi/1796623140/": {
+     "t": "パブリックコメントの募集について【第１１次高齢者保健福祉計画・第１０期介護保険事業計画】",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
   },
   "沖縄県/南城市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/国頭郡今帰仁村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/国頭郡伊江村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/国頭郡国頭村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/国頭郡大宜味村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/国頭郡恩納村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/国頭郡本部町": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "沖縄県/宮古島市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/宮古郡多良間村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/島尻郡久米島町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/島尻郡伊是名村": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "沖縄県/島尻郡八重瀬町": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/島尻郡北大東村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/島尻郡座間味村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/島尻郡渡名喜村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "沖縄県/島尻郡粟国村": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "沖縄県/豊見城市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "滋賀県/犬上郡豊郷町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.toyosato.shiga.jp/0000004071.html": {
+     "t": "「豊郷町高齢者保健福祉計画および第10期介護保険事業計画」（素案）に関するパブリックコメントについて",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "滋賀県/蒲生郡日野町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.shiga-hino.lg.jp/0000009070.html": {
+     "t": "第6次日野町総合計画後期基本計画（素案）に対するご意見を募集します",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "滋賀県/蒲生郡竜王町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/上益城郡嘉島町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/上益城郡御船町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/上益城郡甲佐町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/八代郡氷川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/天草郡苓北町": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "熊本県/宇城市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/玉名郡玉東町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/球磨郡あさぎり町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/球磨郡多良木町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/球磨郡水上村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/球磨郡球磨村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/球磨郡相良村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/球磨郡錦町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/葦北郡津奈木町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/阿蘇郡南小国町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/阿蘇郡小国町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/阿蘇郡産山村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "熊本県/阿蘇郡西原村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "石川県/羽咋郡志賀町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "石川県/鹿島郡中能登町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "神奈川県/足柄上郡山北町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "神奈川県/足柄下郡真鶴町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.manazuru.kanagawa.jp/juyo/3955.html": {
+     "t": "公共施設等総合管理計画の改定案について【意見募集終了】",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "福井県/今立郡池田町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福井県/南条郡南越前町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福井県/大飯郡高浜町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福岡県/三井郡大刀洗町": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "福岡県/八女市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福岡県/嘉穂郡桂川町": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "福岡県/春日市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.city.kasuga.fukuoka.jp/shisei/plan/soumukeiei/1019357.html": {
      "t": "12月11日 春日市公共施設等総合管理計画・春日市公共施設等マネジメント計画改訂に対する意見を募集します（パブリックコメント）",
@@ -238,35 +2337,213 @@
     }
    }
   },
+  "福岡県/朝倉郡東峰村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福岡県/朝倉郡筑前町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
   "福岡県/柳川市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福岡県/田川郡大任町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福岡県/田川郡川崎町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福岡県/田川郡福智町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福岡県/田川郡赤村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福岡県/築上郡上毛町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福岡県/糟屋郡須惠町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福岡県/豊前市": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "福岡県/遠賀郡岡垣町": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.town.okagaki.lg.jp/s001/060/040/20201118115940.html": {
      "t": "岡垣町公共施設等総合管理計画【第2期改訂版】（素案）に対する意見を募集します",
      "s": "2026-12-13",
+     "r": 2
+    }
+   }
+  },
+  "福岡県/鞍手郡小竹町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福岡県/飯塚市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/伊達郡国見町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/伊達郡川俣町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.kawamata.lg.jp/site/kosodate-iryo/keikaku.html": {
+     "t": "地域福祉2計画に関するパブリックコメント（意見公募）について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "福島県/南会津郡下郷町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/南会津郡只見町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/南会津郡檜枝岐村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/双葉郡双葉町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/双葉郡広野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/双葉郡楢葉町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.naraha.lg.jp/life/cat309/cat331/008350.html": {
+     "t": "2023年03月13日 「楢葉町ゼロカーボンビジョン（案）」に対する町民意見公募（パブリックコメント）の実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.naraha.lg.jp/admin/cat346/cat358/007553.html": {
+     "t": "2021年10月20日 復興交付金事業計画の実績に関する評価の意見募集の実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "福島県/双葉郡浪江町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/双葉郡葛尾村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/大沼郡昭和村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/岩瀬郡天栄村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/岩瀬郡鏡石町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/東白川郡塙町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/東白川郡棚倉町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/東白川郡矢祭町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/東白川郡鮫川村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/河沼郡柳津町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/河沼郡湯川村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.vill.yugawa.fukushima.jp/soshiki/soumu/bousaikeikaku.html": {
+     "t": "湯川村地域防災計画（案）に対するパブリックコメントの実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.vill.yugawa.fukushima.jp/site/gyousei-top/tougousyouseibihoushinan-kekka.html": {
+     "t": "湯川村立小学校の整備に向けた基本方針（案）に関する意見募集（パブリックコメント）について",
+     "s": "2026-12-14",
      "r": 1
     }
    }
   },
-  "福岡県/飯塚市": {
-   "via": "page",
-   "checked": "2026-12-13",
-   "links": {}
-  },
   "福島県/田村市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/田村郡三春町": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "福島県/白河市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {
     "https://www.city.shirakawa.fukushima.jp/page/page011139.html": {
      "t": "白河市多文化共生推進プラン（案）に対する意見公募（パブリックコメント）を実施します",
@@ -282,32 +2559,844 @@
   },
   "福島県/相馬市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "links": {}
+  },
+  "福島県/相馬郡新地町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/石川郡古殿町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/石川郡平田村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/石川郡浅川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/石川郡玉川村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "福島県/耶麻郡猪苗代町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "秋田県/仙北市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "秋田県/仙北郡美郷町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "秋田県/北秋田郡上小阿仁村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "秋田県/南秋田郡五城目町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "秋田県/南秋田郡八郎潟町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "秋田県/南秋田郡大潟村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "秋田県/山本郡三種町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "秋田県/山本郡八峰町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "秋田県/男鹿市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "秋田県/雄勝郡東成瀬村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://vill.higashinaruse.lg.jp/villager/post-38563/": {
+     "t": "東成瀬村地方創生総合戦略（案）についてご意見を募集します",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "秋田県/雄勝郡羽後町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "秋田県/鹿角郡小坂町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "群馬県/利根郡みなかみ町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "群馬県/利根郡片品村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "群馬県/吾妻郡嬬恋村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "群馬県/吾妻郡草津町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "群馬県/吾妻郡高山村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "群馬県/多野郡上野村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "群馬県/甘楽郡下仁田町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "群馬県/甘楽郡南牧村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "群馬県/甘楽郡甘楽町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "群馬県/邑楽郡板倉町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "茨城県/東茨城郡大洗町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "茨城県/潮来市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "茨城県/稲敷郡河内町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "茨城県/稲敷郡美浦村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.vill.miho.lg.jp/gyousei/gyousei-news/page016546.html": {
+     "t": "美浦村こども計画（素案）への意見（パブリックコメント）募集",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.vill.miho.lg.jp/gyousei/gyousei-news/page016547.html": {
+     "t": "茨城県後期高齢者医療広域連合第5次広域計画（案）への意見（パブリックコメント）募集",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.vill.miho.lg.jp/gyousei/gyousei-news/page016408.html": {
+     "t": "第2次美浦村子ども読書活動推進計画（素案）への意見（パブリックコメント）募集",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
   },
   "茨城県/稲敷郡阿見町": {
    "via": "rss",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長崎県/北松浦郡佐々町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長崎県/北松浦郡小値賀町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長崎県/東彼杵郡川棚町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長崎県/東彼杵郡東彼杵町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長崎県/西彼杵郡時津町": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "長崎県/西彼杵郡長与町": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長崎県/西海市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.city.saikai.nagasaki.jp/topics/13981.html": {
+     "t": "「第3次西海市総合計画前期基本計画（素案）」パブリックコメントの意見に対する回答について",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "長野県/上伊那郡南箕輪村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/上伊那郡宮田村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/上水内郡信濃町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.shinano.lg.jp/docs/14627689.html": {
+     "t": "信濃町高齢者福祉計画・第10期介護保険事業計画のパブリックコメント実施について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "長野県/上水内郡小川村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/上水内郡飯綱町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.iizuna.nagano.jp/docs/14851.html": {
+     "t": "国土利用計画飯綱町計画（案）への意見募集について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "長野県/上高井郡高山村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/下伊那郡下條村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/下伊那郡喬木村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/下伊那郡売木村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/下伊那郡大鹿村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/下伊那郡天龍村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/下伊那郡平谷村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/下伊那郡根羽村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/下伊那郡泰阜村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/下伊那郡阿南町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/下水内郡栄村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "http://www.vill.sakae.nagano.jp/docs/2569.html": {
+     "t": "『みんなで学校を創ろう！』今までの歩み（中間報告③）に係るパブリックコメントの公表について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "長野県/下高井郡木島平村": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "長野県/伊那市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/北佐久郡立科町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/南佐久郡佐久穂町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/南佐久郡北相木村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/南佐久郡南牧村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/南佐久郡南相木村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/南佐久郡小海町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/南佐久郡川上村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/小県郡青木村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/木曽郡上松町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/木曽郡大桑村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/木曽郡木祖村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/木曽郡王滝村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/東筑摩郡山形村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.vill.yamagata.nagano.jp/docs/39980.html": {
+     "t": "第３次山形村子ども読書活動推進計画（案）の意見公募について",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "長野県/東筑摩郡麻績村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/諏訪郡原村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "長野県/飯山市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.city.iiyama.nagano.jp/contents/soshiki/kikakuzaisei/zaisei/zaiseijyoukyou/62461": {
+     "t": "令和9年度（2027年度）予算編成にあたり市民の皆様のご意見を募集します",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "青森県/つがる市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/三戸郡五戸町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/三戸郡新郷村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/三戸郡田子町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/上北郡七戸町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/上北郡六ヶ所村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/上北郡六戸町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/上北郡東北町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/上北郡野辺地町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/下北郡佐井村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/下北郡大間町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.ooma.lg.jp/organization/kikakukeiei/news/2025-0401-1402-21.html": {
+     "t": "第3期大間町まち・ひと・しごと創生総合戦略（素案）のパブリックコメントについて [2025-04-01 企画経営課]",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.ooma.lg.jp/organization/kikakukeiei/news/2025-0214-1323-21.html": {
+     "t": "「下北地域公共交通計画（素案）」に対するパブリックコメントの実施について [2025-02-17 企画経営課]",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.ooma.lg.jp/organization/jyuminfukishi/news/2020-0214-01.html": {
+     "t": "「大間町第二期子ども・子育て支援事業計画」（案）に対する意見を募集します [2020-02-14 住民福祉課]",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "青森県/下北郡東通村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/下北郡風間浦村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/北津軽郡鶴田町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/南津軽郡大鰐町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/南津軽郡田舎館村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/南津軽郡藤崎町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/東津軽郡今別町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.imabetsu.lg.jp/news/other/2026-0814-0805-1.html": {
+     "t": "今別町二股辺地総合整備計画（案）に対するパブリックコメントの募集について",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "青森県/東津軽郡平内町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "青森県/西津軽郡深浦町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "静岡県/周智郡森町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "静岡県/榛原郡吉田町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "静岡県/榛原郡川根本町": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   },
   "静岡県/湖西市": {
    "via": "page",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "静岡県/賀茂郡南伊豆町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "静岡県/賀茂郡松崎町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "静岡県/賀茂郡河津町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "香川県/木田郡三木町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "香川県/東かがわ市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "香川県/香川郡直島町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/吾川郡いの町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.town.ino.kochi.jp/chosei/choseikeikaku/15612/": {
+     "t": "「いの町地域商業機能維持・活性化計画（案）」への意見公募に対する回答について",
+     "s": "2026-12-14",
+     "ok": 1
+    },
+    "https://www.town.ino.kochi.jp/chosei/choseikeikaku/kyoiku_keikaku/16006/": {
+     "t": "「第4次いの町教育振興基本計画（案）」の意見公募（パブリックコメント）に係るご意見に対する考え方",
+     "s": "2026-12-14",
+     "r": 1
+    },
+    "https://www.town.ino.kochi.jp/kurashi/suidogesuido/kankyo_gesui/gesui_keikaku/16041/": {
+     "t": "下水道事業における汚水処理施設整備構想（案）に係るパブリックコメント（意見募集）",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "高知県/吾川郡仁淀川町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/土佐市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/土佐清水市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/土佐郡土佐町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/土佐郡大川村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/安芸市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/安芸郡北川村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/安芸郡奈半利町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/安芸郡安田町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/安芸郡田野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/安芸郡芸西村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "https://www.vill.geisei.kochi.jp/pages/m002115.php": {
+     "t": "芸西村教育施設集約化事業パブリックコメントの回答について",
+     "s": "2026-12-14",
+     "r": 1
+    }
+   }
+  },
+  "高知県/安芸郡馬路村": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/室戸市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/宿毛市": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/幡多郡三原村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/幡多郡大月町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/長岡郡大豊町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/高岡郡中土佐町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/高岡郡日高村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/高岡郡檮原町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/高岡郡津野町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "高知県/高岡郡越知町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鳥取県/八頭郡智頭町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鳥取県/八頭郡若桜町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鳥取県/日野郡日南町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鳥取県/日野郡江府町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鳥取県/東伯郡三朝町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鹿児島県/出水郡長島町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鹿児島県/大島郡伊仙町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鹿児島県/大島郡天城町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {},
+   "cand": [
+    "https://www.town.amagi.lg.jp/inquiry/"
+   ]
+  },
+  "鹿児島県/大島郡宇検村": {
+   "via": "rss",
+   "checked": "2026-12-14",
    "links": {}
   },
   "鹿児島県/奄美市": {
    "via": "rss",
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鹿児島県/熊毛郡中種子町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {
+    "https://town.nakatane.kagoshima.jp/nouson/kihonkousour8.html": {
+     "t": "11月17日 農業経営基盤の強化の促進に関する基本的な構想（案） へのご意見を募集します。",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "鹿児島県/熊毛郡南種子町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鹿児島県/肝属郡南大隅町": {
+   "via": "rss",
+   "checked": "2026-12-14",
+   "links": {
+    "http://www.town.minamiosumi.lg.jp/soumu/publiccomment_20261214.html": {
+     "t": "南大隅町男女共同参画基本計画（第2期）（素案）に関する意見公募（パブリックコメント）について",
+     "s": "2026-12-14",
+     "ok": 1
+    }
+   }
+  },
+  "鹿児島県/肝属郡東串良町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鹿児島県/肝属郡肝付町": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鹿児島県/鹿児島郡三島村": {
+   "via": "page",
+   "checked": "2026-12-14",
+   "links": {}
+  },
+  "鹿児島県/鹿児島郡十島村": {
+   "via": "page",
+   "checked": "2026-12-14",
    "links": {}
   }
  }
