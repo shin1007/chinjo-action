@@ -174,14 +174,14 @@
     const grid = state.kind === 'petition' && hits.length;
     $('wzCouncils').className = grid ? 'wz-scroll wz-council-table' : 'wz-grid wz-scroll';
     if (grid) {
-      $('wzCouncils').innerHTML = resTable(hits.map((c) => idOf(state.pref, c)), 'council', (id) => (window.Report.enabled ? (window.Report.count(id) ? `提出報告 ${window.Report.count(id)}件` : 'まだ報告なし') : ''));
+      $('wzCouncils').innerHTML = resTable(hits.map((c) => idOf(state.pref, c)), 'council', (id) => (window.Report.enabled && window.Report.count(id) ? `提出報告 ${window.Report.count(id)}件` : ''));
     } else $('wzCouncils').innerHTML = hits
       .map((c, i) => {
         const id = idOf(state.pref, c);
         const on = state.councils.includes(id);
         const n = window.Report.count(id);
         const name = municipalityName(id);
-        return `<button type="button" class="wz-chip ${on ? 'on' : ''} ${i === 0 && !q ? 'wz-wide' : ''}" data-council="${id}" aria-pressed="${on}">${esc(name)}${state.kind === 'petition' ? chipMail(id) : ''}${state.kind === 'petition' && window.Report.enabled ? `<small class="wz-n">${n ? `提出報告 ${n}件` : 'まだ報告なし'}</small>` : ''}</button>`;
+        return `<button type="button" class="wz-chip ${on ? 'on' : ''} ${i === 0 && !q ? 'wz-wide' : ''}" data-council="${id}" aria-pressed="${on}">${esc(name)}${state.kind === 'petition' ? chipMail(id) : ''}${state.kind === 'petition' && window.Report.enabled && n ? `<small class="wz-n">提出報告 ${n}件</small>` : ''}</button>`;
       })
       .join('') || `<p class="hint-sm wz-wide">「${esc(q)}」に当てはまる議会が見つかりません。${esc(state.pref)}以外の議会なら、上の都道府県から選んでください。</p>`;
     $('wzPicked').textContent = state.councils.length ? `選択中：${state.councils.map(label).join('、')}` : '';
@@ -308,6 +308,12 @@
     return `次は${after(m)}月の定例会です（開会日と締切の日は、議会の日程のページか議会事務局で確かめてください）`;
   }
 
+  // 議会の公式のページ（陳情の案内ページ・議会のページ）。分かっていれば検索でなくそこへ案内する
+  function officialOf(c) {
+    const [pref, key] = officeKeys[c] || [];
+    const [site, page, council] = (window.SITES && window.SITES[pref] || {})[key] || [];
+    return { site, page, council };
+  }
   // 出し方と締切の目安を、議会を選んだ時点で出す（締切を過ぎても次の定例会に回るだけなので、強くは求めない）
   function renderDeadline() {
     const el = $('wzDeadline');
@@ -322,7 +328,11 @@
         const how = i && (i.auto || []).includes('deadline') ? '<small class="wz-checked">（公式ページから自動で読み取り）</small>' : '';
         const ss = sessionsOf(c);
         const sess = ss ? `<br><small>定例会：${esc(ss.months)}月${ss.auto ? '（公式ページから自動で読み取り）' : '（公式の案内による）'}。${esc(nextSessionText(ss.months))}。</small>` : '';
-        return `<li><b>${esc(label(c))}</b>：${d ? `「${esc(d)}」${how}` : ''}<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">締切を調べる</a>${sess}${howTo(infoOf(c), c)}</li>`;
+        const o = officialOf(c);
+        const look = o.page ? `<a href="${esc(o.page)}" target="_blank" rel="noopener">陳情の案内ページで締切を確かめる</a>`
+          : o.council ? `<a href="${esc(o.council)}" target="_blank" rel="noopener">議会のページで締切を確かめる</a>`
+          : `<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">締切を検索する</a>`;
+        return `<li><b>${esc(label(c))}</b>：${look}${d ? `<br><small>公式の案内の締切の書き方：「${esc(d)}」${how}</small>` : ''}${sess}${howTo(infoOf(c), c)}</li>`;
       }).join('')}</ul>`;
   }
 
@@ -577,6 +587,13 @@
     const n = cat.querySelectorAll('[data-item].on').length;
     return `${cat.querySelectorAll('[data-item]').length}件${n ? `・<b>${n}件選択中</b>` : ''}`;
   };
+  // 運営の提出記録（data/unei.js、約40KB）は、項目の「運営が提出済み」の札にしか使わない。最初には読まず、画面が出てから読み、読めたら項目を描き直す
+  if (!window.UNEI && typeof document !== 'undefined') {
+    const s = document.createElement('script');
+    s.src = '/data/unei.js';
+    s.onload = () => { if (STEPS[state.step] === 'items') renderItems(); };
+    document.head.append(s);
+  }
   function renderItems() {
     state.items = state.items.filter((k) => window.Petition.ITEMS[k] && usable(window.Petition.ITEMS[k]));
     const groups = new Map();
@@ -591,7 +608,7 @@
         const on = state.items.includes(a.id);
         const doc = state.kind === 'request' ? '要望' : '陳情';
         // 「この陳情の意義」はボタンの中に入れず、横のリンクにする（ボタンの中に押せるものがあると、読み上げやキーボードで押し分けられない）
-        return `<div class="wz-card-item"><button type="button" class="wz-card ${on ? 'on' : ''}" data-item="${a.id}" aria-pressed="${on}" data-text="${esc(a.label + a.reason)}"><b>${a.label}${window.Common.scopeTag(a)}</b><span>${a.reason.split('。')[0]}。</span>${window.Common.askTags(a) ? `<span class="wz-card-row"><span class="ask-tags">${window.Common.askTags(a)}</span></span>` : ''}${a.pair && window.Petition.ITEMS[a.pair] ? `<small class="wz-pair">あわせて出すのがおすすめ：${esc(window.Petition.ITEMS[a.pair].label)}</small>` : ''}</button><a class="wz-bg" href="/${window.THEME.id}/easy/${a.id}" target="_blank" rel="noopener" title="なぜこの${doc}が必要か・どう役立つか（新しいタブで開きます）">この${doc}の意義 ↗</a></div>`;
+        return `<div class="wz-card-item"><button type="button" class="wz-card ${on ? 'on' : ''}" data-item="${a.id}" aria-pressed="${on}" data-text="${esc(a.label + a.reason)}"><b>${a.label}${window.Common.scopeTag(a)}</b><span>${a.reason.split('。')[0]}。</span>${window.Common.askTags(a) ? `<span class="wz-card-row"><span class="ask-tags">${window.Common.askTags(a)}</span></span>` : ''}${a.pair && window.Petition.ITEMS[a.pair] ? `<small class="wz-pair">あわせて出すのがおすすめ：${esc(window.Petition.ITEMS[a.pair].label)}</small>` : ''}</button><a class="wz-bg" href="/${window.THEME.id}/easy/${a.id}" target="_blank" rel="noopener" title="なぜこの${doc}が必要か・どう役立つか（新しいタブで開きます）">この${doc}の意義 →</a></div>`;
       }).join('')}</div>${list.length > FIRST ? `<button type="button" class="btn btn-small wz-cat-more" data-more="${esc(cat)}"></button>` : ''}</details>`;
     }).join('');
     document.querySelectorAll('#wzItems .wz-cat').forEach((cat) => { cat.querySelector('.wz-cat-n').innerHTML = catCount(cat); });
@@ -1483,7 +1500,7 @@
         ${window.Report.enabled ? reportBtn(c) : ''}</li>`;
     }).join('');
     // ②の「議長の氏名を書き入れる」に、議会ごとの議長を調べるリンクを並べる
-    $('wzChairLinks').innerHTML = real().map((c) => `<a href="https://www.google.com/search?q=${encodeURIComponent(`${search(c)} 議長`)}" target="_blank" rel="noopener">${esc(label(c))}の議長を調べる</a>`).join('　');
+    $('wzChairLinks').innerHTML = real().map((c) => { const o = officialOf(c); return o.council ? `<a href="${esc(o.council)}" target="_blank" rel="noopener">${esc(label(c))}の議会のページで議長を確かめる</a>` : `<a href="https://www.google.com/search?q=${encodeURIComponent(`${search(c)} 議長`)}" target="_blank" rel="noopener">${esc(label(c))}の議長を検索する</a>`; }).join('　');
     renderNearby();
   }
 
@@ -1743,7 +1760,7 @@
       const note = a && chairs[c] === a.chair ? `<small class="wz-checked">（${esc(ymd(a.chair_checked_at))}に<a href="${esc(a.chair_url || a.url)}" target="_blank" rel="noopener">${a.chair_url ? '議会の公式ページ' : '議会の公式の議員名簿'}</a>から自動で読み取りました${chairOld(a) ? '。半年以上たっていて、交代しているかもしれないので、出す前に公式サイトで確かめてください' : ''}）</small>` : '';
       return `<label>${esc(label(c))}の議長の氏名
       <input data-chair="${esc(c)}" value="${esc(chairs[c] || '')}" maxlength="20" autocomplete="off" placeholder="例：山田 太郎">
-      <a href="https://www.google.com/search?q=${encodeURIComponent(`${label(c)} 議長`)}" target="_blank" rel="noopener">議長を調べる</a>${note}</label>`;
+      ${officialOf(c).council ? `<a href="${esc(officialOf(c).council)}" target="_blank" rel="noopener">議会のページで確かめる</a>` : `<a href="https://www.google.com/search?q=${encodeURIComponent(`${label(c)} 議長`)}" target="_blank" rel="noopener">議長を検索する</a>`}${note}</label>`;
     }).join('');
     $('wzChairBox').hidden = !list.length || state.kind === 'request';
     if (!filled && state.kind !== 'request') fillChairs(list);

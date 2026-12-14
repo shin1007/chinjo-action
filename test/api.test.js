@@ -42,6 +42,12 @@ test('パブリックコメント：語に合う案件だけを返し、http(s) 
   assert.match(r.headers['Cache-Control'], /s-maxage/);
 });
 
+test('パブリックコメント：件名に語がなく、カテゴリーや所管にだけ語がある案件は出さない', async () => {
+  stubFetch(() => ok(feed(item('前期高齢者交付金等の額の算定等に関する省令', 'https://example.go.jp/a', '受付締切日時：2026/12/01 カテゴリー：医療・健康 問合せ先（所管省庁・部局名等）：厚生労働省保険局'), item('健康増進法施行規則の改正', 'https://example.go.jp/b'))));
+  const r = await run(publicComments, { method: 'GET', query: { keywords: '健康,医療' } });
+  assert.deepStrictEqual(r.body.items.map((i) => i.url), ['https://example.go.jp/b']);
+});
+
 test('パブリックコメント：parseItems は全件を読み、締切を日付（date）にする。http(s) 以外の URL は除く', () => {
   const xml = feed(
     item('無関係な案件', 'https://example.go.jp/a', '案の公示日：2026/12/08<br/>受付締切日時：2027/01/08 15:00<br/>カテゴリー：金融、保険<br/>問合せ先（所管省庁・部局名等）：金融庁'),

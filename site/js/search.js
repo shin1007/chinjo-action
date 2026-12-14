@@ -3,18 +3,35 @@
   const input = document.getElementById('itemSearch');
   const list = document.getElementById('itemSearchResults');
   const count = document.getElementById('itemSearchCount');
-  if (!input || !window.SEARCH_INDEX) return;
+  if (!input) return;
   const MAX = 20;
   const ROUTE = { chinjo: '陳情向け', yobo: '要望向け', both: '陳情でも要望でも' };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   // 全角・半角と、カタカナ・ひらがなの違いを無視して比べる
   const norm = (s) => s.normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
-  const rows = window.SEARCH_INDEX.map((a) => ({ ...a, head: norm(`${a.label} ${a.category || ''} ${a.words || ''}`), body: norm(a.text) }));
+  // 検索用のデータ（search-index.js、約100KB）は、ページを開いたときには読まず、検索欄に触れたときに読む
+  let rows = null;
+  let loading = null;
+  const load = () => loading || (loading = new Promise((resolve) => {
+    if (window.SEARCH_INDEX) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = '/js/search-index.js';
+    s.onload = s.onerror = () => resolve();
+    document.head.append(s);
+  }).then(() => {
+    rows = (window.SEARCH_INDEX || []).map((a) => ({ ...a, head: norm(`${a.label} ${a.category || ''} ${a.words || ''}`), body: norm(a.text) }));
+  }));
+  ['focus', 'pointerenter', 'touchstart'].forEach((ev) => input.addEventListener(ev, load, { once: true, passive: true }));
 
   const allBtn = document.getElementById('itemListAll');
   let showAll = false;
 
   function render() {
+    if (!rows) {
+      count.textContent = '読み込んでいます…';
+      load().then(() => (rows.length ? render() : (count.textContent = '検索のデータを読み込めませんでした。時間をおいて、もう一度試してください。')));
+      return;
+    }
     const words = norm(input.value).split(/\s+/).filter(Boolean);
     if (!words.length && showAll) return draw(rows, rows.length, `全部で${rows.length}件。押すと、その内容を選んだ状態で作成画面が開きます。`);
     if (!words.length) { list.innerHTML = ''; count.textContent = ''; return; }

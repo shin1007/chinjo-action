@@ -134,6 +134,7 @@
         list.hidden = false;
       } catch (error) {
         console.warn('掲示板を読み込めませんでした。', error);
+        boardPending.textContent = '読み込めませんでした。時間をおいて開き直してください。';
       }
     })();
   }

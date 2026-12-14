@@ -33,6 +33,22 @@ for (const theme of THEMES) {
     for (const id of rec) assert.ok(items.some((a) => a.id === id), `${theme} の recommend にない項目：${id}`);
     assert.ok(items.every((a) => !('defaultOn' in a)), 'defaultOn は使っていない（recommend に移した）');
   });
+  test(`${theme}：件名の前置き（template.js）が、項目の title でくり返されない`, () => {
+    const ctx = {};
+    ctx.window = ctx;
+    vm.createContext(ctx);
+    vm.runInContext(fs.readFileSync(path.join(SITE, 'themes', theme, 'template.js'), 'utf8'), ctx);
+    const T = ctx.TEMPLATE || {};
+    const bad = [];
+    for (const a of items) {
+      const t = { ...T, ...(a.template || {}) };
+      const s = (a.scope === 'national' ? t.subjectNational : t.subjectLocal) || '';
+      // 「国民の健康を守るため、{内容}…」の「国民の健康を守る」が title にもあると、件名で同じ言葉が二度続く
+      const pre = s.split('{内容}')[0].replace(/[、，]$/, '').replace(/ため$/, '');
+      if (pre.length >= 4 && (a.title || '').includes(pre)) bad.push(`${a.id}：${s.replace('{内容}', a.title)}`);
+    }
+    assert.deepStrictEqual(bad, [], `件名で前置きが二重になる：\n${bad.join('\n')}`);
+  });
   test(`${theme}：id が重ならない`, () => {
     const ids = items.map((a) => a.id);
     const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
