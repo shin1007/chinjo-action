@@ -587,6 +587,13 @@
     const n = cat.querySelectorAll('[data-item].on').length;
     return `${cat.querySelectorAll('[data-item]').length}件${n ? `・<b>${n}件選択中</b>` : ''}`;
   };
+  // 運営の提出記録（data/unei.js、約40KB）は、項目の「運営が提出済み」の札にしか使わない。最初には読まず、画面が出てから読み、読めたら項目を描き直す
+  if (!window.UNEI && typeof document !== 'undefined') {
+    const s = document.createElement('script');
+    s.src = '/data/unei.js';
+    s.onload = () => { if (STEPS[state.step] === 'items') renderItems(); };
+    document.head.append(s);
+  }
   function renderItems() {
     state.items = state.items.filter((k) => window.Petition.ITEMS[k] && usable(window.Petition.ITEMS[k]));
     const groups = new Map();
