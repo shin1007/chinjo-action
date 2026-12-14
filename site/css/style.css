@@ -959,7 +959,7 @@ details.tr-more > p { margin: .4em 0 .6em; }
 .wz-how-res caption { text-align: left; caption-side: top; padding: 4px 0 8px; }
 .wz-legend { font-size: 0.8rem; color: var(--muted); }
 .wz-legend-lead { display: inline; margin-right: 8px; }
-.wz-legend-fold { display: inline; }
+.wz-legend-fold { display: inline; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; max-width: none; }
 .wz-legend-fold > summary { display: inline; cursor: pointer; color: var(--main-dark); text-decoration: underline; }
 .wz-legend-fold[open] { display: block; }
 .wz-legend-fold[open] > ul { margin-top: 4px; }
