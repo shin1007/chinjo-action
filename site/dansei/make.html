@@ -111,14 +111,12 @@
         <h2>どの自治体にしますか？</h2>
         <p class="wz-order" data-order-switch hidden><button type="button" id="wzItemsFirst" class="btn btn-small btn-ghost">← 先に求める内容を選ぶ</button></p>
         <p class="hint-sm"><b>住んでいる自治体の議会を1つ選ぶのが、いちばん確実です。</b>ほかの議会にも出したいときは、あとから書き足せます。</p>
-        <!-- 自治体が決まらないとき（探す欄より上に置き、決まっていない人がすぐ見つけられるように） -->
-        <p class="wz-skip"><button type="button" id="wzSkip" class="btn btn-small">自治体を選ばずに作る</button> <span class="hint-sm">提出先を空けた文書ができます。出す先が決まったら手書きで入れてください。</span></p>
         <!-- 住んでいる自治体から探す（現在地・自治体名・郵便番号・都道府県）。住んでいなくても出せる議会の表（wizard.js が作る）はこの下に置く -->
         <details id="wzHome" class="wz-home" open>
         <summary><b>📍 住んでいる自治体から探す</b></summary>
         <!-- いちばん使う「名前・郵便番号で探す」を先に置く -->
         <label class="wz-global">自治体名か郵便番号で探す
-          <input type="search" id="wzGlobal" class="wz-filter" placeholder="例：せたがや、船橋、sapporo、郵便番号（100-0001）" autocomplete="off">
+          <input type="search" id="wzGlobal" class="wz-filter" placeholder="例：船橋、せたがや、100-0001" autocomplete="off">
         </label>
         <div id="wzGlobalHits" class="wz-grid" aria-live="polite"></div>
         <div id="wzRecent" class="wz-recent" hidden></div>
@@ -135,7 +133,7 @@
         <p class="wz-picked" id="wzPrefPicked"></p>
         <div id="wzCouncilBox" class="wz-council-box" hidden>
           <h3 id="wzCouncilTitle" class="wz-sub"></h3>
-          <p class="hint-sm"><span id="wzCountHint" hidden>議会名の下の「提出報告 ○件」は、このサイトで提出を報告した人の数です（「まだ報告なし」は、まだ誰も報告していない議会）。まだ誰も出していない議会に出すと、全国に広がります。</span></p>
+          <p class="hint-sm"><span id="wzCountHint" hidden>議会名の下の「提出報告 ○件」は、このサイトで提出を報告した人の数です（報告のない議会には何も出ません）。まだ誰も出していない議会に出すと、全国に広がります。</span></p>
           <div id="wzMailOk" class="wz-mailok" hidden></div>
           <input type="search" id="wzFilter" class="wz-filter" placeholder="自治体名で絞り込む（ひらがな・ローマ字でも）" aria-label="この都道府県の自治体を名前で絞り込む" autocomplete="off">
           <div id="wzCouncils" class="wz-grid wz-scroll"></div>
@@ -144,6 +142,8 @@
           <div id="wzDeadline" class="wz-deadline" hidden></div>
         </div>
         </details>
+        <!-- 自治体が決まらないとき（おすすめではないので、探す欄の下に小さく置く） -->
+        <p class="wz-skip"><button type="button" id="wzSkip" class="btn btn-small btn-ghost">自治体を選ばずに作る</button> <span class="hint-sm">提出先を空けた文書ができます。出す先が決まったら手書きで入れてください。</span></p>
         <p class="center" data-petition-only><a href="/kakunin" class="btn btn-small">送りたい議会の郵送・持参の扱いがわからない</a></p>
       </div>
 
@@ -396,9 +396,10 @@
 <footer class="site-footer">
   <div class="wrap">
     <p>男女平等を求める陳情アクション</p>
+    <p class="small">本サイトは、運営者個人が運営する（団体ではありません）、市民による政策提言のための情報提供サイトです。「全国陳情アクション」など、名前の近い団体・アカウントとは関係ありません。法的助言を行うものではありません。</p>
     <p class="small"><a href="/">トップページ</a>　｜　<a href="/dansei/guide">陳情の出し方ガイド</a></p>
     <p class="small credit">市区町村の一覧：<a href="https://github.com/geolonia/japanese-addresses" target="_blank" rel="noopener">Geolonia 住所データ</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）を加工して作成。最寄り駅：<a href="https://nlftp.mlit.go.jp/ksj/" target="_blank" rel="noopener">国土数値情報</a>（鉄道データ）（国土交通省）を加工して作成。位置：<a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener">地理院地図</a>の住所検索</p></div>
-  <div class="wrap"><p class="small"><a href="/about">しくみと運営者</a>　<a href="/trouble">困っていること</a>　<a href="/feedback">ご意見・質問</a>　<a href="/public-comment">募集中のパブリックコメント（試作版）</a>　<a href="/kaito">通った要望を探す</a>　<a href="/privacy">サイトの情報の扱い（外部送信・Cookie）</a>　<a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">ソースコード（GitHub）</a>　このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>
+  <div class="wrap"><p class="small"><a href="/about">しくみと運営者</a>　<a href="/trouble">困っていること</a>　<a href="/feedback">ご意見・質問</a>　<a href="/public-comment">募集中のパブリックコメント（試作版）</a>　<a href="/kaito">通った要望を探す</a>　<a href="/privacy">サイトの情報の扱い（外部送信・Cookie）</a>　<a href="https://x.com/chinjoaction" target="_blank" rel="noopener">X（更新のお知らせ）</a>　<a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">ソースコード（GitHub）</a>　このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>
 </footer>
 <p id="toast" class="toast" role="status" aria-live="polite" hidden>コピーしました</p>
 

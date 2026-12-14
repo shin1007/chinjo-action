@@ -174,14 +174,14 @@
     const grid = state.kind === 'petition' && hits.length;
     $('wzCouncils').className = grid ? 'wz-scroll wz-council-table' : 'wz-grid wz-scroll';
     if (grid) {
-      $('wzCouncils').innerHTML = resTable(hits.map((c) => idOf(state.pref, c)), 'council', (id) => (window.Report.enabled ? (window.Report.count(id) ? `提出報告 ${window.Report.count(id)}件` : 'まだ報告なし') : ''));
+      $('wzCouncils').innerHTML = resTable(hits.map((c) => idOf(state.pref, c)), 'council', (id) => (window.Report.enabled && window.Report.count(id) ? `提出報告 ${window.Report.count(id)}件` : ''));
     } else $('wzCouncils').innerHTML = hits
       .map((c, i) => {
         const id = idOf(state.pref, c);
         const on = state.councils.includes(id);
         const n = window.Report.count(id);
         const name = municipalityName(id);
-        return `<button type="button" class="wz-chip ${on ? 'on' : ''} ${i === 0 && !q ? 'wz-wide' : ''}" data-council="${id}" aria-pressed="${on}">${esc(name)}${state.kind === 'petition' ? chipMail(id) : ''}${state.kind === 'petition' && window.Report.enabled ? `<small class="wz-n">${n ? `提出報告 ${n}件` : 'まだ報告なし'}</small>` : ''}</button>`;
+        return `<button type="button" class="wz-chip ${on ? 'on' : ''} ${i === 0 && !q ? 'wz-wide' : ''}" data-council="${id}" aria-pressed="${on}">${esc(name)}${state.kind === 'petition' ? chipMail(id) : ''}${state.kind === 'petition' && window.Report.enabled && n ? `<small class="wz-n">提出報告 ${n}件</small>` : ''}</button>`;
       })
       .join('') || `<p class="hint-sm wz-wide">「${esc(q)}」に当てはまる議会が見つかりません。${esc(state.pref)}以外の議会なら、上の都道府県から選んでください。</p>`;
     $('wzPicked').textContent = state.councils.length ? `選択中：${state.councils.map(label).join('、')}` : '';
@@ -591,7 +591,7 @@
         const on = state.items.includes(a.id);
         const doc = state.kind === 'request' ? '要望' : '陳情';
         // 「この陳情の意義」はボタンの中に入れず、横のリンクにする（ボタンの中に押せるものがあると、読み上げやキーボードで押し分けられない）
-        return `<div class="wz-card-item"><button type="button" class="wz-card ${on ? 'on' : ''}" data-item="${a.id}" aria-pressed="${on}" data-text="${esc(a.label + a.reason)}"><b>${a.label}${window.Common.scopeTag(a)}</b><span>${a.reason.split('。')[0]}。</span>${window.Common.askTags(a) ? `<span class="wz-card-row"><span class="ask-tags">${window.Common.askTags(a)}</span></span>` : ''}${a.pair && window.Petition.ITEMS[a.pair] ? `<small class="wz-pair">あわせて出すのがおすすめ：${esc(window.Petition.ITEMS[a.pair].label)}</small>` : ''}</button><a class="wz-bg" href="/${window.THEME.id}/easy/${a.id}" target="_blank" rel="noopener" title="なぜこの${doc}が必要か・どう役立つか（新しいタブで開きます）">この${doc}の意義 ↗</a></div>`;
+        return `<div class="wz-card-item"><button type="button" class="wz-card ${on ? 'on' : ''}" data-item="${a.id}" aria-pressed="${on}" data-text="${esc(a.label + a.reason)}"><b>${a.label}${window.Common.scopeTag(a)}</b><span>${a.reason.split('。')[0]}。</span>${window.Common.askTags(a) ? `<span class="wz-card-row"><span class="ask-tags">${window.Common.askTags(a)}</span></span>` : ''}${a.pair && window.Petition.ITEMS[a.pair] ? `<small class="wz-pair">あわせて出すのがおすすめ：${esc(window.Petition.ITEMS[a.pair].label)}</small>` : ''}</button><a class="wz-bg" href="/${window.THEME.id}/easy/${a.id}" target="_blank" rel="noopener" title="なぜこの${doc}が必要か・どう役立つか（新しいタブで開きます）">この${doc}の意義 →</a></div>`;
       }).join('')}</div>${list.length > FIRST ? `<button type="button" class="btn btn-small wz-cat-more" data-more="${esc(cat)}"></button>` : ''}</details>`;
     }).join('');
     document.querySelectorAll('#wzItems .wz-cat').forEach((cat) => { cat.querySelector('.wz-cat-n').innerHTML = catCount(cat); });
