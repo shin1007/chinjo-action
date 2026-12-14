@@ -24,8 +24,16 @@ function load(theme) {
   return { asks: window.ASKS, easy: window.EASY || {} };
 }
 
+// 検索結果に「トップ › テーマ › あらまし › 項目」の道すじを出すための構造化データ（schema.org の BreadcrumbList）
+function breadcrumbs(theme, list) {
+  const items = [['陳情アクション', '/'], [LABEL[theme], `/${theme}/make`], ...list]
+    .map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${ORIGIN}${url}` }));
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items }).replace(/</g, '\\u003c');
+  return `<script type="application/ld+json">${json}</script>\n`;
+}
+
 // 関連資料のページ（refs.html）の頭とお尻を借りて、題名・説明・URL・本文だけを差し替える
-function shell(theme, { title, desc, url, main }) {
+function shell(theme, { title, desc, url, main, crumbs = [] }) {
   const src = read(path.join(SITE, theme, 'refs.html'));
   const head = src.slice(0, src.indexOf('<main'))
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
@@ -33,7 +41,8 @@ function shell(theme, { title, desc, url, main }) {
     .replace(/(<link rel="canonical" href=")[^"]*/, `$1${ORIGIN}${url}`)
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(title.split('｜')[0])}`)
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(desc)}`)
-    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${ORIGIN}${url}`);
+    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${ORIGIN}${url}`)
+    .replace('</head>', `${breadcrumbs(theme, crumbs)}</head>`);
   const tail = src.slice(src.indexOf('</main>'));
   return `${head}<main id="main" class="wrap guide easy">\n${main}\n${tail}`;
 }
@@ -68,7 +77,7 @@ function itemPage(theme, a, e) {
   }
   L.push(`  <p><a class="btn" href="/${theme}/make">この陳情書をつくる</a></p>`);
   const desc = e ? e.what : `${a.label}を求める陳情の説明`;
-  return { file: path.join(SITE, theme, 'easy', `${a.id}.html`), html: withParts(shell(theme, { title: `${a.label}（陳情の説明）｜${siteName(theme)}`, desc, url, main: L.join('\n') }), theme, 'easy') };
+  return { file: path.join(SITE, theme, 'easy', `${a.id}.html`), html: withParts(shell(theme, { title: `${a.label}（陳情の説明）｜${siteName(theme)}`, desc, url, main: L.join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`], [a.label, url]] }), theme, 'easy') };
 }
 
 // 内容の札（site/js/common.js の tagsOf と同じ決め方）
@@ -98,7 +107,7 @@ function indexPage(theme, asks, easy) {
     }
   }
   L.push(`  <p><a class="btn" href="/${theme}/make">陳情書をつくる</a>　<a href="/${theme}/refs">関連資料の一覧</a></p>`);
-  return { file: path.join(SITE, theme, 'easy.html'), html: withParts(shell(theme, { title: `陳情の内容のあらまし｜${name}`, desc: `「${LABEL[theme]}」のテーマで出せる陳情の内容を1ページにまとめ、何をお願いしているかを一文で説明します。`, url: `/${theme}/easy`, main: L.filter(Boolean).join('\n') }), theme, 'easy') };
+  return { file: path.join(SITE, theme, 'easy.html'), html: withParts(shell(theme, { title: `陳情の内容のあらまし｜${name}`, desc: `「${LABEL[theme]}」のテーマで出せる陳情の内容を1ページにまとめ、何をお願いしているかを一文で説明します。`, url: `/${theme}/easy`, main: L.filter(Boolean).join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`]] }), theme, 'easy') };
 }
 
 function all() {
