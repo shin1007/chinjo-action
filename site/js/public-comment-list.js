@@ -17,6 +17,9 @@
   let meta = { checked: '', fields: [], types: [], themes: {} };
   let levels = [];
   const sel = { level: new Set(), field: new Set(), type: new Set(), pref: '', q: '' };
+  // 全件（700件を超える）を一度に描くとスマホで重いので、締切が近い順に50件ずつ出す（「もっと見る」で足す）
+  const PAGE = 50;
+  let limit = PAGE;
 
   // ---- 絞り込みの判定 ----
   const has = {
@@ -104,7 +107,8 @@
   const render = () => {
     const list = all.filter((i) => matches(i));
     rowsEl.textContent = '';
-    for (const i of list) {
+    const shown = list.slice(0, limit);
+    for (const i of shown) {
       const tr = document.createElement('tr');
       const n = daysLeft(i.deadline);
       addCell(tr, `${jpDate(i.deadline)}（${n <= 0 ? '今日まで' : `あと${n}日`}）`);
@@ -131,13 +135,18 @@
     $('pcTable').hidden = !list.length;
     $('pcStatus').textContent = all.length
       ? (list.length
-        ? `${list.length}件を出しています（全${all.length}件。締切が近い順。データの更新：${jpDate(meta.checked)}）`
+        ? `${list.length}件${shown.length < list.length ? `のうち、締切が近い${shown.length}件` : ''}を出しています（全${all.length}件。締切が近い順。データの更新：${jpDate(meta.checked)}）`
         : `条件に合う案件がありません（全${all.length}件）。条件を減らしてみてください。`)
       : '募集中の案件を読み取れませんでした。しばらくしてからもう一度開くか、元のページ（e-Gov・各自治体）で探してください。';
+    const rest = list.length - shown.length;
+    $('pcMore').hidden = rest <= 0;
+    $('pcMore').textContent = `もっと見る（残り${rest}件。${Math.min(PAGE, rest)}件ずつ）`;
     syncControls();
   };
 
-  const change = () => { writeUrl(); render(); };
+  // 条件を変えたら、また締切が近い50件から
+  const change = () => { limit = PAGE; writeUrl(); render(); };
+  $('pcMore').addEventListener('click', () => { limit += PAGE; render(); });
 
   const load = async () => {
     try {

@@ -120,11 +120,11 @@
     }
     const destination = state.kind === 'request' ? '自治体' : '議会';
     const document = state.kind === 'request' ? '要望書' : '陳情書';
-    // 分野（見出し）がばらばらだと1通にまとめにくく、伝わり方も散るので知らせる
-    const cats = new Set(state.items.map((k) => (window.Petition.ITEMS[k] || {}).category || 'そのほか')).size;
+    // 内容は1つずつ分けて出すのがふつう（4. の「1つずつ分ける」）なので、分野が分かれていても注意しない。
+    // スマホでは画面の下の固定のバーに出るので、1〜2行に収まる短さにする
     el.textContent = n > MANY
-      ? `⚠ ${document} ${total}通。1つの${destination}に${n}通では1件ごとの重みが薄れます。${MANY}つ以内に絞るのがおすすめです`
-      : `${document} ${total}通ができます（内容${n} × ${destination}${Math.max(1, real().length)}）${cats > 1 ? `。選んだ内容が${cats}つの分野に分かれています。同じ分野にまとめると、1通にまとめて出しやすくなります` : ''}`;
+      ? `⚠ ${document} ${total}通。${MANY}つ以内に絞るのがおすすめです（1つの${destination}に多いと1件ごとの重みが薄れます）`
+      : `${document} ${total}通ができます（内容${n} × ${destination}${Math.max(1, real().length)}）`;
   }
 
   // 議会の一覧の表の列と、マスの表し方（住んでいる人が出したときの扱い）
@@ -138,10 +138,11 @@
   // 議会の表（行＝議会、列＝持参・郵送・メール・フォーム・FAX。住んでいる人が出したときの扱い）。
   // 都道府県を選んだときの一覧・現在地から近い議会・自治体名や郵便番号で探した結果で使う。attr は押したときの data-〇〇、sub は議会名の下の小さな字
   // 記号の説明（凡例）。記号はマスと同じ色で見せ、説明は短く。パソコンの幅では横に並び、スマホの幅では2列になる
-  const RES_LEGEND = `<caption class="wz-legend"><span class="wz-legend-lead">住んでいる人が出したときの扱い</span><ul>${[
+  // 凡例は10項目あってスマホでは結果を画面の外に押し出すので、たたんでおく（「記号の見方」で開く）
+  const RES_LEGEND = `<caption class="wz-legend"><span class="wz-legend-lead">住んでいる人が出したときの扱い</span><details class="wz-legend-fold"><summary>記号の見方</summary><ul>${[
     ['ok', '審査', '委員会で審査'], ['jisan', '配布', '議員に配るだけ'], ['jisan', '要望扱い', '要望書として扱う（審査しない）'], ['jisan', '議長預かり', '議長が預かる（審査しない）'], ['unknown', '可', '審査か配布か未確認'], ['none', '×', '受け付けない・扱わない'],
     ['none', '－', 'まだ分からない'], ['unknown', '住民のみ', '住民以外は出せない'], ['none', '回答待ち', '議会に問い合わせ中'], ['none', '未調査', 'まだ調べていない'],
-  ].map(([c, k, t]) => `<li><b class="${c}">${k}</b>${t}</li>`).join('')}</ul></caption>`;
+  ].map(([c, k, t]) => `<li><b class="${c}">${k}</b>${t}</li>`).join('')}</ul></details></caption>`;
   function resTable(ids, attr, sub) {
     const cell = (id, m) => {
       const v = howRes(id, m);
@@ -589,7 +590,8 @@
       return `<details class="wz-cat" data-cat="${esc(cat)}"${open ? ' open' : ''}><summary><span>${esc(cat)}</span><small class="wz-cat-n"></small></summary><div class="wz-cards">${list.map((a) => {
         const on = state.items.includes(a.id);
         const doc = state.kind === 'request' ? '要望' : '陳情';
-        return `<button type="button" class="wz-card ${on ? 'on' : ''}" data-item="${a.id}" aria-pressed="${on}" data-text="${esc(a.label + a.reason)}"><b>${a.label}${window.Common.scopeTag(a)}</b><span>${a.reason.split('。')[0]}。</span><span class="wz-card-row">${window.Common.askTags(a) ? `<span class="ask-tags">${window.Common.askTags(a)}</span>` : ''}<span class="wz-bg" data-easy="/${window.THEME.id}/easy/${a.id}" title="なぜこの${doc}が必要か・どう役立つか（新しいタブで開きます）">この${doc}の意義 ↗</span></span>${a.pair && window.Petition.ITEMS[a.pair] ? `<small class="wz-pair">あわせて出すのがおすすめ：${esc(window.Petition.ITEMS[a.pair].label)}</small>` : ''}</button>`;
+        // 「この陳情の意義」はボタンの中に入れず、横のリンクにする（ボタンの中に押せるものがあると、読み上げやキーボードで押し分けられない）
+        return `<div class="wz-card-item"><button type="button" class="wz-card ${on ? 'on' : ''}" data-item="${a.id}" aria-pressed="${on}" data-text="${esc(a.label + a.reason)}"><b>${a.label}${window.Common.scopeTag(a)}</b><span>${a.reason.split('。')[0]}。</span>${window.Common.askTags(a) ? `<span class="wz-card-row"><span class="ask-tags">${window.Common.askTags(a)}</span></span>` : ''}${a.pair && window.Petition.ITEMS[a.pair] ? `<small class="wz-pair">あわせて出すのがおすすめ：${esc(window.Petition.ITEMS[a.pair].label)}</small>` : ''}</button><a class="wz-bg" href="/${window.THEME.id}/easy/${a.id}" target="_blank" rel="noopener" title="なぜこの${doc}が必要か・どう役立つか（新しいタブで開きます）">この${doc}の意義 ↗</a></div>`;
       }).join('')}</div>${list.length > FIRST ? `<button type="button" class="btn btn-small wz-cat-more" data-more="${esc(cat)}"></button>` : ''}</details>`;
     }).join('');
     document.querySelectorAll('#wzItems .wz-cat').forEach((cat) => { cat.querySelector('.wz-cat-n').innerHTML = catCount(cat); });
@@ -645,6 +647,7 @@
         const show = ok && (all || i < FIRST || state.items.includes(el.dataset.item));
         if (ok && !show) rest += 1;
         el.hidden = !show;
+        el.parentElement.hidden = !show; // カードと「意義」のリンクを包む .wz-card-item もいっしょに隠す
       });
       const more = d.querySelector('.wz-cat-more');
       if (more) { more.hidden = !rest; more.textContent = `残り${rest}件をすべて見る`; }
@@ -688,7 +691,7 @@
     if (c) renderItemsAll();
   }, true);
 
-  $('wzRoles').innerHTML = ROLES.map(([k, label]) => `<button type="button" class="wz-card wz-small" data-role="${k}"><b>${label}</b></button>`).join('');
+  $('wzRoles').innerHTML = ROLES.map(([k, label]) => `<button type="button" class="wz-card wz-small" data-role="${k}" aria-pressed="false"><b>${label}</b></button>`).join('');
   setKindInputs();
   kindInputs().forEach((r) => r.addEventListener('change', () => {
     state.mode = r.value;
@@ -778,11 +781,12 @@
     $('wzNext').hidden = s === 'send';
     // 最後の段階では、下の帯の主なボタンを「印刷用のPDFを開く」にする（本文の同じボタンまで遠いので）
     $('wzNavPdf').hidden = s !== 'send';
-    $('wzNext').textContent = s === 'done' ? '署名して出す →' : '次へ →';
+    $('wzNext').textContent = s === 'done' ? '印刷・提出へ →' : '次へ →';
     updateNav();
     $('wzRestart').hidden = state.step < ASK_STEPS;
     document.querySelectorAll('[data-pref]').forEach((b) => b.classList.toggle('on', b.dataset.pref === state.pref));
-    document.querySelectorAll('[data-role]').forEach((b) => b.classList.toggle('on', b.dataset.role === state.role));
+    // 選んだかどうかは ✓ の見た目だけでなく aria-pressed でも伝える（読み上げで分かるように）
+    document.querySelectorAll('[data-role]').forEach((b) => { const on = b.dataset.role === state.role; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     $('wzPrefPicked').textContent = s === 'council' && real().length ? `選択中：${real().map(label).join('、')}（ほかの都道府県を選ぶと、その議会も書き足せます）` : '';
     // 都道府県を選ぶと、同じ画面の下にその都道府県の議会の一覧を出す
     $('wzCouncilBox').hidden = !state.pref;
@@ -838,9 +842,6 @@
     if (b.firstChild && b.firstChild.nodeType === 3 && !/^✓ /.test(b.firstChild.textContent)) b.firstChild.textContent = `✓ ${b.firstChild.textContent}`;
   };
   $('wizard').addEventListener('click', (e) => {
-    // カードの中の「この陳情の意義」は、選ぶ・外すをせずに説明のページを開く
-    const easy = e.target.closest('[data-easy]');
-    if (easy) { window.open(easy.dataset.easy, '_blank', 'noopener'); return; }
     const b = e.target.closest('button');
     if (!b) return;
     const d = b.dataset;
@@ -871,7 +872,7 @@
       if (!state.councils.includes(d.near)) state.councils.push(d.near);
       markPicked(b);
       $('wzFilter').value = '';
-      showCouncils();
+      showCouncils(d.near);
     } else if (d.addNear) {
       // ④の近くの議会を宛先に加えて、陳情書を作り直す
       if (!state.councils.includes(d.addNear)) state.councils.push(d.addNear);
@@ -904,7 +905,7 @@
       $('wzGlobal').value = '';
       $('wzGlobalHits').innerHTML = '';
       $('wzFilter').value = '';
-      showCouncils();
+      showCouncils(d.global);
     } else if (d.council) {
       const i = state.councils.indexOf(d.council);
       i < 0 ? state.councils.push(d.council) : state.councils.splice(i, 1);
@@ -935,8 +936,13 @@
     $('wzPrefArea').hidden = false;
     $('wzPrefs').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  function showCouncils() {
+  // 都道府県の議会の一覧を開く。picked（検索や現在地から選んだ議会）があれば、一覧の枠の中をその行まで送る
+  // （一覧は長く、枠の中でスクロールするので、選んだ議会が枠の外に隠れて見失わないように）
+  function showCouncils(picked) {
     show();
+    const box = $('wzCouncils');
+    const row = picked && box.querySelector(`[data-council="${CSS.escape(picked)}"]`);
+    if (row && box.scrollHeight > box.clientHeight) box.scrollTop += row.getBoundingClientRect().top - box.getBoundingClientRect().top - 48;
     $('wzCouncilBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   window.addEventListener('popstate', (e) => {
@@ -1847,9 +1853,11 @@
     }
     const other = state.kind === 'request' ? 'petition' : 'request';
     const ok = state.items.filter(forKind(other)).length;
+    // どれも出せないときは、説明なしの一文が浮くので、箱ごと出さない
+    box.hidden = !ok;
     box.innerHTML = ok
       ? `<p><b>同じ内容を、${other === 'request' ? '要望書として市区町村長・知事' : '陳情書として議会'}にも出せます。</b>陳情書は議会に、要望書は役所に届きます。両方出すと、議会と行政の両方に検討してもらえます。</p>${ok < state.items.length ? `<p class="hint-sm">選んだ内容のうち${ok}つが${docNameOf(other)}にできます。</p>` : ''}<button type="button" class="btn btn-small" data-also="both">陳情書と要望書の両方を作る</button>`
-      : `<p class="hint-sm">いま選んでいる内容は、どれも${docNameOf(other)}にはできないものです。</p>`;
+      : '';
   }
   const onKindClick = (e) => {
     const b = e.target.closest('button');
