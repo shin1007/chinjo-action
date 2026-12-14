@@ -815,8 +815,8 @@ summary { cursor: pointer; font-weight: 700; }
 
 .om-sets { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .om-set { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
-.om-set h3 { margin: 0 0 4px; }
-.om-set h3 small { font-weight: 400; color: var(--muted); }
+.om-set h4 { margin: 0 0 4px; font-size: 1.17em; letter-spacing: 0.01em; } /* 「出す議会」(h3) の下の見出しなので h4。見た目は h3 と同じ大きさ */
+.om-set h4 small { font-weight: 400; color: var(--muted); }
 .om-items { margin: 6px 0; padding-left: 1.4em; }
 .om-items li { margin: 4px 0; }
 .om-pre { white-space: pre-wrap; word-break: break-all; font: inherit; font-size: 0.85rem; line-height: 1.7; background: var(--bg-alt); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
@@ -1198,6 +1198,16 @@ body.wz-noscroll { overflow: hidden; }
 .pc-tags { margin-top: 2px; }
 #pcTable td:nth-child(1), #pcTable td:nth-child(2) { white-space: nowrap; vertical-align: top; }
 #pcTable td { vertical-align: top; }
+/* スマホの幅では、4列の表だと案件名の列が画面の外に押し出されるので、1件ずつのカードにする（締切・区分・機関を1行目に、案件を2行目に） */
+@media (max-width: 640px) {
+  #pcTable thead { display: none; }
+  #pcTable, #pcTable tbody, #pcTable tr { display: block; width: auto; }
+  #pcTable tr { margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  #pcTable td { display: inline; padding: 0; border: 0; white-space: normal; font-size: 0.85rem; color: var(--muted); }
+  #pcTable td:nth-child(1) { font-weight: 700; color: var(--main-dark); }
+  #pcTable td:nth-child(2)::before, #pcTable td:nth-child(3)::before { content: '　'; }
+  #pcTable td:nth-child(4) { display: block; margin-top: 4px; font-size: 0.95rem; color: inherit; }
+}
 
 /* 通った要望を探す（/kaito） */
 .ks-form { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; margin: 16px 0 8px; }

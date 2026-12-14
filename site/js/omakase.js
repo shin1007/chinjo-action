@@ -127,7 +127,7 @@
     $('omCouncils').innerHTML = state.councils.map((c, i) => {
       const from = ROUTE[c.route] || '公式の案内';
       return `<li class="om-set">
-        <h3>${esc(c.council)}<small>　人口 ${c.pop.toLocaleString('ja-JP')}人</small></h3>
+        <h4>${esc(c.council)}<small>　人口 ${c.pop.toLocaleString('ja-JP')}人</small></h4>
         <p class="hint-sm">${esc(mailLabel(c))}（${esc(ymd(c.at))}に${esc(from)}で確認${isStale(c.at) ? '。<b>3か月以上前なので、出す前に議会事務局に確かめてください</b>' : ''}）。
           ${c.quote ? `${esc(from)}：「${esc(c.quote)}」` : ''} ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">案内のページを開く</a>` : ''}</p>
         <details class="om-texts"><summary>この議会に出す文面を見る（${state.items.length}通）</summary><div data-texts="${i}"></div></details>
@@ -167,7 +167,7 @@
   ['omCover', 'omIken', 'omLabels', 'omMemo'].forEach((id) => $(id).addEventListener('change', renderPreview));
 
   function setBusy(on, msg = '') {
-    ['omDraw', 'omTheme', 'omRedrawAll', 'omRedrawCouncils', 'omRedrawSets', 'omPdf', 'omPrint'].forEach((id) => { $(id).disabled = on; });
+    ['omDraw', 'omTheme', 'omRedrawCouncils', 'omRedrawSets', 'omPdf', 'omPrint'].forEach((id) => { $(id).disabled = on; });
     $('omStatus').textContent = msg;
   }
   async function run(fn) {
@@ -176,7 +176,7 @@
       await fn();
       if (!state.councils.length) throw new Error('議会の候補のデータがありません');
       $('omResult').hidden = false;
-      $('omDraw').textContent = '全部引き直す';
+      $('omDraw').textContent = '全部引き直す'; // 引いたあとは、この一番目立つボタンが「全部引き直す」になる（同じボタンを2つ並べない）
       renderSets();
       setBusy(false, '');
     } catch (e) {
@@ -186,7 +186,6 @@
 
   const drawAll = async () => { state.councils = drawCouncils(); await drawItemsFor(pickTheme()); };
   $('omDraw').addEventListener('click', () => run(drawAll));
-  $('omRedrawAll').addEventListener('click', () => run(drawAll));
   $('omRedrawCouncils').addEventListener('click', () => run(async () => { state.councils = drawCouncils(); }));
   $('omRedrawSets').addEventListener('click', () => run(async () => { await drawItemsFor(pickTheme()); }));
   // くじのあとでテーマを選び直したら、内容だけ引き直す（議会はそのまま）
