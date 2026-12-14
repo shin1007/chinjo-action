@@ -942,7 +942,7 @@
     show();
     const box = $('wzCouncils');
     const row = picked && box.querySelector(`[data-council="${CSS.escape(picked)}"]`);
-    if (row && box.scrollHeight > box.clientHeight) box.scrollTop += row.getBoundingClientRect().top - box.getBoundingClientRect().top - 48;
+    if (row && box.scrollHeight > box.clientHeight) box.scrollTop += row.getBoundingClientRect().top - box.getBoundingClientRect().top - ((box.querySelector('thead')?.offsetHeight || 48) + 8);
     $('wzCouncilBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   window.addEventListener('popstate', (e) => {
