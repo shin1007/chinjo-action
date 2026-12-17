@@ -92,7 +92,7 @@
  {
   "org": "国立がん研究センター（NCC）",
   "kind": "news",
-  "url": "https://www.ncc.go.jp/"
+  "url": "https://www.ncc.go.jp/jp/topics/2026/index.html"
  },
  {
   "org": "国立国会図書館",
@@ -166,8 +166,8 @@
  },
  {
   "org": "預金保険機構",
-  "kind": "news",
-  "url": "https://www.dic.go.jp/"
+  "kind": "rss",
+  "url": "https://www.dic.go.jp/rss_news.html"
  },
  {
   "org": "国際協力機構（JICA）",
@@ -237,7 +237,7 @@
  {
   "org": "郵便貯金簡易生命保険管理・郵便局ネットワーク支援機構",
   "kind": "news",
-  "url": "https://www.yuchokampo.go.jp/"
+  "url": "http://yuchokampo.go.jp/topics/index.html"
  },
  {
   "org": "造幣局",
@@ -462,7 +462,7 @@
  {
   "org": "関西国際空港株式会社（関西エアポート）",
   "kind": "news",
-  "url": "https://www.kansai-airport.or.jp/"
+  "url": "https://www.kansai-airport.or.jp/notices"
  },
  {
   "org": "東京地下鉄株式会社（東京メトロ）",
@@ -501,18 +501,18 @@
  },
  {
   "org": "日本電信電話株式会社（NTT）",
-  "kind": "news",
-  "url": "https://www.ntt.co.jp/"
+  "kind": "rss",
+  "url": "https://group.ntt/jp/newsrelease/rss/release.rdf"
  },
  {
   "org": "日本たばこ産業株式会社（JT）",
   "kind": "news",
-  "url": "https://www.jti.co.jp/"
+  "url": "https://www.jti.co.jp/news/index.html"
  },
  {
   "org": "東日本旅客鉄道株式会社（JR東日本）",
   "kind": "news",
-  "url": "https://www.jreast.co.jp/"
+  "url": "https://www.jreast.co.jp/information/"
  },
  {
   "org": "西日本旅客鉄道株式会社（JR西日本）",
@@ -656,8 +656,8 @@
  },
  {
   "org": "国立青少年教育振興機構",
-  "kind": "news",
-  "url": "http://www.niye.go.jp/"
+  "kind": "rss",
+  "url": "https://www.niye.go.jp/category/topics/feed"
  },
  {
   "org": "国立女性教育会館",
@@ -692,7 +692,7 @@
  {
   "org": "国立高等専門学校機構",
   "kind": "news",
-  "url": "http://www.kosen-k.go.jp/"
+  "url": "https://www.kosen-k.go.jp/kosen_news"
  },
  {
   "org": "大学改革支援・学位授与機構",
@@ -712,7 +712,7 @@
  {
   "org": "国立研究開発法人 国立精神・神経医療研究センター",
   "kind": "news",
-  "url": "http://www.ncnp.go.jp/"
+  "url": "https://www.ncnp.go.jp/info/index.php?@rst=all"
  },
  {
   "org": "国立研究開発法人 国立国際医療研究センター",
@@ -753,5 +753,10 @@
   "org": "エネルギー・金属鉱物資源機構",
   "kind": "news",
   "url": "http://www.jogmec.go.jp/"
+ },
+ {
+  "org": "エネルギー・金属鉱物資源機構（JOGMEC）",
+  "kind": "news",
+  "url": "https://www.jogmec.go.jp/news/information/index.html"
  }
 ]
