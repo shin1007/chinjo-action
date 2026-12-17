@@ -1,6 +1,6 @@
 // 意見募集の案件に、分野（field。複数可）と種類（type。1つ）を、題名とカテゴリの語から規則で付ける。
 // 台帳（site/data/pubcom/items.jsonl）の field・type は、pubcom-db.js の classify() がここを呼んで毎回付け直す（手で直さない。規則を直す）。
-// 分野は「案件が何についてか」。サイトの6テーマとは別（FIELD_THEME が、分野とサイトのテーマ（陳情・要望をつくる画面）の対応）。
+// 分野は「案件が何についてか」。サイトの6テーマとは別。
 // 付けすぎる側に寄せる（探している人が見逃すよりよい）。どれにも当たらなければ field は空（画面では「分類なし」）。
 'use strict';
 
@@ -21,19 +21,7 @@ const FIELDS = [
   ['文化・スポーツ・生涯学習', /文化|スポーツ|体育|図書館|生涯学習|社会教育|文化財|歴史|史跡|芸術|博物館|美術|伝統|国際交流|レクリエーション|運動|保存活用|庭園|名勝|海洋センター|B&G|史跡/],
 ];
 
-// 分野と、サイトのテーマ（陳情・要望をつくる画面）の対応。当たらない分野は、サイトにそのテーマがない
-const FIELD_THEME = {
-  '子ども・教育': 'kodomo',
-  '男女共同参画・人権': 'dansei',
-  '外国人・国籍・安全保障': 'nihonjin',
-  '司法・法制度': 'shiho',
-  '健康・医療': 'kenko',
-};
-
 const FIELD_NAMES = FIELDS.map(([n]) => n);
-
-// サイトのテーマの名前（/<テーマ>/make が、そのテーマの陳情・要望の作成画面）
-const THEME_NAMES = { kodomo: '子どもを守る', dansei: '男女平等', nihonjin: '日本人を守る', shiho: '司法への参加', kenko: '国民の健康' };
 
 const TYPES = [
   ['条例・法令の案', /条例|省令|政令|告示|施行規則|施行令|法律|法の一部|規則|命令|規格基準|基準の一部|制限措置|不利益処分|一部を改正する|要綱|基準を定める|府令|規程/],
@@ -55,4 +43,4 @@ function tag(item) {
 }
 
 const TYPE_NAMES = [...TYPES.map(([n]) => n), 'その他'];
-module.exports = { FIELDS, FIELD_THEME, THEME_NAMES, TYPES, tag, FIELD_NAMES, TYPE_NAMES };
+module.exports = { FIELDS, TYPES, tag, FIELD_NAMES, TYPE_NAMES };

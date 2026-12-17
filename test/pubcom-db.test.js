@@ -80,13 +80,6 @@ test('tag：題名とカテゴリから、分野（複数可）と種類（1つ�
   assert.ok(!t({ title: '第4期教育振興基本計画（素案）' }).field.includes('産業・農林水産・観光'));
 });
 
-test('分野とサイトのテーマの対応：分野の名前が実在し、テーマは作成画面のあるもの', () => {
-  for (const [f, theme] of Object.entries(db.tags.FIELD_THEME)) {
-    assert.ok(db.tags.FIELD_NAMES.includes(f), f);
-    assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', theme, 'make.html')) || fs.existsSync(path.join(__dirname, '..', 'site', theme)), `${theme} がない`);
-  }
-});
-
 test('台帳 site/data/pubcom/items.jsonl：id は URL と対応し重ならず、区分・出どころ・状態が決まった値', () => {
   const items = db.load();
   assert.ok(items.length > 0);
@@ -110,15 +103,10 @@ test('公開用 site/data/pubcom/open.json：台帳の状態を作り直して�
   assert.deepStrictEqual(rebuilt.items.map((i) => i.url), open.items.map((i) => i.url), 'node scripts/intake/pubcom-db.js export を実行してください');
 });
 
-test('公開用 open.json：絞り込みの選択肢と、テーマへのリンク（作成画面が実在する）を持ち、案件には分野と種類がある', () => {
+test('公開用 open.json：絞り込みの選択肢を持ち、案件には分野と種類がある', () => {
   const open = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site/data/pubcom/open.json'), 'utf8'));
   assert.deepStrictEqual(open.fields, db.tags.FIELD_NAMES);
   assert.deepStrictEqual(open.types, db.tags.TYPE_NAMES);
-  for (const [f, t] of Object.entries(open.themes)) {
-    assert.ok(open.fields.includes(f), f);
-    assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', t.path + '.html')), `${t.path} の画面がない`);
-    assert.ok(t.name, f);
-  }
   for (const i of open.items) {
     assert.ok(Array.isArray(i.field) && i.field.every((f) => open.fields.includes(f)), i.url);
     assert.ok(open.types.includes(i.type), i.url);
