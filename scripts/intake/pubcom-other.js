@@ -13,7 +13,7 @@ const db = require('./pubcom-db.js');
 const UA = 'chinjo-action (public comment check for non-ministry bodies; https://chinjo-action.vercel.app)';
 const KW = /パブリック[・\s]?コメント|意見募集|意見公募|意見の募集|ご意見を?募集|意見を募集|public.?comment|pubcom/i;
 const NEWS = /お知らせ|新着|ニュース|トピックス|information|news|whatsnew|公募|募集/i;
-const SKIP = /意見招請|調達|入札|企画競争|仕様書|結果|採用|公示|English|サイトマップ|ご意見・お問い合わせ|ご意見・ご感想/;
+const SKIP = /意見招請|調達|入札|企画競争|プロポーザル|業務委託|仕様書|結果|採用|公示|English|サイトマップ|ご意見・お問い合わせ|ご意見・ご感想/;
 const LISTLINK = /案|計画|指針|ガイドライン|基準|規程|規則|方針|意見|パブリック|について/;
 const MAX_DETAIL = 25;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
