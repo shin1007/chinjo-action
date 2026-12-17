@@ -15,16 +15,24 @@ const KW = /パブリック[・\s]?コメント|意見募集|意見公募|意見
 const NEWS = /お知らせ|新着|ニュース|トピックス|information|news|whatsnew|公募|募集/i;
 const SKIP = /意見招請|調達|入札|企画競争|仕様書|結果|採用|公示|English|サイトマップ|ご意見・お問い合わせ|ご意見・ご感想/;
 const LISTLINK = /案|計画|指針|ガイドライン|基準|規程|規則|方針|意見|パブリック|について/;
-const MAX_DETAIL = 12;
+const MAX_DETAIL = 25;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// curl で読む（Node の fetch だと、一部のサイトが中身のない 202 を返すため。名乗り（User-Agent）は同じ。ボット拒否は避けず、読めなければ飛ばす）
+const { execFile } = require('child_process');
+const curl = (url) => new Promise((resolve, reject) => execFile('curl', ['-sL', '-m', '25', '-A', UA, '-D', '-', '-o', '-', '-w', '\n%{http_code} %{url_effective}', url], { encoding: 'buffer', maxBuffer: 20 * 1024 * 1024 }, (err, out) => (err && !out.length ? reject(err) : resolve(out))));
 async function getText(url) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(25000), headers: { 'User-Agent': UA }, redirect: 'follow' });
-  if (!r.ok) throw new Error(`${r.status}`);
-  const buf = Buffer.from(await r.arrayBuffer());
-  let cs = ((r.headers.get('content-type') || '').match(/charset=([\w-]+)/i) || [])[1];
-  if (!cs) cs = (buf.slice(0, 2048).toString('latin1').match(/charset=["']?([\w-]+)/i) || [])[1] || 'utf-8';
-  try { return { url: r.url, html: new TextDecoder(cs).decode(buf) }; } catch { return { url: r.url, html: buf.toString('utf8') }; }
+  const out = await curl(url);
+  const tail = out.slice(out.lastIndexOf(0x0a) + 1).toString();
+  const [code, finalUrl] = [tail.split(' ')[0], tail.slice(tail.indexOf(' ') + 1)];
+  if (code !== '200') throw new Error(code);
+  // -D - で出したヘッダ（リダイレクトがあれば複数）と本文を分ける
+  const text = out.slice(0, out.lastIndexOf(0x0a));
+  let buf = text; let head = '';
+  while (buf.slice(0, 5).toString() === 'HTTP/') { const k = buf.indexOf('\r\n\r\n'); head = buf.slice(0, k).toString('latin1'); buf = buf.slice(k + 4); }
+  let cs = (head.match(/charset=([\w-]+)/gi) || []).pop();
+  cs = cs ? cs.split('=')[1] : (buf.slice(0, 2048).toString('latin1').match(/charset=["']?([\w-]+)/i) || [])[1] || 'utf-8';
+  try { return { url: finalUrl, html: new TextDecoder(cs).decode(buf) }; } catch { return { url: finalUrl, html: buf.toString('utf8') }; }
 }
 const clean = (s) => String(s).replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;|&emsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
@@ -33,7 +41,7 @@ const links = (base, html) => [...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][
   let href = m[1].trim();
   if (/^(javascript|mailto|tel|#)/i.test(href)) return null;
   try { href = new URL(href, base).href.split('#')[0]; } catch { return null; }
-  return { href, text: clean(m[2]) };
+  return { href, text: clean(m[2]), ctx: clean(html.slice(m.index, m.index + 400)) };
 }).filter(Boolean);
 
 // 日付（2027年1月8日／令和9年1月8日／2027/1/8）を ISO にする
@@ -46,7 +54,7 @@ const iso = (m) => {
 // 「募集期間 …〜 締切」の、期間・期限・締切・必着のあと200字にある日付のうち、いちばん遅いもの
 function deadlineOf(text) {
   let best = '';
-  for (const lab of text.matchAll(/(募集期間|意見募集期間|受付期間|提出期限|提出期間|意見の?提出期限|締切|締め切り|必着|期限)/g)) {
+  for (const lab of text.matchAll(/(募集期間|意見募集期間|実施期間|公募期間|意見提出期間|受付期間|提出期限|提出期間|意見の?提出期限|締切|締め切り|必着|期限)/g)) {
     for (const m of text.slice(lab.index, lab.index + 200).matchAll(DATE)) { const d = iso(m); if (d && d > best) best = d; }
   }
   return best;
@@ -54,28 +62,30 @@ function deadlineOf(text) {
 const titleOf = (html, fallback) => {
   const h = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
   const t = clean(h).replace(/\s*[|｜–-]\s*[^|｜]*$/, '').trim();
-  return (fallback && fallback.length >= 8 ? fallback : t || fallback || '').slice(0, 200);
+  const dated = /^(令和\d+年|20\d\d年|20\d\d[./]\d)/.test(fallback || ''); // 一覧の「日付 分類 題名」のようなリンクの文字は、題名には使わない
+  return (fallback && fallback.length >= 8 && !dated ? fallback : t || fallback || '').slice(0, 200);
 };
 
 async function candidates(s) {
   const out = new Map();
   const add = (l, needKw) => {
     if (SKIP.test(l.text) || l.text.length < 6 || /\.(pdf|docx?|xlsx?)$/i.test(l.href)) return;
-    if (needKw ? !(KW.test(l.text) || KW.test(decodeURIComponent(l.href))) : !(LISTLINK.test(l.text))) return;
-    out.set(l.href, l.text);
+    const kw = KW.test(l.text) || KW.test(decodeURIComponent(l.href));
+    if (needKw ? !kw : !(kw || (LISTLINK.test(l.text) && new RegExp(DATE.source).test(l.ctx)))) return;
+    out.set(l.href, { text: l.text, score: (kw ? 2 : 0) + (/案/.test(l.text) ? 1 : 0) });
   };
   const page = await getText(s.url);
   const ls = links(page.url, page.html);
   if (s.kind === 'list') {
     ls.forEach((l) => add(l, false));
-    out.set(page.url, '');
+    out.set(page.url, { text: '', score: 9 });
   } else {
     ls.forEach((l) => add(l, true));
     const host = new URL(page.url).host;
     const pages = [...new Set(ls.filter((l) => NEWS.test(l.text) && new URL(l.href).host === host).map((l) => l.href))].slice(0, 3);
     for (const u of pages) { await sleep(1500); try { const p = await getText(u); links(p.url, p.html).forEach((l) => add(l, true)); } catch { /* 開けない一覧は飛ばす */ } }
   }
-  return [...out.entries()].slice(0, MAX_DETAIL);
+  return [...out.entries()].sort((a, b) => b[1].score - a[1].score).slice(0, MAX_DETAIL).map(([u, v]) => [u, v.text]);
 }
 
 async function main() {
@@ -110,7 +120,7 @@ async function main() {
         const deadline = deadlineOf(body);
         if (!deadline || deadline < now) continue;
         const title = titleOf(p.html, text);
-        if (!title || SKIP.test(title) || !(KW.test(body.slice(0, 4000)) || KW.test(title))) continue;
+        if (!title || SKIP.test(title) || !(KW.test(body) || KW.test(title))) continue;
         found.push({ org: s.org, title, url: p.url, deadline });
         n++;
         if (!dry) db.upsert(items, { source: 'other-page', level: 'その他', pref: '', org: s.org, title, url: p.url, deadline }, now);
@@ -124,4 +134,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { deadlineOf, clean };
+module.exports = { deadlineOf, clean, getText, links, candidates };
