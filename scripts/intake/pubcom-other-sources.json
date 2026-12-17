@@ -1,0 +1,757 @@
+[
+ {
+  "org": "労働者健康安全機構（JOHAS）",
+  "kind": "list",
+  "url": "https://www.johas.go.jp/information-disclosure/public-comments/"
+ },
+ {
+  "org": "医薬品医療機器総合機構",
+  "kind": "list",
+  "url": "https://www.pmda.go.jp/pub-comments/0002.html"
+ },
+ {
+  "org": "厚木愛甲環境施設組合",
+  "kind": "list",
+  "url": "https://www.atsugi-aiko.com/パブリックコメント/"
+ },
+ {
+  "org": "国民生活センター",
+  "kind": "list",
+  "url": "https://www.kokusen.go.jp/iken/index.html"
+ },
+ {
+  "org": "工業所有権情報・研修館（INPIT）",
+  "kind": "list",
+  "url": "https://www.inpit.go.jp/public/index.html"
+ },
+ {
+  "org": "建築研究所（BRI）",
+  "kind": "list",
+  "url": "https://www.kenken.go.jp/japanese/contents/kakushinjigyou/opinion.html"
+ },
+ {
+  "org": "情報処理推進機構",
+  "kind": "list",
+  "url": "https://www.ipa.go.jp/digital/architecture/public_comment/index.html"
+ },
+ {
+  "org": "新潟県後期高齢者医療広域連合",
+  "kind": "list",
+  "url": "https://www.niigata-kouiki.jp/outline/public_comment/"
+ },
+ {
+  "org": "東京二十三区清掃一部事務組合",
+  "kind": "list",
+  "url": "https://www.union.tokyo23-seisou.lg.jp/somu/bunsho/iken/p-comment/index.html"
+ },
+ {
+  "org": "東京都後期高齢者医療広域連合",
+  "kind": "list",
+  "url": "https://www.tokyo-ikiiki.net/rengou/1001972/1001005/index.html"
+ },
+ {
+  "org": "経済産業研究所（RIETI）",
+  "kind": "list",
+  "url": "https://www.rieti.go.jp/jp/public-comment/"
+ },
+ {
+  "org": "統計センター",
+  "kind": "list",
+  "url": "https://www.nstac.go.jp/about/release/iken/"
+ },
+ {
+  "org": "自動車技術総合機構（NALTEC）",
+  "kind": "list",
+  "url": "https://www.naltec.go.jp/publication/public-comment/"
+ },
+ {
+  "org": "茨城県後期高齢者医療広域連合",
+  "kind": "list",
+  "url": "https://kouiki-ibaraki.jp/page/page000292.html"
+ },
+ {
+  "org": "農林水産消費安全技術センター",
+  "kind": "list",
+  "url": "https://www.famic.go.jp/jasaff/feedback/"
+ },
+ {
+  "org": "都市再生機構（UR）",
+  "kind": "list",
+  "url": "https://www.ur-net.go.jp/site/public.html"
+ },
+ {
+  "org": "関西広域連合",
+  "kind": "list",
+  "url": "https://www.kouiki-kansai.jp/koikirengo/jyuminsankaku/pabcome/478.html"
+ },
+ {
+  "org": "中日本高速道路株式会社（NEXCO中日本）",
+  "kind": "news",
+  "url": "https://www.c-nexco.co.jp/"
+ },
+ {
+  "org": "国立がん研究センター（NCC）",
+  "kind": "news",
+  "url": "https://www.ncc.go.jp/"
+ },
+ {
+  "org": "国立国会図書館",
+  "kind": "news",
+  "url": "https://www.ndl.go.jp/"
+ },
+ {
+  "org": "宇宙航空研究開発機構（JAXA）",
+  "kind": "news",
+  "url": "https://www.jaxa.jp/"
+ },
+ {
+  "org": "後志広域連合",
+  "kind": "news",
+  "url": "https://www.town.shakotan.lg.jp/"
+ },
+ {
+  "org": "日本放送協会（NHK）",
+  "kind": "news",
+  "url": "https://www.nhk.or.jp/"
+ },
+ {
+  "org": "日本私立学校振興・共済事業団",
+  "kind": "news",
+  "url": "https://www.shigaku.go.jp/"
+ },
+ {
+  "org": "日本銀行",
+  "kind": "news",
+  "url": "https://www.boj.or.jp/"
+ },
+ {
+  "org": "日本高速道路保有・債務返済機構",
+  "kind": "news",
+  "url": "https://www.jehdra.go.jp/"
+ },
+ {
+  "org": "本州四国連絡高速道路株式会社",
+  "kind": "news",
+  "url": "https://www.jb-honshi.co.jp/"
+ },
+ {
+  "org": "東日本高速道路株式会社（NEXCO東日本）",
+  "kind": "news",
+  "url": "https://www.e-nexco.co.jp/"
+ },
+ {
+  "org": "東海旅客鉄道株式会社（JR東海）",
+  "kind": "news",
+  "url": "https://company.jr-central.co.jp/"
+ },
+ {
+  "org": "理化学研究所（RIKEN）",
+  "kind": "news",
+  "url": "https://www.riken.jp/"
+ },
+ {
+  "org": "西日本高速道路株式会社（NEXCO西日本）",
+  "kind": "news",
+  "url": "https://corp.w-nexco.co.jp/"
+ },
+ {
+  "org": "農業者年金基金",
+  "kind": "news",
+  "url": "https://www.nounen.go.jp/"
+ },
+ {
+  "org": "阪神高速道路株式会社",
+  "kind": "news",
+  "url": "https://www.hanshin-exp.co.jp/"
+ },
+ {
+  "org": "預金保険機構",
+  "kind": "news",
+  "url": "https://www.dic.go.jp/"
+ },
+ {
+  "org": "国際協力機構（JICA）",
+  "kind": "news",
+  "url": "https://www.jica.go.jp/"
+ },
+ {
+  "org": "勤労者退職金共済機構",
+  "kind": "news",
+  "url": "https://www.taisyokukin.go.jp/"
+ },
+ {
+  "org": "高齢・障害・求職者雇用支援機構",
+  "kind": "news",
+  "url": "https://www.jeed.go.jp/"
+ },
+ {
+  "org": "福祉医療機構（WAM）",
+  "kind": "news",
+  "url": "https://www.wam.go.jp/hp/"
+ },
+ {
+  "org": "国立重度知的障害者総合施設のぞみの園",
+  "kind": "news",
+  "url": "https://www.nozomi.go.jp/"
+ },
+ {
+  "org": "労働政策研究・研修機構（JILPT）",
+  "kind": "news",
+  "url": "https://www.jil.go.jp/"
+ },
+ {
+  "org": "国立病院機構（NHO）",
+  "kind": "news",
+  "url": "https://nho.hosp.go.jp/"
+ },
+ {
+  "org": "地域医療機能推進機構（JCHO）",
+  "kind": "news",
+  "url": "https://www.jcho.go.jp/"
+ },
+ {
+  "org": "年金積立金管理運用独立行政法人（GPIF）",
+  "kind": "news",
+  "url": "https://www.gpif.go.jp/"
+ },
+ {
+  "org": "農畜産業振興機構（ALIC）",
+  "kind": "news",
+  "url": "https://www.alic.go.jp/"
+ },
+ {
+  "org": "家畜改良センター",
+  "kind": "news",
+  "url": "https://www.nlbc.go.jp/"
+ },
+ {
+  "org": "北方領土問題対策協会",
+  "kind": "news",
+  "url": "https://www.hoppou.go.jp/"
+ },
+ {
+  "org": "国際交流基金（JF）",
+  "kind": "news",
+  "url": "https://www.jpf.go.jp/"
+ },
+ {
+  "org": "郵便貯金簡易生命保険管理・郵便局ネットワーク支援機構",
+  "kind": "news",
+  "url": "https://www.yuchokampo.go.jp/"
+ },
+ {
+  "org": "造幣局",
+  "kind": "news",
+  "url": "https://www.mint.go.jp/"
+ },
+ {
+  "org": "大学入試センター",
+  "kind": "news",
+  "url": "https://www.dnc.ac.jp/"
+ },
+ {
+  "org": "国立公文書館",
+  "kind": "news",
+  "url": "https://www.archives.go.jp/"
+ },
+ {
+  "org": "酒類総合研究所",
+  "kind": "news",
+  "url": "https://www.nrib.go.jp/"
+ },
+ {
+  "org": "国立印刷局",
+  "kind": "news",
+  "url": "https://www.npb.go.jp/"
+ },
+ {
+  "org": "国立科学博物館",
+  "kind": "news",
+  "url": "https://www.kahaku.go.jp/"
+ },
+ {
+  "org": "日本スポーツ振興センター（JSC）",
+  "kind": "news",
+  "url": "https://www.jpnsport.go.jp/"
+ },
+ {
+  "org": "農林漁業信用基金",
+  "kind": "news",
+  "url": "https://www.jaffic.go.jp/"
+ },
+ {
+  "org": "日本貿易振興機構（JETRO）",
+  "kind": "news",
+  "url": "https://www.jetro.go.jp/"
+ },
+ {
+  "org": "中小企業基盤整備機構",
+  "kind": "news",
+  "url": "https://www.smrj.go.jp/"
+ },
+ {
+  "org": "国際観光振興機構（JNTO）",
+  "kind": "news",
+  "url": "https://www.jnto.go.jp/"
+ },
+ {
+  "org": "水資源機構",
+  "kind": "news",
+  "url": "https://www.water.go.jp/"
+ },
+ {
+  "org": "自動車事故対策機構（NASVA）",
+  "kind": "news",
+  "url": "https://www.nasva.go.jp/"
+ },
+ {
+  "org": "航空大学校",
+  "kind": "news",
+  "url": "https://www.kouku-dai.ac.jp/"
+ },
+ {
+  "org": "海技教育機構",
+  "kind": "news",
+  "url": "https://www.jmeti.go.jp/"
+ },
+ {
+  "org": "空港周辺整備機構",
+  "kind": "news",
+  "url": "https://www.kuko.go.jp/"
+ },
+ {
+  "org": "住宅金融支援機構（JHF）",
+  "kind": "news",
+  "url": "https://www.jhf.go.jp/"
+ },
+ {
+  "org": "環境再生保全機構（ERCA）",
+  "kind": "news",
+  "url": "https://www.erca.go.jp/"
+ },
+ {
+  "org": "駐留軍等労働者労務管理機構",
+  "kind": "news",
+  "url": "https://www.lmo.go.jp/"
+ },
+ {
+  "org": "奄美群島振興開発基金",
+  "kind": "news",
+  "url": "https://www.amami.go.jp/"
+ },
+ {
+  "org": "科学技術振興機構（JST）",
+  "kind": "news",
+  "url": "https://www.jst.go.jp/"
+ },
+ {
+  "org": "日本学術振興会（JSPS）",
+  "kind": "news",
+  "url": "https://www.jsps.go.jp/"
+ },
+ {
+  "org": "海洋研究開発機構（JAMSTEC）",
+  "kind": "news",
+  "url": "https://www.jamstec.go.jp/"
+ },
+ {
+  "org": "日本原子力研究開発機構（JAEA）",
+  "kind": "news",
+  "url": "https://www.jaea.go.jp/"
+ },
+ {
+  "org": "医薬基盤・健康・栄養研究所（NIBIOHN）",
+  "kind": "news",
+  "url": "https://www.nibn.go.jp/"
+ },
+ {
+  "org": "物質・材料研究機構（NIMS）",
+  "kind": "news",
+  "url": "https://www.nims.go.jp/"
+ },
+ {
+  "org": "農業・食品産業技術総合研究機構（NARO）",
+  "kind": "news",
+  "url": "https://www.naro.go.jp/"
+ },
+ {
+  "org": "量子科学技術研究開発機構（QST）",
+  "kind": "news",
+  "url": "https://www.qst.go.jp/"
+ },
+ {
+  "org": "森林研究・整備機構",
+  "kind": "news",
+  "url": "https://www.ffpri.affrc.go.jp/"
+ },
+ {
+  "org": "国際農林水産業研究センター（JIRCAS）",
+  "kind": "news",
+  "url": "https://www.jircas.go.jp/"
+ },
+ {
+  "org": "土木研究所（PWRI）",
+  "kind": "news",
+  "url": "https://www.pwri.go.jp/"
+ },
+ {
+  "org": "海上・港湾・航空技術研究所",
+  "kind": "news",
+  "url": "https://www.mpat.go.jp/"
+ },
+ {
+  "org": "国立環境研究所（NIES）",
+  "kind": "news",
+  "url": "https://www.nies.go.jp/"
+ },
+ {
+  "org": "防災科学技術研究所（NIED）",
+  "kind": "news",
+  "url": "https://www.bosai.go.jp/"
+ },
+ {
+  "org": "日本年金機構",
+  "kind": "news",
+  "url": "https://www.nenkin.go.jp/"
+ },
+ {
+  "org": "株式会社日本政策金融公庫",
+  "kind": "news",
+  "url": "https://www.jfc.go.jp/"
+ },
+ {
+  "org": "日本中央競馬会（JRA）",
+  "kind": "news",
+  "url": "https://www.jra.go.jp/"
+ },
+ {
+  "org": "株式会社日本政策投資銀行",
+  "kind": "news",
+  "url": "https://www.dbj.jp/"
+ },
+ {
+  "org": "国立大学法人東京大学",
+  "kind": "news",
+  "url": "https://www.u-tokyo.ac.jp/"
+ },
+ {
+  "org": "成田国際空港株式会社",
+  "kind": "news",
+  "url": "https://www.narita-airport.jp/"
+ },
+ {
+  "org": "株式会社日本貿易保険（NEXI）",
+  "kind": "news",
+  "url": "https://www.nexi.go.jp/"
+ },
+ {
+  "org": "沖縄振興開発金融公庫",
+  "kind": "news",
+  "url": "https://www.odfc.go.jp/"
+ },
+ {
+  "org": "日本郵政株式会社／日本郵便株式会社",
+  "kind": "news",
+  "url": "https://www.japanpost.jp/"
+ },
+ {
+  "org": "放送大学学園",
+  "kind": "news",
+  "url": "https://www.ouj.ac.jp/"
+ },
+ {
+  "org": "関西国際空港株式会社（関西エアポート）",
+  "kind": "news",
+  "url": "https://www.kansai-airport.or.jp/"
+ },
+ {
+  "org": "東京地下鉄株式会社（東京メトロ）",
+  "kind": "news",
+  "url": "https://www.tokyo-metro.jp/"
+ },
+ {
+  "org": "NTT東日本株式会社",
+  "kind": "news",
+  "url": "https://www.ntt-east.co.jp/"
+ },
+ {
+  "org": "NTT西日本株式会社",
+  "kind": "news",
+  "url": "https://www.ntt-west.co.jp/"
+ },
+ {
+  "org": "北海道旅客鉄道株式会社（JR北海道）",
+  "kind": "news",
+  "url": "https://www.jrhokkaido.co.jp/"
+ },
+ {
+  "org": "四国旅客鉄道株式会社（JR四国）",
+  "kind": "news",
+  "url": "https://www.jr-shikoku.co.jp/"
+ },
+ {
+  "org": "国立大学法人京都大学",
+  "kind": "news",
+  "url": "https://www.kyoto-u.ac.jp/"
+ },
+ {
+  "org": "国立大学法人大阪大学",
+  "kind": "news",
+  "url": "https://www.osaka-u.ac.jp/"
+ },
+ {
+  "org": "日本電信電話株式会社（NTT）",
+  "kind": "news",
+  "url": "https://www.ntt.co.jp/"
+ },
+ {
+  "org": "日本たばこ産業株式会社（JT）",
+  "kind": "news",
+  "url": "https://www.jti.co.jp/"
+ },
+ {
+  "org": "東日本旅客鉄道株式会社（JR東日本）",
+  "kind": "news",
+  "url": "https://www.jreast.co.jp/"
+ },
+ {
+  "org": "西日本旅客鉄道株式会社（JR西日本）",
+  "kind": "news",
+  "url": "https://www.westjr.co.jp/"
+ },
+ {
+  "org": "中間貯蔵・環境安全事業株式会社",
+  "kind": "news",
+  "url": "https://www.jesco.co.jp/"
+ },
+ {
+  "org": "最高裁判所",
+  "kind": "news",
+  "url": "https://www.courts.go.jp/"
+ },
+ {
+  "org": "衆議院",
+  "kind": "news",
+  "url": "https://www.shugiin.go.jp/"
+ },
+ {
+  "org": "参議院",
+  "kind": "news",
+  "url": "https://www.sangiin.go.jp/"
+ },
+ {
+  "org": "国立大学法人東北大学",
+  "kind": "news",
+  "url": "https://www.tohoku.ac.jp/"
+ },
+ {
+  "org": "国立大学法人九州大学",
+  "kind": "news",
+  "url": "https://www.kyushu-u.ac.jp/"
+ },
+ {
+  "org": "国立大学法人北海道大学",
+  "kind": "news",
+  "url": "https://www.hokudai.ac.jp/"
+ },
+ {
+  "org": "福岡県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.fukuoka-kouki.jp/"
+ },
+ {
+  "org": "大阪府後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.osaka-kouiki.jp/"
+ },
+ {
+  "org": "神奈川県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.union.kanagawa.lg.jp/"
+ },
+ {
+  "org": "愛知県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.aichi-kouiki.jp/"
+ },
+ {
+  "org": "埼玉県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.saitama-kouiki.jp/"
+ },
+ {
+  "org": "千葉県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.chiba-kouiki.jp/"
+ },
+ {
+  "org": "静岡県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.shizuoka-kouiki.jp/"
+ },
+ {
+  "org": "兵庫県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.hyogo-kouiki.jp/"
+ },
+ {
+  "org": "広島県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.hiroshima-kouiki.jp/"
+ },
+ {
+  "org": "宮城県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.miyagi-kouiki.jp/"
+ },
+ {
+  "org": "岡山県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.okayama-kouiki.jp/"
+ },
+ {
+  "org": "熊本県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.kumamoto-kouiki.jp/"
+ },
+ {
+  "org": "鹿児島県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.kagoshima-kouiki.jp/"
+ },
+ {
+  "org": "北海道後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.hokkaido-kouiki.jp/"
+ },
+ {
+  "org": "青森県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.aomori-kouiki.jp/"
+ },
+ {
+  "org": "岩手県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.iwate-kouiki.jp/"
+ },
+ {
+  "org": "秋田県後期高齢者医療広域連合",
+  "kind": "news",
+  "url": "https://www.akita-kouiki.jp/"
+ },
+ {
+  "org": "国立研究開発法人 日本医療研究開発機構",
+  "kind": "news",
+  "url": "https://www.amed.go.jp/"
+ },
+ {
+  "org": "国立研究開発法人 情報通信研究機構",
+  "kind": "news",
+  "url": "http://www.nict.go.jp/"
+ },
+ {
+  "org": "国立特別支援教育総合研究所",
+  "kind": "news",
+  "url": "http://www.nise.go.jp/"
+ },
+ {
+  "org": "国立青少年教育振興機構",
+  "kind": "news",
+  "url": "http://www.niye.go.jp/"
+ },
+ {
+  "org": "国立女性教育会館",
+  "kind": "news",
+  "url": "https://www.nwec.go.jp/\n"
+ },
+ {
+  "org": "国立美術館",
+  "kind": "news",
+  "url": "http://www.artmuseums.go.jp/"
+ },
+ {
+  "org": "国立文化財機構",
+  "kind": "news",
+  "url": "http://www.nich.go.jp/"
+ },
+ {
+  "org": "教職員支援機構",
+  "kind": "news",
+  "url": "http://www.nits.go.jp/"
+ },
+ {
+  "org": "日本芸術文化振興会",
+  "kind": "news",
+  "url": "http://www.ntj.jac.go.jp/"
+ },
+ {
+  "org": "日本学生支援機構",
+  "kind": "news",
+  "url": "https://www.jasso.go.jp/"
+ },
+ {
+  "org": "国立高等専門学校機構",
+  "kind": "news",
+  "url": "http://www.kosen-k.go.jp/"
+ },
+ {
+  "org": "大学改革支援・学位授与機構",
+  "kind": "news",
+  "url": "http://www.niad.ac.jp/"
+ },
+ {
+  "org": "年金積立金管理運用",
+  "kind": "news",
+  "url": "http://www.gpif.go.jp/"
+ },
+ {
+  "org": "国立研究開発法人 国立循環器病研究センター",
+  "kind": "news",
+  "url": "http://www.ncvc.go.jp/"
+ },
+ {
+  "org": "国立研究開発法人 国立精神・神経医療研究センター",
+  "kind": "news",
+  "url": "http://www.ncnp.go.jp/"
+ },
+ {
+  "org": "国立研究開発法人 国立国際医療研究センター",
+  "kind": "news",
+  "url": "http://www.ncgm.go.jp/"
+ },
+ {
+  "org": "国立研究開発法人 国立成育医療研究センター",
+  "kind": "news",
+  "url": "http://www.ncchd.go.jp/"
+ },
+ {
+  "org": "国立研究開発法人 国立長寿医療研究センター",
+  "kind": "news",
+  "url": "http://www.ncgg.go.jp/"
+ },
+ {
+  "org": "国立研究開発法人 水産研究・教育機構",
+  "kind": "news",
+  "url": "https://www.fra.go.jp/"
+ },
+ {
+  "org": "国立研究開発法人 産業技術総合研究所",
+  "kind": "news",
+  "url": "http://www.aist.go.jp/index_ja.html"
+ },
+ {
+  "org": "製品評価技術基盤機構",
+  "kind": "news",
+  "url": "http://www.nite.go.jp/"
+ },
+ {
+  "org": "国立研究開発法人 新エネルギー・産業技術総合開発機構",
+  "kind": "news",
+  "url": "http://www.nedo.go.jp/"
+ },
+ {
+  "org": "エネルギー・金属鉱物資源機構",
+  "kind": "news",
+  "url": "http://www.jogmec.go.jp/"
+ }
+]
