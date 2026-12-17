@@ -48,6 +48,12 @@
   <h1>通った要望を探す（自治体の回答から）</h1>
   <p>市長への手紙・県民の声など、自治体が公開している「寄せられた意見と回答」から、回答に「設置しました」「修正しました」のように、したことが書いてあるものを探せます。要望や陳情の文面を考えるときの参考にしてください。</p>
   <p id="ks-asof" class="small">読み込んでいます…</p>
+  <div class="box" id="ks-mineBox">
+    <b>あなたの自治体の回答だけ見る</b>
+    <p class="small">郵便番号か、都道府県・市区町村を選ぶと、その都道府県と市区町村の回答だけに絞れます（国の分は、この一覧には入っていません）。選んだ自治体は、この端末のブラウザにだけ残し、サーバーには送りません。</p>
+    <div id="ks-place"></div>
+    <p><label><input type="checkbox" id="ks-mine"> 選んだ自治体の回答だけ出す</label></p>
+  </div>
   <form id="ks-form" class="ks-form" role="search">
     <label>都道府県
       <select id="ks-pref"><option value="">すべて</option></select>
@@ -85,6 +91,8 @@
   <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="2026-12-14">2026年12月14日</time></p></div>
 </footer>
 <script defer src="/data/prefs.js"></script>
+<script defer src="/data/municipalities.js"></script>
+<script defer src="/js/my-place.js"></script>
 <script defer src="/js/kaito-search.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

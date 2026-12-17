@@ -16,10 +16,15 @@
   let all = [];
   let meta = { checked: '', fields: [], types: [] };
   let levels = [];
-  const sel = { level: new Set(), field: new Set(), type: new Set(), pref: '', q: '' };
+  const sel = { level: new Set(), field: new Set(), type: new Set(), pref: '', q: '', mine: false };
+  let place = null; // 自分の自治体（この端末に保存したもの）
   // 全件（700件を超える）を一度に描くとスマホで重いので、締切が近い順に50件ずつ出す（「もっと見る」で足す）
   const PAGE = 50;
   let limit = PAGE;
+
+  // 国と「その他」は、だれにも関係がある。都道府県は同じ県、市区町村は同じ市区町村（市区町村を選ばなければ、県内のすべて）
+  const mineOf = (i) => i.level === '国' || i.level === 'その他'
+    || (i.level === '都道府県' ? i.pref === place.pref : MyPlace.same(place, i.pref, i.org.replace(i.pref, '')));
 
   // ---- 絞り込みの判定 ----
   const has = {
@@ -31,6 +36,7 @@
   const matches = (i, skip) => (skip === 'level' || !sel.level.size || has.level(i, sel.level))
     && (skip === 'field' || !sel.field.size || has.field(i, sel.field))
     && (skip === 'type' || !sel.type.size || has.type(i, sel.type))
+    && (!(sel.mine && place) || mineOf(i))
     && (!sel.pref || i.pref === sel.pref)
     && (!sel.q || i.title.includes(sel.q) || i.org.includes(sel.q));
 
@@ -40,12 +46,14 @@
     for (const k of ['level', 'field', 'type']) sel[k] = new Set((p.get(k) || '').split(',').filter(Boolean));
     sel.pref = p.get('pref') || '';
     sel.q = p.get('q') || '';
+    sel.mine = !!place && p.get('mine') !== '0';
   };
   const writeUrl = () => {
     const p = new URLSearchParams();
     for (const k of ['level', 'field', 'type']) if (sel[k].size) p.set(k, [...sel[k]].join(','));
     if (sel.pref) p.set('pref', sel.pref);
     if (sel.q) p.set('q', sel.q);
+    if (place && !sel.mine) p.set('mine', '0');
     const s = p.toString();
     history.replaceState(null, '', s ? `?${s}` : location.pathname);
   };
@@ -91,6 +99,8 @@
     $('pcPref').value = sel.pref;
     $('pcWord').value = sel.q;
     const count = sel.level.size + sel.field.size + sel.type.size + (sel.pref ? 1 : 0) + (sel.q ? 1 : 0);
+    $('pcMine').checked = sel.mine && !!place;
+    $('pcMine').disabled = !place;
     $('pcSummary').textContent = count ? `絞り込み（${count}項目を選択中）` : '絞り込み';
   };
 
@@ -149,6 +159,7 @@
     }
     levels = ['国', '都道府県', '市区町村', ...(all.some((i) => i.level === 'その他') ? ['その他'] : [])];
     buildChips();
+    place = MyPlace.mount($('pcPlace'), (pl) => { place = pl; sel.mine = !!pl; change(); });
     readUrl();
     // スマホでは、条件を選んでいなければ、絞り込みを閉じて始める
     if (window.matchMedia('(max-width: 640px)').matches && !location.search) $('pcBox').open = false;
@@ -162,11 +173,12 @@
     if (input.checked) set.add(input.value); else set.delete(input.value);
     change();
   });
+  $('pcMine').addEventListener('change', () => { sel.mine = $('pcMine').checked; change(); });
   $('pcPref').addEventListener('change', () => { sel.pref = $('pcPref').value; change(); });
   $('pcWord').addEventListener('input', () => { sel.q = $('pcWord').value.trim(); change(); });
   $('pcFilter').addEventListener('submit', (e) => e.preventDefault());
   $('pcReset').addEventListener('click', () => {
-    sel.level.clear(); sel.field.clear(); sel.type.clear(); sel.pref = ''; sel.q = '';
+    sel.level.clear(); sel.field.clear(); sel.type.clear(); sel.pref = ''; sel.q = ''; sel.mine = false;
     change();
   });
   load();
