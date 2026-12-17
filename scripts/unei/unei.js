@@ -54,7 +54,7 @@ const nextMirai = (data) => {
   const done = new Set(sent.map((r) => r.ask));
   const id = data.mirai.order.find((x) => !done.has(x));
   const last = sent.map((r) => r.date).sort().pop();
-  return { id, due: nextDue(last, data.mirai.start), left: data.mirai.order.length - done.size };
+  return { id, due: nextDue(last, data.mirai.start), left: data.mirai.order.length - done.size, paused: data.mirai.paused || null };
 };
 // 次の予定日：最後に出した日から4日以上あけた、start と同じ曜日（毎週木曜）。
 // 数日遅れて出しても、次はいつもの曜日に戻る（遅れた分だけ予定がずれ続けない。2件をまとめて出すこともしない）
@@ -76,13 +76,14 @@ function status() {
   const m = nextMirai(data);
   const A = asks();
   console.log(`今日：${dateJa(t)}`);
-  if (m.id) console.log(`${m.due <= t ? '★ やる' : '  まだ'}　チームみらい：${dateJa(m.due)}${m.due < t ? '（遅れています）' : ''}　「${A[m.id] ? A[m.id].label : m.id}」（残り${m.left}件）→ node scripts/unei/unei.js mirai`);
+  if (m.id && m.paused) console.log(`  保留　チームみらい：${dateJa(m.paused.since)}から止めています（${m.paused.reason}）。再開したら「${A[m.id] ? A[m.id].label : m.id}」から（残り${m.left}件）→ site/data/unei.js の mirai.paused を消す`);
+  else if (m.id) console.log(`${m.due <= t ? '★ やる' : '  まだ'}　チームみらい：${dateJa(m.due)}${m.due < t ? '（遅れています）' : ''}　「${A[m.id] ? A[m.id].label : m.id}」（残り${m.left}件）→ node scripts/unei/unei.js mirai`);
   else console.log('  チームみらい：全部の項目を出し終えました');
   const r = currentRound(data);
   if (r) console.log(`${r.status === 'postponed' ? '  保留' : r.date <= t ? '★ やる' : '  まだ'}　議会・自治体（${THEME_NAME[r.theme]}）：${dateJa(r.date)}${r.status === 'tentative' ? '（仮の予定）' : r.status === 'postponed' ? '（延期中。調査を進めてから）' : ''}　→ node scripts/unei/unei.js forms`);
   const last = data.sent.map((x) => x.date).sort().pop();
   console.log(`  済んだこと：出したもの${data.sent.length}件${last ? `（最後は${dateJa(last)}）` : ''}　→ node scripts/unei/unei.js done`);
-  return { miraiDue: m.id && m.due <= t, formsDue: r && r.status !== 'postponed' && r.date <= t };
+  return { miraiDue: !!m.id && !m.paused && m.due <= t, formsDue: r && r.status !== 'postponed' && r.date <= t };
 }
 
 // 受け付け方のDB（site/data/intake/*.jsonl）で、オンラインのフォームを住民以外も使える（審査・配付・受付）とわかったところを forms.targets に足す。
@@ -166,7 +167,8 @@ function next() {
   const { data } = load();
   const A = asks();
   const m = nextMirai(data);
-  if (m.id) console.log(`次回のチームみらいへの提言は${dateJa(m.due)}です。「${A[m.id].label}」の項目を提言します。`);
+  if (m.id && m.paused) console.log(`チームみらいへの提言は止めています（${m.paused.reason}）。再開したら「${A[m.id].label}」の項目から提言します。`);
+  else if (m.id) console.log(`次回のチームみらいへの提言は${dateJa(m.due)}です。「${A[m.id].label}」の項目を提言します。`);
   const r = currentRound(data);
   if (r) {
     const what = [r.chinjo && `陳情「${A[r.chinjo].label}」`, r.yobo && `要望「${A[r.yobo].label}」`].filter(Boolean).join('と');
@@ -178,6 +180,7 @@ async function mirai(dry, trial) {
   const st = load();
   const m = nextMirai(st.data);
   if (!m.id) return console.log('全部の項目を出し終えました。');
+  if (m.paused && !dry && !args.includes('--force')) return console.log(`チームみらいへの提言は${dateJa(m.paused.since)}から止めています（${m.paused.reason}）。再開したら site/data/unei.js の mirai.paused を消してください（止めたまま出すときは --force）。`);
   const a = asks()[m.id];
   const text = miraiText(a);
   console.log(`項目：${a.label}（${m.id}）　予定日：${dateJa(m.due)}\n---\n${text}\n---`);
@@ -240,7 +243,7 @@ function ics() {
     'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${summary}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT',
   ];
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//chinjo-action//unei//JA', 'BEGIN:VTIMEZONE', 'TZID:Asia/Tokyo', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0900', 'TZOFFSETTO:+0900', 'END:STANDARD', 'END:VTIMEZONE'];
-  lines.push(...ev('mirai-weekly', nextMirai(data).due, 'チームみらいへ今週の提言', 'node scripts/unei/unei.js mirai\n予定は https://chinjo-action.vercel.app/unei', `RRULE:FREQ=WEEKLY;BYDAY=${['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'][new Date(`${data.mirai.start}T00:00:00Z`).getUTCDay()]}`));
+  if (!data.mirai.paused) lines.push(...ev('mirai-weekly', nextMirai(data).due, 'チームみらいへ今週の提言', 'node scripts/unei/unei.js mirai\n予定は https://chinjo-action.vercel.app/unei', `RRULE:FREQ=WEEKLY;BYDAY=${['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'][new Date(`${data.mirai.start}T00:00:00Z`).getUTCDay()]}`));
   for (const r of data.forms.rounds.filter((x) => x.status !== 'done')) {
     lines.push(...ev(`forms-${r.date}`, r.date, `議会・自治体へ陳情・要望（${THEME_NAME[r.theme]}）`, `node scripts/unei/unei.js forms${r.status === 'tentative' ? '\n仮の予定。陳情番号の振り直しの時期を確かめてから決める' : ''}`));
   }
@@ -259,7 +262,7 @@ function doneList(since = '') {
     .map((r) => ({ date: r.date, to: r.to, via: r.via || '', what: r.ask ? label(r.ask) : r.title || '' }));
   const rounds = data.forms.rounds.filter((r) => r.status === 'done' && r.date >= since).map((r) => ({ date: r.date, theme: THEME_NAME[r.theme] }));
   const m = nextMirai(data);
-  return { sent, rounds, mirai: { done: data.mirai.order.length - m.left, of: data.mirai.order.length, next: m.id ? { what: label(m.id), due: m.due } : null } };
+  return { sent, rounds, mirai: { done: data.mirai.order.length - m.left, of: data.mirai.order.length, paused: m.paused, next: m.id ? { what: label(m.id), due: m.due } : null } };
 }
 function done() {
   const i = args.indexOf('--since');
@@ -268,7 +271,7 @@ function done() {
   console.log(`出したもの（${r.sent.length}件）`);
   for (const x of r.sent) console.log(`  ${dateJa(x.date)}　${x.to}　${x.what}`);
   console.log(`議会・自治体の回で済んだもの：${r.rounds.length ? r.rounds.map((x) => `${dateJa(x.date)}（${x.theme}）`).join('、') : 'まだない'}`);
-  console.log(`チームみらい：${r.mirai.done}／${r.mirai.of}件${r.mirai.next ? `。次は${dateJa(r.mirai.next.due)}「${r.mirai.next.what}」` : '。全部出した'}`);
+  console.log(`チームみらい：${r.mirai.done}／${r.mirai.of}件${r.mirai.paused && r.mirai.next ? `。${dateJa(r.mirai.paused.since)}から止めています。再開したら「${r.mirai.next.what}」` : r.mirai.next ? `。次は${dateJa(r.mirai.next.due)}「${r.mirai.next.what}」` : '。全部出した'}`);
 }
 
 const [cmd, ...args] = process.argv.slice(2);
