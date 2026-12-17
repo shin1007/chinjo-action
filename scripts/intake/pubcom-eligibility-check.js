@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const tsv = process.argv[2];
 const outArg = process.argv.indexOf('--out');
 const OUT = outArg > 0 ? process.argv[outArg + 1] : path.join(ROOT, 'scripts/.intake-cache/pubcom-eligibility-check.json');
-if (!tsv) { console.error('使い方: node scripts/intake/pubcom-eligibility-check.js <result.tsv>'); process.exit(1); }
+if (require.main === module && !tsv) { console.error('使い方: node scripts/intake/pubcom-eligibility-check.js <result.tsv>'); process.exit(1); }
 
 const strip = (s) => s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/[\s\u200b]+/g, ' ').trim();
@@ -27,11 +27,13 @@ async function get(url) {
     if (r.status >= 400) return { err: 'HTTP ' + r.status };
     const ct = r.headers.get('content-type') || '';
     const buf = Buffer.from(await r.arrayBuffer());
+    if (!buf.length) return { err: `空の応答（HTTP ${r.status}）。自動の取得を拒まれた可能性` };
     if (/pdf/.test(ct) || buf.subarray(0, 5).toString() === '%PDF-') return { url: r.url, text: pdfText(buf), pdf: true };
     if (/octet|word|excel/.test(ct)) return { err: 'html以外（' + ct.split(';')[0] + '）' };
     const cs = (ct.match(/charset=([\w-]+)/i) || buf.subarray(0, 3000).toString('latin1').match(/<meta[^>]+charset=["']?([\w-]+)/i) || [])[1] || 'utf-8';
     let html; try { html = new TextDecoder(/s(hift)?[-_]?jis|windows-31j|x-sjis/i.test(cs) ? 'shift_jis' : /euc/i.test(cs) ? 'euc-jp' : cs.toLowerCase()).decode(buf); } catch { html = buf.toString('utf8'); }
-    return { url: r.url, text: strip(html) };
+    const links = [...html.matchAll(/<a\s[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)].map(([, h, tx]) => { try { return { href: new URL(h, r.url).href, text: strip(tx).slice(0, 80) }; } catch { return null; } }).filter(Boolean);
+    return { url: r.url, text: strip(html), links };
   } catch (e) { return { err: String(e.name || e.message || e) }; }
 }
 // 条件の種類。Muse の文言と、ページの原文の両方から拾う。
@@ -56,8 +58,9 @@ function windows(text) {
   return out;
 }
 
+module.exports = { publish, get, cats, windows, back, CATS, ASK, strip };
 // 確かめた（ok）の分を、site/data/pubcom-eligibility.json（画面用：条件の種類・出典・確かめた日）に足す。原文の抜き出しは docs の表に書く。
-function publish(done) {
+function publish(done, tableOut) {
   const f = path.join(ROOT, 'site/data/pubcom-eligibility.json');
   let site = {}; try { site = JSON.parse(fs.readFileSync(f, 'utf8')); } catch {}
   const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -70,9 +73,9 @@ function publish(done) {
     rowsMd.push(`| ${id.replace('/', ' ')} | ${v.quote.replace(/\|/g, '／')} | [開く](${v.finalUrl || v.url}) |`);
   }
   fs.writeFileSync(f, JSON.stringify(Object.fromEntries(Object.entries(site).sort(([a], [b]) => (a < b ? -1 : 1))), null, 0).replace(/\},"/g, '},\n"') + '\n');
-  fs.writeFileSync(path.join(path.dirname(OUT), 'pubcom-eligibility-table.md'), rowsMd.join('\n') + '\n');
+  fs.writeFileSync(tableOut || path.join(path.dirname(OUT), 'pubcom-eligibility-table.md'), rowsMd.join('\n') + '\n');
 }
-(async () => {
+if (require.main === module) (async () => {
   const rows = fs.readFileSync(tsv, 'utf8').split('\n').map((l) => l.split('\t')).slice(1).filter((r) => r[0] && r[5] && r[5].trim());
   let done = {}; try { done = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
   const q = rows.filter((r) => !done[r[0]]);
