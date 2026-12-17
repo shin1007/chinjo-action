@@ -49,6 +49,13 @@
     </ul>
   </div>
 
+  <div class="box" id="pcMineBox">
+    <b>あなたに関係あるものだけ見る</b>
+    <p class="hint-sm">郵便番号か、都道府県・市区町村を選ぶと、<b>国</b>と、<b>選んだ都道府県・市区町村</b>と、「その他」の案件だけに絞れます。選んだ自治体は、この端末のブラウザにだけ残し、サーバーには送りません。</p>
+    <div id="pcPlace"></div>
+    <p><label><input type="checkbox" id="pcMine"><span>選んだ自治体に関係あるものだけ出す</span></label></p>
+  </div>
+
   <details id="pcBox" class="pc-box" open>
     <summary id="pcSummary">絞り込み</summary>
     <p class="hint-sm">同じ項目の中は「どれか」に当てはまるもの、項目が違うときは「すべてに」当てはまるものを出します。何も選ばなければ、全部出します。括弧の数字は、いまの条件で出る件数です。</p>
@@ -80,6 +87,8 @@
   <div class="wrap"><p class="small"><a href="/about">しくみと運営者</a>　<a href="/trouble">困っていること</a>　<a href="/feedback">ご意見・質問</a>　<a href="/public-comment">募集中のパブリックコメント（試作版）</a>　<a href="/kaito">通った要望を探す</a>　<a href="/privacy">サイトの情報の扱い（外部送信・Cookie）</a>　<a href="https://x.com/chinjoaction" target="_blank" rel="noopener">X（更新のお知らせ）</a>　<a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">ソースコード（GitHub）</a>　このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>
   <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="2026-12-09">2026年12月9日</time></p></div>
 </footer>
+<script defer src="/data/municipalities.js"></script>
+<script defer src="/js/my-place.js"></script>
 <script defer src="/js/public-comment-list.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

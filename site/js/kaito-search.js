@@ -11,6 +11,7 @@
   let rows = [];
   let shown = 0;
   let hits = [];
+  let myPlace = null; // 自分の自治体（この端末に保存したもの）
 
   $('ks-form').addEventListener('submit', (e) => e.preventDefault());
   (window.PREFS || []).forEach((p) => $('ks-pref').append(new Option(p, p)));
@@ -43,7 +44,9 @@
     const pref = $('ks-pref').value;
     const result = $('ks-result').value;
     const words = $('ks-q').value.trim().split(/[\s　]+/).filter(Boolean);
-    hits = rows.filter((r) => (!pref || r[0].startsWith(pref + '/')) && (!result || r[4] === result)
+    $('ks-mine').disabled = !myPlace;
+    const mine = $('ks-mine').checked && myPlace;
+    hits = rows.filter((r) => (!pref || r[0].startsWith(pref + '/')) && (!mine || MyPlace.same(myPlace, ...r[0].split('/'))) && (!result || r[4] === result)
       && words.every((w) => r[0].includes(w) || r[1].includes(w) || r[5].includes(w)));
     $('ks-list').textContent = '';
     shown = 0;
@@ -60,6 +63,9 @@
     if (q.get('q')) $('ks-q').value = q.get('q');
     ['ks-pref', 'ks-result'].forEach((id) => $(id).addEventListener('change', render));
     $('ks-q').addEventListener('input', render);
+    myPlace = MyPlace.mount($('ks-place'), (pl) => { myPlace = pl; $('ks-mine').checked = !!pl; render(); });
+    $('ks-mine').checked = !!myPlace && q.get('mine') !== '0';
+    $('ks-mine').addEventListener('change', render);
     $('ks-more').addEventListener('click', more);
     render();
   }).catch(() => { $('ks-asof').textContent = '読み込めませんでした。時間をおいて開き直してください。'; });
