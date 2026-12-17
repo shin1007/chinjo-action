@@ -14,6 +14,7 @@
   const NONE = '分類なし'; // 分野が1つも付いていない案件
 
   let all = [];
+  let who = {}; // 意見を出せる人（site/data/pubcom-eligibility.json。公式ページの記載を確かめた自治体だけ。org_id「都道府県/市区町村」が鍵）
   let meta = { checked: '', fields: [], types: [] };
   let levels = [];
   const sel = { level: new Set(), field: new Set(), type: new Set(), pref: '', q: '', mine: false };
@@ -66,6 +67,21 @@
     return td;
   };
 
+  // 公式ページに書かれていた「意見を出せる人」。確かめていない自治体には何も出さない（推し量らない）
+  const WHO = { 住所: '住所のある人', 勤務: '在勤・通勤の人', 在学: '在学・通学の人', 事業所: '事務所・事業所のある個人や団体', 利害: 'その案件に利害関係のある人', 納税: '納税義務のある人' };
+  const whoNode = (i) => {
+    const w = i.level === '市区町村' ? who[i.org.replace(' ', '/')] : null;
+    if (!w || !isWebUrl(w.u) || (w.k !== 'open' && !(w.c || []).some((k) => WHO[k]))) return null;
+    const box = document.createElement('div');
+    box.className = 'pc-tags hint-sm';
+    const a = document.createElement('a');
+    a.href = w.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '公式ページ';
+    box.append(a, `（${jpDate(w.d)}に確認）では、意見を出せる人は`,
+      w.k === 'open' ? 'どなたでも。' : `${(w.c || []).map((k) => WHO[k]).filter(Boolean).join('、')}に限る。`,
+      '案件によって違うことがあります。');
+    return box;
+  };
+
   const chip = (group, value, label) => {
     const l = document.createElement('label');
     l.className = 'pc-chip';
@@ -113,7 +129,11 @@
       const n = daysLeft(i.deadline);
       addCell(tr, `${jpDate(i.deadline)}（${n <= 0 ? '今日まで' : `あと${n}日`}）`);
       addCell(tr, i.level);
-      addCell(tr, i.org);
+      const orgCell = document.createElement('div');
+      orgCell.append(i.org);
+      const wn = whoNode(i);
+      if (wn) orgCell.appendChild(wn);
+      addCell(tr, '', orgCell);
       const cell = document.createElement('div');
       const a = document.createElement('a');
       a.href = i.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = i.title;
@@ -148,6 +168,7 @@
   $('pcMore').addEventListener('click', () => { limit += PAGE; render(); });
 
   const load = async () => {
+    try { const w = await fetch('/data/pubcom-eligibility.json'); if (w.ok) who = await w.json(); } catch (e) { who = {}; }
     try {
       const r = await fetch('/data/pubcom/open.json');
       if (!r.ok) throw new Error(r.status);
