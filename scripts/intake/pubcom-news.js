@@ -101,8 +101,9 @@ async function get(url) {
 const NEWS_INDEX = (() => { try { return require('../../site/data/pubcom-news-index.json'); } catch { return {}; } })();
 
 async function collect(r) {
-  const top = await get(r.top_url);
-  if (top.err) return { err: top.err };
+  let top = r.top_url ? await get(r.top_url) : { err: 'top_url がない' };
+  // トップページが開けなくても、確かめた新着一覧（pubcom-news-index.json）があれば、それを読む
+  if (top.err) { if (!NEWS_INDEX[r.id]) return { err: top.err }; top = { url: NEWS_INDEX[r.id], text: '' }; }
   const found = [];
   const cand = [];
   const add = (list) => {
@@ -121,9 +122,9 @@ async function collect(r) {
   }
   const links = linksOf(top.text, top.url);
   add(links);
-  if (NEWS_INDEX[r.id] && NEWS_INDEX[r.id] !== top.url) {
+  if (NEWS_INDEX[r.id] && (NEWS_INDEX[r.id] !== top.url || !top.text)) {
     const x = await get(NEWS_INDEX[r.id]);
-    if (!x.err) add(linksOf(x.text, x.url));
+    if (!x.err) { const items = feedItems(x.text); add(items.length ? items : linksOf(x.text, x.url)); } // RSS の URL でも読める
   }
   if (via !== 'rss') {
     const idx = links.filter(isNewsIndex).filter((l, i, a) => a.findIndex((y) => y.url === l.url) === i).slice(0, MAX_NEWS_PAGES);
@@ -141,7 +142,7 @@ async function main() {
   const only = arg('--only', '');
   const feedsJson = require('../../site/data/pubcom-feeds.json');
   const rows = fs.readFileSync(path.join(ROOT, 'site/data/intake/yobo.jsonl'), 'utf8').trim().split('\n').map(JSON.parse)
-    .filter((r) => !r.pubcom_url && r.top_url && !(r.id in feedsJson) && (!only || r.id === only))
+    .filter((r) => !r.pubcom_url && (r.top_url || NEWS_INDEX[r.id]) && !(r.id in feedsJson) && (!only || r.id === only))
     .sort((a, b) => (b.population || 0) - (a.population || 0)).slice(0, limit);
   const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
   const seen = read(SEEN, { orgs: {} });
@@ -152,7 +153,7 @@ async function main() {
     while (i < rows.length) {
       const r = rows[i++];
       const old = seen.orgs[r.id] || {};
-      if (old.err && old.err_at && (Date.parse(now) - Date.parse(old.err_at)) / 86400000 < RETRY_DAYS) { skipped++; continue; }
+      if (old.err && !NEWS_INDEX[r.id] && old.err_at && (Date.parse(now) - Date.parse(old.err_at)) / 86400000 < RETRY_DAYS) { skipped++; continue; }
       const c = await collect(r);
       if (c.err) { errs++; seen.orgs[r.id] = { ...old, err: c.err, err_at: now }; continue; }
       const links = { ...(old.links || {}) };
