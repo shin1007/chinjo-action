@@ -3,7 +3,7 @@
 //   node scripts/intake/pubcom-news.js [--limit N] [--only 都道府県/市区町村]
 // 読むもの：site/data/intake/yobo.jsonl のうち、pubcom_url がなく top_url がある自治体（RSS がある自治体＝site/data/pubcom-feeds.json は除く）
 //   1. トップページ（top_url）を開き、RSS（<link rel="alternate" type="application/rss+xml"> など）があれば RSS を読む
-//   2. RSS がなければ、トップページと、そこからたどれる「新着情報」「お知らせ」の一覧のページ（2つまで）のリンクを読む
+//   2. site/data/pubcom-news-index.json にその自治体の「新着お知らせ一覧」があれば、それも読む。RSS がなければ、トップページと、そこからたどれる「新着情報」「お知らせ」の一覧のページ（2つまで）のリンクを読む
 //   3. 題名に「パブリックコメント」「意見募集」「意見公募」などがあるお知らせだけを開き、案件のページの募集期間から締切を読む
 //   4. 締切が今日以降と読めたものだけを、案件の台帳（site/data/pubcom/items.jsonl、source: local-news）に入れる。締切が読めないものは入れない
 // 前回の記録：site/data/state/pubcom-news-seen.json（自治体ごとに、見たお知らせのリンク・開けなかった理由・pubcom_url の候補）
@@ -97,6 +97,9 @@ async function get(url) {
 }
 
 // 1自治体分：お知らせの候補（題名・URL）と、pubcom_url の候補を集める
+// Muse の返事から確かめた「新着お知らせ一覧」のページ（pubcom-news-index-check.js が作る。自治体id → URL）
+const NEWS_INDEX = (() => { try { return require('../../site/data/pubcom-news-index.json'); } catch { return {}; } })();
+
 async function collect(r) {
   const top = await get(r.top_url);
   if (top.err) return { err: top.err };
@@ -118,6 +121,10 @@ async function collect(r) {
   }
   const links = linksOf(top.text, top.url);
   add(links);
+  if (NEWS_INDEX[r.id] && NEWS_INDEX[r.id] !== top.url) {
+    const x = await get(NEWS_INDEX[r.id]);
+    if (!x.err) add(linksOf(x.text, x.url));
+  }
   if (via !== 'rss') {
     const idx = links.filter(isNewsIndex).filter((l, i, a) => a.findIndex((y) => y.url === l.url) === i).slice(0, MAX_NEWS_PAGES);
     for (const l of idx) {
