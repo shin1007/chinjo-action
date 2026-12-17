@@ -112,3 +112,9 @@ test('公開用 open.json：絞り込みの選択肢を持ち、案件には分�
     assert.ok(open.types.includes(i.type), i.url);
   }
 });
+
+test('公開用 open.json：分野が1つも付かない案件は、募集中の全件の2%未満（規則の抜けが増えたら気づく）', () => {
+  const open = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site/data/pubcom/open.json'), 'utf8'));
+  const none = open.items.filter((i) => !i.field.length).length;
+  assert.ok(none / open.items.length < 0.02, `分野なしが ${none}/${open.items.length} 件。題名を見て scripts/intake/pubcom-tags.js に語を足してください`);
+});
