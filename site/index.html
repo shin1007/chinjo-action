@@ -59,12 +59,12 @@
     <div id="themes" class="hero-themes">
       <h2>テーマを選んでつくる</h2>
       <ul class="theme-list">
-        <li><a href="/kodomo/make">子どもを守る</a></li>
-        <li><a href="/dansei/make">男女平等</a></li>
-        <li><a href="/nihonjin/make">日本人を守る</a></li>
-        <li><a href="/shiho/make">司法への参加</a></li>
-        <li><a href="/kenko/make">国民の健康</a></li>
-        <li><a href="/sonota/make">その他（税・教育）</a></li>
+        <li><a href="/kodomo/make">子どもを守る<small>離婚前後の親子・連れ去り・養育費</small></a></li>
+        <li><a href="/dansei/make">男女平等<small>男性への相談と支援・制度の男女差</small></a></li>
+        <li><a href="/nihonjin/make">日本人を守る<small>在留と治安・社会保障・国籍と公職</small></a></li>
+        <li><a href="/shiho/make">司法への参加<small>裁判員・国民審査・家庭裁判所</small></a></li>
+        <li><a href="/kenko/make">国民の健康<small>たばこ・お酒・砂糖・検診</small></a></li>
+        <li><a href="/sonota/make">その他（税・教育）<small>教育・税・地域の交通</small></a></li>
         <li class="theme-omakase"><a href="/omakase">おまかせ<small>1つのテーマの陳情を、郵送を受け付ける3つの議会へ自動で</small></a></li>
       </ul>
       <p class="start-council"><a href="/sonota/make?pick=theme">出す先の自治体が決まっているなら、自治体から選ぶ</a></p>
@@ -139,7 +139,8 @@
       <div id="tallyCouncilsBox" hidden><dt>陳情を出した自治体</dt><dd><span id="tallyCouncils">—</span><small>自治体</small></dd></div>
       <div id="tallySupport" hidden><dt>今月の応援（<a href="/trouble#support">運営費</a>）</dt><dd>—</dd></div>
     </dl>
-    <p id="tallyNote" class="small">提出の報告はまだありません。作成画面の最後で「出した（記録する）」を押すと、ここに件数が出ます。</p>
+    <p id="tallyNote" class="small">提出の報告はまだありません。作成画面の最後で「出した（記録する）」を押すと、ここに件数が出ます。印刷してから日をおいて出したときも、この端末で印刷した陳情なら、ここに記録の画面へのリンクが出ます。</p>
+    <div id="reportLater" class="report-later small" hidden></div>
     <p id="tallyOutcome" class="small">準備中：出した陳情のその後（受け付け・審査・採択など）の集計は、報告のあった分だけ、ここに出す予定です。報告がない分は「未確認」とし、不採択として数えません。</p>
     <p id="tallyExample" class="small"><b>採択された実例（議会の公式の記録で確かめたもの）：</b>港区議会の請願07第6号「改正民法施行を踏まえた離婚後の子育ての多様化に対応する港区の政策充実を求める請願」が、令和7年7月4日に「採択（賛成多数）」となりました（<a href="https://gikai2.city.minato.tokyo.jp/g07_Seigan_s.asp?sflg=3&amp;kaigi=136&amp;SrchID=792" target="_blank" rel="noopener">港区議会の公式ページ</a>）。この請願はこのサイトで作ったものではなく、紹介議員のつく「請願」です。陳情の採択例は、確かめられたものから順に載せます。</p>
   </div>
@@ -226,6 +227,7 @@
 </footer>
 <script defer src="/js/howto.js"></script>
 <script defer src="/js/followup.js" defer></script>
+<script defer src="/js/report-later.js"></script>
 <script defer src="/js/totals.js" defer></script>
 <script defer src="/js/shindan.js" defer></script>
 <script defer src="/js/search.js" defer></script>

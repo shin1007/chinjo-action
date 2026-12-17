@@ -1568,6 +1568,7 @@
     e.target.disabled = ok;
     if (ok) {
       renderReportBtns();
+      rememberPrinted();
       const ics = window.Followup && window.Followup.icsLink(id);
       if (ics) $('wzNowReportBtns').append(' ', ics);
     }
@@ -2105,7 +2106,21 @@
     }
     return doc.bytes();
   }
-  ['wzNowPdf', 'wzNowPdfSave', 'wzNowCopy'].forEach((id) => $(id).addEventListener('click', markPrinted));
+  // 印刷・保存・コピーをしたのにまだ記録していない陳情を、この端末に残す。出すのは数日後のことが多いので、
+  // トップの「これまでの歩み」から、この画面の「出したら記録する」へ戻れるようにする（残すのは議会名と画面へのリンクだけ。住所・氏名は残さない）
+  const LATER_KEY = 'chinjo-printed';
+  const laterLink = () => `${linkOf()}&s=send`;
+  const readLater = () => { try { const v = JSON.parse(localStorage.getItem(LATER_KEY)); return Array.isArray(v) ? v : []; } catch { return []; } };
+  const writeLater = (list) => { try { localStorage.setItem(LATER_KEY, JSON.stringify(list.slice(-5))); } catch { /* 残せなくても作れる */ } };
+  function rememberPrinted() {
+    if (state.kind === 'request' || !window.Report.enabled) return;
+    const left = real().filter((c) => !window.Report.reported(c));
+    const link = laterLink();
+    const list = readLater().filter((x) => x && x.link !== link);
+    if (left.length) list.push({ theme: window.THEME.id, link, councils: left.map(label), at: new Date().toISOString().slice(0, 10) });
+    writeLater(list);
+  }
+  ['wzNowPdf', 'wzNowPdfSave', 'wzNowCopy'].forEach((id) => $(id).addEventListener('click', () => { markPrinted(); rememberPrinted(); }));
   $('wzNavPdf').addEventListener('click', () => $('wzNowPdf').click());
   $('wzNowPdf').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
