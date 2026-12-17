@@ -3,12 +3,13 @@
 //   node scripts/tools/sitemap.js         … 作り直して書き出す（ページを足した・消したら実行する）
 //   node scripts/tools/sitemap.js --check … 書き出さずに、食い違いがあれば知らせる（npm test でも確かめる）
 // canonical のないページ・noindex のページは載せない。転送だけの URL（vercel.json の redirects）はファイルがないので載らない。
-// lastmod は書かない（コミットのたびにずれて、正しくない日付を載せるより、書かないほうがよいため）。
+// lastmod には、ページの中身を最後に確かめた日（templates/reviewed.json）を書く。ファイルを変えた日（Git の日付）は、共通の部品を直すたびに全ページでずれるので使わない。
 const fs = require('fs');
 const path = require('path');
 
 const SITE = path.join(__dirname, '..', '..', 'site');
 const OUT = path.join(SITE, 'sitemap.xml');
+const REVIEWED = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'templates', 'reviewed.json'), 'utf8'));
 const SKIP_DIRS = new Set(['data', 'vendor', 'fonts', 'img', 'css', 'js']);
 
 function htmlFiles(dir) {
@@ -33,7 +34,10 @@ function urls() {
 function build() {
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
-    urls().map((u) => `  <url><loc>${esc(u)}</loc></url>\n`).join('')}</urlset>\n`;
+    urls().map((u) => {
+    const day = REVIEWED[new URL(u).pathname];
+    return `  <url><loc>${esc(u)}</loc>${day ? `<lastmod>${day}</lastmod>` : ''}</url>\n`;
+  }).join('')}</urlset>\n`;
 }
 
 if (require.main === module) {

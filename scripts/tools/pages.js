@@ -2,6 +2,8 @@
 //    テーマの間で名前と URL しか違わないページだけをここで作る。index.html・guide.html・refs.html は中身がテーマごとに違うので、直接直す。
 // 2. 全ページに共通の部品（ヘッダーのテーマ切り替えメニュー、フッターの下の段のリンク）を、ここに書いた1つの形にそろえる。
 //    部品を直すときは、このファイルの themeNav・FOOTER を直して実行する（HTML を1ページずつ直さない）。
+// 3. フッターのいちばん下に「このページの内容を最後に確かめた日」を出す。日付は templates/reviewed.json に、ページの URL ごとに書く。
+//    ページの文面・事実・数字・リンクを一次資料で確かめ直したら、その日付に直して実行する（ファイルを変えただけでは直さない）。
 //   node scripts/tools/pages.js         … 作り直して書き出す
 //   node scripts/tools/pages.js --check … 書き出さずに、templates/ と食い違うページがあれば知らせる（npm test でも確かめる）
 const fs = require('fs');
@@ -66,6 +68,15 @@ const primaryNav = (themeId, page) => [
 
 // 共通の部品を、決まった形に置き換える（部品がないページはそのまま）
 // 「出す前に知っておいてほしいこと」（トップと /about で同じものを出す）。templates/parts/before.html を直して実行する
+// 中身を確かめた日（templates/reviewed.json）。canonical の URL で引き、載っていないページには出さない
+const REVIEWED = JSON.parse(read(path.join(ROOT, 'templates', 'reviewed.json')));
+const reviewedLine = (html) => {
+  const m = html.match(/<link rel="canonical" href="https:\/\/chinjo-action\.vercel\.app(\/[^"]*)">/);
+  const day = m && REVIEWED[m[1]];
+  if (!day) return '';
+  const [y, mo, d] = day.split('-').map(Number);
+  return `  <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="${day}">${y}年${mo}月${d}日</time></p></div>\n`;
+};
 const BEFORE = () => read(path.join(ROOT, 'templates', 'parts', 'before.html')).trimEnd();
 function withParts(html, themeId, page) {
   const navRe = new RegExp(` {4}<nav(?: class="primary-nav" aria-label="主要メニュー")?>\\s*<a href="/${themeId}/make"[\\s\\S]*?</nav>`);
@@ -74,6 +85,7 @@ function withParts(html, themeId, page) {
     .replace(/ {4}<details class="theme-menu">[\s\S]*?<\/details>/, () => themeNav(themeId))
     .replace(navRe, () => primaryNav(themeId, page))
     .replace(/^ *<div class="wrap"><p class="small">(?:<a [^>]*>[^<]*<\/a>　)*<a href="https:\/\/github\.com\/shin1007\/chinjo-action"[^\n]*<\/div>$/m, () => FOOTER)
+    .replace(/(?: *<div class="wrap"><p class="small page-reviewed">[^\n]*\n)?<\/footer>/, (_, i, all) => `${reviewedLine(all)}</footer>`)
     // 本文へ移動（キーボード・読み上げで使う人が、毎回ヘッダーを通らずに済むように。Tab を押したときだけ見える）
     .replace(/(<body[^>]*>)\n(?:<a class="skip-link"[^\n]*\n)?/, (_, body) => `${body}\n${SKIP}\n`)
     .replace(/<main(?! id="main")([^>]*)>/, '<main id="main"$1>')
@@ -117,4 +129,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { pages, withParts };
+module.exports = { pages, withParts, REVIEWED };
