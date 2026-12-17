@@ -112,7 +112,7 @@
  {
   "org": "日本放送協会（NHK）",
   "kind": "news",
-  "url": "https://www.nhk.or.jp/"
+  "url": "https://www.nhk.or.jp/info/pressrelease/2026.html"
  },
  {
   "org": "日本私立学校振興・共済事業団",
@@ -217,7 +217,7 @@
  {
   "org": "農畜産業振興機構（ALIC）",
   "kind": "news",
-  "url": "https://www.alic.go.jp/"
+  "url": "https://www.alic.go.jp/press/index.html"
  },
  {
   "org": "家畜改良センター",
@@ -242,7 +242,7 @@
  {
   "org": "造幣局",
   "kind": "news",
-  "url": "https://www.mint.go.jp/"
+  "url": "https://www.mint.go.jp/koushin/whats-new.html?YYYY=2026"
  },
  {
   "org": "大学入試センター",
@@ -297,7 +297,7 @@
  {
   "org": "水資源機構",
   "kind": "news",
-  "url": "https://www.water.go.jp/"
+  "url": "https://www.water.go.jp/honsya/honsya/kisya/"
  },
  {
   "org": "自動車事故対策機構（NASVA）",
@@ -312,12 +312,12 @@
  {
   "org": "海技教育機構",
   "kind": "news",
-  "url": "https://www.jmeti.go.jp/"
+  "url": "https://www.jmets.ac.jp/news/news_2026.html"
  },
  {
   "org": "空港周辺整備機構",
   "kind": "news",
-  "url": "https://www.kuko.go.jp/"
+  "url": "https://www.oeia.or.jp/"
  },
  {
   "org": "住宅金融支援機構（JHF）",
@@ -382,7 +382,7 @@
  {
   "org": "森林研究・整備機構",
   "kind": "news",
-  "url": "https://www.ffpri.affrc.go.jp/"
+  "url": "https://www.ffpri.go.jp/chumokujoho.html"
  },
  {
   "org": "国際農林水産業研究センター（JIRCAS）",
@@ -447,7 +447,7 @@
  {
   "org": "沖縄振興開発金融公庫",
   "kind": "news",
-  "url": "https://www.odfc.go.jp/"
+  "url": "https://www.okinawakouko.go.jp"
  },
  {
   "org": "日本郵政株式会社／日本郵便株式会社",
@@ -467,7 +467,7 @@
  {
   "org": "東京地下鉄株式会社（東京メトロ）",
   "kind": "news",
-  "url": "https://www.tokyo-metro.jp/"
+  "url": "https://www.tokyometro.jp/news/index.html"
  },
  {
   "org": "NTT東日本株式会社",
@@ -562,7 +562,7 @@
  {
   "org": "大阪府後期高齢者医療広域連合",
   "kind": "news",
-  "url": "https://www.osaka-kouiki.jp/"
+  "url": "https://www.kouikirengo-osaka.jp/"
  },
  {
   "org": "神奈川県後期高齢者医療広域連合",
@@ -577,27 +577,27 @@
  {
   "org": "埼玉県後期高齢者医療広域連合",
   "kind": "news",
-  "url": "https://www.saitama-kouiki.jp/"
+  "url": "https://www.saitama-koukikourei.org/category/news/"
  },
  {
   "org": "千葉県後期高齢者医療広域連合",
   "kind": "news",
-  "url": "https://www.chiba-kouiki.jp/"
+  "url": "https://www.kouiki-chiba.jp/"
  },
  {
   "org": "静岡県後期高齢者医療広域連合",
   "kind": "news",
-  "url": "https://www.shizuoka-kouiki.jp/"
+  "url": "https://www.shizuoka-ki.jp/articles/"
  },
  {
   "org": "兵庫県後期高齢者医療広域連合",
-  "kind": "news",
-  "url": "https://www.hyogo-kouiki.jp/"
+  "kind": "list",
+  "url": "https://www.kouiki-hyogo.jp/rengou/publiccomment/index.html"
  },
  {
   "org": "広島県後期高齢者医療広域連合",
   "kind": "news",
-  "url": "https://www.hiroshima-kouiki.jp/"
+  "url": "https://www.kouiki-hiroshima.jp/topics/index.html"
  },
  {
   "org": "宮城県後期高齢者医療広域連合",
@@ -612,22 +612,22 @@
  {
   "org": "熊本県後期高齢者医療広域連合",
   "kind": "news",
-  "url": "https://www.kumamoto-kouiki.jp/"
+  "url": "https://www.kumamoto-kouikirengo.jp/"
  },
  {
   "org": "鹿児島県後期高齢者医療広域連合",
   "kind": "news",
-  "url": "https://www.kagoshima-kouiki.jp/"
+  "url": "https://www.kagoshima-kouiki.jp/list-all/"
  },
  {
   "org": "北海道後期高齢者医療広域連合",
-  "kind": "news",
-  "url": "https://www.hokkaido-kouiki.jp/"
+  "kind": "rss",
+  "url": "https://iryokouiki-hokkaido.jp/hotnews/rss.rdf"
  },
  {
   "org": "青森県後期高齢者医療広域連合",
   "kind": "news",
-  "url": "https://www.aomori-kouiki.jp/"
+  "url": "http://www.aomori-kouikirengou.jp/gyosei/gyosei_keiji.html"
  },
  {
   "org": "岩手県後期高齢者医療広域連合",
@@ -662,7 +662,7 @@
  {
   "org": "国立女性教育会館",
   "kind": "news",
-  "url": "https://www.nwec.go.jp/\n"
+  "url": "https://www.jgepa.go.jp/"
  },
  {
   "org": "国立美術館",
@@ -751,11 +751,6 @@
  },
  {
   "org": "エネルギー・金属鉱物資源機構",
-  "kind": "news",
-  "url": "http://www.jogmec.go.jp/"
- },
- {
-  "org": "エネルギー・金属鉱物資源機構（JOGMEC）",
   "kind": "news",
   "url": "https://www.jogmec.go.jp/news/information/index.html"
  }
