@@ -111,6 +111,13 @@
       tags.className = 'pc-tags hint-sm';
       tags.textContent = `${i.field.length ? i.field.join('・') : NONE}／${i.type}`;
       cell.append(a, tags);
+      const fb = document.createElement('div');
+      fb.className = 'pc-tags hint-sm';
+      const fl = document.createElement('a');
+      fl.href = `/feedback?kind=fact_error&target=${encodeURIComponent(`パブコメの分類：${i.title}`.slice(0, 100))}`;
+      fl.textContent = '分類が違う？';
+      fb.append('自動で付けた分類です。', fl);
+      cell.appendChild(fb);
       addCell(tr, '', cell);
       rowsEl.appendChild(tr);
     }
