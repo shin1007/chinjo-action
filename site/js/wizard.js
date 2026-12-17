@@ -2323,14 +2323,29 @@
   const recent = () => {
     try { return (JSON.parse(localStorage.getItem(RECENT_KEY)) || []).filter((c) => window.PREFS.includes(prefOf(c)) && councilsOf(prefOf(c)).includes(nameOf(c))); } catch { return []; }
   };
+  // 「自分の自治体」（/public-comment と /kaito の絞り込みと共通。この端末にだけ残す）
+  const myPlaceId = () => {
+    const p = window.MyPlace && window.MyPlace.get();
+    if (!p || !window.PREFS.includes(p.pref)) return '';
+    const pl = window.Places.of(p.pref).find((x) => (p.muni ? !x.isPref && window.MyPlace.norm(p.pref, x.key) === window.MyPlace.norm(p.pref, p.muni) : x.isPref));
+    return pl ? idOf(p.pref, pl.council) : '';
+  };
   function rememberCouncils() {
     if (!real().length) return;
+    // まだ自分の自治体を決めていなければ、選んだ議会がひとつのときだけ、それを自分の自治体として残す
+    if (window.MyPlace && !window.MyPlace.get() && real().length === 1) {
+      const id = real()[0];
+      councilsOf(prefOf(id)); // officeKeys に、議会の id から（都道府県, 自治体の名前）を引く表を作る
+      const k = officeKeys[id];
+      if (k) window.MyPlace.set({ pref: k[0], muni: k[1] === '@' ? '' : k[1] });
+    }
     try { localStorage.setItem(RECENT_KEY, JSON.stringify([...new Set([...real(), ...recent()])].slice(0, 8))); } catch { /* 覚えられなくても作れる */ }
   }
   function renderRecent() {
-    const list = recent();
+    const mine = myPlaceId();
+    const list = [...(mine ? [mine] : []), ...recent().filter((c) => c !== mine)];
     $('wzRecent').hidden = !list.length;
-    $('wzRecent').innerHTML = list.length ? `<p class="hint-sm">前に選んだ自治体</p><div class="wz-grid">${list.map((id) => `<button type="button" class="wz-chip" data-global="${esc(id)}">${esc(municipalityName(id))}<small class="wz-n">${esc(prefOf(id))}</small></button>`).join('')}</div>` : '';
+    $('wzRecent').innerHTML = list.length ? `<p class="hint-sm">${mine ? '先頭は、あなたの自治体（/public-comment などで選んだもの）。' : ''}前に選んだ自治体</p><div class="wz-grid">${list.map((id) => `<button type="button" class="wz-chip" data-global="${esc(id)}">${esc(municipalityName(id))}<small class="wz-n">${esc(prefOf(id))}</small></button>`).join('')}</div>` : '';
   }
 
   // ---------- 下書き（選んだ内容・議会・立場だけ。住所・氏名は差出人として別に扱う） ----------
