@@ -2,13 +2,14 @@
 // 「その他」の区分（独立行政法人・特殊法人・日本銀行・国会・広域連合など。e-Gov に載らない機関）の、いま募集中の意見募集を、
 // 各機関のサイトから読んで、案件の台帳（site/data/pubcom/items.jsonl）に書き足す。
 //   node scripts/intake/pubcom-other.js [--only 機関名の一部] [--dry]
-// 読む機関は scripts/intake/pubcom-other-sources.json（kind: list＝意見募集の一覧ページ／news＝トップとお知らせの一覧から「意見募集」を含むものを拾う）。
+// 読む機関は scripts/intake/pubcom-other-sources.json（kind: list＝意見募集の一覧ページ／rss＝RSS・RDF の URL／news＝トップとお知らせの一覧から「意見募集」を含むものを拾う）。
 // 案件ごとにそのページを開き、「期間・期限・締切・必着」のあとの日付から締切を読む。読めなければ載せない。
 // 調達の意見招請（WTO 案件）・結果の公表・採用などは載せない。機関のサイトに、このサイトだと名乗って、1.5秒おきに読む。
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const db = require('./pubcom-db.js');
+const { feedItems } = require('./pubcom-news.js');
 
 const UA = 'chinjo-action (public comment check for non-ministry bodies; https://chinjo-action.vercel.app)';
 const KW = /パブリック[・\s]?コメント|意見募集|意見公募|意見の募集|ご意見を?募集|意見を募集|public.?comment|pubcom/i;
@@ -74,6 +75,11 @@ async function candidates(s) {
     if (needKw ? !kw : !(kw || (LISTLINK.test(l.text) && new RegExp(DATE.source).test(l.ctx)))) return;
     out.set(l.href, { text: l.text, score: (kw ? 2 : 0) + (/案/.test(l.text) ? 1 : 0) });
   };
+  if (s.kind === 'rss') { // RSS・RDF の項目のうち、題名に「意見募集」などがあるもの
+    const x = await getText(s.url);
+    for (const it of feedItems(x.html)) if (KW.test(it.title) && !SKIP.test(it.title) && it.title.length >= 6) out.set(it.url, { text: it.title, score: 2 });
+    return [...out.entries()].slice(0, MAX_DETAIL).map(([u, v]) => [u, v.text]);
+  }
   const page = await getText(s.url);
   const ls = links(page.url, page.html);
   if (s.kind === 'list') {
