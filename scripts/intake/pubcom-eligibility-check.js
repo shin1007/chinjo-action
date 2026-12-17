@@ -14,7 +14,6 @@ if (require.main === module && !tsv) { console.error('使い方: node scripts/in
 
 const strip = (s) => s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/[\s\u200b]+/g, ' ').trim();
-const norm = (s) => s.normalize('NFKC').replace(/\s+/g, '');
 const { execFileSync } = require('child_process'), os = require('os');
 function pdfText(buf) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pcel-')); const f = path.join(dir, 'a.pdf');

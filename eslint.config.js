@@ -6,7 +6,7 @@ module.exports = [
   { ignores: ['site/vendor/', 'node_modules/'] },
   {
     files: ['**/*.js'],
-    languageOptions: { ecmaVersion: 2022, sourceType: 'script', globals: { ...globals.browser } },
+    languageOptions: { ecmaVersion: 2022, sourceType: 'script', globals: { ...globals.browser, MyPlace: 'readonly' } },
     rules: {
       'no-unused-vars': ['error', { args: 'none', caughtErrors: 'none' }],
       'no-undef': 'error',
