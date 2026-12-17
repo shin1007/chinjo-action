@@ -19,7 +19,7 @@ const OPEN = path.join(ROOT, 'site/data/pubcom/open.json');
 const OPEN_BY_ORG = path.join(ROOT, 'site/data/state/pubcom-open.json');
 
 const LEVELS = ['国', '都道府県', '市区町村', 'その他'];
-const SOURCES = ['egov', 'local-page', 'local-rss', 'local-news', 'manual'];
+const SOURCES = ['egov', 'other-page', 'local-page', 'local-rss', 'local-news', 'manual'];
 
 // 案件の題名ではなく、一覧・説明のページの題名（「パブリックコメント一覧」「現在意見募集中の案件」など）
 const GENERIC = /^(?:令和\d+|\d{4})年度\s*パブリック・?コメント$|^.{1,8}のパブリック・?コメント$|一覧|実施状況|パブリック・?コメントの状況|今年度の状況|現在.*(?:案件|パブリック)|募集中の案件|募集中のもの|募集中の計画|募集予定|今後実施|実施中の案件|募集終了案件|パブリック・?コメント案件$|意見募集中$|^パブリック・?コメント(?:の募集|について)?$|^パブリック・?コメント（|^市民コメントの募集$|募集中または/;
