@@ -92,8 +92,9 @@ function buildOpen(items, now = today()) {
   const list = open.map((i) => ({ level: i.level, pref: i.pref || '', org: i.org, title: i.title, url: i.url, deadline: i.deadline, field: i.field || [], type: i.type || 'その他', ...(i.kind ? { kind: i.kind } : {}) }))
     .sort((a, b) => a.deadline.localeCompare(b.deadline) || a.org.localeCompare(b.org, 'ja'));
   const byOrg = {};
-  for (const i of open) if (i.org_id) (byOrg[i.org_id] ||= []).push({ title: i.title, url: i.url, deadline: i.deadline, first_seen: i.first_seen });
+  for (const i of open) if (i.org_id && i.source !== 'local-rss') (byOrg[i.org_id] ||= []).push({ title: i.title, url: i.url, deadline: i.deadline, first_seen: i.first_seen });
   const ordered = Object.fromEntries(Object.entries(byOrg).sort(([a], [b]) => a.localeCompare(b)));
+  // （local-rss の案件は、api/local-public-comments.js が RSS から直接読むので、自治体ごとのファイルには入れない）
   // 画面の絞り込みの選択肢と、サイトのテーマ（陳情・要望をつくる画面）へのリンクも、open.json に入れる
   return { open: { checked: now, fields: tags.FIELD_NAMES, types: tags.TYPE_NAMES, items: list }, byOrg: { items: ordered, checked: now } };
 }

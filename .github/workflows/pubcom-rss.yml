@@ -1,0 +1,32 @@
+# RSS がある自治体（site/data/pubcom-feeds.json）の意見募集の RSS を毎日読み、募集中の案件を台帳（source: local-rss）に足す（scripts/intake/pubcom-rss.js、#1104）。
+# 自治体のサイトを開くのは、RSS 1本と案件のページだけ。自治体には連絡しない。
+name: pubcom-rss
+on:
+  schedule:
+    - cron: '40 19 * * *'   # 毎日 4:40（日本時間）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pubcom-db          # ほかの pubcom の取り込みと同じ台帳を書くので、同時には動かさない
+  cancel-in-progress: false
+jobs:
+  rss:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/intake/pubcom-rss.js | tee out.txt
+      - run: node --test test/local-public-comments.test.js test/pubcom-db.test.js
+      - name: main に入れる
+        run: |
+          git diff --quiet site/data/pubcom site/data/state/pubcom-open.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add site/data/pubcom site/data/state/pubcom-open.json
+          git commit -m "意見募集の RSS を読む（$(date +%Y-%m-%d)、pubcom-rss）：$(tail -1 out.txt)"
+          git pull --rebase origin main
+          git push origin HEAD:main
