@@ -20,6 +20,10 @@ window.UNEI = {
   "start": "2026-11-26",
   "everyDays": 7,
   "url": "https://interview.team-mir.ai/interview/policy-request",
+ "paused": {
+  "since": "2026-12-17",
+  "reason": "チームみらいの政策提案の受け付けが止まっているため"
+ },
   "order": [
    "n_restore",
    "n_joint",
