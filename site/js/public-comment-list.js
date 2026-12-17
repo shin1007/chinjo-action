@@ -14,7 +14,7 @@
   const NONE = '分類なし'; // 分野が1つも付いていない案件
 
   let all = [];
-  let meta = { checked: '', fields: [], types: [], themes: {} };
+  let meta = { checked: '', fields: [], types: [] };
   let levels = [];
   const sel = { level: new Set(), field: new Set(), type: new Set(), pref: '', q: '' };
   // 全件（700件を超える）を一度に描くとスマホで重いので、締切が近い順に50件ずつ出す（「もっと見る」で足す）
@@ -94,16 +94,6 @@
     $('pcSummary').textContent = count ? `絞り込み（${count}項目を選択中）` : '絞り込み';
   };
 
-  const themeLinks = (i) => {
-    const seen = new Set();
-    const out = [];
-    for (const f of i.field) {
-      const t = meta.themes[f];
-      if (t && !seen.has(t.path)) { seen.add(t.path); out.push(t); }
-    }
-    return out;
-  };
-
   const render = () => {
     const list = all.filter((i) => matches(i));
     rowsEl.textContent = '';
@@ -121,14 +111,6 @@
       tags.className = 'pc-tags hint-sm';
       tags.textContent = `${i.field.length ? i.field.join('・') : NONE}／${i.type}`;
       cell.append(a, tags);
-      for (const t of themeLinks(i)) {
-        const p = document.createElement('div');
-        p.className = 'pc-tags hint-sm';
-        const l = document.createElement('a');
-        l.href = t.path; l.textContent = `同じテーマの陳情・要望をつくる（${t.name}）`;
-        p.appendChild(l);
-        cell.appendChild(p);
-      }
       addCell(tr, '', cell);
       rowsEl.appendChild(tr);
     }
@@ -153,7 +135,7 @@
       const r = await fetch('/data/pubcom/open.json');
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
-      meta = { checked: data.checked || '', fields: data.fields || [], types: data.types || [], themes: data.themes || {} };
+      meta = { checked: data.checked || '', fields: data.fields || [], types: data.types || [] };
       all = (data.items || []).filter((i) => i.deadline >= today && isWebUrl(i.url)).map((i) => ({ ...i, field: i.field || [], type: i.type || 'その他' }));
     } catch (e) {
       all = [];
