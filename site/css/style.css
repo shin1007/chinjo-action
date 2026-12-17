@@ -844,6 +844,10 @@ summary { cursor: pointer; font-weight: 700; }
 .tally-list[hidden], .tally-list > div[hidden] { display: none; } /* 0件のうちは数字を出さない */
 .tally-list dt { color: var(--muted); font-size: 0.85rem; }
 .tally-list dd { margin: 2px 0 0; font-size: 1.7rem; font-weight: 700; color: var(--main-dark); }
+.tally .report-later { max-width: 640px; margin: 10px auto 4px; padding: 10px 14px; border: 1px solid var(--accent-line); border-radius: 8px; background: var(--accent-soft); text-align: left; }
+.report-later[hidden] { display: none; }
+.report-later ul { margin: 6px 0 0; padding-left: 1.2em; }
+.report-later li { margin: 4px 0; }
 .tally-list dd small { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 3px; }
 .tally .small { text-align: center; margin: 8px 0 0; }
 
