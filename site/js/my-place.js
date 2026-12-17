@@ -69,5 +69,5 @@
     show();
     return place;
   };
-  window.MyPlace = { mount, get, same, norm };
+  window.MyPlace = { mount, get, set: save, same, norm };
 })();
