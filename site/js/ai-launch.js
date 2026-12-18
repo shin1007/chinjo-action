@@ -42,7 +42,7 @@
     const source = document.getElementById(box.dataset.source);
     box.innerHTML = `
       <div class="ai-buttons">${buttons()}</div>
-      ${box.dataset.temporary !== undefined ? '<label class="check temp-chat"><input type="checkbox" checked> ChatGPTでは履歴に残さない「一時チャット」で開く</label>' : ''}
+      ${box.dataset.temporary !== undefined ? '<label class="check temp-chat"><input type="checkbox" name="temporary-chat" checked> ChatGPTでは履歴に残さない「一時チャット」で開く</label>' : ''}
       ${box.dataset.compact !== undefined ? '<p class="hint-sm">指示文をコピーしてAIを開きます。入っていなければ貼り付けて送ってください。</p>' : `<p class="hint-sm">ボタンを押すと、指示文をコピーしてAIを開きます。ChatGPT・Claude・Grok・Perplexityは指示文が入った状態で開きます（ChatGPTとPerplexityはそのまま送られます）。GeminiとCopilotや、入らなかったときは、貼り付けてください。ログインしていないと入力が消えることがあります。最後に使ったAIが、次から先頭に出ます。</p>`}`;
     box.addEventListener('click', (e) => {
       const key = e.target.dataset.ai;

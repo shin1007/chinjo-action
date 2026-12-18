@@ -138,10 +138,10 @@
         <legend>② 差出人の住所・氏名（入れておくのがおすすめ）</legend>
         <p class="hint-sm">住所は<span data-doc-name>陳情書</span>に、氏名は送付状と封筒の差出人に入ります。<b><span data-doc-name>陳情書</span>の氏名は、印刷してから手書きで署名</b>します。空欄のままなら下線になり、手書きで記入できます。下の「覚えておく」にチェックしたときだけ、次に開いたときのために<b>この端末のブラウザの中にだけ</b>残ります（初めはチェックなし）。</p>
         <div id="wzSender" class="sender-form">
-          <label>郵便番号<input data-sender="zip" inputmode="numeric" autocomplete="postal-code" placeholder="例：123-4567"></label>
-          <label class="wide">住所<input data-sender="address" autocomplete="street-address" placeholder="例：東京都○○市△△1-2-3"></label>
-          <label>氏名（送付状と封筒用）<input data-sender="name" autocomplete="name" placeholder="例：佐藤 花子"></label>
-          <label>電話番号（任意・送付状にだけ入ります）<input data-sender="tel" autocomplete="tel" inputmode="tel" placeholder="例：090-0000-0000"></label>
+          <label>郵便番号<input name="sender-zip" data-sender="zip" inputmode="numeric" autocomplete="postal-code" placeholder="例：123-4567"></label>
+          <label class="wide">住所<input name="sender-address" data-sender="address" autocomplete="street-address" placeholder="例：東京都○○市△△1-2-3"></label>
+          <label>氏名（送付状と封筒用）<input name="sender-name" data-sender="name" autocomplete="name" placeholder="例：佐藤 花子"></label>
+          <label>電話番号（任意・送付状にだけ入ります）<input name="sender-tel" data-sender="tel" autocomplete="tel" inputmode="tel" placeholder="例：090-0000-0000"></label>
           <label class="wide wz-remember"><input type="checkbox" id="wzRemember"> この端末のブラウザに覚えておく（次に作るとき入力を省けます。サーバーには送りません）<b class="wz-shared">家族と共用の端末や、図書館などの端末では、チェックしないままにしてください。</b></label>
           <button type="button" id="wzSenderClear" class="btn btn-small">この端末から消す</button>
         </div>
@@ -245,13 +245,13 @@
           <p class="wz-when">印刷する前に</p>
           <ul>
             <li data-petition-only><label><input type="checkbox" id="wzChkChair"> 議長の氏名を確かめた（上の欄に入れれば自動でチェックが付きます。空けて手書きにしてもかまいません）</label></li>
-                        <li data-petition-only><label><input type="checkbox"> 郵送するなら、その議会で郵送の陳情が審査されるか、議員に配るだけかを確かめた</label>
+                        <li data-petition-only><label><input type="checkbox" name="check-mail-confirmed"> 郵送するなら、その議会で郵送の陳情が審査されるか、議員に配るだけかを確かめた</label>
               <ul id="wzCheckMail" class="wz-checkmail"></ul></li>
-            <li><label><input type="checkbox"> <span data-doc-name>陳情書</span>は公開されることがあると知ったうえで、個人や事件を特定できることを書いていない</label></li>
+            <li><label><input type="checkbox" name="check-public-notice"> <span data-doc-name>陳情書</span>は公開されることがあると知ったうえで、個人や事件を特定できることを書いていない</label></li>
           </ul>
           <p class="wz-when">印刷したあとに</p>
           <ul>
-            <li><label><input type="checkbox"> <span data-request-html="氏名を手書きで署名した（押印は任意）。宛名の知事・市区町村長の氏名は、書き入れても空けたままでもよい">氏名を手書きで署名した（押印は議会によって任意）。議長の氏名を空けたなら、それも書き入れた</span></label></li>
+            <li><label><input type="checkbox" name="check-signed"> <span data-request-html="氏名を手書きで署名した（押印は任意）。宛名の知事・市区町村長の氏名は、書き入れても空けたままでもよい">氏名を手書きで署名した（押印は議会によって任意）。議長の氏名を空けたなら、それも書き入れた</span></label></li>
           </ul>
           <p id="wzCheckLeft" class="wz-check-left" aria-live="polite"></p>
           <details class="wz-fold" data-petition-only>

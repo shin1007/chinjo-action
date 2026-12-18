@@ -14,3 +14,17 @@ test('common.js を読むページは、文面のデータをそろえて読む�
     assert.deepStrictEqual(miss, [], `${path.relative(path.join(__dirname, '..'), file)}：足りないデータがある（使わないなら <body data-skip-data-check="1">）`);
   }
 });
+
+// id も name もないフォーム部品は、ChromeのDevToolsが「A form field element should have an id or name attribute」と警告する
+test('作成画面・ラベル画面・おまかせ画面とそのJSの <input> には、id か name がある', () => {
+  const root = path.join(__dirname, '..');
+  const fs = require('fs');
+  const files = ['templates/make.html', 'templates/labels.html', 'site/omakase.html', 'site/js/wizard.js', 'site/js/shop.js', 'site/js/ai-launch.js', 'site/js/labels.js'];
+  for (const f of files) {
+    const src = fs.readFileSync(path.join(root, f), 'utf8');
+    for (const m of src.matchAll(/<input\b[^>]*>/g)) {
+      if (/type="(hidden|submit|button)"/.test(m[0])) continue;
+      assert.ok(/\s(id|name)="/.test(m[0]), `${f}：id も name もない <input> がある：${m[0].slice(0, 80)}`);
+    }
+  }
+});
