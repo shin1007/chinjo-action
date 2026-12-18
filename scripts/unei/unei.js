@@ -50,7 +50,6 @@ function status() {
   sync(true);
   const { data } = load();
   const t = today();
-  const A = asks();
   console.log(`今日：${dateJa(t)}`);
   const r = currentRound(data);
   if (r) console.log(`${r.status === 'postponed' ? '  保留' : r.date <= t ? '★ やる' : '  まだ'}　議会・自治体（${THEME_NAME[r.theme]}）：${dateJa(r.date)}${r.status === 'tentative' ? '（仮の予定）' : r.status === 'postponed' ? '（延期中。調査を進めてから）' : ''}　→ node scripts/unei/unei.js forms`);

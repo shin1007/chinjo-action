@@ -8,9 +8,6 @@
   const asks = {};
   (window.ASKS || []).forEach((a) => { if (!asks[a.id]) asks[a.id] = a; });
   const label = (id) => (asks[id] ? asks[id].label : id);
-  const ymd = (d) => d.toISOString().slice(0, 10);
-  const addDays = (s, n) => { const d = new Date(`${s}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return ymd(d); };
-  const today = ymd(new Date(Date.now() + 9 * 3600e3));
 
   const sent = [...(U.sent || [])].sort((a, b) => b.date.localeCompare(a.date));
   document.getElementById('ueSent').innerHTML = sent.length ? `<table class="unei-table"><thead><tr><th>出した日</th><th>出した先</th><th>内容</th></tr></thead><tbody>${
