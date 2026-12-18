@@ -73,13 +73,19 @@ function pdfToText(buf) {
   } catch { return null; } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
-// 証明書の検証を緩めた取得に使う dispatcher。undici が入っていなければ null（緩めた取り直しはしない）
-let insecureAgent;
-function getInsecureAgent() {
-  if (insecureAgent === undefined) {
-    try { const { Agent } = require('undici'); insecureAgent = new Agent({ connect: { rejectUnauthorized: false } }); } catch { insecureAgent = null; }
+// 証明書の検証を緩めた取得に使う { fetch, dispatcher }。undici が入っていなければ null（緩めた取り直しはしない）。
+// Node 組み込みの fetch は内部に同梱された別の undici を使うので、外から入れた undici の Agent を
+// dispatcher に渡すと互換がなく UND_ERR_INVALID_ARG になる。そのため緩めた取得では、
+// Agent と同じ undici パッケージ自身の fetch を組にして使う。
+let insecure;
+function getInsecure() {
+  if (insecure === undefined) {
+    try {
+      const { Agent, fetch: undiciFetch } = require('undici');
+      insecure = { fetch: undiciFetch, dispatcher: new Agent({ connect: { rejectUnauthorized: false } }) };
+    } catch { insecure = null; }
   }
-  return insecureAgent;
+  return insecure;
 }
 
 async function fetchText(url) {
@@ -93,20 +99,21 @@ async function fetchText(url) {
   // 目的は公式サイトの公開ページに引用の一文が載っているかの照合だけで、秘密情報は送らない。
   // 取れたものには insecure:true を付け、検証を通ったものと区別できるようにする。
   if (isCertError(r)) {
-    const agent = getInsecureAgent();
-    if (agent) {
-      const r2 = await fetchOnce(url, agent);
+    const loose = getInsecure();
+    if (loose) {
+      const r2 = await fetchOnce(url, loose);
       if (!r2.error) return { ...r2, insecure: true };
     }
   }
   return r;
 }
 
-async function fetchOnce(url, dispatcher) {
+// loose を渡すと undici 自身の fetch と証明書検証を緩めた dispatcher で取る。渡さなければ組み込みの fetch。
+async function fetchOnce(url, loose) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 25000);
   try {
-    const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', ...(dispatcher ? { dispatcher } : {}), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; petition-guide-checker)', 'Accept-Language': 'ja' } });
+    const r = await (loose ? loose.fetch : fetch)(url, { signal: ctl.signal, redirect: 'follow', ...(loose ? { dispatcher: loose.dispatcher } : {}), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; petition-guide-checker)', 'Accept-Language': 'ja' } });
     const buf = Buffer.from(await r.arrayBuffer());
     const ct = r.headers.get('content-type') || '';
     if (/pdf/i.test(ct) || /\.pdf($|\?)/i.test(url)) {
