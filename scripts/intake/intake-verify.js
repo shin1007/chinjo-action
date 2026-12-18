@@ -88,6 +88,52 @@ function getInsecure() {
   return insecure;
 }
 
+// 取ったHTMLを、照合に使う形（text・title・hrefs・linkText・hasForm）にする。base は相対URLを解くときの基準
+function htmlToPage(html, base) {
+  return { text: strip(html),
+    title: strip((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || ''),
+    hrefs: [...html.matchAll(/href=["']([^"']+)["']/gi)].map((m) => { try { return /^mailto:/i.test(m[1]) ? m[1].slice(7).split('?')[0] : new URL(ent(m[1]), base).href; } catch { return ''; } }).join(' '),
+    // リンクの文字（画像の alt も含む）
+    linkText: [...html.matchAll(/<a\s[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => strip(m[1].replace(/<img[^>]*alt=["']([^"']*)["'][^>]*>/gi, '$1'))).join(' '),
+    hasForm: /<form[\s>][\s\S]*?<(textarea|input)/i.test(html) };
+}
+
+// ---- 403 のときだけ、ヘッドレスブラウザで取り直す ----
+// 自治体サイトには、正直な User-Agent の通常取得（bot）だけを 403 で断り、実ブラウザなら開けるものがある（CDN・WAF のチェック）。
+// User-Agent を偽って全件を取ると、断られていない大多数のサイトにも偽って近づくことになるので、
+// 通常取得は正直な User-Agent のままにし、403 のページだけを、ブラウザで開いて取り直す。
+const BROWSER_NAMES = ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'brave', 'brave-browser'];
+const MAX_DOM = 20 * 1024 * 1024;
+const MIN_BROWSER_TEXT = 200; // これより短い本文は、チェック画面や空のページとみなして 403 のままにする
+const isForbidden = (r) => !!r && r.status === 403;
+// 実行ファイルの選び方：CHROME_PATH（実在すれば）→ PATH の中の候補の順。exists はテスト用に差し替えられる
+function pickBrowser(env = process.env, exists = fs.existsSync) {
+  if (env.CHROME_PATH && exists(env.CHROME_PATH)) return env.CHROME_PATH;
+  const dirs = String(env.PATH || '').split(path.delimiter).filter(Boolean);
+  for (const name of BROWSER_NAMES) for (const d of dirs) { const f = path.join(d, name); if (exists(f)) return f; }
+  return null;
+}
+// ブラウザで取ったページが、チェック画面や空のページか
+const isBotCheck = (page) => !page || page.text.length < MIN_BROWSER_TEXT || /Just a moment|Checking your browser|Attention Required|ブラウザを確認しています/i.test(`${page.title} ${page.text.slice(0, 300)}`);
+
+async function fetchByBrowser(url) {
+  const exe = pickBrowser();
+  if (!exe) return null;
+  const { execFile } = require('child_process');
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'intake-chrome-'));
+  try {
+    const html = await new Promise((ok) => {
+      // 並行して走っても衝突しないよう、呼び出しごとに別のプロファイルを使う。シェルは通さない
+      execFile(exe, ['--headless=new', '--disable-gpu', '--no-sandbox', '--virtual-time-budget=15000', `--user-data-dir=${dir}`, '--dump-dom', url],
+        { timeout: 60000, maxBuffer: MAX_DOM, windowsHide: true },
+        (err, stdout) => ok(err ? '' : String(stdout)));
+    });
+    if (!html.trim()) return null;
+    const page = htmlToPage(html, url);
+    return isBotCheck(page) ? null : { status: 200, ...page, browser: true };
+  } catch { return null; } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
 async function fetchText(url) {
   let r = await fetchOnce(url);
   // 一時的なエラー（502・503・429・時間切れ・接続の切れ）は、間隔を空けて最大2回まで取り直す
@@ -104,6 +150,11 @@ async function fetchText(url) {
       const r2 = await fetchOnce(url, loose);
       if (!r2.error) return { ...r2, insecure: true };
     }
+  }
+  // 403 は、ヘッドレスブラウザで1回だけ取り直す（取れなければ 403 のまま）
+  if (isForbidden(r)) {
+    const b = await fetchByBrowser(url);
+    if (b) return b;
   }
   return r;
 }
@@ -125,12 +176,7 @@ async function fetchOnce(url, loose) {
     const cs = (ct.match(/charset=([\w-]+)/i) || buf.subarray(0, 3000).toString('latin1').match(/<meta[^>]+charset=["']?([\w-]+)/i) || [])[1] || 'utf-8';
     let html;
     try { html = new TextDecoder(/s(hift)?[-_]?jis/i.test(cs) ? 'shift_jis' : /euc/i.test(cs) ? 'euc-jp' : cs.toLowerCase()).decode(buf); } catch { html = buf.toString('utf8'); }
-    return { status: r.status, text: strip(html),
-      title: strip((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || ''),
-      hrefs: [...html.matchAll(/href=["']([^"']+)["']/gi)].map((m) => { try { return /^mailto:/i.test(m[1]) ? m[1].slice(7).split('?')[0] : new URL(ent(m[1]), r.url).href; } catch { return ''; } }).join(' '),
-      // リンクの文字（画像の alt も含む）
-      linkText: [...html.matchAll(/<a\s[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => strip(m[1].replace(/<img[^>]*alt=["']([^"']*)["'][^>]*>/gi, '$1'))).join(' '),
-      hasForm: /<form[\s>][\s\S]*?<(textarea|input)/i.test(html) };
+    return { status: r.status, ...htmlToPage(html, r.url) };
   } catch (e) {
     return { status: 0, error: String((e.cause && e.cause.code) || e.name || e) };
   } finally { clearTimeout(timer); }
@@ -235,4 +281,4 @@ async function main() {
   console.error(`一致 ${ok} 件・一文が見つからない ${failed.quote.length} 件・取れない ${failed.fetch.length} 件（${path.relative(ROOT, LOG)}）`);
 }
 if (require.main === module) main();
-module.exports = { found, norm, isRetryable, isCertError };
+module.exports = { found, norm, isRetryable, isCertError, isForbidden, pickBrowser, isBotCheck, htmlToPage };

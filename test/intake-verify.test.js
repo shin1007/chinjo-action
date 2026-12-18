@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { found, isRetryable, isCertError } = require('../scripts/intake/intake-verify.js');
+const { found, isRetryable, isCertError, isForbidden, pickBrowser, isBotCheck, htmlToPage } = require('../scripts/intake/intake-verify.js');
 
 const page = { text: '陳情・請願の提出方法　議会事務局へ郵送してください。', title: '利島村議会｜トップページ', hrefs: 'https://example.jp/form', linkText: '議会だより', hasForm: false };
 
@@ -62,4 +62,37 @@ test('証明書エラーの判定：中間証明書の不足だけ', () => {
   assert.strictEqual(isCertError({ error: 'CERT_HAS_EXPIRED' }), false);
   assert.strictEqual(isCertError({ error: 'HTTP 404' }), false);
   assert.strictEqual(isCertError({ text: 'ok' }), false);
+});
+
+test('403 判定：403 だけがブラウザでの取り直しの対象', () => {
+  assert.strictEqual(isForbidden({ status: 403, error: 'HTTP 403' }), true);
+  assert.strictEqual(isForbidden({ status: 404, error: 'HTTP 404' }), false);
+  assert.strictEqual(isForbidden({ status: 0, error: 'fetch failed' }), false);
+  assert.strictEqual(isForbidden(null), false);
+});
+
+test('ブラウザ候補：CHROME_PATH が先、なければ PATH の候補を順に', () => {
+  const has = (...list) => (f) => list.includes(f);
+  assert.strictEqual(pickBrowser({ CHROME_PATH: '/x/chrome', PATH: '/usr/bin' }, has('/x/chrome', '/usr/bin/chromium')), '/x/chrome');
+  // CHROME_PATH が実在しなければ PATH の候補へ
+  assert.strictEqual(pickBrowser({ CHROME_PATH: '/x/none', PATH: '/a:/usr/bin' }, has('/usr/bin/chromium')), '/usr/bin/chromium');
+  // 候補の順（google-chrome が chromium より先）
+  assert.strictEqual(pickBrowser({ PATH: '/usr/bin' }, has('/usr/bin/chromium', '/usr/bin/google-chrome')), '/usr/bin/google-chrome');
+  assert.strictEqual(pickBrowser({ PATH: '/usr/bin' }, has()), null);
+  assert.strictEqual(pickBrowser({}, has()), null);
+});
+
+test('botチェック画面らしいページは不可', () => {
+  assert.strictEqual(isBotCheck(null), true);
+  assert.strictEqual(isBotCheck({ title: '', text: '短い' }), true);
+  assert.strictEqual(isBotCheck({ title: 'Just a moment...', text: 'x'.repeat(500) }), true);
+  assert.strictEqual(isBotCheck({ title: '北秋田市', text: '陳情'.repeat(200) }), false);
+});
+
+test('htmlToPage：相対URLは元のURLを基準に解く', () => {
+  const p = htmlToPage('<title>題</title><a href="/form/1">申請</a><form><input></form>本文', 'https://example.jp/a/b');
+  assert.strictEqual(p.title, '題');
+  assert.strictEqual(p.hrefs, 'https://example.jp/form/1');
+  assert.strictEqual(p.linkText, '申請');
+  assert.strictEqual(p.hasForm, true);
 });
