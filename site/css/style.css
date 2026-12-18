@@ -1,6 +1,6 @@
 :root {
   color-scheme: light dark;
-  --main: #b85a2e;
+  --main: #ad5329;
   --main-dark: #8f4423;
   --on-main: #fff;
   --ink: #20262b;
@@ -17,7 +17,7 @@
   --warn-strong: #854522;
   --warn-bg: #fcf4ea;
   --warn-line: #e5c9a6;
-  --highlight: #9a6a00;
+  --highlight: #8f6200;
   --ok-bg: #e8f1eb;
   --ok-line: #c7ddce;
   --ok: #24633b;
