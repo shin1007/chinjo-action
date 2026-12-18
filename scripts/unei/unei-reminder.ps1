@@ -6,7 +6,7 @@ if ($Register) {
   $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`""
   $trigger = New-ScheduledTaskTrigger -Daily -At 9:00
   $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable
-  Register-ScheduledTask -TaskName 'chinjo-unei-reminder' -Action $action -Trigger $trigger -Settings $settings -Description '陳情アクション：チームみらいの週1・議会への3か月ごとの提出の知らせ' -Force | Out-Null
+  Register-ScheduledTask -TaskName 'chinjo-unei-reminder' -Action $action -Trigger $trigger -Settings $settings -Description '陳情アクション：議会・自治体への3か月ごとの提出の知らせ' -Force | Out-Null
   Write-Output '登録しました：毎朝9時（PCが切れていたら次に起動したとき）'
   exit
 }
