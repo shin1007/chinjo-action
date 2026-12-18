@@ -30,18 +30,26 @@ const cacheOf = (url) => path.join(CACHE, crypto.createHash('sha1').update(url).
 const ent = (s) => String(s).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 const norm = (s) => ent(s).normalize('NFKC').replace(/[\s、。，．・「」『』（）()［］\[\]【】〈〉《》"'“”‘’:：;；!！?？\-‐－―ー〜~…]/g, '');
 // 「…」で省いた引用は、かたまりごとに全部載っていれば一致とみなす
-// c は取ったページ（text・hrefs・hasForm）。機械で付けた「（このページに入力フォームがある）」「（フォームへのリンク：URL）」はページの作りで確かめる
+// c は取ったページ（text・title・hrefs・linkText・hasForm）。機械で付けた「（このページに入力フォームがある）」「（フォームへのリンク：URL）」はページの作りで確かめる
 const found = (quote, c) => {
   const q = String(quote);
   if (/^（このページに入力フォームがある）$/.test(q)) return !!c.hasForm;
   const link = q.match(/^（フォームへのリンク[:：]\s*(\S+?)）$/);
   if (link) return (c.hrefs || '').split(' ').includes(link[1]);
-  const t = norm(`${c.text} ${c.hrefs || ''} ${c.linkText || ''}`);
+  // 「運営者が…（手で確認）」は、top_url（議会の入口のページ）を運営者が手で確かめた記録で、ページの一文の引用ではない。
+  // 一文は照合できないので、ページが取れていれば（取れなかったものはここまで来ない）一致とみなす。ページが開けること自体は、この照合で確かめている。
+  if (/^運営者が.*（手で確認）$/.test(q)) return true;
+  // 題名（<title>）も探す対象に含める。古いキャッシュには title がない
+  const t = norm(`${c.text} ${c.title || ''} ${c.hrefs || ''} ${c.linkText || ''}`);
   // 途中で切れた文字参照（&#105 など）は落とす
   quote = q.replace(/&#x?[\da-f]*$/i, '');
   // 「リンク：〇〇」はリンクの文字（またはメールアドレス）を引いたもの
-  const parts = String(quote).replace(/^リンク[:：]\s*/, '').split(/…|\.\.\.|（略）|〔略〕/).map(norm).filter((p) => p.length >= 4);
-  return parts.length > 0 && parts.every((p) => t.includes(p));
+  const body = String(quote).replace(/^リンク[:：]\s*/, '');
+  const parts = body.split(/…|\.\.\.|（略）|〔略〕/).map(norm).filter((p) => p.length >= 4);
+  if (parts.length > 0) return parts.every((p) => t.includes(p));
+  // かたまりが全部4文字未満（「利島村」「町議会」など。議会の入口のページの名前）は、引用全体が2文字以上あれば、そのまま載っているかで見る。空やリンク：だけは不一致
+  const whole = norm(body);
+  return whole.length >= 2 && t.includes(whole);
 };
 
 async function fetchText(url) {
@@ -57,6 +65,7 @@ async function fetchText(url) {
     let html;
     try { html = new TextDecoder(/s(hift)?[-_]?jis/i.test(cs) ? 'shift_jis' : /euc/i.test(cs) ? 'euc-jp' : cs.toLowerCase()).decode(buf); } catch { html = buf.toString('utf8'); }
     return { status: r.status, text: strip(html),
+      title: strip((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || ''),
       hrefs: [...html.matchAll(/href=["']([^"']+)["']/gi)].map((m) => { try { return /^mailto:/i.test(m[1]) ? m[1].slice(7).split('?')[0] : new URL(ent(m[1]), r.url).href; } catch { return ''; } }).join(' '),
       // リンクの文字（画像の alt も含む）
       linkText: [...html.matchAll(/<a\s[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => strip(m[1].replace(/<img[^>]*alt=["']([^"']*)["'][^>]*>/gi, '$1'))).join(' '),
