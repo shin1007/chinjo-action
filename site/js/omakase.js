@@ -22,6 +22,18 @@
     s.onerror = () => ng(new Error(`${src} を読み込めませんでした`));
     document.head.appendChild(s);
   });
+  // まとめて遅延読み込みする（並行に読み、同じ組は二重に読まない。失敗したら次回やり直せるよう記録を捨てる）
+  const groups = {};
+  const loadGroup = (name, srcs) => {
+    if (!groups[name]) {
+      groups[name] = Promise.all(srcs.map(loadScript)).then(() => undefined, (e) => { delete groups[name]; throw e; });
+    }
+    return groups[name];
+  };
+  // くじ用：全国の自治体・議会・役所のデータ（くじを引くまで使わない）
+  const ensureDrawData = () => loadGroup('draw', ['/data/municipalities.js', '/data/councils.js', '/data/offices.js']);
+  // PDF用：PDFを作るときだけ使うデータと道具
+  const ensurePdfTools = () => loadGroup('pdf', ['/data/sites.js', '/data/tel.js', '/data/sessions.js', '/js/pdfdoc.js', '/js/figs.js', '/js/postage.js', '/js/send-memo.js']);
   // テーマの文面データを読み込む。asks-*.js は window.ASKS に足していく作りなので、空にしてから1テーマずつ読む
   const themes = {};
   async function ensureTheme(id) {
@@ -179,14 +191,16 @@
       $('omDraw').textContent = '全部引き直す'; // 引いたあとは、この一番目立つボタンが「全部引き直す」になる（同じボタンを2つ並べない）
       renderSets();
       setBusy(false, '');
+      // くじが出たら、PDFの道具を先に読んでおく（失敗は握りつぶす。PDFを作るときにやり直す）
+      ensurePdfTools().then(() => window.PdfDoc.preload()).catch(() => {});
     } catch (e) {
       setBusy(false, `うまくいきませんでした：${e.message}`);
     }
   }
 
-  const drawAll = async () => { state.councils = drawCouncils(); await drawItemsFor(pickTheme()); };
+  const drawAll = async () => { await ensureDrawData(); state.councils = drawCouncils(); await drawItemsFor(pickTheme()); };
   $('omDraw').addEventListener('click', () => run(drawAll));
-  $('omRedrawCouncils').addEventListener('click', () => run(async () => { state.councils = drawCouncils(); }));
+  $('omRedrawCouncils').addEventListener('click', () => run(async () => { await ensureDrawData(); state.councils = drawCouncils(); }));
   $('omRedrawSets').addEventListener('click', () => run(async () => { await drawItemsFor(pickTheme()); }));
   // くじのあとでテーマを選び直したら、内容だけ引き直す（議会はそのまま）
   $('omTheme').addEventListener('change', () => { if (state.items.length) run(async () => { await drawItemsFor(pickTheme()); }); });
@@ -223,6 +237,7 @@
   }
 
   async function makePdf() {
+    await ensurePdfTools();
     const doc = await window.PdfDoc.create();
     const { P } = themes[state.theme];
     // 参考図表（figs.js）は、いま使っているテーマの項目を引く
