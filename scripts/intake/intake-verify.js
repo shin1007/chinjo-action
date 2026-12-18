@@ -52,14 +52,68 @@ const found = (quote, c) => {
   return whole.length >= 2 && t.includes(whole);
 };
 
+// 取り直してよい一時的なエラーか（404・403 は取り直しても変わらないので対象外）
+const RETRY_CODES = new Set(['AbortError', 'TimeoutError', 'ECONNRESET', 'ETIMEDOUT', 'ECONNREFUSED', 'EAI_AGAIN', 'EPIPE', 'UND_ERR_SOCKET', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT', 'fetch failed']);
+const isRetryable = (r) => !!r && !!r.error && (/^HTTP (502|503|429)$/.test(r.error) || RETRY_CODES.has(r.error));
+// 中間証明書が足りない自治体サイトのエラー
+const isCertError = (r) => !!r && (r.error === 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' || r.error === 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY');
+const RETRY_WAIT = [3000, 8000];
+const MAX_PDF = 30 * 1024 * 1024;
+
+// PDF の本文を pdftotext（poppler-utils）で取り出す。なければ・失敗したら null（今までどおり error:PDF にする）
+function pdfToText(buf) {
+  if (buf.length > MAX_PDF) return null;
+  const { execFileSync } = require('child_process');
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'intake-pdf-'));
+  try {
+    const f = path.join(dir, 'a.pdf');
+    fs.writeFileSync(f, buf);
+    const out = execFileSync('pdftotext', ['-enc', 'UTF-8', f, '-'], { maxBuffer: 64 * 1024 * 1024, timeout: 60000, stdio: ['ignore', 'pipe', 'ignore'] }).toString('utf8');
+    return out.trim() ? out : null;
+  } catch { return null; } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
+// 証明書の検証を緩めた取得に使う dispatcher。undici が入っていなければ null（緩めた取り直しはしない）
+let insecureAgent;
+function getInsecureAgent() {
+  if (insecureAgent === undefined) {
+    try { const { Agent } = require('undici'); insecureAgent = new Agent({ connect: { rejectUnauthorized: false } }); } catch { insecureAgent = null; }
+  }
+  return insecureAgent;
+}
+
 async function fetchText(url) {
+  let r = await fetchOnce(url);
+  // 一時的なエラー（502・503・429・時間切れ・接続の切れ）は、間隔を空けて最大2回まで取り直す
+  for (let i = 0; i < RETRY_WAIT.length && isRetryable(r); i++) {
+    await new Promise((ok) => setTimeout(ok, RETRY_WAIT[i]));
+    r = await fetchOnce(url);
+  }
+  // 中間証明書が足りない自治体サイトは、証明書の検証を緩めて1回だけ取り直す。
+  // 目的は公式サイトの公開ページに引用の一文が載っているかの照合だけで、秘密情報は送らない。
+  // 取れたものには insecure:true を付け、検証を通ったものと区別できるようにする。
+  if (isCertError(r)) {
+    const agent = getInsecureAgent();
+    if (agent) {
+      const r2 = await fetchOnce(url, agent);
+      if (!r2.error) return { ...r2, insecure: true };
+    }
+  }
+  return r;
+}
+
+async function fetchOnce(url, dispatcher) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 25000);
   try {
-    const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; petition-guide-checker)', 'Accept-Language': 'ja' } });
+    const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', ...(dispatcher ? { dispatcher } : {}), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; petition-guide-checker)', 'Accept-Language': 'ja' } });
     const buf = Buffer.from(await r.arrayBuffer());
     const ct = r.headers.get('content-type') || '';
-    if (/pdf/i.test(ct) || /\.pdf($|\?)/i.test(url)) return { status: r.status, error: 'PDF' };
+    if (/pdf/i.test(ct) || /\.pdf($|\?)/i.test(url)) {
+      const text = r.ok ? pdfToText(buf) : null;
+      if (text !== null) return { status: r.status, text: strip(text), title: '', hrefs: '', linkText: '', hasForm: false };
+      return { status: r.status, error: 'PDF' };
+    }
     if (!r.ok) return { status: r.status, error: `HTTP ${r.status}` };
     const cs = (ct.match(/charset=([\w-]+)/i) || buf.subarray(0, 3000).toString('latin1').match(/<meta[^>]+charset=["']?([\w-]+)/i) || [])[1] || 'utf-8';
     let html;
@@ -174,4 +228,4 @@ async function main() {
   console.error(`一致 ${ok} 件・一文が見つからない ${failed.quote.length} 件・取れない ${failed.fetch.length} 件（${path.relative(ROOT, LOG)}）`);
 }
 if (require.main === module) main();
-module.exports = { found, norm };
+module.exports = { found, norm, isRetryable, isCertError };

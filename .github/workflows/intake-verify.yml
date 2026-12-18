@@ -18,6 +18,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # PDF の本文取り出し（pdftotext）と、証明書の検証を緩めた取り直し（undici）に使う
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm install --no-save undici
       - run: node scripts/data/diet-members.js
       - run: node scripts/intake/intake-verify.js --refetch
       - name: プルリクエストにする

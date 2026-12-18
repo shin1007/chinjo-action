@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { found } = require('../scripts/intake/intake-verify.js');
+const { found, isRetryable, isCertError } = require('../scripts/intake/intake-verify.js');
 
 const page = { text: '陳情・請願の提出方法　議会事務局へ郵送してください。', title: '利島村議会｜トップページ', hrefs: 'https://example.jp/form', linkText: '議会だより', hasForm: false };
 
@@ -47,4 +47,19 @@ test('フォーム有無の機械判定', () => {
   assert.strictEqual(found('（このページに入力フォームがある）', { text: '', hasForm: false }), false);
   assert.strictEqual(found('（フォームへのリンク：https://example.jp/form）', page), true);
   assert.strictEqual(found('（フォームへのリンク：https://example.jp/other）', page), false);
+});
+
+test('取り直す一時的なエラーの判定：502・503・429・時間切れ・接続の切れだけ', () => {
+  for (const error of ['HTTP 502', 'HTTP 503', 'HTTP 429', 'AbortError', 'ETIMEDOUT', 'ECONNRESET', 'UND_ERR_CONNECT_TIMEOUT', 'fetch failed']) assert.strictEqual(isRetryable({ error }), true, error);
+  for (const error of ['HTTP 404', 'HTTP 403', 'HTTP 500', 'PDF', 'UNABLE_TO_VERIFY_LEAF_SIGNATURE', 'ENOTFOUND']) assert.strictEqual(isRetryable({ error }), false, error);
+  assert.strictEqual(isRetryable({ text: 'ok' }), false);
+  assert.strictEqual(isRetryable(null), false);
+});
+
+test('証明書エラーの判定：中間証明書の不足だけ', () => {
+  assert.strictEqual(isCertError({ error: 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' }), true);
+  assert.strictEqual(isCertError({ error: 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY' }), true);
+  assert.strictEqual(isCertError({ error: 'CERT_HAS_EXPIRED' }), false);
+  assert.strictEqual(isCertError({ error: 'HTTP 404' }), false);
+  assert.strictEqual(isCertError({ text: 'ok' }), false);
 });
