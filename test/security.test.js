@@ -43,6 +43,23 @@ test('ヘッダー：nosniff・Referrer-Policy・X-Frame-Options・Permissions-P
   assert.match(headers['Permissions-Policy'], /microphone=\(\)/);
 });
 
+test('キャッシュ：静的ファイルに Cache-Control を付け、HTML には付けない。セキュリティヘッダーは残る', () => {
+  const cc = (source) => {
+    const h = vercel.headers.find((x) => x.source === source);
+    assert.ok(h, `${source} の設定がない`);
+    return h.headers.find((x) => x.key === 'Cache-Control')?.value;
+  };
+  assert.strictEqual(cc('/(css|js|vendor|fonts|img|themes)/(.*)'), 'public, max-age=3600, stale-while-revalidate=604800');
+  assert.strictEqual(cc('/data/(.*)'), 'public, max-age=300, stale-while-revalidate=86400');
+  assert.strictEqual(cc('/(favicon.svg|og-image.png|omakase-og.png)'), 'public, max-age=86400, stale-while-revalidate=604800');
+  // 全ページ共通の設定（/(.*)）には Cache-Control を入れない（HTML を長くキャッシュさせない）
+  assert.strictEqual(headers['Cache-Control'], undefined);
+  for (const k of ['X-Content-Type-Options', 'Referrer-Policy', 'Content-Security-Policy', 'X-Frame-Options', 'Permissions-Policy']) {
+    assert.ok(headers[k], `${k} が残っていない`);
+  }
+  assert.ok(vercel.headers.some((x) => x.source === '/(docs|ai)/(.*)'));
+});
+
 test('CSP の接続先は、使っている Supabase のドメインだけ', () => {
   const report = fs.readFileSync(path.join(SITE, 'js/report.js'), 'utf8');
   const host = report.match(/https:\/\/[a-z0-9]+\.supabase\.co/)[0];
