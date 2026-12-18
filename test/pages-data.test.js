@@ -28,3 +28,13 @@ test('作成画面・ラベル画面・おまかせ画面とそのJSの <input> 
     }
   }
 });
+
+// PDF の道具は最後の段階で wizard.js が読み込む。作成画面の初期読み込みに入れない
+test('作成画面の初期読み込みに、PDF・Word まわりの script がない', () => {
+  const lazy = [/\/js\/docxdoc\.js/, /\/js\/pdfdoc\.js/, /\/js\/figs\.js/, /\/js\/postage\.js/, /\/js\/send-memo\.js/];
+  const makes = pages().filter(({ html }) => /src="\/js\/wizard\.js"/.test(html) && /id="wzNowPdf"/.test(html));
+  assert.ok(makes.length > 0, '作成画面が見つからない');
+  for (const { file, html } of makes) {
+    for (const re of lazy) assert.ok(!re.test(html), `${path.relative(path.join(__dirname, '..'), file)}：初期読み込みに ${re.source} がある`);
+  }
+});
