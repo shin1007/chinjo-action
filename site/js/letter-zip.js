@@ -13,6 +13,19 @@
   const COLS = '列は、氏名・所属政党（無所属なら支援を受けている政党）・力を入れている政策・XなどのSNS・手紙の送り先。出典も付けて。';
   const askLocal = (name) => `${name}の現職の議員を全員、表で教えて。${COLS}`;
   const askDiet = (zip) => `郵便番号${zip.slice(0, 3)}-${zip.slice(3)}の地域の衆議院小選挙区と参議院選挙区で選ばれた現職の国会議員を、表で教えて。列は、氏名・衆参と選挙区・所属政党・力を入れている政策・XなどのSNS・手紙の送り先。出典も付けて。`;
+  // 公式サイトの表（data/sites.js）は、郵便番号が7けたになったときに初めて読む。読み込めなくても結果は出す（公式サイトのリンクだけ省く）
+  let sitesLoading;
+  const loadSites = () => {
+    if (window.SITES) return Promise.resolve(true);
+    sitesLoading ||= new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = '/data/sites.js';
+      s.onload = () => resolve(!!window.SITES);
+      s.onerror = () => { s.remove(); resolve(false); };
+      document.head.append(s);
+    }).then((ok) => { if (!ok) sitesLoading = null; return ok; });
+    return sitesLoading;
+  };
   const site = (pref, muni) => {
     const s = (window.SITES || {})[pref] || {};
     const v = s[muni] || s[Object.keys(s).find((k) => k.replace(/^.+?郡/, '') === muni.replace(/^.+?郡/, ''))];
@@ -57,6 +70,7 @@
     if (!v) { out.innerHTML = '<p class="hint-sm">この郵便番号に当てはまる自治体が見つかりません。郵便番号をお確かめください。</p>'; return; }
     const keys = v.split('|');
     const ros = await loadRoster();
+    await loadSites();
     const nm = {};
     await Promise.all([...new Set(keys.map((k) => k.split('/')[0]))].map(async (p) => { nm[p] = await loadNames(p); }));
     const prefs = [...new Set(keys.map((k) => k.split('/')[0]))];

@@ -52,17 +52,39 @@
     })
     .catch((error) => console.error('人口データを読み込めませんでした', error));
 
-  $('council').addEventListener('change', () => {
-    const [pref, council] = $('council').value.split('|');
+  // 電話番号の表（data/tel.js）は、議会を選んだときに初めて読む。並行して呼ばれても1回だけ、失敗したら次の選択でやり直す
+  let telLoading;
+  const loadTel = () => {
+    if (window.TEL) return Promise.resolve(true);
+    telLoading ||= new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = '/data/tel.js';
+      s.onload = () => resolve(!!window.TEL);
+      s.onerror = () => { s.remove(); resolve(false); };
+      document.head.append(s);
+    }).then((ok) => { if (!ok) telLoading = null; return ok; });
+    return telLoading;
+  };
+  $('council').addEventListener('change', async () => {
+    const selected = $('council').value;
+    const phone = $('councilPhone');
+    if (!selected) { phone.hidden = true; return; }
+    const [pref, council] = selected.split('|');
+    phone.textContent = '電話番号を読み込んでいます…';
+    phone.hidden = false;
+    const ok = await loadTel();
+    if ($('council').value !== selected) return; // 読み込み中に別の議会が選ばれた
+    if (!ok) {
+      phone.textContent = '電話番号を読み込めませんでした。通信をお確かめのうえ、もう一度議会を選んでください。';
+      return;
+    }
     const record = window.TEL?.[pref]?.[council]
       || (council === '都道府県議会' ? window.TEL?.[pref]?.['@'] : null);
-    const phone = $('councilPhone');
     if (record) {
       phone.innerHTML = `確認先：<a href="tel:${esc(record[1])}">${esc(record[1])}</a>（${record[0] === 'gikai' ? '議会事務局' : '代表番号'}）`;
     } else {
       phone.textContent = '電話番号は未登録です。自治体の代表番号から議会事務局をお尋ねください。';
     }
-    phone.hidden = false;
   });
 
   const value = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value || '';

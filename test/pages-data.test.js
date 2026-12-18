@@ -39,6 +39,19 @@ test('作成画面の初期読み込みに、PDF・Word まわりの script が�
   }
 });
 
+// 宛名ラベル画面は、文面のデータ（asks・template）を使わない。確認・手紙の画面も、使うときに読む
+test('宛名ラベル・確認・手紙の初期読み込みに、使うときに読むデータの script がない', () => {
+  const fs = require('fs');
+  const root = path.join(__dirname, '..');
+  const labels = fs.readFileSync(path.join(root, 'templates', 'labels.html'), 'utf8');
+  assert.ok(!/\/asks-(national|local)\.js/.test(labels) && !/\/template\.js/.test(labels), 'templates/labels.html：初期読み込みに asks-*.js か template.js がある');
+  assert.ok(/<body[^>]*data-skip-data-check/.test(labels), 'templates/labels.html：data-skip-data-check がない');
+  const kakunin = fs.readFileSync(path.join(root, 'site', 'kakunin.html'), 'utf8');
+  assert.ok(!kakunin.includes('src="/data/tel.js"'), 'site/kakunin.html：初期読み込みに /data/tel.js がある');
+  const letter = fs.readFileSync(path.join(root, 'site', 'letter.html'), 'utf8');
+  for (const f of ['/data/sites.js', '/data/diet-members.js']) assert.ok(!letter.includes(`src="${f}"`), `site/letter.html：初期読み込みに ${f} がある`);
+});
+
 // おまかせ画面は、全国の自治体データ・PDFの道具を、くじを引く・PDFを作るときに omakase.js が読む。初期読み込みに入れない
 test('おまかせ画面の初期読み込みに、全国データとPDFの道具の script がない', () => {
   const html = require('fs').readFileSync(path.join(__dirname, '..', 'site', 'omakase.html'), 'utf8');
