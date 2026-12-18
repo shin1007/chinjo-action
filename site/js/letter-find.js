@@ -61,13 +61,47 @@
       dietList.append(item);
     });
   }
-  dietNameFilter.addEventListener('input', renderDietMembers);
-  dietDistrictFilter.addEventListener('input', renderDietMembers);
+  // 名簿（data/diet-members.js）は、検索の入力欄に触ったときに初めて読む。並行して呼ばれても1回だけ、失敗したら次の入力でやり直す
+  let dietLoading;
+  const loadDiet = () => {
+    if (window.DIET_MEMBERS) return Promise.resolve(true);
+    dietLoading ||= new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = '/data/diet-members.js';
+      s.onload = () => resolve(!!window.DIET_MEMBERS);
+      s.onerror = () => { s.remove(); resolve(false); };
+      document.head.append(s);
+    }).then((ok) => { if (!ok) dietLoading = null; return ok; });
+    return dietLoading;
+  };
   const asOf = document.getElementById('dietAsOf');
-  if (asOf && window.DIET_MEMBERS_AS_OF) {
-    const [y, m, d] = window.DIET_MEMBERS_AS_OF.split('-').map(Number);
-    asOf.textContent = `衆議院・参議院の公式サイトの議員一覧から作った名簿です（${y}年${m}月${d}日に取得）。改選・補欠選挙のあとと、毎月に取り直します。`;
-  }
-  renderDietMembers();
+  const showAsOf = () => {
+    if (asOf && window.DIET_MEMBERS_AS_OF) {
+      const [y, m, d] = window.DIET_MEMBERS_AS_OF.split('-').map(Number);
+      asOf.textContent = `衆議院・参議院の公式サイトの議員一覧から作った名簿です（${y}年${m}月${d}日に取得）。改選・補欠選挙のあとと、毎月に取り直します。`;
+    }
+  };
+  const ensureDiet = async () => {
+    if (window.DIET_MEMBERS) return;
+    dietList.textContent = '名簿を読み込んでいます…';
+    const ok = await loadDiet();
+    if (!ok) {
+      dietList.textContent = '名簿を読み込めませんでした。通信をお確かめのうえ、もう一度入力してください。';
+      return;
+    }
+    showAsOf();
+    renderDietMembers();
+  };
+  const onDietInput = async () => {
+    if (window.DIET_MEMBERS) { renderDietMembers(); return; }
+    await ensureDiet();
+  };
+  dietNameFilter.addEventListener('input', onDietInput);
+  dietDistrictFilter.addEventListener('input', onDietInput);
+  // 触っただけ（フォーカス）でも先に読み始める。読み込みに失敗したあとは、入力のたびにやり直す
+  const onDietFocus = () => { if (!window.DIET_MEMBERS) ensureDiet(); };
+  dietNameFilter.addEventListener('focus', onDietFocus);
+  dietDistrictFilter.addEventListener('focus', onDietFocus);
+  dietList.textContent = '氏名か、選挙区・会派を入れると探せます。';
 
 })();
