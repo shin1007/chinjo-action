@@ -21,7 +21,9 @@
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
   const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* この画面の間だけ残す */ } };
 
-  const places = new Map(window.Places.all().map((pl) => [`${pl.pref}/${pl.council}`, pl]));
+  // 全国の自治体データ（約100KB）は、宛先を足すときまで読まない。保存済みの宛先は、保存した〒・住所でそのまま描画・PDF作成できる
+  let places = new Map();
+  let loaded = false;
   const prefOf = (id) => id.slice(0, id.indexOf('/'));
   const nameOf = (id) => id.slice(id.indexOf('/') + 1);
   function newRow(id) {
@@ -29,17 +31,46 @@
     return { id, ...window.Places.office(pl.pref, pl.key) };
   }
 
-  const rows = load(STORE, []).filter((r) => places.has(r.id));
-  // かんたん作成から来たときは、そこで選んだ議会を足す（前に直した住所は残す）
-  const fromUrl = (new URLSearchParams(location.search).get('c') || '').split(',').filter((id) => places.has(id));
-  fromUrl.forEach((id) => { if (!rows.some((r) => r.id === id)) rows.push(newRow(id)); });
-  if (fromUrl.length) history.replaceState(null, '', location.pathname);
+  // 保存済みの宛先（形が正しいものだけ。議会が実在するかは、データを読んだあとに確かめる）
+  const rows = load(STORE, [])
+    .filter((r) => r && typeof r.id === 'string' && r.id.includes('/'))
+    .map((r) => ({ ...r, zip: String(r.zip || ''), address: String(r.address || '') }));
   const save = () => store(STORE, rows);
-  save();
 
-  // 同じ名前の議会が別の県にもある（府中市・伊達市など）ので、候補には都道府県名を添える
-  $('lbList').innerHTML = [...places.values()]
-    .map((pl) => `<option value="${esc(pl.council)}（${esc(pl.pref + pl.gun)}）"></option>`).join('');
+  const scripts = {};
+  const loadScript = (src) => (scripts[src] = scripts[src] || new Promise((ok, ng) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = ok;
+    s.onerror = () => { delete scripts[src]; s.remove(); ng(new Error(`${src} を読み込めませんでした`)); };
+    document.head.appendChild(s);
+  }));
+
+  let dataP = null;
+  function onData() {
+    places = new Map(window.Places.all().map((pl) => [`${pl.pref}/${pl.council}`, pl]));
+    loaded = true;
+    // 同じ名前の議会が別の県にもある（府中市・伊達市など）ので、候補には都道府県名を添える
+    $('lbList').innerHTML = [...places.values()]
+      .map((pl) => `<option value="${esc(pl.council)}（${esc(pl.pref + pl.gun)}）"></option>`).join('');
+    // 実在しない議会の宛先は外す
+    for (let i = rows.length - 1; i >= 0; i--) if (!places.has(rows[i].id)) rows.splice(i, 1);
+    // かんたん作成から来たときは、そこで選んだ議会を足す（前に直した住所は残す）
+    const fromUrl = (new URLSearchParams(location.search).get('c') || '').split(',').filter((id) => places.has(id));
+    fromUrl.forEach((id) => { if (!rows.some((r) => r.id === id)) rows.push(newRow(id)); });
+    if (fromUrl.length) history.replaceState(null, '', location.pathname);
+    save();
+    render();
+  }
+  function ensureData() {
+    if (loaded) return Promise.resolve();
+    dataP = dataP || Promise.all(['municipalities', 'offices', 'councils'].map((n) => loadScript(`/data/${n}.js`)))
+      .then(onData)
+      .catch((e) => { dataP = null; throw e; });
+    return dataP;
+  }
+  const LOAD_NG = '議会の一覧を読み込めませんでした。通信のよい所でもう一度試してください';
+
   function idFromInput(v) {
     const m = v.trim().match(/^(.+?)（(.+?)）$/);
     if (m) {
@@ -51,7 +82,11 @@
     const hits = [...places.keys()].filter((id) => nameOf(id) === name);
     return hits.length === 1 ? hits[0] : null;
   }
-  function add() {
+  async function add() {
+    if (!loaded) {
+      flash('議会の一覧を読み込んでいます…');
+      try { await ensureData(); } catch { flash(LOAD_NG, 5000); return; }
+    }
     const id = idFromInput($('lbAdd').value);
     if (!id) { flash('候補の中から選んでください（同じ名前の自治体がほかの都道府県にもあります）', 4000); return; }
     if (rows.some((r) => r.id === id)) { flash('すでに入っています'); return; }
@@ -62,6 +97,10 @@
   }
   $('lbAddBtn').addEventListener('click', add);
   $('lbAdd').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  // 追加欄に触れたら、候補のデータを先に読み始める（失敗は、追加ボタンを押したときに伝える）
+  ['focus', 'input'].forEach((t) => $('lbAdd').addEventListener(t, () => { ensureData().catch(() => {}); }, { once: true }));
+  // ?c= で来たときは、開いた直後に読んで議会を足す
+  if (new URLSearchParams(location.search).get('c')) ensureData().catch(() => flash(LOAD_NG, 5000));
 
   // 都道府県の議会でなければ、どこの議会かわかるよう都道府県名を添える
   const label = (id) => (nameOf(id).startsWith(prefOf(id)) ? nameOf(id) : `${nameOf(id)}（${prefOf(id)}）`);
@@ -167,6 +206,17 @@
     window.PdfDoc.preload();
   }, { rootMargin: '400px' });
   near.observe($('lbPdf'));
+  // ページ下部の図と文房具の欄は、画面に近づいたら読む（どちらも読み込んだ時点で自分で描く）
+  [['[data-send-figs]', '/js/send-figs.js'], ['[data-stationery]', '/js/shop.js']].forEach(([sel, src]) => {
+    const els = document.querySelectorAll(sel);
+    if (!els.length) return;
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      loadScript(src).catch(() => {});
+    }, { rootMargin: '400px' });
+    els.forEach((el) => io.observe(el));
+  });
 
   render();
 })();

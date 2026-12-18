@@ -46,6 +46,8 @@ test('宛名ラベル・確認・手紙の初期読み込みに、使うとき�
   const labels = fs.readFileSync(path.join(root, 'templates', 'labels.html'), 'utf8');
   assert.ok(!/\/asks-(national|local)\.js/.test(labels) && !/\/template\.js/.test(labels), 'templates/labels.html：初期読み込みに asks-*.js か template.js がある');
   assert.ok(/<body[^>]*data-skip-data-check/.test(labels), 'templates/labels.html：data-skip-data-check がない');
+  // 全国データは宛先を足すとき、図と文房具は画面に近づいたとき、labels.js が読む
+  for (const f of ['/data/municipalities.js', '/data/offices.js', '/data/councils.js', '/js/send-figs.js', '/js/shop.js']) assert.ok(!labels.includes(`src="${f}"`), `templates/labels.html：初期読み込みに ${f} がある`);
   const kakunin = fs.readFileSync(path.join(root, 'site', 'kakunin.html'), 'utf8');
   assert.ok(!kakunin.includes('src="/data/tel.js"'), 'site/kakunin.html：初期読み込みに /data/tel.js がある');
   const letter = fs.readFileSync(path.join(root, 'site', 'letter.html'), 'utf8');
