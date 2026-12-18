@@ -820,6 +820,8 @@
     }
     if (s === 'items') renderItems();
     if (s === 'done') $('wzCheck').open = true;
+    // 最後の段階に入ったら、PDF の道具とフォントを先に読み始める（失敗しても画面は止めない）
+    if (s === 'send') loadPdfTools().then(() => window.PdfDoc.preload()).catch(() => {});
     if (s === 'send') $('wzHotline').hidden = !cur().some(isNat);
     if (s === 'send') { renderCheckMail(); renderNow(); renderCheckLeft(); renderChairs(); }
     if (state.step >= ASK_STEPS) build();
@@ -2062,8 +2064,26 @@
     };
   }
 
+  // PDF を作る道具（pdfdoc・figs・postage・send-memo）は、最後の段階に入るか PDF を作るときに初めて並行して読み込む。
+  // 失敗したら次に押したときにやり直せるよう、保持した Promise を捨てる
+  let pdfToolsP = null;
+  const loadPdfTools = () => {
+    if (window.PdfDoc && window.Figs && window.Postage && window.SendMemo) return Promise.resolve();
+    if (!pdfToolsP) {
+      pdfToolsP = Promise.all(['pdfdoc', 'figs', 'postage', 'send-memo'].map((n) => new Promise((ok, ng) => {
+        const el = document.createElement('script');
+        el.src = `/js/${n}.js`;
+        el.onload = ok;
+        el.onerror = () => ng(new Error(`${n}.js を読み込めませんでした`));
+        document.head.append(el);
+      }))).then(() => {}, (e) => { pdfToolsP = null; throw e; });
+    }
+    return pdfToolsP;
+  };
+
   // labelsOnly：宛名・差出人の用紙だけの PDF（書類とは別に印刷したいとき）
   async function makePdf({ labelsOnly = false } = {}) {
+    await loadPdfTools();
     const doc = await window.PdfDoc.create();
     const envs = labelsOnly ? [] : envelopes();
     const sheets = new Map();
