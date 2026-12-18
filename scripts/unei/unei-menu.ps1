@@ -19,8 +19,6 @@ while ($true) {
   Write-Host ' f  手で送る問い合わせフォームの一覧を開く（入れる内容のコピーつき）'
   Write-Host ' s  Supabase に SQL を反映する（毎日は不要。Claude が「反映して」と言ったときだけ。schema.sql をコピーして SQL Editor を開く。貼って Run）'
   Write-Host ''
-  Write-Host ' 1  チームみらいに今週の項目を出す（ブラウザが開きます）'
-  Write-Host ' 2  チームみらいに出す文面を見るだけ'
   Write-Host ' 3  議会・自治体の今の回の一覧（フォームの直リンク）'
   Write-Host ' 9  議会・自治体のフォームに文面と差出人を入れる（送信だけ自分で押す）'
   Write-Host ' c  コピー用の画面だけを開く（欄ごとのコピーのボタン）'
@@ -28,14 +26,11 @@ while ($true) {
   Write-Host ' 5  今の回を「出した」にする'
   Write-Host ' 6  記録を公開する（コミットして main に取り込む）'
   Write-Host ' 7  カレンダーの .ics を作り直す'
-  Write-Host ' 8  チームみらいへの提出を試す（文面を入れるところまで。送りません）'
   Write-Host ' d  済んだこと（出したもの）を見る'
   Write-Host ' 0  終わる'
   Write-Host ''
   $n = Read-Host '番号を入れて Enter'
   switch ($n) {
-    '1' { node scripts/unei/unei.js mirai }
-    '2' { node scripts/unei/unei.js mirai --dry }
     '3' { node scripts/unei/unei.js forms }
     '4' {
       $to = Read-Host '出した先（例：三鷹市議会）'
@@ -45,7 +40,6 @@ while ($true) {
     '5' { node scripts/unei/unei.js round-done }
     '6' { & "$PSScriptRoot\unei-publish.ps1" }
     '7' { node scripts/unei/unei.js ics }
-    '8' { node scripts/unei/unei.js mirai --trial }
     'd' { node scripts/unei/unei.js done }
     '9' {
       $to = Read-Host '送り先（空のまま Enter で、まだ出していない次の送り先）'
