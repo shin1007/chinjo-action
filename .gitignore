@@ -15,6 +15,9 @@ sources/archive/
 # リンクの確認の結果
 scripts/.link-check.md
 
+# 法令・条例引用の照合（scripts/tools/citation-check.py）の取得データと結果
+scripts/.citation-cache/
+
 # Claude Code の個人の設定
 .claude/settings.local.json
 .claude/worktrees/
