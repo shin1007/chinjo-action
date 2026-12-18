@@ -11,6 +11,7 @@
     "progress": "node scripts/intake/progress.js",
     "refresh": "node scripts/intake/refresh.js",
     "asks-audit": "node scripts/tools/asks-audit.js",
+    "citations": "python scripts/tools/citation-check.py",
     "unei": "node scripts/unei/unei.js",
     "sitemap": "node scripts/tools/sitemap.js",
     "support": "node scripts/sns/support-month.js"
