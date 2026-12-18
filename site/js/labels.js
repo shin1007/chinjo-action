@@ -70,8 +70,8 @@
     $('lbRows').innerHTML = rows.length ? rows.map((r, i) => `
       <li data-i="${i}">
         <b>${esc(label(r.id))}</b>
-        <label>〒<input data-f="zip" value="${esc(r.zip)}" inputmode="numeric" size="9"></label>
-        <label class="wide">住所<input data-f="address" value="${esc(r.address)}" placeholder="住所を入れてください"></label>
+        <label>〒<input name="zip" data-f="zip" value="${esc(r.zip)}" inputmode="numeric" size="9"></label>
+        <label class="wide">住所<input name="address" data-f="address" value="${esc(r.address)}" placeholder="住所を入れてください"></label>
         ${r.main && r.address ? '<span class="hint-sm">本庁舎の住所です。議会事務局が別の建物にないか確かめてください。</span>' : ''}
         <button type="button" data-del="${i}" aria-label="${esc(label(r.id))}を外す">×</button>
       </li>`).join('') : '<li class="hint-sm">宛先がありません。下で議会を追加してください。</li>';

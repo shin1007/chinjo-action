@@ -1216,7 +1216,7 @@
       if (lives === null) return `<li>${esc(head(c))}への要望を出せるのは、<b>${esc(who)}</b>です${src}。下の「差出人」に住所を入れると、出せるかを確かめます。</li>`;
       if (lives) return '';
       if (el === 'resident') return `<li class="warn">⛔ <b>${esc(head(c))}への要望を出せるのは、${esc(who)}です</b>${src}。差出人の住所が${esc(town)}ではないので、${esc(town)}あての要望書は作りません。議会あての陳情書なら、住所に関係なく受け付ける議会もあります。</li>`;
-      return `<li class="${related.has(c) ? '' : 'warn'}">${related.has(c) ? '' : '⛔ '}<b>${esc(head(c))}への要望を出せるのは、${esc(who)}です</b>${src}。差出人の住所が${esc(town)}ではありません。${related.has(c) ? `${esc(town)}に関わりがあるとのことなので、${esc(town)}あての要望書も作ります。` : `このままでは${esc(town)}あての要望書は作りません。`}<br><label><input type="checkbox" data-related="${esc(c)}"${related.has(c) ? ' checked' : ''}> ${esc(town)}に通勤・通学している（または${esc(town)}にある団体として出す）</label>${related.has(c) ? '<span class="hint-sm">要望書の中で、どう関わっているか（勤め先・学校など）を一言書き添えると伝わります。</span>' : ''}</li>`;
+      return `<li class="${related.has(c) ? '' : 'warn'}">${related.has(c) ? '' : '⛔ '}<b>${esc(head(c))}への要望を出せるのは、${esc(who)}です</b>${src}。差出人の住所が${esc(town)}ではありません。${related.has(c) ? `${esc(town)}に関わりがあるとのことなので、${esc(town)}あての要望書も作ります。` : `このままでは${esc(town)}あての要望書は作りません。`}<br><label><input type="checkbox" name="related-commuter" data-related="${esc(c)}"${related.has(c) ? ' checked' : ''}> ${esc(town)}に通勤・通学している（または${esc(town)}にある団体として出す）</label>${related.has(c) ? '<span class="hint-sm">要望書の中で、どう関わっているか（勤め先・学校など）を一言書き添えると伝わります。</span>' : ''}</li>`;
     }).filter(Boolean);
     box.hidden = !rows.length;
     box.innerHTML = rows.length ? `<p><b>この要望書を出せる人</b></p><ul>${rows.join('')}</ul>${real().length && !targets().filter((c) => !isNone(c)).length ? '<p class="warn">選んだ自治体には、いまの住所では要望書を出せません。</p>' : ''}` : '';
@@ -1760,7 +1760,7 @@
       const a = chairAuto[c];
       const note = a && chairs[c] === a.chair ? `<small class="wz-checked">（${esc(ymd(a.chair_checked_at))}に<a href="${esc(a.chair_url || a.url)}" target="_blank" rel="noopener">${a.chair_url ? '議会の公式ページ' : '議会の公式の議員名簿'}</a>から自動で読み取りました${chairOld(a) ? '。半年以上たっていて、交代しているかもしれないので、出す前に公式サイトで確かめてください' : ''}）</small>` : '';
       return `<label>${esc(label(c))}の議長の氏名
-      <input data-chair="${esc(c)}" value="${esc(chairs[c] || '')}" maxlength="20" autocomplete="off" placeholder="例：山田 太郎">
+      <input name="chair-name" data-chair="${esc(c)}" value="${esc(chairs[c] || '')}" maxlength="20" autocomplete="off" placeholder="例：山田 太郎">
       ${officialOf(c).council ? `<a href="${esc(officialOf(c).council)}" target="_blank" rel="noopener">議会のページで確かめる</a>` : `<a href="https://www.google.com/search?q=${encodeURIComponent(`${label(c)} 議長`)}" target="_blank" rel="noopener">議長を検索する</a>`}${note}</label>`;
     }).join('');
     $('wzChairBox').hidden = !list.length || state.kind === 'request';
@@ -2207,7 +2207,7 @@
 
   // 「今やること」の手順ごとに、済んだら印を付けられるようにする（読み飛ばしを防ぎ、どこまで済んだか分かるように）
   document.querySelectorAll('.wz-now-steps > li').forEach((li) => {
-    li.insertAdjacentHTML('beforeend', '<label class="wz-step-done"><input type="checkbox"> できた</label>');
+    li.insertAdjacentHTML('beforeend', '<label class="wz-step-done"><input type="checkbox" name="step-done"> できた</label>');
     li.querySelector('.wz-step-done input').addEventListener('change', (e) => li.classList.toggle('is-done', e.target.checked));
   });
 
