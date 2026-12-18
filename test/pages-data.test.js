@@ -38,3 +38,10 @@ test('作成画面の初期読み込みに、PDF・Word まわりの script が�
     for (const re of lazy) assert.ok(!re.test(html), `${path.relative(path.join(__dirname, '..'), file)}：初期読み込みに ${re.source} がある`);
   }
 });
+
+// おまかせ画面は、全国の自治体データ・PDFの道具を、くじを引く・PDFを作るときに omakase.js が読む。初期読み込みに入れない
+test('おまかせ画面の初期読み込みに、全国データとPDFの道具の script がない', () => {
+  const html = require('fs').readFileSync(path.join(__dirname, '..', 'site', 'omakase.html'), 'utf8');
+  const lazy = ['/data/municipalities.js', '/data/offices.js', '/data/sites.js', '/data/councils.js', '/data/sessions.js', '/data/tel.js', '/js/pdfdoc.js', '/js/figs.js', '/js/postage.js', '/js/send-memo.js'];
+  for (const f of lazy) assert.ok(!html.includes(`src="${f}"`), `site/omakase.html：初期読み込みに ${f} がある`);
+});
