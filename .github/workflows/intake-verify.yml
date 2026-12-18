@@ -21,6 +21,8 @@ jobs:
       # PDF の本文取り出し（pdftotext）と、証明書の検証を緩めた取り直し（undici）に使う
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: npm install --no-save undici
+      # 403 で断られるページは、ランナーに入っている Chrome（google-chrome）で取り直す。追加のインストールは要らない。
+      # 実行ファイルは PATH から探す（別の場所にあるときだけ CHROME_PATH で指す）
       - run: node scripts/data/diet-members.js
       - run: node scripts/intake/intake-verify.js --refetch
       - name: プルリクエストにする
