@@ -196,7 +196,9 @@
 
   const deadlineCell = (i) => {
     const box = el('div');
-    box.appendChild(el('div', null, `${jpDay(i.deadline).replace(/^(\d+)月/, `${i.deadline.slice(0, 4)}年$1月`)}`));
+    // 年は今年と違うときだけ付ける（列を狭くして、案件名の欄を広く取る）
+    const yr = i.deadline.slice(0, 4) === today.slice(0, 4) ? '' : `${i.deadline.slice(0, 4)}年`;
+    box.appendChild(el('div', 'pc-date', `${yr}${jpDay(i.deadline)}`));
     box.appendChild(el('div', 'pc-left', leftText(i.deadline)));
     box.appendChild(el('div', 'pc-tags hint-sm', i.time ? `${i.time}まで` : '時刻は元のページで確認'));
     return box;
@@ -216,28 +218,22 @@
         h.className = 'pc-day';
         if (sel.sort === 'deadline') h.dataset.day = k;
         const th = el('th', null, groupText[sel.sort](k));
-        th.colSpan = 4; th.scope = 'colgroup';
+        th.colSpan = 3; th.scope = 'colgroup';
         h.appendChild(th);
         rowsEl.appendChild(h);
         prev = k;
       }
       const tr = document.createElement('tr');
       addCell(tr, '締切', deadlineCell(i));
-      addCell(tr, '区分', el('div', null, i.level));
+      // 区分・分野・種類は、案件名の欄ではなく、機関の欄に控えめに出す（絞り込みは上の条件欄で行う）
       const orgCell = el('div');
-      orgCell.append(el('div', null, i.org), whoNode(i));
+      orgCell.append(el('div', null, i.org), whoNode(i),
+        el('div', 'pc-tags hint-sm', `${i.level}／${i.field.length ? i.field.join('・') : NONE}／${i.type}`));
       addCell(tr, '機関・対象', orgCell);
-      const cell = el('div');
       const a = el('a', 'pc-title', i.title);
       a.href = i.url; a.target = '_blank'; a.rel = 'noopener';
       a.title = '元のページを新しいタブで開きます';
-      const tags = el('div', 'pc-tags hint-sm', `${i.field.length ? i.field.join('・') : NONE}／${i.type}`);
-      const fb = el('div', 'pc-tags hint-sm');
-      const fl = el('a', null, '分類が違う？');
-      fl.href = `/feedback?kind=fact_error&target=${encodeURIComponent(`パブコメの分類：${i.title}`.slice(0, 100))}`;
-      fb.append('自動で付けた分類です。', fl);
-      cell.append(a, tags, fb);
-      addCell(tr, '案件', cell);
+      addCell(tr, '案件', a);
       rowsEl.appendChild(tr);
     }
     $('pcTable').hidden = !list.length;
