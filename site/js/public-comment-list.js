@@ -33,9 +33,11 @@
   const PAGE = 50;
   let limit = PAGE;
 
+  // その案件に関係する都道府県（広域連合は、複数の都道府県にまたがることがある）
+  const prefsOf = (i) => (i.prefs && i.prefs.length ? i.prefs : (i.pref ? [i.pref] : []));
   // 国は、だれにも関係がある。都道府県は同じ県、市区町村は同じ市区町村（市区町村を選ばなければ、県内のすべて）。「その他」は、任意のチェックを入れたときだけ
   const mineOf = (i) => i.level === '国' || (i.level === 'その他' ? sel.other
-    : (i.level === '都道府県' ? i.pref === place.pref : MyPlace.same(place, i.pref, i.org.replace(i.pref, ''))));
+    : (i.level === '都道府県' ? prefsOf(i).includes(place.pref) : MyPlace.same(place, i.pref, i.org.replace(i.pref, ''))));
 
   // ---- 絞り込みの判定 ----
   const has = {
@@ -48,7 +50,7 @@
     && (skip === 'field' || !sel.field.size || has.field(i, sel.field))
     && (skip === 'type' || !sel.type.size || has.type(i, sel.type))
     && (!(sel.mine && place) || mineOf(i))
-    && (skip === 'pref' || !sel.pref || i.pref === sel.pref)
+    && (skip === 'pref' || !sel.pref || prefsOf(i).includes(sel.pref))
     && (!sel.q || tokens(sel.q).every((t) => i.hay.includes(t)));
 
   // ---- URL ----
@@ -147,7 +149,7 @@
     });
     // 都道府県の件数（0件の県も選べる）
     const byPref = {};
-    for (const i of all) if (matches(i, 'pref') && i.pref) byPref[i.pref] = (byPref[i.pref] || 0) + 1;
+    for (const i of all) if (matches(i, 'pref')) for (const p of prefsOf(i)) byPref[p] = (byPref[p] || 0) + 1;
     [...$('pcPref').options].forEach((o) => { if (o.value) o.textContent = `${o.value}（${byPref[o.value] || 0}件）`; });
     $('pcPref').value = sel.pref;
     $('pcWord').value = sel.q;
@@ -279,7 +281,7 @@
       meta = { checked: data.checked || '', fields: data.fields || [], types: data.types || [] };
       all = (data.items || []).filter((i) => i.deadline >= today && isWebUrl(i.url)).map((i) => ({
         ...i, field: i.field || [], type: i.type || 'その他',
-        hay: normQ(`${i.title} ${i.org} ${i.pref} ${i.level} ${(i.field || []).join(' ')} ${i.type || ''}`),
+        hay: normQ(`${i.title} ${i.org} ${prefsOf(i).join(' ')} ${i.level} ${(i.field || []).join(' ')} ${i.type || ''}`),
       }));
     } catch (e) {
       all = [];
