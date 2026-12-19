@@ -67,6 +67,35 @@ const cleanTitle = (t) => String(t || '')
   .replace(/[\s　]+/g, ' ')
   .trim();
 
+// 広域連合は、構成する自治体のある都道府県の案件として扱う（区分「その他」から「都道府県」へ移す）。
+// 機関名が都道府県名で始まるもの（○○県後期高齢者医療広域連合）はその都道府県、そうでないものは下の表で決める。
+// 表にも名前にも都道府県が出てこない広域連合は、割り当てずに「その他」に残す。
+const PREFS = ['北海道', '青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県', '茨城県', '栃木県', '群馬県', '埼玉県', '千葉県', '東京都', '神奈川県', '新潟県', '富山県', '石川県', '福井県', '山梨県', '長野県', '岐阜県', '静岡県', '愛知県', '三重県', '滋賀県', '京都府', '大阪府', '兵庫県', '奈良県', '和歌山県', '鳥取県', '島根県', '岡山県', '広島県', '山口県', '徳島県', '香川県', '愛媛県', '高知県', '福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県', '沖縄県'];
+const KOUIKI_PREFS = {
+  // 構成団体：2府6県4政令市（京都府の案内 https://www.pref.kyoto.jp/kansaikouiki/index.html 。奈良県は2024年4月に全部参加）
+  関西広域連合: ['滋賀県', '京都府', '大阪府', '兵庫県', '奈良県', '和歌山県', '鳥取県', '徳島県'],
+  // 後志（しりべし）管内の町村でつくる広域連合（北海道後志総合振興局の管内）
+  後志広域連合: ['北海道'],
+};
+function kouikiPrefs(org) {
+  const name = String(org || '');
+  if (!/広域連合/.test(name)) return [];
+  if (KOUIKI_PREFS[name]) return KOUIKI_PREFS[name];
+  const p = PREFS.find((x) => name.startsWith(x));
+  return p ? [p] : [];
+}
+function assignKouiki(items) {
+  for (const i of items) {
+    if (i.level !== 'その他') continue;
+    const ps = kouikiPrefs(i.org);
+    if (!ps.length) continue;
+    i.level = '都道府県';
+    i.pref = ps[0];
+    if (ps.length > 1) i.prefs = ps; else delete i.prefs;
+  }
+  return items;
+}
+
 // 状態を決める：closed（締切が過ぎた）／excluded（載せないもの。理由つき）／open（いま募集中）。同じ機関・同じ題名は、先に見たほうだけ残す
 function classify(items, now = today()) {
   const seen = new Set();
@@ -86,7 +115,7 @@ function classify(items, now = today()) {
     seen.add(key);
     i.status = 'open';
   }
-  return tagAll(items);
+  return tagAll(assignKouiki(items));
 }
 
 // 1案件を書き足す（URL が同じなら更新）。item：{ source, level, pref?, org, org_id?, title, url, deadline, [kind], [agency] }
@@ -104,7 +133,7 @@ function upsert(items, item, now = today()) {
 // 公開用のファイルを作る
 function buildOpen(items, now = today()) {
   const open = items.filter((i) => i.status === 'open');
-  const list = open.map((i) => ({ level: i.level, pref: i.pref || '', org: i.org, title: cleanTitle(i.title), url: i.url, deadline: i.deadline, ...(i.first_seen ? { seen: i.first_seen } : {}), ...(i.deadline_time ? { time: i.deadline_time } : {}), field: i.field || [], type: i.type || 'その他', ...(i.kind ? { kind: i.kind } : {}) }))
+  const list = open.map((i) => ({ level: i.level, pref: i.pref || '', org: i.org, title: cleanTitle(i.title), url: i.url, deadline: i.deadline, ...(i.first_seen ? { seen: i.first_seen } : {}), ...(i.deadline_time ? { time: i.deadline_time } : {}), ...(i.prefs && i.prefs.length > 1 ? { prefs: i.prefs } : {}), field: i.field || [], type: i.type || 'その他', ...(i.kind ? { kind: i.kind } : {}) }))
     .sort((a, b) => a.deadline.localeCompare(b.deadline) || a.org.localeCompare(b.org, 'ja'));
   const byOrg = {};
   for (const i of open) if (i.org_id && i.source !== 'local-rss') (byOrg[i.org_id] ||= []).push({ title: i.title, url: i.url, deadline: i.deadline, first_seen: i.first_seen });
@@ -123,7 +152,7 @@ function exportAll(now = today()) {
   return { items, open, byOrg };
 }
 
-module.exports = { normTitle, cleanTitle, tags, LEVELS, SOURCES, GENERIC, NOT_YET, MAX_DAYS, DB, OPEN, OPEN_BY_ORG, today, makeId, fromOrgId, load, save, classify, upsert, buildOpen, exportAll };
+module.exports = { kouikiPrefs, assignKouiki, KOUIKI_PREFS, normTitle, cleanTitle, tags, LEVELS, SOURCES, GENERIC, NOT_YET, MAX_DAYS, DB, OPEN, OPEN_BY_ORG, today, makeId, fromOrgId, load, save, classify, upsert, buildOpen, exportAll };
 
 if (require.main === module) {
   const cmd = process.argv[2];

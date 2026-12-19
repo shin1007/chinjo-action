@@ -118,3 +118,32 @@ test('公開用 open.json：分野が1つも付かない案件は、募集中の
   const none = open.items.filter((i) => !i.field.length).length;
   assert.ok(none / open.items.length < 0.02, `分野なしが ${none}/${open.items.length} 件。題名を見て scripts/intake/pubcom-tags.js に語を足してください`);
 });
+
+test('広域連合：機関名・表から都道府県を割り当て、「その他」から「都道府県」へ移す', () => {
+  assert.deepStrictEqual(db.kouikiPrefs('茨城県後期高齢者医療広域連合'), ['茨城県']);
+  assert.deepStrictEqual(db.kouikiPrefs('北海道後期高齢者医療広域連合'), ['北海道']);
+  assert.deepStrictEqual(db.kouikiPrefs('東京都後期高齢者医療広域連合'), ['東京都']);
+  assert.deepStrictEqual(db.kouikiPrefs('後志広域連合'), ['北海道']);
+  assert.deepStrictEqual(db.kouikiPrefs('関西広域連合'), ['滋賀県', '京都府', '大阪府', '兵庫県', '奈良県', '和歌山県', '鳥取県', '徳島県']);
+  assert.deepStrictEqual(db.kouikiPrefs('情報処理推進機構'), []);
+  assert.deepStrictEqual(db.kouikiPrefs('東京都立大学広域連合'), ['東京都']); // 名前が都道府県で始まれば、その都道府県
+  // 台帳にある広域連合は、すべて割り当てられる（割り当てられない広域連合を取り込み元に足したら、表に足す）
+  const src = JSON.parse(fs.readFileSync(path.join(__dirname, '../scripts/intake/pubcom-other-sources.json'), 'utf8'));
+  for (const s of src.filter((x) => /広域連合/.test(x.org))) assert.ok(db.kouikiPrefs(s.org).length, `${s.org} に都道府県がない`);
+
+  const ex = (o) => mk({ source: 'other-page', level: 'その他', pref: '', org_id: undefined, ...o });
+  const items = [
+    ex({ id: 'k1', org: '茨城県後期高齢者医療広域連合', url: 'https://example.jp/k1', title: '保険料率の改定（案）' }),
+    ex({ id: 'k2', org: '関西広域連合', url: 'https://example.jp/k2', title: '広域計画（案）' }),
+    ex({ id: 'k3', org: '情報処理推進機構', url: 'https://example.jp/k3', title: '指針（案）' }),
+  ];
+  db.classify(items, NOW);
+  db.classify(items, NOW); // 2回かけても同じ
+  const [k1, k2, k3] = items;
+  assert.deepStrictEqual([k1.level, k1.pref, k1.prefs], ['都道府県', '茨城県', undefined]);
+  assert.deepStrictEqual([k2.level, k2.pref, k2.prefs.length], ['都道府県', '滋賀県', 8]);
+  assert.deepStrictEqual([k3.level, k3.pref], ['その他', '']);
+  const out = db.buildOpen(items, NOW).open.items;
+  assert.strictEqual(out.find((i) => i.org === '関西広域連合').prefs.length, 8);
+  assert.strictEqual(out.find((i) => i.org === '茨城県後期高齢者医療広域連合').prefs, undefined);
+});
