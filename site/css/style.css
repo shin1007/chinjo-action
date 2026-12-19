@@ -1261,11 +1261,9 @@ body.wz-noscroll { overflow: hidden; }
 .pc-left { font-weight: 700; }
 .pc-org { overflow-wrap: anywhere; line-height: 1.5; }
 .pc-title { display: inline-block; padding: 2px 0; font-weight: 600; }
-.pc-title::after { content: " ↗"; font-size: 0.8em; color: var(--muted); }
 .pc-badge { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.8rem; }
-.pc-badge-unknown { color: var(--muted); }
 .pc-badge-open { border-color: var(--main); }
-.pc-badge-limit { border-color: #b45309; color: #92400e; font-weight: 700; }
+.pc-badge-limit { border-color: transparent; color: #92400e; font-weight: 700; }
 .pc-who > summary { cursor: pointer; list-style: none; }
 .pc-who > summary::-webkit-details-marker { display: none; }
 .pc-top { position: fixed; right: 16px; bottom: 16px; z-index: 6; min-width: 44px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--main); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
