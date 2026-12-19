@@ -1242,7 +1242,10 @@ body.wz-noscroll { overflow: hidden; }
 /* /public-comment（パブリックコメント一覧） */
 .pc-overview { margin: 8px 0 12px; padding: 10px 14px; border-left: 4px solid var(--main); background: var(--accent-soft); font-weight: 600; }
 .pc-notes > summary { cursor: pointer; }
-.pc-h { margin: 0 0 6px; font-size: 1rem; }
+.guide .pc-h { margin: 0 0 6px; font-size: 1rem; }
+.pc-group input[type="search"] { display: block; width: 100%; padding: 9px; border: 1px solid var(--field-line); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; }
+.pc-dl > span { display: block; }
+.pc-table .pc-day { display: none; }
 .pc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 12px 0 0; }
 .pc-sort { display: inline-flex; align-items: center; gap: 8px; }
 .my-place-search { position: relative; }
@@ -1279,6 +1282,13 @@ body.wz-noscroll { overflow: hidden; }
   .pc-table thead { position: absolute; left: -9999px; }
   .pc-table tr:not(.pc-day) { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
   .pc-table td { border: 0; padding: 6px 12px; }
-  .pc-table td::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--muted); }
+  /* ラベル行は出さない。日付と「あと○日」は1行 */
+  .pc-dl { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; }
+  .pc-dl > span { display: inline; }
+  .pc-table .pc-day { display: block; }
+  .pc-grouped .pc-dl-cell .pc-dl, .pc-grouped .pc-dl-cell .pc-notime { display: none; }
+  .pc-grouped .pc-dl-cell { padding: 0 12px; }
+  .pc-grouped .pc-dl-cell:not(:has(.pc-tags:not(.pc-notime))) { display: none; }
+  .pc-notime { display: none; }
   .pc-table .pc-day th { position: sticky; top: 56px; z-index: 3; margin: 8px 0 6px; border-radius: 6px; }
 }

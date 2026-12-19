@@ -28,8 +28,15 @@ const pcBreakOrg = (org) => {
   out.push(s.slice(from).trim());
   return out.filter(Boolean);
 };
+// ローマ字で探す（ヘボン式・訓令式どちらでも）。かなの語と、市区町村・都道府県の読みを、ローマ字にそろえた文字列（語の切れ目は空白）にして比べる。
+// yomi は site/js/yomi.js の Yomi
+const PC_KANA_RUN = /[ぁ-ゖァ-ヺー]+/g;
+const pcRomaHay = (text, yomi) => (String(text || '').match(PC_KANA_RUN) || [])
+  .map((k) => yomi.normalize(yomi.kanaToRoma(yomi.toKata(k)))).join(' ');
+const pcIsRoma = (t) => t.length >= 3 && /^[a-z'-]+$/.test(t);
+const pcTokenHit = (hay, roma, t, yomi) => hay.includes(t) || (pcIsRoma(t) && !!roma && roma.includes(yomi.normalize(t)));
 /* global module */
-if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakOrg };
+if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakOrg, pcRomaHay, pcIsRoma, pcTokenHit };
 
 (() => {
   if (typeof document === 'undefined') return;
@@ -54,6 +61,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
   const normQ = (s) => String(s || '').normalize('NFKC').toLowerCase().replace(/子供|子ども|コドモ/g, 'こども').replace(/[ヶヵ]/g, 'ケ');
   const tokens = (q) => normQ(q).split(/[\s　,、，]+/).filter(Boolean);
 
+  let romaOn = false; // ローマ字の読みの表（yomi.js・kana.js）を読み込み済みか
   let all = [];
   let who = {}; // 意見を出せる人（site/data/pubcom-eligibility.json。公式ページの記載を確かめた自治体だけ。org_id「都道府県/市区町村」が鍵）
   let meta = { checked: '', fields: [] };
@@ -79,7 +87,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
   const matches = (i, skip) => (skip === 'level' || !sel.level.size || has.level(i, sel.level))
     && (skip === 'field' || !sel.field.size || has.field(i, sel.field))
     && (!(sel.mine && place) || mineOf(i))
-    && (!sel.q || tokens(sel.q).every((t) => i.hay.includes(t)));
+    && (!sel.q || tokens(sel.q).every((t) => (romaOn ? pcTokenHit(i.hay, i.roma, t, window.Yomi) : i.hay.includes(t))));
 
   // ---- URL ----
   const readUrl = () => {
@@ -200,19 +208,33 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     const box = el('div');
     // 年は今年と違うときだけ付ける（列を狭くして、案件名の欄を広く取る）
     const yr = i.deadline.slice(0, 4) === today.slice(0, 4) ? '' : `${i.deadline.slice(0, 4)}年`;
-    box.appendChild(el('div', 'pc-date', `${yr}${jpDay(i.deadline)}`));
-    box.appendChild(el('div', 'pc-left', leftText(i.deadline)));
-    box.appendChild(el('div', 'pc-tags hint-sm', i.time ? `${i.time}まで` : '時刻は元のページで確認'));
+    const main = el('div', 'pc-dl');
+    main.appendChild(el('span', 'pc-date', `${yr}${jpDay(i.deadline)}`));
+    main.appendChild(el('span', 'pc-left', leftText(i.deadline)));
+    box.appendChild(main);
+    box.appendChild(el('div', `pc-tags hint-sm${i.time ? '' : ' pc-notime'}`, i.time ? `${i.time}まで` : '時刻は元のページで確認'));
     return box;
+  };
+  // スマホでは、締切順のとき日付ごとにまとめる（見出し「12月25日（木）　あと5日」）。ふつうの画面では見出しを隠し、締切の列に日付を出す
+  const dayHead = (d) => {
+    const tr = document.createElement('tr');
+    tr.className = 'pc-day';
+    const th = el('th', null, `${d.slice(0, 4) === today.slice(0, 4) ? '' : `${d.slice(0, 4)}年`}${jpDay(d)}　${leftText(d)}`);
+    th.colSpan = 3;
+    tr.appendChild(th);
+    return tr;
   };
 
   const render = () => {
     const list = all.filter((i) => matches(i)).sort(sorters[sel.sort]);
     rowsEl.textContent = '';
     const shown = list.slice(0, limit);
+    rowsEl.classList.toggle('pc-grouped', sel.sort === 'deadline');
+    let lastDay = '';
     for (const i of shown) {
+      if (sel.sort === 'deadline' && i.deadline !== lastDay) { rowsEl.appendChild(dayHead(i.deadline)); lastDay = i.deadline; }
       const tr = document.createElement('tr');
-      addCell(tr, '締切', deadlineCell(i));
+      addCell(tr, '締切', deadlineCell(i)).className = 'pc-dl-cell';
       // 機関の欄には機関名（と、確かめた「対象」）だけを出す。区分・分野は上の条件欄で絞る
       const orgCell = el('div');
       orgCell.append(orgNode(i.org));
@@ -241,8 +263,31 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     const n = all.length;
     const t = all.filter((i) => i.deadline === today).length;
     $('pcOverview').textContent = n
-      ? `いま募集中：全${n}件（今日が締切：${t}件）｜データ更新日：${jpDate(meta.checked)}｜国は毎日、自治体は週1回の更新です。載っていない自治体・機関があります（詳しくは下の「見るときの注意」）。`
+      ? `いま募集中：全${n}件（今日が締切：${t}件）｜データ更新日：${jpDate(meta.checked)}｜載っていない自治体・機関があります（詳しくは下の「見るときの注意」）。`
       : '募集中の案件を読み取れませんでした。';
+  };
+
+  // ローマ字で探すときだけ、読みの表を読み込む（yomi.js と、市区町村の読みの kana.js）
+  const loadScript = (src) => new Promise((resolve) => {
+    const sc = document.createElement('script');
+    sc.src = src; sc.onload = resolve; sc.onerror = resolve;
+    document.head.appendChild(sc);
+  });
+  let romaLoading = null;
+  const needRoma = (q) => !romaOn && tokens(q).some(pcIsRoma);
+  const ensureRoma = () => {
+    romaLoading ||= Promise.all([window.Yomi ? 0 : loadScript('/js/yomi.js'), window.KANA ? 0 : loadScript('/data/kana.js')]).then(() => {
+      if (!window.Yomi) return;
+      const K = window.KANA || {};
+      for (const i of all) {
+        const pk = K[i.pref] || {};
+        const muni = i.level === '市区町村' ? i.org.replace(i.pref, '').trim() : '';
+        const yomi = [...prefsOf(i).map((p) => (K[p] || {})['@']), muni && (pk[muni] || pk[MyPlace.norm(i.pref, muni)])].filter(Boolean).join(' ');
+        i.roma = pcRomaHay(`${normQ(i.title)} ${yomi}`, window.Yomi);
+      }
+      romaOn = true;
+    });
+    return romaLoading;
   };
 
   // 条件を変えたら、また先頭から
@@ -267,6 +312,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     buildChips();
     place = MyPlace.mountSearch($('pcPlace'), (pl) => { place = pl; sel.mine = !!pl; change(); });
     readUrl();
+    if (needRoma(sel.q)) await ensureRoma();
     // スマホでは、条件を選んでいなければ、絞り込みを閉じて始める
     if (window.matchMedia('(max-width: 640px)').matches && !location.search) $('pcBox').open = false;
     overview();
@@ -281,7 +327,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     change();
   });
   $('pcSort').addEventListener('change', () => { sel.sort = $('pcSort').value; change(); });
-  $('pcWord').addEventListener('input', () => { sel.q = $('pcWord').value.trim(); change(); });
+  $('pcWord').addEventListener('input', async () => {
+    sel.q = $('pcWord').value.trim();
+    if (needRoma(sel.q)) await ensureRoma();
+    if (sel.q === $('pcWord').value.trim()) change();
+  });
   $('pcFilter').addEventListener('submit', (e) => e.preventDefault());
   $('pcReset').addEventListener('click', () => {
     sel.level.clear(); sel.field.clear(); sel.q = ''; sel.mine = false;

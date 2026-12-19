@@ -56,7 +56,11 @@ test('一覧の表示：チェックボックス・未確認バッジ・日付�
   const js = fs.readFileSync(`${__dirname}/../site/js/public-comment-list.js`, 'utf8');
   const css = fs.readFileSync(`${__dirname}/../site/css/style.css`, 'utf8');
   for (const id of ['pcMine', 'pcOther']) assert.ok(!html.includes(`id="${id}"`) && !js.includes(`$('${id}')`), id);
-  assert.ok(!js.includes('対象：未確認') && !js.includes("'pc-day'") && !js.includes('NONE}`'), '未確認・日付見出し・区分/分野の小文字');
+  assert.ok(!js.includes('対象：未確認') && !js.includes('NONE}`'), '未確認・区分/分野の小文字');
+  assert.ok(!/\.pc-table td::before/.test(css), 'スマホのカードに「締切」「案件」のラベル行を出さない');
+  assert.ok(!html.includes('国や自治体が、計画や条例などの「案」について、いま意見を募集しているものの一覧です'), 'ページ冒頭の説明文は置かない');
+  assert.ok(/<fieldset class="pc-group"><legend>ことば<\/legend>/.test(html), 'ことばは区分・分野と同じ枠＋legend');
+  assert.ok(/\.guide \.pc-h \{ margin: 0/.test(css), '地域の絞り込みの見出しの上に空白を作らない');
   assert.ok(!/\.pc-title::after/.test(css), '案件名のうしろに印を付けない');
   assert.ok(/\.pc-badge-limit \{ border-color: transparent/.test(css), '制限ありの枠線は出さない');
 });
@@ -101,4 +105,34 @@ test('/public-comment：JS の指紋（?v=）が最新（直したら node scrip
     assert.strictEqual(apply(page, html), html, `${page} の JS の ?v= が古い`);
     for (const src of PAGES[page]) assert.match(html, new RegExp(`src="${src.replace(/[./]/g, '\\$&')}\\?v=[0-9a-f]{8}"`), `${src} に ?v= が無い`);
   }
+});
+
+test('ことばの検索：ローマ字（ヘボン式・訓令式）で、かなの語と市区町村・都道府県の読みに当たる', () => {
+  const fs = require('node:fs');
+  const vm = require('node:vm');
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(`${__dirname}/../site/js/yomi.js`, 'utf8'), ctx);
+  const { pcRomaHay, pcTokenHit } = require('../site/js/public-comment-list.js');
+  const y = ctx.window.Yomi;
+  const hit = (title, yomi, q) => pcTokenHit(title, pcRomaHay(`${title} ${yomi}`, y), q, y);
+  assert.ok(hit('こども計画（案）', '', 'kodomo'));
+  assert.ok(hit('東京都 新宿区 計画', 'トウキョウト シンジュクク', 'tokyo'));
+  assert.ok(hit('東京都 新宿区 計画', 'トウキョウト シンジュクク', 'toukyou'));
+  assert.ok(hit('東京都 新宿区 計画', 'トウキョウト シンジュクク', 'sinjuku'));
+  assert.ok(hit('東京都 新宿区 計画', 'トウキョウト シンジュクク', 'shinjuku'));
+  assert.ok(hit('千葉県 千葉市', 'チバケン チバシ', 'tiba'));
+  assert.ok(hit('千葉県 千葉市', 'チバケン チバシ', 'chiba'));
+  assert.ok(!hit('千葉県 千葉市', 'チバケン チバシ', 'kodomo'));
+  // かな・漢字は従来どおり（ローマ字の読みに頼らない）
+  assert.ok(hit('子ども計画', '', '計画') && !hit('子ども計画', '', '条例'));
+});
+
+test('スマホの一覧：締切順は日付ごとにまとめ、日付と「あと○日」を1行にする', () => {
+  const fs = require('node:fs');
+  const js = fs.readFileSync(`${__dirname}/../site/js/public-comment-list.js`, 'utf8');
+  const css = fs.readFileSync(`${__dirname}/../site/css/style.css`, 'utf8');
+  assert.ok(js.includes("'pc-day'") && js.includes("'pc-dl'"));
+  assert.ok(/\.pc-table \.pc-day \{ display: none; \}/.test(css), 'ふつうの画面では日付見出しを隠す');
+  assert.ok(/\.pc-grouped \.pc-dl-cell \.pc-dl/.test(css), 'まとめたときはカードの日付を繰り返さない');
 });
