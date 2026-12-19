@@ -1,7 +1,36 @@
 // /public-comment：いま募集中のパブリックコメントの一覧。site/data/pubcom/open.json（案件の台帳 items.jsonl から scripts/intake/pubcom-db.js export が作る）を読む
 // 絞り込み：区分・分野・種類はチェックボックス（同じ項目の中は「どれか」、項目が違えば「すべてに」）。都道府県・ことば（空白か読点で区切るとAND）・並び順は別。
 // 条件は URL（?level=&field=&type=&pref=&q=&sort=&mine=&other=）に入れる
+// 機関名を読みやすい位置で区切る（改行は最大2回）。表示の「機関・対象」欄で使う。短い名前・空白を含む名前（部署名つきなど）は区切らない
+const PC_PREFS = /^(北海道|(?:東京|京都|大阪)[都府]|.{2,3}県)/;
+const PC_WORDS = ['広域連合', '推進機構', '総合機構', '医療機構', '振興機構', '支援機構', '研究機構', '年金基金', '事業団'];
+const pcBreakOrg = (org) => {
+  const s = String(org || '');
+  if (s.length <= 6) return [s];
+  const cuts = new Set();
+  let rest = s;
+  const m = PC_PREFS.exec(s);
+  if (m && s.length > 8 && s.length > m[0].length + 1) { // 都道府県名のあとで区切る（「鹿児島県 鹿児島市」の空白も区切りにする）
+    cuts.add(m[0].length);
+    if (s[m[0].length] === ' ') rest = s.slice(m[0].length + 1);
+  }
+  if (/\s/.test(rest.trim())) return cuts.size ? [m[0], rest.trim()] : [s];
+  const base = s.length - rest.length;
+  for (const w of PC_WORDS) {
+    const k = rest.indexOf(w, 2);
+    if (k > 0) cuts.add(base + k);
+  }
+  const pts = [...cuts].sort((a, b) => a - b).slice(0, 2);
+  const out = [];
+  let from = 0;
+  for (const c of pts) { const part = s.slice(from, c).trim(); if (part) out.push(part); from = c; }
+  out.push(s.slice(from).trim());
+  return out.filter(Boolean);
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakOrg };
+
 (() => {
+  if (typeof document === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const rowsEl = $('pcRows');
   if (!rowsEl) return;
@@ -77,6 +106,13 @@
 
   // ---- 画面 ----
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  // 機関名：区切り位置に <br> を入れる（検索・並べ替えは元の名前のまま）
+  const orgNode = (org) => {
+    const d = el('div', 'pc-org');
+    pcBreakOrg(org).forEach((part, n) => { if (n) d.appendChild(document.createElement('br')); d.append(part); });
+    d.title = org;
+    return d;
+  };
   const addCell = (tr, label, node) => {
     const td = document.createElement('td');
     td.dataset.label = label;
@@ -227,7 +263,7 @@
       addCell(tr, '締切', deadlineCell(i));
       // 区分・分野・種類は、案件名の欄ではなく、機関の欄に控えめに出す（絞り込みは上の条件欄で行う）
       const orgCell = el('div');
-      orgCell.append(el('div', null, i.org), whoNode(i),
+      orgCell.append(orgNode(i.org), whoNode(i),
         el('div', 'pc-tags hint-sm', `${i.level}／${i.field.length ? i.field.join('・') : NONE}／${i.type}`));
       addCell(tr, '機関・対象', orgCell);
       const a = el('a', 'pc-title', i.title);
