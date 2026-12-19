@@ -69,5 +69,121 @@
     show();
     return place;
   };
-  window.MyPlace = { mount, get, set: save, same, norm };
+
+  // ---- 1つの入力欄で選ぶ版（/public-comment）：郵便番号・都道府県名・市区町村名（漢字・かな）を入れると候補が出る ----
+  let kanaLoading = null;
+  const needKana = () => {
+    if (window.KANA || kanaLoading) return kanaLoading;
+    kanaLoading = new Promise((resolve) => {
+      const sc = document.createElement('script');
+      sc.src = '/data/kana.js';
+      sc.onload = sc.onerror = resolve;
+      document.head.append(sc);
+    });
+    return kanaLoading;
+  };
+  // 比べるときは、全角半角・カタカナ／ひらがな・空白の違いを無くす
+  const fold = (s) => String(s || '').normalize('NFKC').replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/[\s\u3000]/g, '').toLowerCase();
+  const candidates = (q) => {
+    const k = fold(q);
+    if (!k) return [];
+    const M = window.MUNICIPALITIES || {};
+    const K = window.KANA || {};
+    const prefHit = [];
+    const muniHit = [];
+    for (const p of Object.keys(M)) {
+      const pk = fold((K[p] || {})['@']);
+      const pn = fold(p);
+      if (pn.startsWith(k) || pn.replace(/[都道府県]$/, '').startsWith(k) || (pk && pk.startsWith(k))) prefHit.push({ pref: p, muni: '', label: `${p}（県内すべて）` });
+      for (const m of M[p]) {
+        const mn = fold(m);
+        const mk = fold((K[p] || {})[m]);
+        const whole = fold(p) + mn; // 「東京新宿」「東京都新宿区」のように、県名と続けて入れたとき
+        const wholeK = pk && mk ? pk + mk : '';
+        if (mn.includes(k) || (mk && mk.includes(k)) || whole.includes(k) || (wholeK && wholeK.includes(k))) {
+          muniHit.push({ pref: p, muni: m, label: `${p} ${m}`, rank: mn.startsWith(k) || (mk && mk.startsWith(k)) ? 0 : 1 });
+        }
+      }
+    }
+    muniHit.sort((a, b) => a.rank - b.rank);
+    return [...prefHit, ...muniHit].slice(0, 12);
+  };
+
+  const mountSearch = (box, onChange) => {
+    let place = get();
+    let items = [];
+    let active = -1;
+    box.textContent = '';
+    box.className = `${box.className} my-place`.trim();
+    const input = el('input', null, { type: 'search', id: `${box.id || 'mp'}-q`, autocomplete: 'off', placeholder: '例：100-0001、新宿区、しんじゅく、愛知県', role: 'combobox' });
+    input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('aria-autocomplete', 'list');
+    const list = el('ul', null, { className: 'my-place-list', role: 'listbox', hidden: true });
+    list.id = `${input.id}-list`;
+    input.setAttribute('aria-controls', list.id);
+    const label = el('label', '郵便番号、または自治体の名前（漢字・ひらがな・カタカナ）');
+    label.htmlFor = input.id;
+    const status = el('p', null, { className: 'hint-sm', role: 'status' });
+    const forget = el('button', '選んだ地域を忘れる', { type: 'button', className: 'btn btn-small' });
+    const wrap = el('div', null, { className: 'find-card my-place-search' });
+    wrap.append(label, input, list);
+    const show = () => {
+      status.textContent = place ? `いま：${place.pref}${place.muni}（この端末のブラウザに保存しています）` : '';
+      forget.hidden = !place;
+    };
+    const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
+    const paint = () => {
+      list.textContent = '';
+      items.forEach((c, n) => {
+        const li = el('li', c.label, { role: 'option', id: `${list.id}-${n}` });
+        li.setAttribute('aria-selected', String(n === active));
+        li.addEventListener('mousedown', (e) => { e.preventDefault(); choose(c); });
+        list.append(li);
+      });
+      list.hidden = !items.length;
+      input.setAttribute('aria-expanded', String(!!items.length));
+      if (active >= 0) input.setAttribute('aria-activedescendant', `${list.id}-${active}`); else input.removeAttribute('aria-activedescendant');
+    };
+    const set = (p) => { place = p; save(p); show(); onChange(place); };
+    const choose = (c) => { input.value = ''; items = []; close(); set({ pref: c.pref, muni: c.muni }); };
+    const update = async () => {
+      const raw = input.value.trim();
+      const digits = raw.normalize('NFKC').replace(/[-\s]/g, '');
+      if (/^\d+$/.test(digits)) { // 郵便番号
+        items = [];
+        if (digits.length === 7) {
+          const p = await lookup(digits);
+          if (p) { input.value = ''; close(); set(p); return; }
+          status.textContent = 'その郵便番号は見つかりませんでした。自治体の名前でも探せます。';
+        } else status.textContent = place ? `いま：${place.pref}${place.muni}` : '郵便番号は7けたで入れてください。';
+        paint();
+        return;
+      }
+      show();
+      if (raw && !window.KANA) await needKana(); // ひらがな・カタカナで探すときに、読みの表を読み込む
+      items = candidates(input.value);
+      active = -1;
+      if (raw && !items.length) status.textContent = '当てはまる自治体がありません。';
+      paint();
+    };
+    input.addEventListener('input', update);
+    input.addEventListener('focus', () => { if (input.value.trim()) update(); else needKana(); });
+    input.addEventListener('blur', () => setTimeout(close, 120));
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!items.length) return;
+        e.preventDefault();
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        paint();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (items.length) choose(items[active >= 0 ? active : 0]);
+      } else if (e.key === 'Escape') close();
+    });
+    forget.addEventListener('click', () => { input.value = ''; items = []; close(); set(null); });
+    box.append(wrap, status, forget);
+    show();
+    return place;
+  };
+  window.MyPlace = { mount, mountSearch, get, set: save, same, norm, candidates };
 })();

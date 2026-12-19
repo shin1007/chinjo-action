@@ -37,3 +37,33 @@ test('機関名の区切り：語の切れ目で最大2回、短い名前・空�
     assert.strictEqual(r.join(''), s, '文字は増減しない');
   }
 });
+
+test('一覧の絞り込み：統合・削除した部品が残っていない', () => {
+  const fs = require('node:fs');
+  const html = fs.readFileSync(`${__dirname}/../site/public-comment.html`, 'utf8');
+  const js = fs.readFileSync(`${__dirname}/../site/js/public-comment-list.js`, 'utf8');
+  for (const id of ['pcPref', 'pcJump', 'pcTypes']) {
+    assert.ok(!html.includes(`id="${id}"`) && !js.includes(`$('${id}')`), id);
+  }
+  assert.ok(html.indexOf('id="pcReset"') < html.indexOf('id="pcSort"') && html.indexOf('id="pcSort"') - html.indexOf('id="pcReset"') < 400, '並び順は条件解除の隣');
+  assert.ok(html.includes('id="pcPlace"') && !/<details[^>]*id="pcMineBox"/.test(html), '地域の絞り込みは最初から表示');
+  assert.ok(js.includes('mountSearch'));
+});
+
+test('MyPlace.candidates：漢字・かな・県名つきで候補が出る', () => {
+  global.window = {};
+  require('../site/data/municipalities.js');
+  require('../site/data/kana.js');
+  const vm = require('node:vm');
+  const src = require('node:fs').readFileSync(`${__dirname}/../site/js/my-place.js`, 'utf8');
+  const w = global.window;
+  vm.runInNewContext(src, { window: w, document: {}, localStorage: {}, fetch: () => {}, String, Object, JSON });
+  const c = w.MyPlace.candidates;
+  assert.ok(c('新宿').some((x) => x.pref === '東京都' && x.muni === '新宿区'));
+  assert.ok(c('しんじゅく').some((x) => x.muni === '新宿区'), 'ひらがな');
+  assert.ok(c('シンジュク').some((x) => x.muni === '新宿区'), 'カタカナ');
+  assert.ok(c('東京都新宿').some((x) => x.muni === '新宿区'), '県名つき');
+  assert.ok(c('愛知').some((x) => x.pref === '愛知県' && x.muni === ''), '都道府県');
+  assert.strictEqual(c('').length, 0);
+  delete global.window;
+});
