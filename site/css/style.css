@@ -1241,7 +1241,15 @@ body.wz-noscroll { overflow: hidden; }
 
 /* /public-comment（パブリックコメント一覧） */
 .pc-overview { margin: 8px 0 12px; padding: 10px 14px; border-left: 4px solid var(--main); background: var(--accent-soft); font-weight: 600; }
-.pc-notes > summary, #pcMineBox > summary { cursor: pointer; }
+.pc-notes > summary { cursor: pointer; }
+.pc-h { margin: 0 0 6px; font-size: 1rem; }
+.pc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 12px 0 0; }
+.pc-sort { display: inline-flex; align-items: center; gap: 8px; }
+.my-place-search { position: relative; }
+.my-place-list { position: absolute; left: 0; right: 0; z-index: 8; margin: 2px 0 0; padding: 4px 0; list-style: none; max-height: 18rem; overflow-y: auto; border: 1px solid var(--main); border-radius: 8px; background: var(--surface); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+.my-place-list[hidden] { display: none; }
+.my-place-list li { padding: 10px 14px; cursor: pointer; }
+.my-place-list li:hover, .my-place-list li[aria-selected="true"] { background: var(--accent-soft); }
 .pc-check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .pc-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--main); }
 .pc-active { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; padding: 8px 10px; border: 1px solid var(--main); border-radius: 8px; background: var(--surface); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); font-size: 0.9rem; }
@@ -1261,10 +1269,10 @@ body.wz-noscroll { overflow: hidden; }
 .pc-who > summary { cursor: pointer; list-style: none; }
 .pc-who > summary::-webkit-details-marker { display: none; }
 .pc-top { position: fixed; right: 16px; bottom: 16px; z-index: 6; min-width: 44px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--main); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
-.pc-top[hidden], #pcJumpLabel[hidden] { display: none; }
+.pc-top[hidden] { display: none; }
 @media (max-width: 640px) {
   .pc-chip { min-height: 44px; padding: 8px 14px; }
-  .pc-box > summary, .pc-notes > summary, #pcMineBox > summary { min-height: 44px; display: flex; align-items: center; }
+  .pc-box > summary, .pc-notes > summary { min-height: 44px; display: flex; align-items: center; }
   .pc-box select, .pc-box input[type="search"], .pc-box .btn { min-height: 44px; }
   .pc-title { padding: 10px 0; min-height: 44px; }
   .pc-who > summary, .pc-x { min-height: 44px; display: inline-flex; align-items: center; }

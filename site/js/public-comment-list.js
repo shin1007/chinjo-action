@@ -1,6 +1,7 @@
 // /public-comment：いま募集中のパブリックコメントの一覧。site/data/pubcom/open.json（案件の台帳 items.jsonl から scripts/intake/pubcom-db.js export が作る）を読む
-// 絞り込み：区分・分野・種類はチェックボックス（同じ項目の中は「どれか」、項目が違えば「すべてに」）。都道府県・ことば（空白か読点で区切るとAND）・並び順は別。
-// 条件は URL（?level=&field=&type=&pref=&q=&sort=&mine=&other=）に入れる
+// 絞り込み：区分・分野はチェックボックス（同じ項目の中は「どれか」、項目が違えば「すべてに」）。ことば（空白か読点で区切るとAND）・並び順は別。
+// 地域は「あなたの地域に絞る」の1つの入力欄（郵便番号・自治体名）で選び、この端末のブラウザにだけ保存する。
+// 条件は URL（?level=&field=&q=&sort=&mine=&other=）に入れる
 // 機関名を読みやすい位置で区切る（改行は最大2回）。表示の「機関・対象」欄で使う。短い名前・空白を含む名前（部署名つきなど）は区切らない
 const PC_PREFS = /^(北海道|(?:東京|京都|大阪)[都府]|.{2,3}県)/;
 const PC_WORDS = ['広域連合', '推進機構', '総合機構', '医療機構', '振興機構', '支援機構', '研究機構', '年金基金', '事業団'];
@@ -54,9 +55,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
 
   let all = [];
   let who = {}; // 意見を出せる人（site/data/pubcom-eligibility.json。公式ページの記載を確かめた自治体だけ。org_id「都道府県/市区町村」が鍵）
-  let meta = { checked: '', fields: [], types: [] };
+  let meta = { checked: '', fields: [] };
   let levels = [];
-  const sel = { level: new Set(), field: new Set(), type: new Set(), pref: '', q: '', mine: false, other: false, sort: 'deadline' };
+  const sel = { level: new Set(), field: new Set(), q: '', mine: false, other: false, sort: 'deadline' };
   let place = null; // 自分の自治体（この端末に保存したもの）
   // 全件（900件を超える）を一度に描くとスマホで重いので、50件ずつ出す（「もっと見る」で足す）
   const PAGE = 50;
@@ -72,21 +73,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
   const has = {
     level: (i, set) => set.has(i.level),
     field: (i, set) => (i.field.length ? i.field.some((f) => set.has(f)) : set.has(NONE)),
-    type: (i, set) => set.has(i.type),
   };
-  // skip の項目を除いた条件で絞る（各選択肢の件数を数えるため）。skip が 'pref' のときは、都道府県の条件を除く
+  // skip の項目を除いた条件で絞る（各選択肢の件数を数えるため）
   const matches = (i, skip) => (skip === 'level' || !sel.level.size || has.level(i, sel.level))
     && (skip === 'field' || !sel.field.size || has.field(i, sel.field))
-    && (skip === 'type' || !sel.type.size || has.type(i, sel.type))
     && (!(sel.mine && place) || mineOf(i))
-    && (skip === 'pref' || !sel.pref || prefsOf(i).includes(sel.pref))
     && (!sel.q || tokens(sel.q).every((t) => i.hay.includes(t)));
 
   // ---- URL ----
   const readUrl = () => {
     const p = new URLSearchParams(location.search);
-    for (const k of ['level', 'field', 'type']) sel[k] = new Set((p.get(k) || '').split(',').filter(Boolean));
-    sel.pref = p.get('pref') || '';
+    for (const k of ['level', 'field']) sel[k] = new Set((p.get(k) || '').split(',').filter(Boolean));
     sel.q = p.get('q') || '';
     sel.sort = ['deadline', 'new', 'org'].includes(p.get('sort')) ? p.get('sort') : 'deadline';
     sel.other = p.get('other') === '1';
@@ -94,8 +91,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
   };
   const writeUrl = () => {
     const p = new URLSearchParams();
-    for (const k of ['level', 'field', 'type']) if (sel[k].size) p.set(k, [...sel[k]].join(','));
-    if (sel.pref) p.set('pref', sel.pref);
+    for (const k of ['level', 'field']) if (sel[k].size) p.set(k, [...sel[k]].join(','));
     if (sel.q) p.set('q', sel.q);
     if (sel.sort !== 'deadline') p.set('sort', sel.sort);
     if (sel.other) p.set('other', '1');
@@ -157,17 +153,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     const add = (box, group, values) => { for (const v of values) $(box).appendChild(chip(group, v)); };
     add('pcLevels', 'level', levels);
     add('pcFields', 'field', [...meta.fields, NONE]);
-    add('pcTypes', 'type', meta.types);
-    for (const p of PREFS) { // 0件の県（鳥取県など）も出す
-      const o = document.createElement('option'); o.value = p; o.textContent = p; $('pcPref').appendChild(o);
-    }
   };
 
   // いまの条件を、外せる印で並べる（画面の上に付いてくる）
   const activeChips = () => {
     const out = [];
-    for (const g of ['level', 'field', 'type']) for (const v of sel[g]) out.push([g, v, v]);
-    if (sel.pref) out.push(['pref', sel.pref, `${sel.pref}の案件だけ`]);
+    for (const g of ['level', 'field']) for (const v of sel[g]) out.push([g, v, v]);
     for (const t of tokens(sel.q)) out.push(['q', t, `ことば：${t}`]);
     if (sel.mine && place) out.push(['mine', '', `国と${place.pref}${place.muni || ''}の案件だけ`]);
     if (sel.other && sel.mine && place) out.push(['other', '', '「その他」も含む']);
@@ -183,11 +174,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
       input.parentElement.querySelector('.pc-n').textContent = `（${n}）`;
       input.parentElement.classList.toggle('pc-zero', n === 0 && !input.checked);
     });
-    // 都道府県の件数（0件の県も選べる）
-    const byPref = {};
-    for (const i of all) if (matches(i, 'pref')) for (const p of prefsOf(i)) byPref[p] = (byPref[p] || 0) + 1;
-    [...$('pcPref').options].forEach((o) => { if (o.value) o.textContent = `${o.value}（${byPref[o.value] || 0}件）`; });
-    $('pcPref').value = sel.pref;
     $('pcWord').value = sel.q;
     $('pcSort').value = sel.sort;
     $('pcMine').checked = sel.mine && !!place;
@@ -240,10 +226,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     return box;
   };
 
-  let shownList = [];
   const render = () => {
     const list = all.filter((i) => matches(i)).sort(sorters[sel.sort]);
-    shownList = list;
     rowsEl.textContent = '';
     const shown = list.slice(0, limit);
     let prev = null;
@@ -252,7 +236,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
       if (k !== prev) {
         const h = document.createElement('tr');
         h.className = 'pc-day';
-        if (sel.sort === 'deadline') h.dataset.day = k;
         const th = el('th', null, groupText[sel.sort](k));
         th.colSpan = 3; th.scope = 'colgroup';
         h.appendChild(th);
@@ -261,10 +244,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
       }
       const tr = document.createElement('tr');
       addCell(tr, '締切', deadlineCell(i));
-      // 区分・分野・種類は、案件名の欄ではなく、機関の欄に控えめに出す（絞り込みは上の条件欄で行う）
+      // 区分・分野は、案件名の欄ではなく、機関の欄に控えめに出す（絞り込みは上の条件欄で行う）
       const orgCell = el('div');
       orgCell.append(orgNode(i.org), whoNode(i),
-        el('div', 'pc-tags hint-sm', `${i.level}／${i.field.length ? i.field.join('・') : NONE}／${i.type}`));
+        el('div', 'pc-tags hint-sm', `${i.level}／${i.field.length ? i.field.join('・') : NONE}`));
       addCell(tr, '機関・対象', orgCell);
       const a = el('a', 'pc-title', i.title);
       a.href = i.url; a.target = '_blank'; a.rel = 'noopener';
@@ -281,14 +264,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     const rest = list.length - shown.length;
     $('pcMore').hidden = rest <= 0;
     $('pcMore').textContent = `もっと見る（残り${rest}件。${Math.min(PAGE, rest)}件ずつ）`;
-    // 締切日へ移動（締切順のときだけ）
-    const days = {};
-    for (const i of list) days[i.deadline] = (days[i.deadline] || 0) + 1;
-    const jump = $('pcJump');
-    jump.textContent = '';
-    jump.appendChild(new Option('日付を選ぶ', ''));
-    for (const [d, n] of Object.entries(days)) jump.appendChild(new Option(`${jpDay(d)}（${n}件）`, d));
-    $('pcJumpLabel').hidden = sel.sort !== 'deadline' || !list.length;
     syncControls(list.length);
   };
 
@@ -310,17 +285,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
       const r = await fetch('/data/pubcom/open.json');
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
-      meta = { checked: data.checked || '', fields: data.fields || [], types: data.types || [] };
+      meta = { checked: data.checked || '', fields: data.fields || [] };
       all = (data.items || []).filter((i) => i.deadline >= today && isWebUrl(i.url)).map((i) => ({
-        ...i, field: i.field || [], type: i.type || 'その他',
-        hay: normQ(`${i.title} ${i.org} ${prefsOf(i).join(' ')} ${i.level} ${(i.field || []).join(' ')} ${i.type || ''}`),
+        ...i, field: i.field || [],
+        hay: normQ(`${i.title} ${i.org} ${prefsOf(i).join(' ')} ${i.level} ${(i.field || []).join(' ')}`),
       }));
     } catch (e) {
       all = [];
     }
     levels = LEVEL_ORDER.filter((l) => l !== 'その他' || all.some((i) => i.level === 'その他'));
     buildChips();
-    place = MyPlace.mount($('pcPlace'), (pl) => { place = pl; sel.mine = !!pl; change(); });
+    place = MyPlace.mountSearch($('pcPlace'), (pl) => { place = pl; sel.mine = !!pl; if (!pl) sel.other = false; change(); });
     readUrl();
     // スマホでは、条件を選んでいなければ、絞り込みを閉じて始める
     if (window.matchMedia('(max-width: 640px)').matches && !location.search) $('pcBox').open = false;
@@ -337,12 +312,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
   });
   $('pcMine').addEventListener('change', () => { sel.mine = $('pcMine').checked; change(); });
   $('pcOther').addEventListener('change', () => { sel.other = $('pcOther').checked; change(); });
-  $('pcPref').addEventListener('change', () => { sel.pref = $('pcPref').value; change(); });
   $('pcSort').addEventListener('change', () => { sel.sort = $('pcSort').value; change(); });
   $('pcWord').addEventListener('input', () => { sel.q = $('pcWord').value.trim(); change(); });
   $('pcFilter').addEventListener('submit', (e) => e.preventDefault());
   $('pcReset').addEventListener('click', () => {
-    sel.level.clear(); sel.field.clear(); sel.type.clear(); sel.pref = ''; sel.q = ''; sel.mine = false; sel.other = false;
+    sel.level.clear(); sel.field.clear(); sel.q = ''; sel.mine = false; sel.other = false;
     change();
   });
   // 外せる印
@@ -350,22 +324,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     const b = e.target.closest && e.target.closest('.pc-x');
     if (!b) return;
     const { g, v } = b.dataset;
-    if (['level', 'field', 'type'].includes(g)) sel[g].delete(v);
-    else if (g === 'pref') sel.pref = '';
+    if (['level', 'field'].includes(g)) sel[g].delete(v);
     else if (g === 'q') sel.q = tokens(sel.q).filter((t) => t !== v).join(' ');
     else if (g === 'mine') { sel.mine = false; sel.other = false; }
     else if (g === 'other') sel.other = false;
     change();
-  });
-  // 締切日へ移動：まだ描いていない日なら、そこまで描いてから動く
-  $('pcJump').addEventListener('change', () => {
-    const d = $('pcJump').value;
-    if (!d) return;
-    const idx = shownList.findIndex((i) => i.deadline === d);
-    if (idx >= limit) { limit = idx + PAGE; render(); }
-    const row = rowsEl.querySelector(`tr[data-day="${d}"]`);
-    if (row) row.scrollIntoView({ behavior: 'auto', block: 'start' });
-    $('pcJump').value = '';
   });
   // 先頭へ戻る
   const top = $('pcTop');
