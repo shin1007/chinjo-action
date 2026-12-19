@@ -1,5 +1,5 @@
 // おまかせ（omakase.html）で使うデータが、くじを引けるだけそろっているかを確かめる。
-// 実行：npm test（Node 20 以上）
+// 実行：npm test（Node 26 系）
 const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');

@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
       - run: node scripts/intake/pubcom-rss.js | tee out.txt
       - run: node --test test/local-public-comments.test.js test/pubcom-db.test.js
       - name: main に入れる
