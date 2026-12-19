@@ -54,10 +54,15 @@ function tagAll(items) {
   return items;
 }
 
+// 同じ案件かどうかを見る題名：全角半角・空白・「（別ウインドウで開く）」の違いを無くす（竹富町の「１１次」と「11次」が2行になっていた）
+const normTitle = (t) => String(t || '').normalize('NFKC').replace(/[（(]\s*別(?:ウインドウ|ウィンドウ|窓)[^）)]*[）)]/g, '').replace(/\s+/g, '').toLowerCase();
+
 // 状態を決める：closed（締切が過ぎた）／excluded（載せないもの。理由つき）／open（いま募集中）。同じ機関・同じ題名は、先に見たほうだけ残す
 function classify(items, now = today()) {
   const seen = new Set();
-  const ordered = [...items].sort((a, b) => (a.first_seen || '').localeCompare(b.first_seen || '') || a.id.localeCompare(b.id));
+  // 重なったときは、スマホ用の /sp/ の URL より、ふつうの URL を残す
+  const mobile = (i) => (/\/sp\//.test(i.url || '') ? 1 : 0);
+  const ordered = [...items].sort((a, b) => mobile(a) - mobile(b) || (a.first_seen || '').localeCompare(b.first_seen || '') || a.id.localeCompare(b.id));
   for (const i of ordered) {
     delete i.reason;
     if (!isWebUrl(i.url) || !i.title) { i.status = 'excluded'; i.reason = 'bad-url-or-title'; continue; }
@@ -66,7 +71,7 @@ function classify(items, now = today()) {
     if (GENERIC.test(i.title)) { i.status = 'excluded'; i.reason = 'generic-title'; continue; }
     if (NOT_YET.test(i.title)) { i.status = 'excluded'; i.reason = 'not-yet-open'; continue; }
     if (daysBetween(now, i.deadline) > MAX_DAYS) { i.status = 'excluded'; i.reason = 'far-deadline'; continue; }
-    const key = `${i.org}\n${i.title}`;
+    const key = `${i.org}\n${normTitle(i.title)}`;
     if (seen.has(key)) { i.status = 'excluded'; i.reason = 'duplicate'; continue; }
     seen.add(key);
     i.status = 'open';
@@ -108,7 +113,7 @@ function exportAll(now = today()) {
   return { items, open, byOrg };
 }
 
-module.exports = { tags, LEVELS, SOURCES, GENERIC, NOT_YET, MAX_DAYS, DB, OPEN, OPEN_BY_ORG, today, makeId, fromOrgId, load, save, classify, upsert, buildOpen, exportAll };
+module.exports = { normTitle, tags, LEVELS, SOURCES, GENERIC, NOT_YET, MAX_DAYS, DB, OPEN, OPEN_BY_ORG, today, makeId, fromOrgId, load, save, classify, upsert, buildOpen, exportAll };
 
 if (require.main === module) {
   const cmd = process.argv[2];
