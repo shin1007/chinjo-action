@@ -50,6 +50,17 @@ test('一覧の絞り込み：統合・削除した部品が残っていない',
   assert.ok(js.includes('mountSearch'));
 });
 
+test('一覧の表示：チェックボックス・未確認バッジ・日付見出し・外部リンクの印を出さない', () => {
+  const fs = require('node:fs');
+  const html = fs.readFileSync(`${__dirname}/../site/public-comment.html`, 'utf8');
+  const js = fs.readFileSync(`${__dirname}/../site/js/public-comment-list.js`, 'utf8');
+  const css = fs.readFileSync(`${__dirname}/../site/css/style.css`, 'utf8');
+  for (const id of ['pcMine', 'pcOther']) assert.ok(!html.includes(`id="${id}"`) && !js.includes(`$('${id}')`), id);
+  assert.ok(!js.includes('対象：未確認') && !js.includes("'pc-day'") && !js.includes('NONE}`'), '未確認・日付見出し・区分/分野の小文字');
+  assert.ok(!/\.pc-title::after/.test(css), '案件名のうしろに印を付けない');
+  assert.ok(/\.pc-badge-limit \{ border-color: transparent/.test(css), '制限ありの枠線は出さない');
+});
+
 test('MyPlace.candidates：漢字・かな・県名つきで候補が出る', () => {
   global.window = {};
   require('../site/data/municipalities.js');

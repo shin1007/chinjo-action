@@ -1,7 +1,7 @@
 // /public-comment：いま募集中のパブリックコメントの一覧。site/data/pubcom/open.json（案件の台帳 items.jsonl から scripts/intake/pubcom-db.js export が作る）を読む
 // 絞り込み：区分・分野はチェックボックス（同じ項目の中は「どれか」、項目が違えば「すべてに」）。ことば（空白か読点で区切るとAND）・並び順は別。
 // 地域は「あなたの地域に絞る」の1つの入力欄（郵便番号・自治体名）で選び、この端末のブラウザにだけ保存する。
-// 条件は URL（?level=&field=&q=&sort=&mine=&other=）に入れる
+// 条件は URL（?level=&field=&q=&sort=&mine=）に入れる
 // 機関名を読みやすい位置で区切る（改行は最大2回）。表示の「機関・対象」欄で使う。短い名前・空白を含む名前（部署名つきなど）は区切らない
 const PC_PREFS = /^(北海道|(?:東京|京都|大阪)[都府]|.{2,3}県)/;
 const PC_WORDS = ['広域連合', '推進機構', '総合機構', '医療機構', '振興機構', '支援機構', '研究機構', '年金基金', '事業団'];
@@ -58,7 +58,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
   let who = {}; // 意見を出せる人（site/data/pubcom-eligibility.json。公式ページの記載を確かめた自治体だけ。org_id「都道府県/市区町村」が鍵）
   let meta = { checked: '', fields: [] };
   let levels = [];
-  const sel = { level: new Set(), field: new Set(), q: '', mine: false, other: false, sort: 'deadline' };
+  const sel = { level: new Set(), field: new Set(), q: '', mine: false, sort: 'deadline' };
   let place = null; // 自分の自治体（この端末に保存したもの）
   // 全件（900件を超える）を一度に描くとスマホで重いので、50件ずつ出す（「もっと見る」で足す）
   const PAGE = 50;
@@ -66,9 +66,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
 
   // その案件に関係する都道府県（広域連合は、複数の都道府県にまたがることがある）
   const prefsOf = (i) => (i.prefs && i.prefs.length ? i.prefs : (i.pref ? [i.pref] : []));
-  // 国は、だれにも関係がある。都道府県は同じ県、市区町村は同じ市区町村（市区町村を選ばなければ、県内のすべて）。「その他」は、任意のチェックを入れたときだけ
-  const mineOf = (i) => i.level === '国' || (i.level === 'その他' ? sel.other
-    : (i.level === '都道府県' ? prefsOf(i).includes(place.pref) : MyPlace.same(place, i.pref, i.org.replace(i.pref, ''))));
+  // 国と「その他」は、だれにも関係がある。都道府県は同じ県、市区町村は同じ市区町村（市区町村を選ばなければ、県内のすべて）
+  const mineOf = (i) => i.level === '国' || i.level === 'その他'
+    || (i.level === '都道府県' ? prefsOf(i).includes(place.pref) : MyPlace.same(place, i.pref, i.org.replace(i.pref, '')));
 
   // ---- 絞り込みの判定 ----
   const has = {
@@ -87,7 +87,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     for (const k of ['level', 'field']) sel[k] = new Set((p.get(k) || '').split(',').filter(Boolean));
     sel.q = p.get('q') || '';
     sel.sort = ['deadline', 'new', 'org'].includes(p.get('sort')) ? p.get('sort') : 'deadline';
-    sel.other = p.get('other') === '1';
     sel.mine = !!place && p.get('mine') !== '0';
   };
   const writeUrl = () => {
@@ -95,7 +94,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     for (const k of ['level', 'field']) if (sel[k].size) p.set(k, [...sel[k]].join(','));
     if (sel.q) p.set('q', sel.q);
     if (sel.sort !== 'deadline') p.set('sort', sel.sort);
-    if (sel.other) p.set('other', '1');
     if (place && !sel.mine) p.set('mine', '0');
     const s = p.toString();
     history.replaceState(null, '', s ? `?${s}` : location.pathname);
@@ -118,16 +116,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     return td;
   };
 
-  // 公式ページに書かれていた「意見を出せる人」。確かめた自治体だけ「制限あり／どなたでも」、確かめていないものは「未確認」（推し量らない）
+  // 公式ページに書かれていた「意見を出せる人」。確かめた自治体だけ「制限あり／どなたでも」を出す（確かめていないものは何も出さず、推し量らない）
   const WHO = { 住所: '住所のある人', 勤務: '在勤・通勤の人', 在学: '在学・通学の人', 事業所: '事務所・事業所のある個人や団体', 利害: 'その案件に利害関係のある人', 納税: '納税義務のある人' };
   const whoNode = (i) => {
     const w = i.level === '市区町村' ? who[i.org.replace(' ', '/')] : null;
     const known = w && isWebUrl(w.u) && (w.k === 'open' || (w.c || []).some((k) => WHO[k]));
-    if (!known) {
-      const b = el('span', 'pc-badge pc-badge-unknown', '対象：未確認');
-      b.title = 'この機関が、住民以外の意見を受け付けるかは、まだ確かめていません。元のページで確かめてください。';
-      return b;
-    }
+    if (!known) return null; // 確かめていないものは、何も出さない
     const open = w.k === 'open';
     const det = el('details', 'pc-who');
     det.appendChild(el('summary', `pc-badge ${open ? 'pc-badge-open' : 'pc-badge-limit'}`, open ? '対象：どなたでも' : '対象：制限あり'));
@@ -161,8 +155,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     const out = [];
     for (const g of ['level', 'field']) for (const v of sel[g]) out.push([g, v, v]);
     for (const t of tokens(sel.q)) out.push(['q', t, `ことば：${t}`]);
-    if (sel.mine && place) out.push(['mine', '', `国と${place.pref}${place.muni || ''}の案件だけ`]);
-    if (sel.other && sel.mine && place) out.push(['other', '', '「その他」も含む']);
+    if (sel.mine && place) out.push(['mine', '', `国・${place.pref}${place.muni || ''}・その他の案件だけ`]);
     return out;
   };
 
@@ -177,10 +170,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     });
     $('pcWord').value = sel.q;
     $('pcSort').value = sel.sort;
-    $('pcMine').checked = sel.mine && !!place;
-    $('pcMine').disabled = !place;
-    $('pcOther').checked = sel.other;
-    $('pcOther').disabled = !(sel.mine && place);
     const chips = activeChips();
     $('pcSummary').textContent = chips.length ? `絞り込み・並び替え（${chips.length}項目を選択中）` : '絞り込み・並び替え';
     const bar = $('pcActive');
@@ -206,16 +195,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     new: (a, b) => (b.seen || '').localeCompare(a.seen || '') || a.deadline.localeCompare(b.deadline),
     org: (a, b) => levelRank(a) - levelRank(b) || PREFS.indexOf(a.pref) - PREFS.indexOf(b.pref) || a.org.localeCompare(b.org, 'ja') || a.deadline.localeCompare(b.deadline),
   };
-  const groupKey = {
-    deadline: (i) => i.deadline,
-    new: (i) => i.seen || '',
-    org: (i) => i.org,
-  };
-  const groupText = {
-    deadline: (k) => `${jpDay(k)}　${leftText(k)}`,
-    new: (k) => (k ? `${jpDay(k)}に載った` : '載った日が不明'),
-    org: (k) => k,
-  };
 
   const deadlineCell = (i) => {
     const box = el('div');
@@ -231,24 +210,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     const list = all.filter((i) => matches(i)).sort(sorters[sel.sort]);
     rowsEl.textContent = '';
     const shown = list.slice(0, limit);
-    let prev = null;
     for (const i of shown) {
-      const k = groupKey[sel.sort](i);
-      if (k !== prev) {
-        const h = document.createElement('tr');
-        h.className = 'pc-day';
-        const th = el('th', null, groupText[sel.sort](k));
-        th.colSpan = 3; th.scope = 'colgroup';
-        h.appendChild(th);
-        rowsEl.appendChild(h);
-        prev = k;
-      }
       const tr = document.createElement('tr');
       addCell(tr, '締切', deadlineCell(i));
-      // 区分・分野は、案件名の欄ではなく、機関の欄に控えめに出す（絞り込みは上の条件欄で行う）
+      // 機関の欄には機関名（と、確かめた「対象」）だけを出す。区分・分野は上の条件欄で絞る
       const orgCell = el('div');
-      orgCell.append(orgNode(i.org), whoNode(i),
-        el('div', 'pc-tags hint-sm', `${i.level}／${i.field.length ? i.field.join('・') : NONE}`));
+      orgCell.append(orgNode(i.org));
+      const wn = whoNode(i);
+      if (wn) orgCell.appendChild(wn);
       addCell(tr, '機関・対象', orgCell);
       const a = el('a', 'pc-title', i.title);
       a.href = i.url; a.target = '_blank'; a.rel = 'noopener';
@@ -296,7 +265,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     }
     levels = LEVEL_ORDER.filter((l) => l !== 'その他' || all.some((i) => i.level === 'その他'));
     buildChips();
-    place = MyPlace.mountSearch($('pcPlace'), (pl) => { place = pl; sel.mine = !!pl; if (!pl) sel.other = false; change(); });
+    place = MyPlace.mountSearch($('pcPlace'), (pl) => { place = pl; sel.mine = !!pl; change(); });
     readUrl();
     // スマホでは、条件を選んでいなければ、絞り込みを閉じて始める
     if (window.matchMedia('(max-width: 640px)').matches && !location.search) $('pcBox').open = false;
@@ -311,13 +280,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     if (input.checked) set.add(input.value); else set.delete(input.value);
     change();
   });
-  $('pcMine').addEventListener('change', () => { sel.mine = $('pcMine').checked; change(); });
-  $('pcOther').addEventListener('change', () => { sel.other = $('pcOther').checked; change(); });
   $('pcSort').addEventListener('change', () => { sel.sort = $('pcSort').value; change(); });
   $('pcWord').addEventListener('input', () => { sel.q = $('pcWord').value.trim(); change(); });
   $('pcFilter').addEventListener('submit', (e) => e.preventDefault());
   $('pcReset').addEventListener('click', () => {
-    sel.level.clear(); sel.field.clear(); sel.q = ''; sel.mine = false; sel.other = false;
+    sel.level.clear(); sel.field.clear(); sel.q = ''; sel.mine = false;
     change();
   });
   // 外せる印
@@ -327,8 +294,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     const { g, v } = b.dataset;
     if (['level', 'field'].includes(g)) sel[g].delete(v);
     else if (g === 'q') sel.q = tokens(sel.q).filter((t) => t !== v).join(' ');
-    else if (g === 'mine') { sel.mine = false; sel.other = false; }
-    else if (g === 'other') sel.other = false;
+    else if (g === 'mine') sel.mine = false;
     change();
   });
   // 先頭へ戻る
