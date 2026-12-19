@@ -1208,7 +1208,8 @@ body.wz-noscroll { overflow: hidden; }
 .pc-chip .pc-n { color: var(--muted); font-weight: 400; }
 .pc-chip.pc-zero { opacity: 0.55; }
 .pc-tags { margin-top: 2px; }
-#pcTable td:nth-child(1), #pcTable td:nth-child(2) { white-space: nowrap; vertical-align: top; }
+#pcTable td:nth-child(1) { white-space: nowrap; vertical-align: top; width: 1%; }
+#pcTable td:nth-child(3) { width: 55%; }
 #pcTable td { vertical-align: top; }
 /* スマホの幅では、4列の表だと案件名の列が画面の外に押し出されるので、1件ずつのカードにする（締切・区分・機関を1行目に、案件を2行目に） */
 @media (max-width: 640px) {
@@ -1217,8 +1218,8 @@ body.wz-noscroll { overflow: hidden; }
   #pcTable tr { margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
   #pcTable td { display: inline; padding: 0; border: 0; white-space: normal; font-size: 0.85rem; color: var(--muted); }
   #pcTable td:nth-child(1) { font-weight: 700; color: var(--main-dark); }
-  #pcTable td:nth-child(2)::before, #pcTable td:nth-child(3)::before { content: '　'; }
-  #pcTable td:nth-child(4) { display: block; margin-top: 4px; font-size: 0.95rem; color: inherit; }
+  #pcTable td:nth-child(2)::before { content: '　'; }
+  #pcTable td:nth-child(3) { display: block; margin-top: 4px; font-size: 0.95rem; color: inherit; }
 }
 
 /* 通った要望を探す（/kaito） */
