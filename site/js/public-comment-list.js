@@ -28,6 +28,7 @@ const pcBreakOrg = (org) => {
   out.push(s.slice(from).trim());
   return out.filter(Boolean);
 };
+/* global module */
 if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakOrg };
 
 (() => {
