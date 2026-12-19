@@ -1237,3 +1237,40 @@ body.wz-noscroll { overflow: hidden; }
 .ks-not_reflected { background: var(--bg-alt); }
 /* /omakase のテーマの選択。小さくて押しにくかったので、ほかのページの入力欄と同じ大きさにする */
 #omTheme { display: block; margin: 4px 0 10px; padding: 9px; min-width: 16em; max-width: 100%; border: 1px solid var(--field-line); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; }
+
+/* /public-comment（パブリックコメント一覧） */
+.pc-overview { margin: 8px 0 12px; padding: 10px 14px; border-left: 4px solid var(--main); background: var(--accent-soft); font-weight: 600; }
+.pc-notes > summary, #pcMineBox > summary { cursor: pointer; }
+.pc-check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.pc-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--main); }
+.pc-active { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; padding: 8px 10px; border: 1px solid var(--main); border-radius: 8px; background: var(--surface); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); font-size: 0.9rem; }
+.pc-active[hidden] { display: none; }
+.pc-x { min-height: 36px; padding: 4px 12px; border: 1px solid var(--main); border-radius: 999px; background: var(--accent-soft); color: inherit; font: inherit; cursor: pointer; }
+.pc-table-wrap { overflow: visible; }
+.pc-table thead th { position: sticky; top: var(--pc-bar, 0px); z-index: 4; }
+.pc-table .pc-day th { position: static; scroll-margin-top: 80px; background: var(--accent-soft); font-size: 0.95rem; }
+.pc-left { font-weight: 700; }
+.pc-title { display: inline-block; padding: 2px 0; font-weight: 600; }
+.pc-title::after { content: " ↗"; font-size: 0.8em; color: var(--muted); }
+.pc-badge { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.8rem; }
+.pc-badge-unknown { color: var(--muted); }
+.pc-badge-open { border-color: var(--main); }
+.pc-badge-limit { border-color: #b45309; color: #92400e; font-weight: 700; }
+.pc-who > summary { cursor: pointer; list-style: none; }
+.pc-who > summary::-webkit-details-marker { display: none; }
+.pc-top { position: fixed; right: 16px; bottom: 16px; z-index: 6; min-width: 44px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--main); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+.pc-top[hidden], #pcJumpLabel[hidden] { display: none; }
+@media (max-width: 640px) {
+  .pc-chip { min-height: 44px; padding: 8px 14px; }
+  .pc-box > summary, .pc-notes > summary, #pcMineBox > summary { min-height: 44px; display: flex; align-items: center; }
+  .pc-box select, .pc-box input[type="search"], .pc-box .btn { min-height: 44px; }
+  .pc-title { padding: 10px 0; min-height: 44px; }
+  .pc-who > summary, .pc-x { min-height: 44px; display: inline-flex; align-items: center; }
+  /* スマホでは表をカードにする */
+  .pc-table, .pc-table tbody, .pc-table tr, .pc-table td, .pc-table .pc-day th { display: block; width: 100%; }
+  .pc-table thead { position: absolute; left: -9999px; }
+  .pc-table tr:not(.pc-day) { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .pc-table td { border: 0; padding: 6px 12px; }
+  .pc-table td::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--muted); }
+  .pc-table .pc-day th { position: sticky; top: 56px; z-index: 3; margin: 8px 0 6px; border-radius: 6px; }
+}

@@ -54,10 +54,25 @@ function tagAll(items) {
   return items;
 }
 
+// 同じ案件かどうかを見る題名：全角半角・空白・「（別ウインドウで開く）」の違いを無くす（竹富町の「１１次」と「11次」が2行になっていた）
+const normTitle = (t) => String(t || '').normalize('NFKC').replace(/[（(]\s*別(?:ウインドウ|ウィンドウ|窓)[^）)]*[）)]/g, '').replace(/\s+/g, '').toLowerCase();
+
+// 画面に出す題名：「（別ウインドウで開く）」・先頭の「[お知らせ]」や番号・全角の英数字・余計な空白を整える（台帳の題名は元のまま）
+const cleanTitle = (t) => String(t || '')
+  .replace(/[Ａ-Ｚａ-ｚ０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+  .replace(/[（(]\s*別(?:ウインドウ|ウィンドウ|窓)[^）)]*[）)]/g, '')
+  .replace(/^\s*(?:[\[［【](?:お知らせ|新着|重要|NEW)[\]］】]\s*)+/i, '')
+  .replace(/^\s*No\.?\s*\d+[\s.．:：、-]*/i, '')
+  .replace(/^\s*\d{1,3}[.．、\s]\s*(?=[^\d年月日])/, '')
+  .replace(/[\s　]+/g, ' ')
+  .trim();
+
 // 状態を決める：closed（締切が過ぎた）／excluded（載せないもの。理由つき）／open（いま募集中）。同じ機関・同じ題名は、先に見たほうだけ残す
 function classify(items, now = today()) {
   const seen = new Set();
-  const ordered = [...items].sort((a, b) => (a.first_seen || '').localeCompare(b.first_seen || '') || a.id.localeCompare(b.id));
+  // 重なったときは、スマホ用の /sp/ の URL より、ふつうの URL を、締切の時刻が読めているほうを残す
+  const mobile = (i) => (/\/sp\//.test(i.url || '') ? 1 : 0) + (i.deadline_time ? 0 : 0.5);
+  const ordered = [...items].sort((a, b) => mobile(a) - mobile(b) || (a.first_seen || '').localeCompare(b.first_seen || '') || a.id.localeCompare(b.id));
   for (const i of ordered) {
     delete i.reason;
     if (!isWebUrl(i.url) || !i.title) { i.status = 'excluded'; i.reason = 'bad-url-or-title'; continue; }
@@ -66,7 +81,7 @@ function classify(items, now = today()) {
     if (GENERIC.test(i.title)) { i.status = 'excluded'; i.reason = 'generic-title'; continue; }
     if (NOT_YET.test(i.title)) { i.status = 'excluded'; i.reason = 'not-yet-open'; continue; }
     if (daysBetween(now, i.deadline) > MAX_DAYS) { i.status = 'excluded'; i.reason = 'far-deadline'; continue; }
-    const key = `${i.org}\n${i.title}`;
+    const key = `${i.org}\n${normTitle(i.title)}`;
     if (seen.has(key)) { i.status = 'excluded'; i.reason = 'duplicate'; continue; }
     seen.add(key);
     i.status = 'open';
@@ -89,7 +104,7 @@ function upsert(items, item, now = today()) {
 // 公開用のファイルを作る
 function buildOpen(items, now = today()) {
   const open = items.filter((i) => i.status === 'open');
-  const list = open.map((i) => ({ level: i.level, pref: i.pref || '', org: i.org, title: i.title, url: i.url, deadline: i.deadline, field: i.field || [], type: i.type || 'その他', ...(i.kind ? { kind: i.kind } : {}) }))
+  const list = open.map((i) => ({ level: i.level, pref: i.pref || '', org: i.org, title: cleanTitle(i.title), url: i.url, deadline: i.deadline, ...(i.first_seen ? { seen: i.first_seen } : {}), ...(i.deadline_time ? { time: i.deadline_time } : {}), field: i.field || [], type: i.type || 'その他', ...(i.kind ? { kind: i.kind } : {}) }))
     .sort((a, b) => a.deadline.localeCompare(b.deadline) || a.org.localeCompare(b.org, 'ja'));
   const byOrg = {};
   for (const i of open) if (i.org_id && i.source !== 'local-rss') (byOrg[i.org_id] ||= []).push({ title: i.title, url: i.url, deadline: i.deadline, first_seen: i.first_seen });
@@ -108,7 +123,7 @@ function exportAll(now = today()) {
   return { items, open, byOrg };
 }
 
-module.exports = { tags, LEVELS, SOURCES, GENERIC, NOT_YET, MAX_DAYS, DB, OPEN, OPEN_BY_ORG, today, makeId, fromOrgId, load, save, classify, upsert, buildOpen, exportAll };
+module.exports = { normTitle, cleanTitle, tags, LEVELS, SOURCES, GENERIC, NOT_YET, MAX_DAYS, DB, OPEN, OPEN_BY_ORG, today, makeId, fromOrgId, load, save, classify, upsert, buildOpen, exportAll };
 
 if (require.main === module) {
   const cmd = process.argv[2];
