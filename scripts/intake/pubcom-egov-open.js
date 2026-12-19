@@ -14,6 +14,9 @@ const MAX_PAGES = 40;
 const text = (s) => String(s).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim();
 const isoDate = (s) => { const m = /(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(s || ''); return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : ''; };
 
+// 「受付締切日時 2027年1月18日23時59分」の時刻（HH:MM）。読めなければ空
+const isoTime = (s) => { const m = /受付締切日時\s*\d{4}年\d{1,2}月\d{1,2}日\s*(\d{1,2})時(?:\s*(\d{1,2})分)?/.exec(s || ''); return m ? `${m[1].padStart(2, '0')}:${(m[2] || '0').padStart(2, '0')}` : ''; };
+
 // 一覧の1ページから、案件を取り出す（状態 status は「募集中」「結果公示」など）
 function parsePage(html) {
   return String(html).split('egovui-link-area-cursor').slice(1).map((blk) => {
@@ -21,7 +24,7 @@ function parsePage(html) {
     const title = text((/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(blk) || [])[1] || '');
     const status = text((/egovui-comment-status[^>]*>([\s\S]*?)<\/span>/.exec(blk) || [])[1] || '');
     const flat = text(blk);
-    return { id, title, status, deadline: isoDate(flat.slice(flat.indexOf('受付締切日時'))), agency: (/所管省庁\s*(.+?)(?:\s*$|\s+<)/.exec(flat) || [])[1] || '' };
+    return { id, title, status, deadline: isoDate(flat.slice(flat.indexOf('受付締切日時'))), time: isoTime(flat.slice(flat.indexOf('受付締切日時'))), agency: (/所管省庁\s*(.+?)(?:\s*$|\s+<)/.exec(flat) || [])[1] || '' };
   }).filter((i) => i.id && i.title);
 }
 
@@ -54,7 +57,7 @@ async function main() {
     const openList = list.filter((i) => i.status === '募集中' && i.deadline && i.deadline >= now);
     read += list.length; open += openList.length;
     for (const i of openList) {
-      db.upsert(items, { source: 'egov', level: '国', pref: '', org: cleanAgency(i.agency), title: i.title, url: `https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=${i.id}&Mode=0`, deadline: i.deadline }, now);
+      db.upsert(items, { source: 'egov', level: '国', pref: '', org: cleanAgency(i.agency), title: i.title, url: `https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=${i.id}&Mode=0`, deadline: i.deadline, ...(i.time ? { deadline_time: i.time } : {}) }, now);
     }
     empty = openList.length ? 0 : empty + 1;
     if (!list.length || empty >= 2) break;
@@ -66,4 +69,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { parsePage };
+module.exports = { isoTime, parsePage };

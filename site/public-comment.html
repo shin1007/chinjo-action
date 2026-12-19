@@ -38,50 +38,67 @@
 <main id="main" class="wrap guide">
   <p class="hero-crumb"><a href="/">陳情アクション</a> ＞ <b>いま募集中のパブリックコメント</b></p>
   <h1>いま募集中のパブリックコメント <small>（試作版）</small></h1>
-  <p>国や自治体が、計画や条例などの「案」について、いま意見を募集しているものを、締切が近い順に並べています。パブリックコメントは、陳情とは別の手続で、募集期間内に、募集している案についてだけ意見を出せます。</p>
-  <div class="box">
-    <b>見るときの注意</b>
+  <p>国や自治体が、計画や条例などの「案」について、いま意見を募集しているものの一覧です。パブリックコメントは、陳情とは別の手続で、募集期間内に、募集している案についてだけ意見を出せます。</p>
+  <p id="pcOverview" class="pc-overview" role="status">読み込んでいます…</p>
+  <details class="box pc-notes">
+    <summary><b>見るときの注意（データの出どころ・載っていないもの）</b></summary>
     <ul>
       <li>国は e-Gov の新着の一覧を毎日（2026年12月17日に、募集中の一覧ページからも一度取り込みました）、自治体は各自治体の意見募集のページを週1回、機械で調べて、案件の台帳にためた結果です。自治体の分は、ほかにも募集中のものがあるのに載っていないことがあります（見つかっていない自治体が約550あります）。</li>
-      <li>締切が読み取れないものは載せていません。出す前に、必ず元のページで、募集期間・出し方・対象（住民以外も出せるか）を確かめてください。応募できる人は案件ごとに違います。市区町村の欄に「意見を出せる人」が出ているものは、その自治体の公式ページに書かれていた文言を確かめたものです（一部の自治体だけ。出ていない自治体は、まだ確かめていません）。</li>
+      <li>締切が読み取れないものは載せていません。出す前に、必ず元のページで、募集期間・出し方・対象（住民以外も出せるか）を確かめてください。応募できる人は案件ごとに違います。「対象」の印は、その自治体の公式ページに書かれていた文言を確かめたものだけに付いています（一部の自治体だけ。「未確認」は、まだ確かめていません）。</li>
+      <li>締切の時刻は、読み取れたものだけ「23:59まで」のように出しています。出ていないものの時刻は、元のページで確かめてください。</li>
       <li>分野・種類は、題名の語から機械で付けた分類で、間違っていることがあります。付いていないものは、分野の「分類なし」で探せます。違いに気づいたら、各案件の「分類が違う？」から知らせてください。</li>
       <li>「その他」（独立行政法人・特殊法人・広域連合など、e-Gov に載らない機関）は、機関のサイトを機械で調べた一部だけです（独立行政法人などの約150機関を調べ、募集中が見つかったものだけを載せています）。国会・裁判所・審議会などは、まだ載せていません。載っていない募集が多くあるので、各機関のサイトでも探してください。</li>
+      <li>日付が2つあります。ここの「データ更新日」は、この一覧のデータを作り直した日で、ページの下の「このページの内容を最後に確かめた日」は、このページの文面を確かめ直した日です。</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="box" id="pcMineBox">
-    <b>あなたに関係あるものだけ見る</b>
-    <p class="hint-sm">郵便番号か、都道府県・市区町村を選ぶと、<b>国</b>と、<b>選んだ都道府県・市区町村</b>と、「その他」の案件だけに絞れます。選んだ自治体は、この端末のブラウザにだけ残し、サーバーには送りません。</p>
+  <details class="box" id="pcMineBox">
+    <summary><b>あなたの地域に絞る（任意）</b></summary>
+    <p class="hint-sm">郵便番号か、都道府県・市区町村を選ぶと、<b>国の案件</b>と、<b>選んだ地域の案件</b>だけに絞れます。選んだ地域は、この端末のブラウザにだけ残し、サーバーには送りません。</p>
     <div id="pcPlace"></div>
-    <p><label><input type="checkbox" id="pcMine"><span>選んだ自治体に関係あるものだけ出す</span></label></p>
-  </div>
+    <p><label class="pc-check"><input type="checkbox" id="pcMine"><span>国と、選んだ地域の案件だけ出す</span></label></p>
+    <p><label class="pc-check"><input type="checkbox" id="pcOther"><span>「その他」の機関（広域連合・独立行政法人など）も出す（上の絞り込みを使っているとき）</span></label></p>
+  </details>
+
+  <div id="pcActive" class="pc-active" aria-live="polite" hidden></div>
 
   <details id="pcBox" class="pc-box" open>
-    <summary id="pcSummary">絞り込み</summary>
+    <summary id="pcSummary">絞り込み・並び替え</summary>
     <p class="hint-sm">同じ項目の中は「どれか」に当てはまるもの、項目が違うときは「すべてに」当てはまるものを出します。何も選ばなければ、全部出します。括弧の数字は、いまの条件で出る件数です。</p>
     <fieldset class="pc-group"><legend>区分</legend><div id="pcLevels"></div></fieldset>
     <fieldset class="pc-group"><legend>分野（案件の内容）</legend><div id="pcFields"></div></fieldset>
     <fieldset class="pc-group"><legend>種類</legend><div id="pcTypes"></div></fieldset>
-    <form id="pcFilter" class="find-card" aria-label="都道府県とことばで絞り込む">
-      <label>都道府県
-        <select id="pcPref"><option value="">すべて</option></select>
+    <form id="pcFilter" class="find-card" aria-label="都道府県・ことば・並び順で絞り込む">
+      <label>この都道府県の案件だけ（国・その他の案件は出ません）
+        <select id="pcPref"><option value="">すべて（国・その他も含む）</option></select>
       </label>
-      <label>ことば（題名に含む語）
-        <input id="pcWord" type="search" placeholder="例：子ども、総合計画">
+      <label>ことば（空白か読点で区切ると「すべてを含む」。題名・機関名・市区町村名）
+        <input id="pcWord" type="search" placeholder="例：子ども 総合計画、札幌市 条例">
+      </label>
+      <label>並び順
+        <select id="pcSort">
+          <option value="deadline">締切が近い順</option>
+          <option value="new">新しく載った順</option>
+          <option value="org">自治体順（国・都道府県・市区町村）</option>
+        </select>
+      </label>
+      <label id="pcJumpLabel">締切日へ移動
+        <select id="pcJump"><option value="">日付を選ぶ</option></select>
       </label>
     </form>
     <p><button type="button" id="pcReset" class="btn btn-small">条件をすべて解除</button></p>
   </details>
 
   <p id="pcStatus" class="hint-sm" role="status">読み込んでいます…</p>
-  <div class="table-scroll">
-    <table class="compare" id="pcTable" hidden>
-      <thead><tr><th>締切</th><th>区分</th><th>募集している機関</th><th>案件（元のページへ）と、分野・種類</th></tr></thead>
+  <div class="pc-table-wrap">
+    <table class="compare pc-table" id="pcTable" hidden>
+      <thead><tr><th>締切</th><th>区分</th><th>募集している機関・対象</th><th>案件（元のページへ）と、分野・種類</th></tr></thead>
       <tbody id="pcRows"></tbody>
     </table>
   </div>
   <p><button type="button" id="pcMore" class="btn btn-small" hidden></button></p>
-  <p class="hint-sm">国の分は <a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov のパブリック・コメント</a>が元です（毎日、新着の一覧を読んでためています。募集中の一覧ページから、まとめて取り込んだこともあります。このページより前の分や、すべての分は e-Gov で探せます）。自治体の案内ページがある自治体では、作成画面（<a href="/kodomo/make">/kodomo/make</a> など）で議会・自治体を選ぶと、意見募集のページへのリンクが出ます。</p>
+  <p class="hint-sm">国の分は <a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov のパブリック・コメント</a>が元です（毎日、新着の一覧を読んでためています。募集中の一覧ページから、まとめて取り込んだこともあります。このページより前の分や、すべての分は e-Gov で探せます）。自治体の案内ページがある自治体では、<a href="/kodomo/make">「陳情をつくる」の画面</a>（各テーマの作成画面）で議会・自治体を選ぶと、その自治体の意見募集のページへのリンクが出ます。</p>
+  <button type="button" id="pcTop" class="pc-top" hidden aria-label="ページの先頭へ戻る">↑ 先頭へ</button>
 </main>
 <footer class="site-footer"><div class="wrap"><p><a href="/">陳情アクション</a>　｜　<a href="/about">陳情って何？</a>　｜　<a href="/trouble#support">このサイトを支える</a></p><p class="small">本サイトは、運営者個人が運営する（団体ではありません）、市民による政策提言のための情報提供サイトです。「全国陳情アクション」など、名前の近い団体・アカウントとは関係ありません。法的助言を行うものではありません。</p></div>
   <div class="wrap"><p class="small"><a href="/about">しくみと運営者</a>　<a href="/trouble">困っていること</a>　<a href="/feedback">ご意見・質問</a>　<a href="/public-comment">募集中のパブリックコメント（試作版）</a>　<a href="/kaito">通った要望を探す</a>　<a href="/privacy">サイトの情報の扱い（外部送信・Cookie）</a>　<a href="https://x.com/chinjoaction" target="_blank" rel="noopener">X（更新のお知らせ）</a>　<a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">ソースコード（GitHub）</a>　このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>
