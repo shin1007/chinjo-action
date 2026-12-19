@@ -67,3 +67,27 @@ test('MyPlace.candidates：漢字・かな・県名つきで候補が出る', ()
   assert.strictEqual(c('').length, 0);
   delete global.window;
 });
+
+// 2026-12-20 の不具合：HTML だけ新しく、キャッシュされた古い JS が動いて、地域の入力欄・区分・分野のチェックボックスが出なかった
+test('/public-comment：JS が使う要素の id が、HTML にすべてある', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const site = path.join(__dirname, '..', 'site');
+  const html = fs.readFileSync(path.join(site, 'public-comment.html'), 'utf8');
+  const js = fs.readFileSync(path.join(site, 'js', 'public-comment-list.js'), 'utf8');
+  const ids = new Set([...js.matchAll(/\$\('([A-Za-z][\w-]*)'\)/g)].map((m) => m[1]));
+  assert.ok(ids.size > 10, 'id を読み取れていない');
+  const missing = [...ids].filter((id) => !html.includes(`id="${id}"`));
+  assert.deepStrictEqual(missing, [], `HTML に無い id：${missing.join(', ')}`);
+});
+
+test('/public-comment：JS の指紋（?v=）が最新（直したら node scripts/tools/asset-version.js）', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { PAGES, apply } = require('../scripts/tools/asset-version.js');
+  for (const page of Object.keys(PAGES)) {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'site', page), 'utf8');
+    assert.strictEqual(apply(page, html), html, `${page} の JS の ?v= が古い`);
+    for (const src of PAGES[page]) assert.match(html, new RegExp(`src="${src.replace(/[./]/g, '\\$&')}\\?v=[0-9a-f]{8}"`), `${src} に ?v= が無い`);
+  }
+});
