@@ -118,6 +118,7 @@ module.exports = {
   'sonota/l_light_campaign': 'ライト まぶしい ヘッドライト ハイビーム ロービーム 交通安全 点検',
   'sonota/l_public_school': '公立高校 統廃合 学校 廃校',
   'sonota/l_npo_open': 'NPO 会計 公開 委託 補助金',
+  'sonota/l_seimu_receipts': '政務活動費 政活費 領収書 領収証 会計帳簿 議員 議会 公開 ネット 税金 オンブズマン',
   'sonota/l_cleanup': 'ごみ拾い ゴミ ポイ捨て 清掃 除草 草刈り ボランティア フレイル 高齢者',
   'sonota/l_book_display': '図書館 本屋 書店 BL 本 ゾーニング',
   'kenko/l_aed_women': 'AED 自動体外式除細動器 救命 心肺蘇生 女性 心停止 訴えられる 痴漢 冤罪 えん罪 救命講習',

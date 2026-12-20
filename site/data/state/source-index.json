@@ -993,6 +993,15 @@
       "localPath": null
     },
     {
+      "id": "src-5267fe2629",
+      "title": "全国市民オンブズマン連絡会議「2026年度 政務活動費 情報公開度ランキング」",
+      "url": "https://www.ombudsman.jp/taikai/260911-2.pdf",
+      "note": "調査対象129議会（47都道府県・政令市・中核市）のうち、領収書をネットで公開しているのは93議会（72.09％）。都道府県は28都府県で、札幌市議会は閲覧に申請者の個人情報を記入させるため数えていない。会計帳簿をネットで公開しているのは58議会。市民団体の調査で、公的機関の統計ではない",
+      "kind": "secondary",
+      "fetchedAt": null,
+      "localPath": null
+    },
+    {
       "id": "src-52dafa271b",
       "title": "最高裁判所事務総局「令和7年 司法統計年報 3 家事編」第15表 婚姻関係事件数（終局区分別申立人及び申立ての趣旨別）",
       "url": "https://www.courts.go.jp/saikosai/vc-files/saikosai/toukei/toukei-pdf-16677.pdf",
@@ -1250,6 +1259,15 @@
       "url": "https://www.mhlw.go.jp/topics/bukyoku/nenkin/nenkin/toukei/dl/k_r07.pdf",
       "note": "令和7年度の最終納付率（令和5年度分保険料）55.0%",
       "kind": "official",
+      "fetchedAt": null,
+      "localPath": null
+    },
+    {
+      "id": "src-689b74262a",
+      "title": "地方自治法 第100条第14項〜第16項（政務活動費の交付、収入・支出の報告、使途の透明性の確保）",
+      "url": "https://laws.e-gov.go.jp/law/322AC0000000067",
+      "note": "第14項：条例で議員・会派に政務活動費を交付できる。第15項：交付を受けた会派・議員は条例の定めるところにより収入・支出の状況を議長に報告する。第16項：議長は使途の透明性の確保に努める。領収書のネット公開そのものを定める規定はない",
+      "kind": "law",
       "fetchedAt": null,
       "localPath": null
     },
@@ -2807,6 +2825,15 @@
       "url": "https://www.sangiin.go.jp/japanese/annai/chousa/rippou_chousa/backnumber/2025pdf/20250929079.pdf",
       "note": "3(3)ア：遺族厚生年金の支給条件の男女差の解消（改正前は、子のない夫は妻の死亡時に55歳未満だと支給されない）と、国会での議論",
       "kind": "secondary",
+      "fetchedAt": null,
+      "localPath": null
+    },
+    {
+      "id": "src-eb4fe94412",
+      "title": "富山県議会「政務活動費」",
+      "url": "https://www.pref.toyama.jp/0100/gikai/develop/katsudouhi/seimu.html",
+      "note": "収支報告書に会計帳簿、領収書その他の証拠書類の写しを添付させ、各会派から提出された写しを、令和3年度分から令和7年度分まで、そのまま県議会のホームページに掲載している例（2026年9月30日更新の表示）。個人情報の扱いはこのページには書かれていない",
+      "kind": "official",
       "fetchedAt": null,
       "localPath": null
     },
