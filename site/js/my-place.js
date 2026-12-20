@@ -149,12 +149,11 @@
     const list = el('ul', null, { className: 'my-place-list', role: 'listbox', hidden: true });
     list.id = `${input.id}-list`;
     input.setAttribute('aria-controls', list.id);
-    const label = el('label', '郵便番号、または自治体の名前（漢字・ひらがな・カタカナ・ローマ字）');
-    label.htmlFor = input.id;
+    input.setAttribute('aria-label', '郵便番号、または自治体の名前（漢字・ひらがな・カタカナ・ローマ字）');
     const status = el('p', null, { className: 'hint-sm', role: 'status' });
     const forget = el('button', '選んだ地域を忘れる', { type: 'button', className: 'btn btn-small' });
-    const wrap = el('div', null, { className: 'find-card my-place-search' });
-    wrap.append(label, input, list);
+    const wrap = el('div', null, { className: 'my-place-search' });
+    wrap.append(input, list);
     const show = () => {
       status.textContent = place ? `いま：${place.pref}${place.muni}（この端末のブラウザに保存しています）` : '';
       forget.hidden = !place;

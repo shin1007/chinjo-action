@@ -38,7 +38,6 @@
 <main id="main" class="wrap guide">
   <p class="hero-crumb"><a href="/">陳情アクション</a> ＞ <b>いま募集中のパブリックコメント</b></p>
   <h1>いま募集中のパブリックコメント <small>（試作版）</small></h1>
-  <p id="pcOverview" class="pc-overview" role="status">読み込んでいます…</p>
   <details class="box pc-notes">
     <summary><b>見るときの注意（データの出どころ・載っていないもの）</b></summary>
     <ul>
@@ -51,13 +50,12 @@
       <li>絞り込み：同じ項目の中は「どれか」、項目が違うときは「すべて」に当てはまるものを出します。何も選ばなければ全部出します。括弧の数字は、いまの条件で出る件数です。絞りを外すには、「いまの条件」の印か「条件をすべて解除」を押します。</li>
       <li>ことば：題名・機関名・市区町村名を探します。空白か読点（、）で区切ると「すべてを含む」ものを出します。漢字・ひらがな・カタカナのほか、ローマ字（ヘボン式・訓令式のどちらでも。例：kodomo、tokyo／toukyou、shinjuku／sinjuku）でも入れられます。ローマ字は、かな書きの語と、市区町村・都道府県の読みに当たります（漢字の題名は、読みの付いていない語には当たりません）。</li>
       <li>地域の絞り込みで選んだ地域は、この端末のブラウザにだけ残し、サーバーには送りません。郵便番号・自治体名（漢字・ひらがな・カタカナ）で選べます。</li>
-      <li>日付が2つあります。ここの「データ更新日」は、この一覧のデータを作り直した日で、ページの下の「このページの内容を最後に確かめた日」は、このページの文面を確かめ直した日です。</li>
+      <li>ページの下の「このページの内容を最後に確かめた日」は、このページの文面を確かめ直した日で、一覧のデータの更新日ではありません（データは、国は毎日、自治体は週に1回ほど作り直しています）。</li>
     </ul>
   </details>
 
   <section class="box" id="pcMineBox" aria-labelledby="pcMineTitle">
     <h2 id="pcMineTitle" class="pc-h">あなたの地域に絞る（任意）</h2>
-    <p class="hint-sm">郵便番号か自治体名を入れて候補から選ぶと、国・選んだ地域・「その他」の案件だけに絞ります。</p>
     <div id="pcPlace"></div>
   </section>
 
@@ -65,13 +63,13 @@
 
   <details id="pcBox" class="pc-box" open>
     <summary id="pcSummary">絞り込み・並び替え</summary>
-        <fieldset class="pc-group"><legend>区分</legend><div id="pcLevels"></div></fieldset>
-    <fieldset class="pc-group"><legend>分野（案件の内容）</legend><div id="pcFields"></div></fieldset>
     <form id="pcFilter" aria-label="ことばで絞り込む">
       <fieldset class="pc-group"><legend>ことば</legend>
         <input id="pcWord" type="search" aria-label="ことば（題名・機関名・市区町村名）" placeholder="例：子ども 総合計画、札幌市 条例、kodomo">
       </fieldset>
     </form>
+    <fieldset class="pc-group"><legend>区分</legend><div id="pcLevels"></div></fieldset>
+    <fieldset class="pc-group"><legend>分野（案件の内容）</legend><div id="pcFields"></div></fieldset>
     <div class="pc-actions">
       <button type="button" id="pcReset" class="btn btn-small">条件をすべて解除</button>
       <label class="pc-sort">並び順
@@ -100,8 +98,8 @@
   <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="2026-12-17">2026年12月17日</time></p></div>
 </footer>
 <script defer src="/data/municipalities.js"></script>
-<script defer src="/js/my-place.js?v=27e07777"></script>
-<script defer src="/js/public-comment-list.js?v=a6d07ba6"></script>
+<script defer src="/js/my-place.js?v=ccf91adc"></script>
+<script defer src="/js/public-comment-list.js?v=5a2ccae3"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -1240,7 +1240,6 @@ body.wz-noscroll { overflow: hidden; }
 #omTheme { display: block; margin: 4px 0 10px; padding: 9px; min-width: 16em; max-width: 100%; border: 1px solid var(--field-line); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; }
 
 /* /public-comment（パブリックコメント一覧） */
-.pc-overview { margin: 8px 0 12px; padding: 10px 14px; border-left: 4px solid var(--main); background: var(--accent-soft); font-weight: 600; }
 .pc-notes > summary { cursor: pointer; }
 .guide .pc-h { margin: 0 0 6px; font-size: 1rem; }
 .pc-group input[type="search"] { display: block; width: 100%; padding: 9px; border: 1px solid var(--field-line); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; }
@@ -1248,7 +1247,8 @@ body.wz-noscroll { overflow: hidden; }
 .pc-table .pc-day { display: none; }
 .pc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 12px 0 0; }
 .pc-sort { display: inline-flex; align-items: center; gap: 8px; }
-.my-place-search { position: relative; }
+.my-place-search { position: relative; width: 100%; }
+.my-place-search input { display: block; width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--field-line); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; }
 .my-place-list { position: absolute; left: 0; right: 0; z-index: 8; margin: 2px 0 0; padding: 4px 0; list-style: none; max-height: 18rem; overflow-y: auto; border: 1px solid var(--main); border-radius: 8px; background: var(--surface); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
 .my-place-list[hidden] { display: none; }
 .my-place-list li { padding: 10px 14px; cursor: pointer; }

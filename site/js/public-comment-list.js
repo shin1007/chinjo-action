@@ -184,7 +184,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     bar.textContent = '';
     bar.hidden = !chips.length;
     if (chips.length) {
-      bar.appendChild(el('b', null, `いまの条件：${listLen}件`));
+      bar.appendChild(el('b', null, `いまの条件：${listLen}／${all.length}件`));
       for (const [g, v, label] of chips) {
         const b = el('button', 'pc-x', `${label} ×`);
         b.type = 'button'; b.dataset.g = g; b.dataset.v = v;
@@ -263,14 +263,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     syncControls(list.length);
   };
 
-  const overview = () => {
-    const n = all.length;
-    const t = all.filter((i) => i.deadline === today).length;
-    $('pcOverview').textContent = n
-      ? `いま募集中：全${n}件（今日が締切：${t}件）｜データ更新日：${jpDate(meta.checked)}｜載っていない自治体・機関があります（詳しくは下の「見るときの注意」）。`
-      : '募集中の案件を読み取れませんでした。';
-  };
-
   // ローマ字で探すときだけ、読みの表を読み込む（yomi.js と、市区町村の読みの kana.js）
   const loadScript = (src) => new Promise((resolve) => {
     const sc = document.createElement('script');
@@ -319,7 +311,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     if (needRoma(sel.q)) await ensureRoma();
     // スマホでは、条件を選んでいなければ、絞り込みを閉じて始める
     if (window.matchMedia('(max-width: 640px)').matches && !location.search) $('pcBox').open = false;
-    overview();
     render();
   };
 
