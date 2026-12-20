@@ -212,7 +212,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     main.appendChild(el('span', 'pc-date', `${yr}${jpDay(i.deadline)}`));
     main.appendChild(el('span', 'pc-left', leftText(i.deadline)));
     box.appendChild(main);
-    box.appendChild(el('div', `pc-tags hint-sm${i.time ? '' : ' pc-notime'}`, i.time ? `${i.time}まで` : '時刻は元のページで確認'));
+    const tags = el('div', `pc-tags hint-sm${i.time ? '' : ' pc-notime'}`, i.time ? `${i.time}まで` : '時刻は元のページで確認');
+    // スマホ用：時刻の右に機関名を出す（ふつうの画面では隠す。時刻があるカードだけ、下の機関名は隠してだぶらせない）
+    if (i.time) tags.appendChild(el('span', 'pc-org-sp', i.org));
+    box.appendChild(tags);
     return box;
   };
   // スマホでは、締切順のとき日付ごとにまとめる（見出し「12月25日（木）　あと5日」）。ふつうの画面では見出しを隠し、締切の列に日付を出す
@@ -234,6 +237,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     for (const i of shown) {
       if (sel.sort === 'deadline' && i.deadline !== lastDay) { rowsEl.appendChild(dayHead(i.deadline)); lastDay = i.deadline; }
       const tr = document.createElement('tr');
+      if (i.time) tr.className = 'pc-has-sp';
       addCell(tr, '締切', deadlineCell(i)).className = 'pc-dl-cell';
       // 機関の欄には機関名（と、確かめた「対象」）だけを出す。区分・分野は上の条件欄で絞る
       const orgCell = el('div');
