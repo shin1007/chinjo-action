@@ -215,7 +215,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     box.appendChild(main);
     const tags = el('div', `pc-tags hint-sm${i.time ? '' : ' pc-notime'}`, i.time ? `${i.time}まで` : '時刻は元のページで確認');
     // スマホ用：時刻の右に機関名を出す（ふつうの画面では隠す。時刻があるカードだけ、下の機関名は隠してだぶらせない）
-    if (i.time) { const sp = el('span', 'pc-org-sp', i.org); sp.title = i.org; tags.appendChild(sp); }
+    if (i.time) {
+      const sp = el('span', 'pc-org-sp', i.org); sp.title = i.org; tags.appendChild(sp);
+      const w2 = whoNode(i); if (w2) tags.appendChild(w2); // 機関名の右に「対象」（スマホ用。ふつうの画面では機関の欄の方を出す）
+    }
     box.appendChild(tags);
     return box;
   };
@@ -241,7 +244,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
       if (i.time) tr.className = 'pc-has-sp';
       addCell(tr, '締切', deadlineCell(i)).className = 'pc-dl-cell';
       // 機関の欄には機関名（と、確かめた「対象」）だけを出す。区分・分野は上の条件欄で絞る
-      const orgCell = el('div');
+      const orgCell = el('div', 'pc-orgline');
       orgCell.append(orgNode(i.org));
       const wn = whoNode(i);
       if (wn) orgCell.appendChild(wn);
