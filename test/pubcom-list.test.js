@@ -63,7 +63,9 @@ test('一覧の表示：チェックボックス・未確認バッジ・日付�
   assert.ok(!/\.pc-table td::before/.test(css), 'スマホのカードに「締切」「案件」のラベル行を出さない');
   assert.ok(!html.includes('国や自治体が、計画や条例などの「案」について、いま意見を募集しているものの一覧です'), 'ページ冒頭の説明文は置かない');
   assert.ok(/<h2 id="pcWordTitle" class="pc-h">ことば<\/h2>/.test(html) && /<h2 id="pcMineTitle" class="pc-h">地域<\/h2>/.test(html), 'ことばは「地域」と同じ見出し（枠なし）。地域の見出しは「地域」だけ');
-  assert.ok(/\.pc-tags \.pc-who \{ display: contents;/.test(css), 'スマホは機関名の右に「対象」を出す');
+  assert.ok(/\.pc-tags \.pc-who \{ display: block; flex: 0 1 auto;/.test(css) && !/\.pc-who \{ display: contents/.test(css), 'スマホは機関名の右に「対象」を出す（details に display: contents は使わない）');
+  assert.ok(/\.pc-orgline \.pc-who \{ flex: 1 1 9em;/.test(css), 'PC は機関名の右に「対象」を出す');
+  assert.ok(/\.pc-word \{ display: block; width: 100%; box-sizing: border-box;/.test(css), '「ことば」の入力欄は「地域」と同じ幅いっぱい');
   assert.ok(/\.guide \.pc-h \{ margin: 0/.test(css), '地域の絞り込みの見出しの上に空白を作らない');
   assert.ok(!/\.pc-title::after/.test(css), '案件名のうしろに印を付けない');
   assert.ok(/\.pc-badge-limit \{ border: 0;/.test(css), '制限ありのバッジに枠線は付けない');
