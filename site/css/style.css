@@ -1317,3 +1317,31 @@ body.wz-noscroll { overflow: hidden; }
   .pc-has-sp td[data-label="機関・対象"] { display: none; }
   .pc-table .pc-day th { position: sticky; top: 56px; z-index: 3; margin: 8px 0 6px; border-radius: 6px; }
 }
+
+/* /public-comment の体裁そろえ（2026-12-20）：上から下へ、同じ幅（本文の幅いっぱい）・同じ間隔（16px）・同じ見出しにそろえる */
+.guide .pc-notes, .guide .pc-box { max-width: none; margin: 0 0 16px; }
+.guide #pcMineBox, #pcFilter { margin: 0 0 16px; }
+.guide .pc-h { margin: 0 0 8px; line-height: 1.4; }
+.pc-word { margin-bottom: 0; }
+.pc-active { margin: 0 0 16px; }
+.guide .pc-box > summary { margin: 0; }
+.pc-group:first-of-type { margin-top: 12px; }
+.pc-group:last-of-type { margin-bottom: 0; }
+.pc-actions { margin: 16px 0 0; }
+.pc-actions .btn { margin: 0; }
+.pc-sort select { margin: 0; }
+#pcStatus { margin: 0 0 8px; }
+#pcMore { margin: 0; }
+.pc-table-wrap + p { margin: 16px 0; }
+.pc-table-wrap + p:has(#pcMore[hidden]) { display: none; }
+.pc-table-wrap + p + .hint-sm { margin-top: 24px; line-height: 1.7; }
+@media (max-width: 640px) {
+  /* iPhone で押したときに画面が拡大されないよう、文字は 16px 以上。高さも「地域」「ことば」「並び順」で同じ 44px に */
+  .pc-word, #pcPlace input, .pc-box select { min-height: 44px; font-size: max(1rem, 16px); }
+  .pc-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .pc-actions .btn { width: 100%; text-align: center; }
+  .pc-sort { display: flex; flex-wrap: wrap; }
+  .pc-sort select { flex: 1 1 12em; min-width: 0; }
+  #pcMore { width: 100%; min-height: 44px; }
+  .pc-top { right: 12px; bottom: 12px; }
+}
