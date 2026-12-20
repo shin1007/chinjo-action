@@ -55,14 +55,13 @@
   </details>
 
   <section class="box" id="pcMineBox" aria-labelledby="pcMineTitle">
-    <h2 id="pcMineTitle" class="pc-h">あなたの地域に絞る（任意）</h2>
+    <h2 id="pcMineTitle" class="pc-h">地域</h2>
     <div id="pcPlace"></div>
   </section>
 
-  <form id="pcFilter" aria-label="ことばで絞り込む">
-    <fieldset class="pc-group"><legend>ことば</legend>
-      <input id="pcWord" type="search" aria-label="ことば（題名・機関名・市区町村名）" placeholder="例：子ども 総合計画、札幌市 条例、kodomo">
-    </fieldset>
+  <form id="pcFilter" aria-labelledby="pcWordTitle">
+    <h2 id="pcWordTitle" class="pc-h">ことば</h2>
+    <input id="pcWord" type="search" class="pc-word" aria-label="ことば（題名・機関名・市区町村名）" placeholder="例：子ども 総合計画、札幌市 条例、kodomo">
   </form>
 
   <div id="pcActive" class="pc-active" aria-live="polite" hidden></div>
@@ -100,7 +99,7 @@
 </footer>
 <script defer src="/data/municipalities.js"></script>
 <script defer src="/js/my-place.js?v=ccf91adc"></script>
-<script defer src="/js/public-comment-list.js?v=811bb4ca"></script>
+<script defer src="/js/public-comment-list.js?v=a417890b"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
