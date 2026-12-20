@@ -179,7 +179,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     $('pcWord').value = sel.q;
     $('pcSort').value = sel.sort;
     const chips = activeChips();
-    $('pcSummary').textContent = chips.length ? `絞り込み・並び替え（${chips.length}項目を選択中）` : '絞り込み・並び替え';
+    const nIn = chips.filter(([g]) => g === 'level' || g === 'field').length;
+    $('pcSummary').textContent = nIn ? `区分・分野・並び替え（${nIn}項目を選択中）` : '区分・分野・並び替え';
     const bar = $('pcActive');
     bar.textContent = '';
     bar.hidden = !chips.length;
