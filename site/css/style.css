@@ -1214,17 +1214,19 @@ body.wz-noscroll { overflow: hidden; }
 /* 列の幅はふつうの画面だけ（スマホは下の @media でカードにする。ID 付きの規則をスマホに効かせると、カードの規則に勝って幅や表示が崩れる） */
 @media (min-width: 641px) {
   #pcTable td:nth-child(1) { white-space: nowrap; vertical-align: top; width: 1%; }
-  #pcTable td:nth-child(3) { width: 55%; }
+  #pcTable td:nth-child(2) { width: 36%; }
+  #pcTable td:nth-child(3) { width: auto; }
   #pcTable td { vertical-align: top; }
 }
 /* 機関名の右に「対象」の印を並べる（開くと説明は下の行に出る） */
 .pc-orgline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.8em; }
 .pc-orgline .pc-org { flex: 0 1 auto; }
-.pc-orgline .pc-who { display: contents; }
-.pc-orgline .pc-who > .pc-tags { flex: 0 0 100%; }
-.pc-who .pc-badge { margin-top: 0; }
+/* 「対象」は機関名の右に置く（display: contents は details の中身の並びが崩れるので使わない。開いた説明は印の下に出る） */
+.pc-orgline .pc-who { flex: 1 1 9em; min-width: 0; }
+.pc-who .pc-badge { margin-top: 0; white-space: nowrap; }
 .pc-tags .pc-who { display: none; }
-.pc-word { margin-bottom: 12px; }
+/* 「ことば」の入力欄は「地域」の欄と同じ、本文の幅いっぱい */
+.pc-word { display: block; width: 100%; box-sizing: border-box; margin-bottom: 12px; }
 /* 「あなたの地域に絞る」は外枠（背景・余白）を付けない */
 .guide #pcMineBox.box { background: none; border: 0; border-radius: 0; padding: 0; }
 /* 通った要望を探す（/kaito） */
@@ -1309,8 +1311,8 @@ body.wz-noscroll { overflow: hidden; }
   /* 時刻と機関名は1行だけ使う。入り切らない機関名は「…」で省く（全文は title と詳細に出る） */
   .pc-tags:has(.pc-org-sp) { display: flex; flex-wrap: wrap; align-items: baseline; white-space: nowrap; }
   .pc-org-sp { display: block; flex: 1 1 0; min-width: 0; margin-left: 0.8em; color: inherit; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
-  .pc-tags .pc-who { display: contents; }
-  .pc-tags .pc-who > .pc-tags { flex: 0 0 100%; white-space: normal; }
+  .pc-tags .pc-who { display: block; flex: 0 1 auto; min-width: 0; white-space: normal; }
+  .pc-tags .pc-who > summary { white-space: nowrap; }
   /* 時刻のあるカードは、機関名も「対象」も時刻の行に出すので、下の機関の欄は丸ごと隠す（空白を残さない） */
   .pc-has-sp td[data-label="機関・対象"] { display: none; }
   .pc-table .pc-day th { position: sticky; top: 56px; z-index: 3; margin: 8px 0 6px; border-radius: 6px; }
