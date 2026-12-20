@@ -53,6 +53,8 @@ test('cleanAgency：問合せ先から電話番号を取る', () => {
   assert.strictEqual(cleanAgency('厚生労働省健康・生活衛生局感染症対策部感染症対策課 03-5253-1111 内線8055'), '厚生労働省健康・生活衛生局感染症対策部感染症対策課');
   assert.strictEqual(cleanAgency('消費者庁 食品衛生基準審査課 電話：03-3507-9351'), '消費者庁 食品衛生基準審査課');
   assert.strictEqual(cleanAgency(''), '国の省庁');
+  assert.strictEqual(cleanAgency('国土交通省 表示ページ 1 2 3 152 / 152 このサイトについて ご利用にあたって Copyright &copy; Digital Agency All Rights Reserved. ページトップ'), '国土交通省');
+  assert.strictEqual(cleanAgency('デジタル庁デジタル社会共通機能グループ（TEL）'), 'デジタル庁デジタル社会共通機能グループ');
 });
 
 test('tag：題名とカテゴリから、分野（複数可）と種類（1つ）を付ける', () => {
