@@ -62,7 +62,8 @@ test('一覧の表示：チェックボックス・未確認バッジ・日付�
   assert.ok(/<fieldset class="pc-group"><legend>ことば<\/legend>/.test(html), 'ことばは区分・分野と同じ枠＋legend');
   assert.ok(/\.guide \.pc-h \{ margin: 0/.test(css), '地域の絞り込みの見出しの上に空白を作らない');
   assert.ok(!/\.pc-title::after/.test(css), '案件名のうしろに印を付けない');
-  assert.ok(/\.pc-badge-limit \{ border-color: transparent/.test(css), '制限ありの枠線は出さない');
+  assert.ok(/\.pc-badge-limit \{ border: 0;/.test(css), '制限ありのバッジに枠線は付けない');
+  assert.ok(/details\.pc-who \{ border: 0;[^}]*background: none;[^}]*padding: 0;/.test(css), '「対象」の details に、全体の details の外枠・背景・余白を付けない（PC・スマホ共通）');
 });
 
 test('MyPlace.candidates：漢字・かな・県名つきで候補が出る', () => {
