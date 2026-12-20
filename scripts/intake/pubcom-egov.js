@@ -10,7 +10,11 @@ const db = require('./pubcom-db.js');
 const UA = 'chinjo-action (daily e-Gov public comment check; https://chinjo-action.vercel.app)';
 
 // 問合せ先（「金融庁 Tel：03-… 銀行・証券監督局…」「厚生労働省… 03-5253-1111 内線8055」）から、省庁・部局の名前だけ取る
+// e-Gov の一覧の最後の案件では、所管省庁のあとにページ送り（「表示ページ 1 2 3 … / 152」）とフッターの文字が続いてしまうので、そこから後ろは捨てる
 const cleanAgency = (s) => String(s || '')
+  .replace(/\s*表示ページ[\s\S]*$/, '')
+  .replace(/(?<=[課室部局])\s+\S.*パブリックコメント担当$/, '') // 課名のあとに案件名と担当名が続く場合
+  .replace(/[\s（(]*(?:Tel|TEL|電話)[）)]?\s*$/, '')
   .replace(/\s*(?:Tel|TEL|電話)[：:\s].*$/, '')
   .replace(/[\s（(]*0\d{1,4}-\d{1,4}-\d{3,4}.*$/, '')
   .trim() || '国の省庁';
