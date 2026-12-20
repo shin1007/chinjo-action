@@ -1208,20 +1208,14 @@ body.wz-noscroll { overflow: hidden; }
 .pc-chip .pc-n { color: var(--muted); font-weight: 400; }
 .pc-chip.pc-zero { opacity: 0.55; }
 .pc-tags { margin-top: 2px; }
-#pcTable td:nth-child(1) { white-space: nowrap; vertical-align: top; width: 1%; }
-#pcTable td:nth-child(3) { width: 55%; }
-#pcTable td { vertical-align: top; }
-/* スマホの幅では、4列の表だと案件名の列が画面の外に押し出されるので、1件ずつのカードにする（締切・区分・機関を1行目に、案件を2行目に） */
-@media (max-width: 640px) {
-  #pcTable thead { display: none; }
-  #pcTable, #pcTable tbody, #pcTable tr { display: block; width: auto; }
-  #pcTable tr { margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-  #pcTable td { display: inline; padding: 0; border: 0; white-space: normal; font-size: 0.85rem; color: var(--muted); }
-  #pcTable td:nth-child(1) { font-weight: 700; color: var(--main-dark); }
-  #pcTable td:nth-child(2)::before { content: '　'; }
-  #pcTable td:nth-child(3) { display: block; margin-top: 4px; font-size: 0.95rem; color: inherit; }
+/* 列の幅はふつうの画面だけ（スマホは下の @media でカードにする。ID 付きの規則をスマホに効かせると、カードの規則に勝って幅や表示が崩れる） */
+@media (min-width: 641px) {
+  #pcTable td:nth-child(1) { white-space: nowrap; vertical-align: top; width: 1%; }
+  #pcTable td:nth-child(3) { width: 55%; }
+  #pcTable td { vertical-align: top; }
 }
-
+/* 「あなたの地域に絞る」は外枠（背景・余白）を付けない */
+.guide #pcMineBox.box { background: none; border: 0; border-radius: 0; padding: 0; }
 /* 通った要望を探す（/kaito） */
 .ks-form { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; margin: 16px 0 8px; }
 .ks-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
@@ -1286,7 +1280,9 @@ body.wz-noscroll { overflow: hidden; }
   .pc-table, .pc-table tbody, .pc-table tr, .pc-table td, .pc-table .pc-day th { display: block; width: 100%; }
   .pc-table thead { position: absolute; left: -9999px; }
   .pc-table tr:not(.pc-day) { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-  .pc-table td { border: 0; padding: 6px 12px; }
+  .pc-table td { border: 0; padding: 6px 12px; white-space: normal; font-size: 0.85rem; color: var(--muted); }
+  .pc-table td.pc-dl-cell { font-weight: 700; color: var(--main-dark); }
+  .pc-table td[data-label="案件"] { margin-top: 0; font-size: 0.95rem; color: inherit; }
   /* 右に余白を残さない：機関名の区切りの改行は無くし、幅いっぱいに折り返す */
   .pc-org br { display: none; }
   .pc-title { display: block; }
