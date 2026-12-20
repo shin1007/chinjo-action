@@ -72,21 +72,49 @@
 
   // ---- 1つの入力欄で選ぶ版（/public-comment）：郵便番号・都道府県名・市区町村名（漢字・かな）を入れると候補が出る ----
   let kanaLoading = null;
-  const needKana = () => {
-    if (window.KANA || kanaLoading) return kanaLoading;
-    kanaLoading = new Promise((resolve) => {
-      const sc = document.createElement('script');
-      sc.src = '/data/kana.js';
-      sc.onload = sc.onerror = resolve;
-      document.head.append(sc);
-    });
-    return kanaLoading;
+  const loadScript = (src) => new Promise((resolve) => {
+    const sc = document.createElement('script');
+    sc.src = src;
+    sc.onload = sc.onerror = resolve;
+    document.head.append(sc);
+  });
+  // 読みの表（kana.js）。ローマ字で探すときだけ、判定の部品（yomi.js）も読み込む
+  const needKana = (roma) => {
+    if (window.KANA && (!roma || window.Yomi)) return null;
+    kanaLoading ||= window.KANA ? null : loadScript('/data/kana.js');
+    return Promise.all([kanaLoading, roma && !window.Yomi ? loadScript('/js/yomi.js') : null]);
   };
   // 比べるときは、全角半角・カタカナ／ひらがな・空白の違いを無くす
   const fold = (s) => String(s || '').normalize('NFKC').replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/[\s\u3000]/g, '').toLowerCase();
+  // ローマ字（ヘボン式・訓令式どちらでも。少しの打ち間違いも許す）で入れたとき。読みの表は kana.js、判定は yomi.js の Yomi
+  const isRoma = (q) => /^[a-zA-Zāīūēōâîûêô'\-\s]+$/.test(String(q || '').normalize('NFKC').trim()) && String(q).replace(/[^a-zA-Zāīūēōâîûêô]/g, '').length >= 2;
+  const romaCandidates = (q) => {
+    const Y = window.Yomi;
+    const M = window.MUNICIPALITIES || {};
+    const K = window.KANA || {};
+    if (!Y) return [];
+    const hit = Y.matcher(q.normalize('NFKC').replace(/\s+/g, ''));
+    const head = Y.normalize(q.normalize('NFKC'));
+    const startsWith = (kana) => !!kana && Y.normalize(Y.kanaToRoma(kana)).startsWith(head);
+    const out = [];
+    for (const p of Object.keys(M)) {
+      const pk = (K[p] || {})['@'];
+      const ps = hit(p, pk);
+      if (ps) out.push({ pref: p, muni: '', label: `${p}（県内すべて）`, score: ps, rank: startsWith(pk) ? 0 : 1 });
+      for (const m of M[p]) {
+        const mk = (K[p] || {})[m];
+        const ms = hit(m, mk);
+        if (ms) out.push({ pref: p, muni: m, label: `${p} ${m}`, score: ms, rank: startsWith(mk) ? 0 : 1 });
+      }
+    }
+    // そのまま当たるものがあればそれだけ。なければ打ち間違いを許して当たるもの
+    const top = Math.max(0, ...out.map((c) => c.score));
+    return out.filter((c) => c.score === top).sort((a, b) => a.rank - b.rank).slice(0, 12);
+  };
   const candidates = (q) => {
     const k = fold(q);
     if (!k) return [];
+    if (isRoma(q)) return romaCandidates(q);
     const M = window.MUNICIPALITIES || {};
     const K = window.KANA || {};
     const prefHit = [];
@@ -115,13 +143,13 @@
     let active = -1;
     box.textContent = '';
     box.className = `${box.className} my-place`.trim();
-    const input = el('input', null, { type: 'search', id: `${box.id || 'mp'}-q`, autocomplete: 'off', placeholder: '例：100-0001、新宿区、しんじゅく、愛知県', role: 'combobox' });
+    const input = el('input', null, { type: 'search', id: `${box.id || 'mp'}-q`, autocomplete: 'off', placeholder: '例：100-0001、新宿区、しんじゅく、shinjuku、愛知県', role: 'combobox' });
     input.setAttribute('aria-expanded', 'false');
     input.setAttribute('aria-autocomplete', 'list');
     const list = el('ul', null, { className: 'my-place-list', role: 'listbox', hidden: true });
     list.id = `${input.id}-list`;
     input.setAttribute('aria-controls', list.id);
-    const label = el('label', '郵便番号、または自治体の名前（漢字・ひらがな・カタカナ）');
+    const label = el('label', '郵便番号、または自治体の名前（漢字・ひらがな・カタカナ・ローマ字）');
     label.htmlFor = input.id;
     const status = el('p', null, { className: 'hint-sm', role: 'status' });
     const forget = el('button', '選んだ地域を忘れる', { type: 'button', className: 'btn btn-small' });
@@ -160,7 +188,7 @@
         return;
       }
       show();
-      if (raw && !window.KANA) await needKana(); // ひらがな・カタカナで探すときに、読みの表を読み込む
+      if (raw) await needKana(isRoma(raw)); // ひらがな・カタカナ・ローマ字で探すときに、読みの表を読み込む
       items = candidates(input.value);
       active = -1;
       if (raw && !items.length) status.textContent = '当てはまる自治体がありません。';

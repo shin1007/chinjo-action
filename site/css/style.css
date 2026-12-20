@@ -1282,6 +1282,9 @@ body.wz-noscroll { overflow: hidden; }
   .pc-table thead { position: absolute; left: -9999px; }
   .pc-table tr:not(.pc-day) { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
   .pc-table td { border: 0; padding: 6px 12px; }
+  /* 右に余白を残さない：機関名の区切りの改行は無くし、幅いっぱいに折り返す */
+  .pc-org br { display: none; }
+  .pc-title { display: block; }
   /* ラベル行は出さない。日付と「あと○日」は1行 */
   .pc-dl { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; }
   .pc-dl > span { display: inline; }
