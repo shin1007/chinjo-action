@@ -48,6 +48,9 @@ test('一覧の絞り込み：統合・削除した部品が残っていない',
   assert.ok(html.indexOf('id="pcReset"') < html.indexOf('id="pcSort"') && html.indexOf('id="pcSort"') - html.indexOf('id="pcReset"') < 400, '並び順は条件解除の隣');
   assert.ok(html.includes('id="pcPlace"') && !/<details[^>]*id="pcMineBox"/.test(html), '地域の絞り込みは最初から表示');
   assert.ok(js.includes('mountSearch'));
+  const iPlace = html.indexOf('id="pcPlace"'), iWord = html.indexOf('id="pcWord"'), iBox = html.indexOf('id="pcBox"');
+  assert.ok(iPlace < iWord && iWord < iBox, '地域が一番上、次にことば、その下に開閉する区分・分野');
+  assert.ok(html.indexOf('id="pcLevels"') > iBox && html.indexOf('id="pcFields"') > iBox, '区分・分野は開閉する枠の中');
 });
 
 test('一覧の表示：チェックボックス・未確認バッジ・日付見出し・外部リンクの印を出さない', () => {
