@@ -1299,7 +1299,9 @@ body.wz-noscroll { overflow: hidden; }
   .pc-grouped .pc-dl-cell:not(:has(.pc-tags:not(.pc-notime))) { display: none; }
   .pc-notime { display: none; }
   /* 時刻の右に機関名を出す（時刻があるカードは、下の機関名の行を隠す。「対象」は残す） */
-  .pc-org-sp { display: inline; margin-left: 0.8em; color: inherit; font-weight: 700; overflow-wrap: anywhere; }
+  /* 時刻と機関名は1行だけ使う。入り切らない機関名は「…」で省く（全文は title と詳細に出る） */
+  .pc-tags:has(.pc-org-sp) { display: flex; flex-wrap: nowrap; align-items: baseline; white-space: nowrap; }
+  .pc-org-sp { display: block; flex: 0 1 auto; min-width: 0; margin-left: 0.8em; color: inherit; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
   .pc-has-sp .pc-org { display: none; }
   .pc-has-sp td[data-label="機関・対象"]:not(:has(.pc-who)) { display: none; }
   .pc-table .pc-day th { position: sticky; top: 56px; z-index: 3; margin: 8px 0 6px; border-radius: 6px; }

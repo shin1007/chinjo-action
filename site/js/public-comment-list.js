@@ -214,7 +214,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     box.appendChild(main);
     const tags = el('div', `pc-tags hint-sm${i.time ? '' : ' pc-notime'}`, i.time ? `${i.time}まで` : '時刻は元のページで確認');
     // スマホ用：時刻の右に機関名を出す（ふつうの画面では隠す。時刻があるカードだけ、下の機関名は隠してだぶらせない）
-    if (i.time) tags.appendChild(el('span', 'pc-org-sp', i.org));
+    if (i.time) { const sp = el('span', 'pc-org-sp', i.org); sp.title = i.org; tags.appendChild(sp); }
     box.appendChild(tags);
     return box;
   };
