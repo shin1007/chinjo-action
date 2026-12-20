@@ -2,7 +2,7 @@
 // 絞り込み：区分・分野はチェックボックス（同じ項目の中は「どれか」、項目が違えば「すべてに」）。ことば（空白か読点で区切るとAND）・並び順は別。
 // 地域は「あなたの地域に絞る」の1つの入力欄（郵便番号・自治体名）で選び、この端末のブラウザにだけ保存する。
 // 条件は URL（?level=&field=&q=&sort=&mine=）に入れる
-// 機関名を読みやすい位置で区切る（改行は最大2回）。表示の「機関・対象」欄で使う。短い名前・空白を含む名前（部署名つきなど）は区切らない
+// 機関名を読みやすい位置で区切る（区切りは最大2か所。表示では半角スペースでつなぐ）。表示の「機関・対象」欄で使う。短い名前・空白を含む名前（部署名つきなど）は区切らない
 const PC_PREFS = /^(北海道|(?:東京|京都|大阪)[都府]|.{2,3}県)/;
 const PC_WORDS = ['広域連合', '推進機構', '総合機構', '医療機構', '振興機構', '支援機構', '研究機構', '年金基金', '事業団'];
 const pcBreakOrg = (org) => {
@@ -109,10 +109,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
 
   // ---- 画面 ----
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  // 機関名：区切り位置に <br> を入れる（検索・並べ替えは元の名前のまま）
+  // 機関名：区切り位置を半角スペースでつなぐ（強制改行はしない。入り切らないときだけスペースの位置で折り返す。検索・並べ替えは元の名前のまま）
   const orgNode = (org) => {
-    const d = el('div', 'pc-org');
-    pcBreakOrg(org).forEach((part, n) => { if (n) d.appendChild(document.createElement('br')); d.append(part); });
+    const d = el('div', 'pc-org', pcBreakOrg(org).join(' '));
     d.title = org;
     return d;
   };
