@@ -61,6 +61,7 @@ const primaryNav = (themeId, page) => [
   '    <nav class="primary-nav" aria-label="主要メニュー">',
   `      <a href="/${themeId}/make"${page === 'make' ? ' aria-current="page"' : ''}>つくる</a>`,
   `      <a href="/${themeId}/guide"${page === 'guide' ? ' aria-current="page"' : ''}>出し方</a>`,
+  '      <a href="/public-comment" title="パブリックコメント">パブコメ</a>',
   '      <a href="/about">しくみ</a>',
   '      <a href="/trouble#support">支える</a>',
   '    </nav>',
