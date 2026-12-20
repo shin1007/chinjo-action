@@ -1287,15 +1287,15 @@ body.wz-noscroll { overflow: hidden; }
   .pc-chip { min-height: 44px; padding: 8px 14px; }
   .pc-box > summary, .pc-notes > summary { min-height: 44px; display: flex; align-items: center; }
   .pc-box select, .pc-box input[type="search"], .pc-box .btn { min-height: 44px; }
-  .pc-title { padding: 10px 0; min-height: 44px; }
+  .pc-title { padding: 8px 0; min-height: 44px; }
   .pc-who > summary, .pc-x { min-height: 44px; display: inline-flex; align-items: center; }
   /* スマホでは表をカードにする */
   .pc-table, .pc-table tbody, .pc-table tr, .pc-table td, .pc-table .pc-day th { display: block; width: 100%; }
   .pc-table thead { position: absolute; left: -9999px; }
-  .pc-table tr:not(.pc-day) { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-  .pc-table td { border: 0; padding: 6px 12px; white-space: normal; font-size: 0.85rem; color: var(--muted); }
+  .pc-table tr:not(.pc-day) { margin: 0 0 12px; padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .pc-table td { border: 0; padding: 4px 12px; white-space: normal; font-size: 0.85rem; color: var(--muted); }
   .pc-table td.pc-dl-cell { font-weight: 700; color: var(--main-dark); }
-  .pc-table td[data-label="案件"] { margin-top: 0; font-size: 0.95rem; color: inherit; }
+  .pc-table td[data-label="案件"] { margin-top: 0; padding-top: 0; padding-bottom: 0; font-size: 0.95rem; color: inherit; }
   /* 右に余白を残さない：機関名の区切りの改行は無くし、幅いっぱいに折り返す */
   .pc-org br { display: none; }
   .pc-title { display: block; }
@@ -1315,10 +1315,18 @@ body.wz-noscroll { overflow: hidden; }
   .pc-tags .pc-who > summary { white-space: nowrap; }
   /* 時刻のあるカードは、機関名も「対象」も時刻の行に出すので、下の機関の欄は丸ごと隠す（空白を残さない） */
   .pc-has-sp td[data-label="機関・対象"] { display: none; }
-  .pc-table .pc-day th { position: sticky; top: 56px; z-index: 3; margin: 8px 0 6px; border-radius: 6px; }
+  .pc-table .pc-day th { position: sticky; top: 56px; z-index: 3; margin: 16px 0 8px; border-radius: 6px; }
+  .pc-grouped .pc-day:first-child th { margin-top: 0; }
 }
 
-/* /public-comment の体裁そろえ（2026-12-20）：上から下へ、同じ幅（本文の幅いっぱい）・同じ間隔（16px）・同じ見出しにそろえる */
+/* /public-comment の体裁そろえ（2026-12-20）：上から下へ、同じ幅（本文の幅いっぱい）・同じ間隔・同じ見出しにそろえる。
+   縦の間隔は3段：部品どうし 16px／枠の中・カードどうし 12px／最後の注記の前だけ 24px。上下の余白は「下側」だけで持ち、二重にかけない */
+.pc-page .hero-crumb { margin: 0 0 8px; }
+.pc-page h1 { margin: 0 0 16px; }
+.pc-notes ul { margin: 8px 0 0; padding-left: 1.4em; }
+.pc-notes li { margin: 0 0 6px; }
+.pc-notes li:last-child { margin-bottom: 0; }
+.pc-group { padding: 6px 10px; }
 .guide .pc-notes, .guide .pc-box { max-width: none; margin: 0 0 16px; }
 .guide #pcMineBox, #pcFilter { margin: 0 0 16px; }
 .guide .pc-h { margin: 0 0 8px; line-height: 1.4; }
@@ -1327,12 +1335,12 @@ body.wz-noscroll { overflow: hidden; }
 .guide .pc-box > summary { margin: 0; }
 .pc-group:first-of-type { margin-top: 12px; }
 .pc-group:last-of-type { margin-bottom: 0; }
-.pc-actions { margin: 16px 0 0; }
+.pc-actions { margin: 12px 0 0; }
 .pc-actions .btn { margin: 0; }
 .pc-sort select { margin: 0; }
 #pcStatus { margin: 0 0 8px; }
 #pcMore { margin: 0; }
-.pc-table-wrap + p { margin: 16px 0; }
+.pc-table-wrap + p { margin: 16px 0 0; }
 .pc-table-wrap + p:has(#pcMore[hidden]) { display: none; }
 .pc-table-wrap + p + .hint-sm { margin-top: 24px; line-height: 1.7; }
 @media (max-width: 640px) {
