@@ -1218,11 +1218,15 @@ body.wz-noscroll { overflow: hidden; }
   #pcTable td:nth-child(3) { width: auto; }
   #pcTable td { vertical-align: top; }
 }
-/* 機関名の右に「対象」の印を並べる（開くと説明は下の行に出る） */
+/* スマホ：機関名の右に「対象」を並べる（display: contents は details の中身の並びが崩れるので使わない） */
 .pc-orgline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.8em; }
 .pc-orgline .pc-org { flex: 0 1 auto; }
-/* 「対象」は機関名の右に置く（display: contents は details の中身の並びが崩れるので使わない。開いた説明は印の下に出る） */
 .pc-orgline .pc-who { flex: 1 1 9em; min-width: 0; }
+/* PC：機関列は狭い（24%）ので、「対象」は機関名の下に小さく出す（開くと説明はその下に出る） */
+@media (min-width: 641px) {
+  .pc-orgline { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 2px 0; }
+  .pc-orgline .pc-who { flex: 0 0 auto; max-width: 100%; }
+}
 .pc-who .pc-badge { margin-top: 0; white-space: nowrap; }
 .pc-tags .pc-who { display: none; }
 /* 「ことば」の入力欄は「地域」の欄と同じ、本文の幅いっぱい */
@@ -1297,8 +1301,6 @@ body.wz-noscroll { overflow: hidden; }
   .pc-table td { border: 0; padding: 4px 12px; white-space: normal; font-size: 0.85rem; color: var(--muted); }
   .pc-table td.pc-dl-cell { font-weight: 700; color: var(--main-dark); }
   .pc-table td[data-label="案件"] { margin-top: 0; padding-top: 0; padding-bottom: 0; font-size: 0.95rem; color: inherit; }
-  /* 右に余白を残さない：機関名の区切りの改行は無くし、幅いっぱいに折り返す */
-  .pc-org br { display: none; }
   .pc-title { display: block; }
   /* ラベル行は出さない。日付と「あと○日」は1行 */
   .pc-dl { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; }
