@@ -1328,7 +1328,8 @@ body.wz-noscroll { overflow: hidden; }
 .pc-notes li:last-child { margin-bottom: 0; }
 .pc-group { padding: 6px 10px; }
 .guide .pc-notes, .guide .pc-box { max-width: none; margin: 0 0 16px; }
-.guide #pcMineBox, #pcFilter { margin: 0 0 16px; }
+.guide #pcMineBox { margin: 0 0 24px; }
+#pcFilter { margin: 0 0 16px; }
 .guide .pc-h { margin: 0 0 8px; line-height: 1.4; }
 .pc-word { margin-bottom: 0; }
 .pc-active { margin: 0 0 16px; }
@@ -1352,4 +1353,6 @@ body.wz-noscroll { overflow: hidden; }
   .pc-sort select { flex: 1 1 12em; min-width: 0; }
   #pcMore { width: 100%; min-height: 44px; }
   .pc-top { right: 12px; bottom: 12px; }
+  /* カードの機関名：上を少し開け、下（案件名との間）は詰める */
+  .pc-table td[data-label="機関・対象"] { padding-top: 8px; padding-bottom: 0; }
 }
