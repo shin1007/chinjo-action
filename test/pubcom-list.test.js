@@ -68,7 +68,8 @@ test('一覧の表示：チェックボックス・未確認バッジ・日付�
   assert.ok(/\.pc-word \{ display: block; width: 100%; box-sizing: border-box;/.test(css), '「ことば」の入力欄は「地域」と同じ幅いっぱい');
   assert.ok(/\.guide \.pc-h \{ margin: 0/.test(css), '地域の絞り込みの見出しの上に空白を作らない');
   assert.ok(!/\.pc-title::after/.test(css), '案件名のうしろに印を付けない');
-  assert.ok(/\.pc-badge-limit \{ border: 0;/.test(css), '制限ありのバッジに枠線は付けない');
+  assert.ok(/\.pc-badge \{[^}]*padding: 0; border: 0; border-radius: 0; background: none;/.test(css), '「対象」はバッジにせず、ただの文字列（枠・背景・角丸・内側の余白なし）');
+  assert.ok(!/\.pc-badge-(open|limit) \{[^}]*(border|background|border-radius)/.test(css), '対象の区別は文字色と太さだけ（枠・背景を付けない）');
   assert.ok(/details\.pc-who \{ border: 0;[^}]*background: none;[^}]*padding: 0;/.test(css), '「対象」の details に、全体の details の外枠・背景・余白を付けない（PC・スマホ共通）');
 });
 
