@@ -1272,9 +1272,10 @@ body.wz-noscroll { overflow: hidden; }
 .pc-org-sp { display: none; }
 .pc-org { overflow-wrap: anywhere; line-height: 1.5; }
 .pc-title { display: inline-block; padding: 2px 0; font-weight: 600; }
-.pc-badge { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.8rem; }
-.pc-badge-open { border-color: var(--main); }
-.pc-badge-limit { border: 0; padding-left: 0; padding-right: 0; color: #92400e; font-weight: 700; }
+/* 「対象」はバッジにせず、ただの文字列（枠・背景・角丸なし。区別は文字色と太さだけ） */
+.pc-badge { display: inline; margin-top: 4px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 0.8rem; }
+.pc-badge-open { color: var(--muted, inherit); font-weight: 400; }
+.pc-badge-limit { color: #92400e; font-weight: 700; }
 /* 全体の details の枠・背景・余白を、この「対象」には付けない（PC・スマホとも外枠なし） */
 .pc-table details.pc-who { border: 0; border-radius: 0; background: none; padding: 0; margin: 0; max-width: none; box-shadow: none; }
 .pc-who > summary { outline: 0; }
