@@ -133,7 +133,7 @@ function upsert(items, item, now = today()) {
 // 公開用のファイルを作る
 function buildOpen(items, now = today()) {
   const open = items.filter((i) => i.status === 'open');
-  const list = open.map((i) => ({ level: i.level, pref: i.pref || '', org: i.org, title: cleanTitle(i.title), url: i.url, deadline: i.deadline, ...(i.first_seen ? { seen: i.first_seen } : {}), ...(i.deadline_time ? { time: i.deadline_time } : {}), ...(i.prefs && i.prefs.length > 1 ? { prefs: i.prefs } : {}), field: i.field || [], type: i.type || 'その他', ...(i.kind ? { kind: i.kind } : {}) }))
+  const list = open.map((i) => ({ level: i.level, pref: i.pref || '', org: i.org, title: cleanTitle(i.title), url: i.url, deadline: i.deadline, ...(i.first_seen ? { seen: i.first_seen } : {}), ...(i.deadline_time ? { time: i.deadline_time } : i.time_checked ? { tchecked: 1 } : {}), ...(i.prefs && i.prefs.length > 1 ? { prefs: i.prefs } : {}), field: i.field || [], type: i.type || 'その他', ...(i.kind ? { kind: i.kind } : {}) }))
     .sort((a, b) => a.deadline.localeCompare(b.deadline) || a.org.localeCompare(b.org, 'ja'));
   const byOrg = {};
   for (const i of open) if (i.org_id && i.source !== 'local-rss') (byOrg[i.org_id] ||= []).push({ title: i.title, url: i.url, deadline: i.deadline, first_seen: i.first_seen });
