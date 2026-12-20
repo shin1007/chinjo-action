@@ -1214,7 +1214,7 @@ body.wz-noscroll { overflow: hidden; }
 /* 列の幅はふつうの画面だけ（スマホは下の @media でカードにする。ID 付きの規則をスマホに効かせると、カードの規則に勝って幅や表示が崩れる） */
 @media (min-width: 641px) {
   #pcTable td:nth-child(1) { white-space: nowrap; vertical-align: top; width: 1%; }
-  #pcTable td:nth-child(2) { width: 36%; }
+  #pcTable td:nth-child(2) { width: 24%; }
   #pcTable td:nth-child(3) { width: auto; }
   #pcTable td { vertical-align: top; }
 }
