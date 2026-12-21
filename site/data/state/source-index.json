@@ -129,6 +129,15 @@
       "localPath": null
     },
     {
+      "id": "src-0ef1abfa82",
+      "title": "Cordova JV ほか (2014) The Marriage Checkup: a randomized controlled trial of annual relationship health checkups. Journal of Consulting and Clinical Psychology 82(4): 592-604（査読論文）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24932565/",
+      "note": "要旨で確認（2026年12月21日）：夫婦215組を、年1回の関係の健診（評価とフィードバックの訪問）を開始時と1年後の2回受ける群と、待機する対照群に無作為に分けた。2年間で、親密さに有意な群間差（d=0.20〜0.55、中央値0.37）、女性の受容感（d の中央値0.34）、関係の苦痛は1年6か月まで（d の中央値0.23）。比べたのは受ける群と受けない群で、受ける頻度どうしの比較ではない",
+      "kind": "secondary",
+      "fetchedAt": null,
+      "localPath": null
+    },
+    {
       "id": "src-0f2d2beddc",
       "title": "法務省「検察統計」2024年 表24-00-07「罪名別 被疑事件の受理の人員」・表24-00-08「罪名別 被疑事件の既済及び未済の人員」（e-Stat）",
       "url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00250003&tstat=000001012929&cycle=7&year=20240&tclass1val=0",
@@ -1902,6 +1911,15 @@
       "localPath": null
     },
     {
+      "id": "src-a3bf090f31",
+      "title": "Gettler LT ほか (2011) Longitudinal evidence that fatherhood decreases testosterone in human males. PNAS 108(39): 16194-9（査読論文）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21911391/",
+      "note": "要旨で確認（2026年12月21日）：フィリピンの男性624人を約4.5年追った研究。父親になった男性は、独身のままの男性より、起床時・夜のテストステロンが大きく下がった（中央値で-26%・-34%）。日本の調査ではなく、産後の気分や夫婦関係との関連は調べていない",
+      "kind": "secondary",
+      "fetchedAt": null,
+      "localPath": null
+    },
+    {
       "id": "src-a44f920eb6",
       "title": "Stanley SM, Allen ES, Markman HJ, Rhoades GK, Prentice DL (2010) Decreasing Divorce in Army Couples: Results from a Randomized Controlled Trial using PREP for Strong Bonds. Journal of Couple & Relationship Therapy 9(2)",
       "url": "https://doi.org/10.1080/15332691003694901",
@@ -2181,6 +2199,15 @@
       "localPath": null
     },
     {
+      "id": "src-bc3fc879f6",
+      "title": "法務省民事局「離婚届のチェック欄の集計結果」（令和8年10月。法務省の連絡会議の第9回（令和8年10月22日）資料1）",
+      "url": "https://www.moj.go.jp/content/001474022.pdf",
+      "note": "令和8年4〜6月の離婚届のチェック欄（取決めありの件数÷未成年の子がいる夫婦の協議離婚届出総件数）：養育費74.7%、親子交流75.8%、子育ての分担70.3%。（参考・速報値）親権の種類別の子の数：4月は父母双方3,103人（24.7%）・父985人（7.8%）・母8,454人（67.3%）、5月は父母双方2,248人（21.5%）・父880人（8.4%）・母7,335人（70.1%）。家庭裁判所で終局した事件の親権の帰属（令和8年4〜7月）：離婚調停は父母双方275件（6.5%）・父354件（8.4%）・母3,604件（85.1%）、離婚訴訟は32件（3.8%）・107件（12.6%）・707件（83.6%）、親権者変更は461件（33.6%）・519件（37.9%）・391件（28.5%）",
+      "kind": "law",
+      "fetchedAt": null,
+      "localPath": null
+    },
+    {
       "id": "src-bc5ca45306",
       "title": "公益社団法人及び公益財団法人の認定等に関する法律 第5条第13号（会計監査人）",
       "url": "https://laws.e-gov.go.jp/law/418AC0000000049",
@@ -2229,7 +2256,7 @@
       "id": "src-be6c060142",
       "title": "総務省「令和6年度会計年度任用職員制度の施行状況等に関する調査結果（任用件数等）」（令和6年12月27日）",
       "url": "https://www.soumu.go.jp/main_content/000985059.pdf",
-      "note": "6ページ：教員講師（義務教育）の1時間当たりの給料（報酬）の基本額の団体数の分布（任用1,207団体、単純平均1,697円）。7ページ：臨時的任用職員7.6万人のうち教員・講師64,981人（85.5％）",
+      "note": "6ページ：教員講師（義務教育）の1時間当たりの給料（報酬）の基本額の団体数の分布（任用1,207団体、単純平均1,697円）。7ページ：臨時的任用職員7.6万人のうち教員・講師64,981人（85.5％）。会計年度任用職員（令和6年度の調査時点。66.1万人）の職種別では「教員・講師」32,077人（4.9％。フルタイム2,576人・パートタイム29,501人）。これは会計年度任用職員の人数で、臨時的任用教員（常勤）の人数ではない",
       "kind": "official",
       "fetchedAt": null,
       "localPath": null
@@ -2469,6 +2496,15 @@
       "localPath": null
     },
     {
+      "id": "src-cc7f6823ec",
+      "title": "総務省「通称名について」（資料１―①。住民基本台帳事務における通称名の取扱い・認定についての案。資料に会議名と日付の記載はない）",
+      "url": "https://www.soumu.go.jp/main_content/000105087.pdf",
+      "note": "2026年12月21日に原文で確認。通称名は住民票の氏名欄に括弧書きで記載し、登録・変更には社会生活上日常的に用いられていることを立証資料で確かめ、使用実績を厳格に確認するとしている。案の段階の資料で、現行の運用そのものではない。査読論文ではない",
+      "kind": "official",
+      "fetchedAt": null,
+      "localPath": null
+    },
+    {
       "id": "src-ccc83b540c",
       "title": "Department for Transport (UK) \"Road Safety Strategy\"（2026年1月）",
       "url": "https://assets.publishing.service.gov.uk/media/695e2cff8832ab3a48513809/road-safety-strategy.pdf",
@@ -2663,6 +2699,15 @@
       "url": "https://www.npa.go.jp/bureau/safetylife/stalker/R6_STDVRP_CA_kouhoushiryou.pdf",
       "note": "配偶者からの暴力事案の被害者のうち男性は29.7%",
       "kind": "official",
+      "fetchedAt": null,
+      "localPath": null
+    },
+    {
+      "id": "src-dacb230180",
+      "title": "Ngai FW ほか (2020) Effect of couple-based cognitive behavioural intervention on prevention of postnatal depression: multisite randomised controlled trial. BJOG 127(4): 500-507（査読論文）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31282092/",
+      "note": "要旨で確認（2026年12月21日）：香港の低リスクの夫婦388組の無作為化比較試験。夫婦で受ける認知行動的介入は、産後6週で母親の抑うつ症状を対照群より下げたが、6か月・12か月では効果が保たれず、父親には有意な効果がなかった",
+      "kind": "secondary",
       "fetchedAt": null,
       "localPath": null
     },
@@ -2915,6 +2960,15 @@
       "url": "https://www.mhlw.go.jp/content/001195868.pdf",
       "note": "高齢者に、歩行またはそれと同等以上の強度の身体活動を1日40分以上（1日約6,000歩以上に相当）行うことを推奨。これを満たす高齢者は、男性の75〜84歳で32％、女性の75〜84歳で22％",
       "kind": "official",
+      "fetchedAt": null,
+      "localPath": null
+    },
+    {
+      "id": "src-f28bdd8c13",
+      "title": "Nishimura A ほか (2015) Paternal postnatal depression in Japan: an investigation of correlated factors including relationship with a partner. BMC Pregnancy and Childbirth 15: 128（査読論文）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26026489/",
+      "note": "要旨で確認（2026年12月21日）：生後4か月の子の父母807組への質問票（2013年1〜4月、EPDS）。抑うつ（EPDS の基準を超えた）は父親110人（13.6%）、母親83人（10.3%）。父親の抑うつは、妻の抑うつ（調整オッズ比1.91）と、夫婦関係の満足度の低さ（同0.83）に関連。関連であり、原因の向きは示していない",
+      "kind": "secondary",
       "fetchedAt": null,
       "localPath": null
     },
