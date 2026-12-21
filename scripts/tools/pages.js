@@ -79,10 +79,29 @@ const reviewedLine = (html) => {
   return `  <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="${day}">${y}年${mo}月${d}日</time></p></div>\n`;
 };
 const BEFORE = () => read(path.join(ROOT, 'templates', 'parts', 'before.html')).trimEnd();
+// /about では、同じ部品を「要点（太字の見出しだけ）＋トップへのリンク」に縮め、相談窓口の折りたたみはそのまま残す（ページが長くならないように）。
+// 事実は足さず、before.html の「気をつけること」の太字の見出しを抜き出して並べる。トップ（/）は全文を出す
+const BEFORE_SHORT = () => {
+  const full = BEFORE();
+  const warn = full.slice(full.indexOf('<div class="before-group before-warn">'), full.indexOf('</ul>'));
+  const leads = [...warn.matchAll(/<li><b>([^<]*)<\/b>/g)].map((m) => m[1]);
+  const consult = full.slice(full.indexOf('    <details class="consult">'), full.indexOf('<!-- /part:before -->')).trimEnd();
+  return [
+    '<!-- part:short-before（templates/parts/before.html から scripts/tools/pages.js で書き込む。ここを直接直さない。トップは全文、ここは要点だけ） -->',
+    '    <h2 id="before-h">出す前に知っておいてほしいこと</h2>',
+    '    <p>気をつけることの要点です。くわしい説明と、採択されたとき・不採択や「継続審査」になったときのことは、<a href="/#before-h">トップページの「出す前に知っておいてほしいこと」</a>にあります。</p>',
+    '    <ul>',
+    ...leads.map((t) => `      <li>${t}</li>`),
+    '    </ul>',
+    consult,
+    '<!-- /part:short-before -->',
+  ].join('\n');
+};
 function withParts(html, themeId, page) {
   const navRe = new RegExp(` {4}<nav(?: class="primary-nav" aria-label="主要メニュー")?>\\s*<a href="/${themeId}/make"[\\s\\S]*?</nav>`);
   return html
-    .replace(/<!-- part:before[\s\S]*?<!-- \/part:before -->/, () => BEFORE())
+    .replace(/<!-- part:before（[\s\S]*?<!-- \/part:before -->/, () => BEFORE())
+    .replace(/<!-- part:short-before[\s\S]*?<!-- \/part:short-before -->/, () => BEFORE_SHORT())
     .replace(/ {4}<details class="theme-menu">[\s\S]*?<\/details>/, () => themeNav(themeId))
     .replace(navRe, () => primaryNav(themeId, page))
     .replace(/^ *<div class="wrap"><p class="small">(?:<a [^>]*>[^<]*<\/a>　)*<a href="https:\/\/github\.com\/shin1007\/chinjo-action"[^\n]*<\/div>$/m, () => FOOTER)
