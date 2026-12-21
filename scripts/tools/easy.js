@@ -13,6 +13,7 @@ const ORIGIN = 'https://chinjo-action.vercel.app';
 const LABEL = { kodomo: '子どもを守る', dansei: '男女平等', nihonjin: '日本人を守る', shiho: '司法への国民の声', kenko: '国民の健康', sonota: '税の公平と教育など' };
 const THEMES = ['kodomo', 'dansei', 'nihonjin', 'shiho', 'kenko', 'sonota'];
 
+const REFS_FOLD = 1250; // 項目のページの資料の一覧を折りたたむ長さ（文字数）
 const read = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -71,9 +72,11 @@ function itemPage(theme, a, e) {
   }
   L.push('  <details>', '    <summary>陳情の理由（陳情書に書く原文）</summary>', `    <p>${esc(String(a.reason || '').replace(/\{宛先\}/g, '（提出先の自治体）'))}</p>`, '  </details>');
   if (a.refs && a.refs.length) {
-    L.push('  <h2>もっと調べる（資料）</h2>', '  <ul>',
-      ...a.refs.map((r) => `    <li>${r.secondary ? '<span class="hint-sm">［解説・研究］</span>' : ''}${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}${r.note ? `（${esc(r.note)}）` : ''}</li>`),
-      '  </ul>');
+    const items = a.refs.map((r) => `    <li>${r.secondary ? '<span class="hint-sm">［解説・研究］</span>' : ''}${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}${r.note ? `（${esc(r.note)}）` : ''}</li>`);
+    // 資料の文が長い項目（REFS_FOLD 字より長い）は、ページが長くならないよう折りたたむ。短い項目はそのまま開いて見せる
+    const long = items.join('').replace(/<[^>]*>/g, '').replace(/\s/g, '').length > REFS_FOLD;
+    L.push('  <h2>もっと調べる（資料）</h2>',
+      ...(long ? [`  <details>`, `    <summary>資料${a.refs.length}件を開く</summary>`, '  <ul>', ...items, '  </ul>', '  </details>'] : ['  <ul>', ...items, '  </ul>']));
   }
   L.push(`  <p><a class="btn" href="/${theme}/make">この陳情書をつくる</a></p>`);
   const desc = e ? e.what : `${a.label}を求める陳情の説明`;
