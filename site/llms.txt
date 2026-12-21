@@ -20,3 +20,4 @@
 
 - [一次資料に当たれていない資料](https://chinjo-action.vercel.app/docs/調査/一次資料に当たれていない資料.md)
 - [困っていること](https://chinjo-action.vercel.app/trouble)
+- [一次資料が見つからないこと・わからない自治体](https://chinjo-action.vercel.app/trouble-sources)
