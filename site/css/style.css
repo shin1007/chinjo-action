@@ -269,6 +269,13 @@ summary { cursor: pointer; font-weight: 700; }
 .sum-item { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .sum-item h3 { margin: 0 0 4px; font-size: 1rem; }
 .sum-item p { margin: 0 0 4px; }
+/* あらまし一覧：分類ごとの折りたたみ（見出しの h2 を押すと開く） */
+details.sum-group { max-width: none; padding: 8px 16px; margin: 0 0 10px; }
+details.sum-group > summary { list-style: none; display: flex; align-items: baseline; gap: 10px; }
+details.sum-group > summary::-webkit-details-marker { display: none; }
+details.sum-group > summary::after { content: "▾"; margin-left: auto; color: var(--muted); }
+details.sum-group[open] > summary::after { content: "▴"; }
+.guide details.sum-group > summary h2 { margin: 4px 0; font-size: 1.15rem; }
 @media print { .site-header, .page-nav, footer, .btn { display: none !important; } .sum-item { break-inside: avoid; } a { color: inherit; text-decoration: none; } }
 .ask-tags { display: block; margin-top: 4px; }
 .ask-tag { display: inline-block; margin: 0 4px 2px 0; padding: 0 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 400; }

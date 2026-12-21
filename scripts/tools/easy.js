@@ -93,10 +93,13 @@ function indexPage(theme, asks, easy) {
   const L = [`  <h1>陳情の内容のあらまし</h1>`,
     `  <p>「${esc(LABEL[theme])}」について出せる陳情の内容を、1ページにまとめました。全${asks.length}件（国への意見書を求めるもの${nat}件、自治体の取り組みを求めるもの${asks.length - nat}件）で、1件が1通の陳情書です。名前を押すと、詳しい説明・数字・資料が開きます。</p>`,
     '  <p class="hint-sm">札の意味：<span class="ask-tag ask-tag-research">研究の裏づけあり</span>論文や公的機関の報告がある　<span class="ask-tag ask-tag-precedent">他自治体で実例あり</span>ほかの自治体ですでに行っている　<span class="ask-tag ask-tag-lowcost">低予算で実現可能</span>予算がほとんど要らない。印刷するときは、ブラウザの印刷を使ってください。</p>'];
+  L.push('  <p class="hint-sm sum-tools" hidden><button type="button" class="btn btn-small" data-sum="open">すべて開く</button> <button type="button" class="btn btn-small" data-sum="close">すべて閉じる</button></p>');
   const cats = [...new Set(asks.map((a) => a.category || 'そのほか'))];
   for (const c of cats) {
-    L.push(`  <h2>${esc(c)}</h2>`);
-    for (const a of asks.filter((x) => (x.category || 'そのほか') === c)) {
+    // 長くならないよう、分類ごとに折りたたむ（見出しを押すと開く。印刷するときと「すべて開く」で全部開く：site/js/easy-index.js）
+    const inCat = asks.filter((x) => (x.category || 'そのほか') === c);
+    L.push(`  <details class="sum-group">`, `    <summary><h2>${esc(c)}</h2> <small class="ask-scope">${inCat.length}件</small></summary>`);
+    for (const a of inCat) {
       const tags = tagsOf(a).map(([k, t]) => `<small class="ask-tag ask-tag-${k}">${esc(t)}</small>`).join('');
       // 一覧では、札（国へ意見書・自治体の取り組み）と重なる文末を省く
       const what = (easy[a.id] ? easy[a.id].what : a.text.replace(/{宛先}/g, '提出先の自治体'))
@@ -105,7 +108,9 @@ function indexPage(theme, asks, easy) {
         `    <h3><a href="/${theme}/easy/${a.id}">${esc(a.label)}</a> <small class="ask-scope">${a.scope === 'national' ? '国へ意見書' : '自治体の取り組み'}</small></h3>`,
         `    <p>${esc(what)}</p>`, tags ? `    <p class="ask-tags">${tags}</p>` : '', '  </section>');
     }
+    L.push('  </details>');
   }
+  L.push('  <script defer src="/js/easy-index.js"></script>');
   L.push(`  <p><a class="btn" href="/${theme}/make">陳情書をつくる</a>　<a href="/${theme}/refs">関連資料の一覧</a></p>`);
   return { file: path.join(SITE, theme, 'easy.html'), html: withParts(shell(theme, { title: `陳情の内容のあらまし｜${name}`, desc: `「${LABEL[theme]}」のテーマで出せる陳情の内容を1ページにまとめ、何をお願いしているかを一文で説明します。`, url: `/${theme}/easy`, main: L.filter(Boolean).join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`]] }), theme, 'easy') };
 }
