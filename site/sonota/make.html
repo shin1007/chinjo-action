@@ -114,7 +114,7 @@
         <div id="wzItems" class="wz-cards"></div>
         <p class="hint-sm">ほしい内容が見当たらないとき（このテーマは項目を増やしている途中です）：<a href="/feedback?quick=1&amp;kind=missing_item&amp;theme=sonota&amp;target=%E9%99%B3%E6%83%85%E3%81%AE%E9%A0%85%E7%9B%AE%E3%81%AE%E8%BF%BD%E5%8A%A0&amp;ask=%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84%E9%A0%85%E7%9B%AE%E3%81%A8%E3%80%81%E3%81%9D%E3%81%AE%E6%A0%B9%E6%8B%A0%E3%81%AB%E3%81%AA%E3%82%8B%E5%85%AC%E5%BC%8F%E3%81%AE%E8%B3%87%E6%96%99&amp;need=text#fb-form" target="_blank" rel="noopener">追加してほしい項目を教える</a>（種類とテーマは自動で入ります）。</p>
         <details id="wzPreview" class="wz-preview" hidden><summary id="wzPreviewTitle">文面の見本を見る</summary>
-          <p class="hint-sm">「〇〇市」と住所・氏名は、このあと選ぶ自治体と入力で入ります。最後の一文は、あなたの立場に合わせて変わります。</p>
+          <p class="hint-sm">「〇〇市」にはこのあと選ぶ自治体が、住所・氏名には入力した内容が入ります。最後の一文は、あなたの立場に合わせて変わります。</p>
           <pre id="wzPreviewText" class="wz-paper"></pre></details>
       </div>
 
@@ -168,7 +168,7 @@
         </fieldset>
         <fieldset class="wz-part">
         <legend>② 差出人の住所・氏名（入れておくのがおすすめ）</legend>
-        <p class="hint-sm">住所は<span data-doc-name>陳情書</span>に、氏名は送付状と封筒の差出人に入ります。<b><span data-doc-name>陳情書</span>の氏名は、印刷してから手書きで署名</b>します。空欄のままなら下線になり、手書きで記入できます。下の「覚えておく」にチェックしたときだけ、次に開いたときのために<b>この端末のブラウザの中にだけ</b>残ります（初めはチェックなし）。</p>
+        <p class="hint-sm">住所は<span data-doc-name>陳情書</span>に、氏名は送付状と封筒の差出人に入ります。<b><span data-doc-name>陳情書</span>の氏名は、印刷してから手書きで署名</b>します。空欄のままなら下線になり、手書きで記入できます。住所・氏名は、下の「覚えておく」にチェックしたときだけ、次に開いたときのために、<b>この端末のブラウザの中にだけ</b>残ります（初めはチェックなし）。</p>
         <div id="wzSender" class="sender-form">
           <label>郵便番号<input name="sender-zip" data-sender="zip" inputmode="numeric" autocomplete="postal-code" placeholder="例：123-4567"></label>
           <label class="wide">住所<input name="sender-address" data-sender="address" autocomplete="street-address" placeholder="例：東京都○○市△△1-2-3"></label>
@@ -246,7 +246,7 @@
                 </ol>
                 <p class="hint-sm">分かった扱いは、下の「出す前に確かめること」の「分かったことを共有する」から送ると、次の人が電話しなくて済みます。</p>
               </details></li>
-            <li id="wzNowChairItem"><b>日付と議長の氏名（任意）</b>日付は空けてあるので、出す日に手書きで書き入れます。議長の氏名は、分かれば入れると宛名に入り、空けておけば手書きで書き入れます。
+            <li id="wzNowChairItem"><b>日付と議長の氏名（任意）</b>日付は空けてあるので、出す日に手書きで書き入れます。議長の氏名は、分かれば入れてください（宛名に入ります）。空けておけば、手書きで書き入れます。
               <div id="wzChairBox" class="wz-chairs" hidden><div id="wzChairs"></div><p class="hint-sm">議長は選挙や交代で変わります。出す直前に議会の公式サイトで確かめてください。</p></div></li>
             <li><b>印刷する</b><span id="wzNowCount"></span>
               <p id="wzNowLeft" class="wz-now-left" role="status" hidden></p>
@@ -304,7 +304,7 @@
             <ul class="wz-todo">
               <li>陳情書の<b>氏名欄に手書きで署名</b>する。押印は議会によって任意です（押印をやめた議会も増えています。様式で求められていれば押します）。</li>
               <li>空欄にした住所を手書きで記入する。</li>
-              <li>陳情書と宛名の「議長」と「様」のあいだに、<b>議長の氏名を書き入れる</b>。議長は選挙や交代で変わるので、出す直前に議会の公式サイトで確かめます：<span id="wzChairLinks"></span></li>
+              <li>陳情書と宛名のそれぞれで、「議長」と「様」のあいだに、<b>議長の氏名を書き入れる</b>。議長は選挙や交代で変わるので、出す直前に議会の公式サイトで確かめます：<span id="wzChairLinks"></span></li>
             </ul>
           </li>
           <li>
@@ -336,7 +336,7 @@
             <button type="button" id="wzAi" class="btn btn-small">生成AIに一から書いてもらう</button>
           </div>
           <div id="wzSendBox" class="wz-send" hidden>
-            <p class="hint-sm">QRコードかリンクで、同じ<span data-doc-name>陳情書</span>をスマホやあとで開けます。<b>手で直した文面は含まれません</b>。直した場合は「すべてコピー」で保存してください。</p>
+            <p class="hint-sm">QRコードかリンクで、同じ<span data-doc-name>陳情書</span>をスマホで開いたり、あとで開き直したりできます。<b>手で直した文面は含まれません</b>。直した場合は「すべてコピー」で保存してください。</p>
             <div id="wzQr" class="wz-qr"></div>
             <div class="out-toolbar">
               <button type="button" id="wzLinkCopy" class="btn btn-small">リンクをコピー</button>
@@ -380,7 +380,7 @@
           <ul>
           <li><b>ほかの議会にも出す：</b>同じ内容のまま、近くの議会や別の都道府県の議会を書き足せます。同じ地域でまとめて出すと、採択につながりやすくなります。<button type="button" id="wzOther" class="btn btn-small">ほかの議会を選ぶ</button></li>
           <li><b>議員に手紙を出す：</b>陳情書に書けない事情は、公開されない手紙で伝えます。紹介議員のお願いにもなります。<a href="/letter?theme=sonota">議員への手紙をつくる</a></li>
-          <li><b>審査を見届ける：</b>1週間ほどしたら議会事務局に受理と審査の日程を確かめ、できれば委員会を傍聴します。<a href="/sonota/guide#flow">提出までの流れ</a></li>
+          <li><b>審査を見届ける：</b>1週間ほどしたら議会事務局に、受理されたかどうかと審査の日程を確かめ、できれば委員会を傍聴します。<a href="/sonota/guide#flow">提出までの流れ</a></li>
           <li><b>広める：</b>結果が出たら、ほかの地域の人の後押しになるよう共有してください。<a id="wzShareX" target="_blank" rel="noopener">Xで共有</a>／<a id="wzShareLine" target="_blank" rel="noopener">LINEで共有</a></li>
           </ul>
         </details>
@@ -443,7 +443,7 @@
 <script defer src="/js/report.js?v=f637e81f"></script>
 <script defer src="/js/public-comment.js?v=f950c128"></script>
 <script defer src="/js/my-place.js?v=42e1ae9c"></script>
-<script defer src="/js/wizard.js?v=1afe25ed"></script>
+<script defer src="/js/wizard.js?v=0aff4ea8"></script>
 <script defer src="/js/ai-launch.js?v=1297ee9e"></script>
 <script defer src="/js/send-figs.js?v=b4bb66ff"></script>
 <script defer src="/themes/sonota/shop.js"></script>

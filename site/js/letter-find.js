@@ -78,7 +78,7 @@
   const showAsOf = () => {
     if (asOf && window.DIET_MEMBERS_AS_OF) {
       const [y, m, d] = window.DIET_MEMBERS_AS_OF.split('-').map(Number);
-      asOf.textContent = `衆議院・参議院の公式サイトの議員一覧から作った名簿です（${y}年${m}月${d}日に取得）。改選・補欠選挙のあとと、毎月に取り直します。`;
+      asOf.textContent = `衆議院・参議院の公式サイトの議員一覧から作った名簿です（${y}年${m}月${d}日に取得）。改選・補欠選挙のあとと毎月、取り直します。`;
     }
   };
   const ensureDiet = async () => {
