@@ -65,6 +65,7 @@
     $('ks-q').addEventListener('input', render);
     myPlace = MyPlace.mount($('ks-place'), (pl) => { myPlace = pl; $('ks-mine').checked = !!pl; render(); });
     $('ks-mine').checked = !!myPlace && q.get('mine') !== '0';
+    if (myPlace) $('ks-mineBox').open = true; // 自治体を選んでいるときは、絞り込みの欄を開いておく
     $('ks-mine').addEventListener('change', render);
     $('ks-more').addEventListener('click', more);
     render();

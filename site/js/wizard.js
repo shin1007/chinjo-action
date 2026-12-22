@@ -123,7 +123,7 @@
     // 内容は1つずつ分けて出すのがふつう（4. の「1つずつ分ける」）なので、分野が分かれていても注意しない。
     // スマホでは画面の下の固定のバーに出るので、1〜2行に収まる短さにする
     el.textContent = n > MANY
-      ? `⚠ ${document} ${total}通。${MANY}つ以内に絞るのがおすすめです（1つの${destination}に多いと1件ごとの重みが薄れます）`
+      ? `注意：${document} ${total}通。${MANY}つ以内に絞るのがおすすめです（1つの${destination}に多いと1件ごとの重みが薄れます）`
       : `${document} ${total}通ができます（内容${n} × ${destination}${Math.max(1, real().length)}）`;
   }
 
@@ -250,7 +250,7 @@
     const rows = HOW_ROWS.map(([m, name]) => `<tr><th scope="row">${name}<span>で出せる</span></th>${HOW_COLS.map(([v, vname]) => cell(m, name, v, vname)).join('')}</tr>`).join('');
     HOW_BOX.hidden = !!zipPrefs && !all.size;
     const open = HOW_BOX.open;
-    HOW_BOX.innerHTML = `<summary><b>🗾 住んでいなくても出せる議会（${esc(area)}${all.size}）</b></summary>
+    HOW_BOX.innerHTML = `<summary><b>住んでいなくても出せる議会（${esc(area)}${all.size}）</b></summary>
       <p class="hint-sm">${zipPrefs ? `郵便番号から${esc(area)}に絞っています（欄を空にすると全国に戻ります）。` : ''}その自治体に住んでいない人が出したときの扱いです。<b>審査</b>は委員会で審査される議会、<b>議員配布</b>は審査はされず議員全員に配られる議会です。数を押すと議会が並び、押すと選ばれます。まだ調べきれていない議会も多いので、ここにない議会のほうが多くあります。</p>
       <table class="wz-how"><thead><tr><th scope="col"></th>${HOW_COLS.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>${panel}`;
     HOW_BOX.open = open;
@@ -261,11 +261,11 @@
     const info = infoOf(id);
     const r = mailRule(info);
     // 配付になることは、議会を選んだあとの「出し方と締切の目安」で控えめに伝える。選ぶ前の一覧では、郵送で審査される議会だけに印を付ける
-    const mail = r && r.c === 'ok' ? '<small class="wz-mk ok">📮 郵送で審査</small>' : '';
+    const mail = r && r.c === 'ok' ? '<small class="wz-mk ok">郵送で審査</small>' : '';
     return mail + chipOnline(id);
   }
   // 家から郵便なしで出せる出し方（Webフォーム・電子申請、FAX、メール）。受け付け方の DB で、公式案内か事務局の回答で住民が出せると確かめたものだけ印を付ける
-  const ONLINE = [['form', '🖥 フォーム'], ['fax', '📠 FAX'], ['email', '✉ メール']];
+  const ONLINE = [['form', 'フォーム'], ['fax', 'FAX'], ['email', 'メール']];
   function chipOnline(id) {
     const [pref, key] = officeKeys[id] || [];
     const d = (((window.INTAKE || {}).chinjo) || {})[`${pref}/${key}`];
@@ -285,7 +285,7 @@
     el.hidden = !ids.length;
     if (el.hidden) return;
     const rest = ids.filter((id) => !state.councils.includes(id));
-    el.innerHTML = `<p><b>📮 ${esc(state.pref)}で、住んでいなくても郵送で審査される議会（${ids.length}）</b><br><span class="hint-sm">出向かなくても、家からまとめて送れます。住民なら郵送で審査される議会は、議会の一覧の「郵送」の欄で見られます。</span></p>
+    el.innerHTML = `<p><b>${esc(state.pref)}で、住んでいなくても郵送で審査される議会（${ids.length}）</b><br><span class="hint-sm">出向かなくても、家からまとめて送れます。住民なら郵送で審査される議会は、議会の一覧の「郵送」の欄で見られます。</span></p>
       <div class="wz-grid">${ids.map((id) => { const on = state.councils.includes(id); return `<button type="button" class="wz-chip ${on ? 'on' : ''}" data-council="${esc(id)}" aria-pressed="${on}">${esc(nameOf(id))}</button>`; }).join('')}</div>
       ${rest.length ? `<button type="button" class="btn btn-small" data-mail-all="1">この${ids.length}つをまとめて選ぶ</button>` : ''}`;
   }
@@ -361,18 +361,18 @@
         ...Object.fromEntries(Object.entries(HELD).map(([k, t]) => [k, `。住民以外の郵送は${t}`])),
       }[o];
       const who = o === 'accept' ? '' : '住民の陳情を';
-      return { c: 'accept', handled: true, label: `📮 郵送で受け付けます（${who}${handlingRule(handling)}${rest}）` };
+      return { c: 'accept', handled: true, label: `郵送で受け付けます（${who}${handlingRule(handling)}${rest}）` };
     }
     const held = HELD[r] && (HELD[o] || o === 'unknown') ? HELD[r] : '';
     if (held) return { c: 'jisan', label: `郵送した陳情は${held}（審査はされません。審査してもらうには持参します）` };
-    if (r === 'review' && o === 'review') return { c: 'ok', label: '📮 郵送でも審査されます（住民以外も）' };
-    if (r === 'review' && o === 'distribute') return { c: 'outside', label: '🚶 住民以外が審査してもらうには持参が必要です（住民以外の郵送は議員に配付されます）' };
-    if (r === 'review' && o === 'no') return { c: 'outside', label: '📮 住民の郵送は審査されます（住民以外は郵送では出せません）' };
-    if (r === 'review') return { c: 'unknown', label: `📮 住民の郵送は審査されます（住民以外の郵送の扱いは${NOT_YET}）` };
+    if (r === 'review' && o === 'review') return { c: 'ok', label: '郵送でも審査されます（住民以外も）' };
+    if (r === 'review' && o === 'distribute') return { c: 'outside', label: '住民以外が審査してもらうには持参が必要です（住民以外の郵送は議員に配付されます）' };
+    if (r === 'review' && o === 'no') return { c: 'outside', label: '住民の郵送は審査されます（住民以外は郵送では出せません）' };
+    if (r === 'review') return { c: 'unknown', label: `住民の郵送は審査されます（住民以外の郵送の扱いは${NOT_YET}）` };
     if (r === 'distribute' && o === 'distribute') return { c: 'jisan', label: '郵送した陳情は議員に配付されます（審査はされません）' };
     if (r === 'no' && o === 'no') return { c: 'jisan', label: '郵送では受け付けていないか、郵送しても扱われません（持参で出します）' };
-    if (r === 'accept' && o === 'distribute') return { c: 'accept', label: `📮 郵送で受け付けます（住民以外の郵送は議員に配付だけ。住民の郵送が審査されるかは${NOT_YET}）` };
-    if (r === 'accept') return { c: 'accept', label: `📮 郵送で受け付けます（審査されるか、議員への配付だけかは${NOT_YET}。郵送の陳情は配付だけという議会も多いです）` };
+    if (r === 'accept' && o === 'distribute') return { c: 'accept', label: `郵送で受け付けます（住民以外の郵送は議員に配付だけ。住民の郵送が審査されるかは${NOT_YET}）` };
+    if (r === 'accept') return { c: 'accept', label: `郵送で受け付けます（審査されるか、議員への配付だけかは${NOT_YET}。郵送の陳情は配付だけという議会も多いです）` };
     if (o === 'distribute') return { c: 'unknown', label: `住民以外の郵送は議員に配付されます（住民の郵送の扱いは${NOT_YET}）` };
     if (o === 'no') return { c: 'unknown', label: `住民以外は郵送では出せません（住民の郵送の扱いは${NOT_YET}）` };
     if (r === 'distribute') return { c: 'unknown', label: `住民の郵送は議員に配付されます（住民以外の郵送の扱いは${NOT_YET}）` };
@@ -380,14 +380,14 @@
   }
   function mailRule(info) {
     if (info.im) { const r = mailFromIntake(info.im, info.handling); if (r) return r; }
-    const fixed = { ok: '📮 郵送でも審査されます', jisan: '🚶 審査してもらうには持参が必要です（郵送すると議員に配付されます）', outside: '🚶 住民以外が審査してもらうには持参が必要です（郵送すると議員に配付されます）', none: 'この議会の陳情は、持参でも郵送でも議員に配付されます（委員会の審査はありません）' };
+    const fixed = { ok: '郵送でも審査されます', jisan: '審査してもらうには持参が必要です（郵送すると議員に配付されます）', outside: '住民以外が審査してもらうには持参が必要です（郵送すると議員に配付されます）', none: 'この議会の陳情は、持参でも郵送でも議員に配付されます（委員会の審査はありません）' };
     if (info.policy) {
       const { mail_resident: resident, mail_nonresident: nonresident } = info.policy;
       if (resident === 'distribute' && nonresident === 'distribute') return { c: 'none', label: fixed.none };
       if (resident === 'distribute') return { c: 'jisan', label: fixed.jisan };
       if (resident === 'ok' && nonresident === 'distribute') return { c: 'outside', label: fixed.outside };
       if (resident === 'ok' && nonresident === 'ok') return { c: 'ok', label: fixed.ok };
-      if (resident === 'ok') return { c: 'unknown', label: '📮 住民の郵送は審査されます（住民以外の郵送の扱いは、まだ確かめられていません）' };
+      if (resident === 'ok') return { c: 'unknown', label: '住民の郵送は審査されます（住民以外の郵送の扱いは、まだ確かめられていません）' };
       if (nonresident === 'distribute') return { c: 'unknown', label: '住民以外の郵送は議員に配付されます（住民の郵送の扱いは、まだ確かめられていません）' };
       return { c: 'unknown', label: '郵送したときの扱いは、まだ確かめられていません' };
     }
@@ -397,12 +397,12 @@
     const t = [info.yusoNote, info.outsideNote].filter((x) => x && /郵送/.test(x)).join(' ');
     if (!t) return null;
     if (/関わらず|持参（または郵送）/.test(t)) return { c: 'none', label: 'この議会の陳情は、持参でも郵送でも議員に配付されるようです（委員会の審査はありません）' };
-    if (/外(に)?(在住|住所)[^。]{0,40}(配布|配付)/.test(t)) return { c: 'jisan', label: '🚶 住民以外が審査してもらうには持参が必要です（郵送すると議員に配付されます）' };
+    if (/外(に)?(在住|住所)[^。]{0,40}(配布|配付)/.test(t)) return { c: 'jisan', label: '住民以外が審査してもらうには持参が必要です（郵送すると議員に配付されます）' };
     if (/報告され/.test(t)) return { c: 'jisan', label: '郵送した陳情は、委員会で報告されるだけのようです（審査はされません）' };
-    if (/郵送[^。]{0,8}可/.test(t)) return { c: 'accept', label: '📮 郵送で出せます（審査されるか、議員への配付だけかは、まだ確かめられていません）' };
-    if (/(市|町|村)外[^。]{0,12}郵送|外に住所[^。]{0,12}郵送/.test(t)) return { c: 'jisan', label: '🚶 住民以外が審査してもらうには持参が必要です（郵送すると議員に配付されます）' };
-    if (/配布|配付|参考|審議[はを]?行わ|審査[はを]?行わ|報告はありません|持参してください/.test(t)) return { c: 'jisan', label: '🚶 審査してもらうには持参が必要です（郵送すると議員に配付されます）' };
-    return { c: 'accept', label: '📮 郵送でも受け付けます（審査されるか、議員への配付だけかは、まだ確かめられていません）' };
+    if (/郵送[^。]{0,8}可/.test(t)) return { c: 'accept', label: '郵送で出せます（審査されるか、議員への配付だけかは、まだ確かめられていません）' };
+    if (/(市|町|村)外[^。]{0,12}郵送|外に住所[^。]{0,12}郵送/.test(t)) return { c: 'jisan', label: '住民以外が審査してもらうには持参が必要です（郵送すると議員に配付されます）' };
+    if (/配布|配付|参考|審議[はを]?行わ|審査[はを]?行わ|報告はありません|持参してください/.test(t)) return { c: 'jisan', label: '審査してもらうには持参が必要です（郵送すると議員に配付されます）' };
+    return { c: 'accept', label: '郵送でも受け付けます（審査されるか、議員への配付だけかは、まだ確かめられていません）' };
   }
   // 扱いを最後に確かめた日。data/mail-policy.js は1件ごとの確認日、旧 data/mail.js から移した分はファイルの確認日（11/5・11/6）、
   // data/councils.js の一文から読み取った分は機械的に読み取った日
@@ -430,12 +430,12 @@
     const NOT_YET = '、まだこのサイトで確かめられていません';
     let t = '';
     if (HELD[r] && (HELD[o] || o === 'unknown')) t = `郵送した陳情は${HELD[r]}（審査してもらうには持参します）`;
-    else if (r === 'review' && o === 'review') t = '📮 郵送でも審査されます';
-    else if (r === 'review' && o === 'distribute') t = '📮 住民の郵送は審査されます（住民以外の郵送は議員に配付されます）';
+    else if (r === 'review' && o === 'review') t = '郵送でも審査されます';
+    else if (r === 'review' && o === 'distribute') t = '住民の郵送は審査されます（住民以外の郵送は議員に配付されます）';
     else if (r === 'distribute' && o === 'distribute') t = '郵送した陳情は議員に配付されます（審査してもらうには持参します）';
     else if (r === 'no' && o === 'no') t = '郵送では受け付けていないか、郵送しても扱われません（持参で出します）';
-    else if (r === 'review') t = `📮 住民の郵送は審査されます（住民以外の郵送の扱いは${NOT_YET}）`;
-    else if (r === 'accept') t = `📮 郵送で出せます（審査されるか、議員への配付になるかは${NOT_YET}）`;
+    else if (r === 'review') t = `住民の郵送は審査されます（住民以外の郵送の扱いは${NOT_YET}）`;
+    else if (r === 'accept') t = `郵送で出せます（審査されるか、議員への配付になるかは${NOT_YET}）`;
     else if (o === 'distribute') t = `住民以外の郵送は議員に配付されます（住民の郵送の扱いは${NOT_YET}）`;
     else if (o === 'no') t = `住民以外は郵送では出せません（住民の郵送の扱いは${NOT_YET}）`;
     if (!t) return '';
@@ -450,14 +450,14 @@
     // 扱いが分からない議会も多いので、分からないことを控えめに伝える（出すのをためらわせないよう、警告の形にはしない）
     else n.push('<span class="wz-mail unknown">郵送や、住民以外が出した陳情の扱いは、まだこのサイトで確かめられていません。審査されず議員に配付される議会もあるので、気になるときは議会事務局に聞いてみてください。</span>');
     if (info.handling) n.push(handlingNote(info.handling));
-    if (info.denshi) n.push('✅ 電子申請でも出せるようです（紙・封筒・切手は要りません）。');
+    if (info.denshi) n.push('電子申請でも出せるようです（紙・封筒・切手は要りません）。');
     if (info.policy) {
       const q = clip(info.policy.source_quote);
       if (q) n.push(`公式案内：「${esc(q)}」`);
       const note = clip(info.policy.note);
       if (note) n.push(`補足：「${esc(note)}」`);
       if (info.policy.source_url) n.push(`<a href="${esc(info.policy.source_url)}" target="_blank" rel="noopener">公式案内の根拠を見る</a>`);
-      if (info.policy.confidence !== 'confirmed') n.push('⚠ この情報は確定情報ではありません。提出前に議会事務局へ確認してください。');
+      if (info.policy.confidence !== 'confirmed') n.push('注意：この情報は確定情報ではありません。提出前に議会事務局へ確認してください。');
     } else {
       const y = info.yusoNote && clip(info.yusoNote);
       if (y) n.push(`${ONLY_HANDOUT.test(y) ? '郵送だと議員に配付される（審査はされない）ようです' : '郵送について'}：「${esc(y)}」`);
@@ -498,13 +498,13 @@
     const fieldOf = [];
     const push = (f, t) => { fieldOf.push(f); n.push(t); };
     const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
-    if (d.form && d.form.some(OK)) push('form', `✅ Webフォーム・電子申請で出せます${viaText(d.form)}。${formLinks(d.forms, link)}（文面は「文面をすべてコピー」で貼り付けます）。`);
-    if (d.email && d.email.some(OK)) push('email', `✅ メールで出せます${viaText(d.email)}${d.email_addr ? `：${esc(d.email_addr)}` : '（あて先は案内ページで確かめます）'}。`);
-    if (kind === 'yobo' && d.mail && d.mail.some(OK)) push('mail', `📮 郵送で出せます${viaText(d.mail)}${d.mail_address ? `。送り先：〒${esc(d.mail_zip || '')}　${esc(d.mail_address)}${d.mail_to ? `　${esc(d.mail_to)}` : ''}` : '（送り先の部署は案内ページで確かめます）'}。`);
+    if (d.form && d.form.some(OK)) push('form', `Webフォーム・電子申請で出せます${viaText(d.form)}。${formLinks(d.forms, link)}（文面は「文面をすべてコピー」で貼り付けます）。`);
+    if (d.email && d.email.some(OK)) push('email', `メールで出せます${viaText(d.email)}${d.email_addr ? `：${esc(d.email_addr)}` : '（あて先は案内ページで確かめます）'}。`);
+    if (kind === 'yobo' && d.mail && d.mail.some(OK)) push('mail', `郵送で出せます${viaText(d.mail)}${d.mail_address ? `。送り先：〒${esc(d.mail_zip || '')}　${esc(d.mail_address)}${d.mail_to ? `　${esc(d.mail_to)}` : ''}` : '（送り先の部署は案内ページで確かめます）'}。`);
     if (kind === 'yobo' && d.mail && !d.mail.some(OK) && d.mail.includes('no')) push('mail', '郵送では受け付けていません。');
     if (d.form && !d.form.some(OK) && d.form.includes('no')) push('form', 'Webフォーム・電子申請では受け付けていません。');
     if (d.email && !d.email.some(OK) && d.email.includes('no')) push('email', kind === 'yobo' ? 'メールでは受け付けていません。' : 'メールでは受け付けていないか、送っても陳情として扱われません。');
-    if (d.name_published === 'yes') push('name_published', '⚠ 陳情者の氏名は、会議録や文書表などで公開されます。');
+    if (d.name_published === 'yes') push('name_published', '注意：陳情者の氏名は、会議録や文書表などで公開されます。');
     if (d.name_published === 'no') push('name_published', '陳情者の氏名は公開されないと案内されています。');
     if (d.statement === 'yes') push('statement', '委員会で陳情者が趣旨を説明（意見陳述）できます。');
     if (d.result_notice === 'yes') push('result_notice', '審査の結果を知らせてもらえます。');
@@ -512,9 +512,9 @@
     if (d.reply === 'no') push('reply', '個別の回答はしないと案内されています。');
     if (d.anonymous_ok === 'no') push('anonymous_ok', '匿名では受け付けていません（住所・氏名を書きます）。');
     if (d.anonymous_ok === 'yes') push('anonymous_ok', '匿名でも受け付けますが、回答はもらえないことがあります。');
-    if (d.format_url) push('format_url', `📄 この議会は書式の例（様式・記入例）を出しています：${link(d.format_url, esc(d.format_title || '様式を開く'))}。このサイトの文面を、その様式に写して出すと確実です。`);
+    if (d.format_url) push('format_url', `この議会は書式の例（様式・記入例）を出しています：${link(d.format_url, esc(d.format_title || '様式を開く'))}。このサイトの文面を、その様式に写して出すと確実です。`);
     if (d.format) push('format', `書式：「${esc(clip(d.format))}」`);
-    if (d.ref_copies) push('ref_copies', `⚠ <b>参考資料を添える（議員に配ってもらう）ときは、${d.ref_copies}部（コピー）</b>を求める議会です。印刷の部数に足してください（${refCopiesCost(d.ref_copies)}）。公式案内：「${esc(clip(d.copies))}」`);
+    if (d.ref_copies) push('ref_copies', `注意：<b>参考資料を添える（議員に配ってもらう）ときは、${d.ref_copies}部（コピー）</b>を求める議会です。印刷の部数に足してください（${refCopiesCost(d.ref_copies)}）。公式案内：「${esc(clip(d.copies))}」`);
     else if (d.copies) push('copies', `部数：「${esc(clip(d.copies))}」`);
     // 機械で読み取っただけの項目には印を付ける
     const auto = new Set(d.auto || []);
@@ -523,9 +523,9 @@
     if (d.page_url && !(kind === 'yobo' && requestLinks(id).page === d.page_url)) out.push(`${link(d.page_url, '公式の案内ページを開く')}<small class="wz-checked">（${esc(ymd(d.at))}に確認）</small>`);
     // パブリックコメント（制度の案への意見募集）の一覧。自治体（首長部局）のページなので、要望の側のデータから出す
     const pc = (intakeOf(id, 'yobo') || {}).pubcom_url;
-    if (pc) out.push(`📝 この自治体は、計画や条例の案への意見募集（パブリックコメント）もしています：${link(pc, '意見募集のページを開く')}<span class="pubcom-local" data-id="${esc(`${(officeKeys[id] || [])[0]}/${(officeKeys[id] || [])[1]}`)}"></span>`);
-    else if (id) out.push(`📝 この自治体のパブリックコメント（意見募集）のページ：調査中${window.Common.known('yobo', 'pubcom_url')}。<a href="${esc(window.Common.askUrl(`${municipalityName(id)}のパブリックコメントのページ`, '意見募集のページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">ご存じなら、ご意見で教えてください</a><span class="pubcom-local" data-id="${esc(`${(officeKeys[id] || [])[0]}/${(officeKeys[id] || [])[1]}`)}"></span>`);
-    if (isStale(d.at)) out.push(`⚠ このサイトで確かめたのは${esc(ymd(d.at))}で、3か月以上たっています。変わっていることがあるので、出す前に公式の案内ページで確かめてください。`);
+    if (pc) out.push(`この自治体は、計画や条例の案への意見募集（パブリックコメント）もしています：${link(pc, '意見募集のページを開く')}<span class="pubcom-local" data-id="${esc(`${(officeKeys[id] || [])[0]}/${(officeKeys[id] || [])[1]}`)}"></span>`);
+    else if (id) out.push(`この自治体のパブリックコメント（意見募集）のページ：調査中${window.Common.known('yobo', 'pubcom_url')}。<a href="${esc(window.Common.askUrl(`${municipalityName(id)}のパブリックコメントのページ`, '意見募集のページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">ご存じなら、ご意見で教えてください</a><span class="pubcom-local" data-id="${esc(`${(officeKeys[id] || [])[0]}/${(officeKeys[id] || [])[1]}`)}"></span>`);
+    if (isStale(d.at)) out.push(`注意：このサイトで確かめたのは${esc(ymd(d.at))}で、3か月以上たっています。変わっていることがあるので、出す前に公式の案内ページで確かめてください。`);
     return out;
   }
 
@@ -730,8 +730,9 @@
   // 押せない理由を［次へ］のそばに出す
   function whyNotNext() {
     const s = STEPS[state.step];
-    if (s === 'items' && !state.items.length) return '求める内容を1つ以上選んでください';
-    if (s === 'you' && !state.role) return '①あなたの立場を選んでください（住所・氏名は空でもかまいません）';
+    if (s === 'items' && !state.items.length) return '次へ進むには、求める内容を1つ以上選んでください';
+    if (s === 'council' && !state.councils.length) return '次へ進むには、自治体を選んでください（決まっていなければ、下の「自治体を選ばずに作る」）';
+    if (s === 'you' && !state.role) return '次へ進むには、①あなたの立場を選んでください（住所・氏名は空でもかまいません）';
     return '';
   }
   // 内容を選んだ段階で、できあがる文面の見本を見せる（住所・氏名と提出先は空けたまま）
@@ -1217,8 +1218,8 @@
       if (!el) return lives === false ? `<li>${esc(town)}：差出人の住所が${esc(town)}ではありません。${esc(head(c))}あての要望を、住民以外からも受け付けるかは、このサイトではまだ確かめられていません（調査中${window.Common.known('yobo', 'eligible')}）。出す前に案内ページで確かめてください。<a href="${esc(window.Common.askUrl(`${town}の要望を出せる人`, '住民以外からも受け付けるか、公式の案内ページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">公式の案内ページを知っていれば、ご意見で教えてください</a></li>` : '';
       if (lives === null) return `<li>${esc(head(c))}への要望を出せるのは、<b>${esc(who)}</b>です${src}。下の「差出人」に住所を入れると、出せるかを確かめます。</li>`;
       if (lives) return '';
-      if (el === 'resident') return `<li class="warn">⛔ <b>${esc(head(c))}への要望を出せるのは、${esc(who)}です</b>${src}。差出人の住所が${esc(town)}ではないので、${esc(town)}あての要望書は作りません。議会あての陳情書なら、住所に関係なく受け付ける議会もあります。</li>`;
-      return `<li class="${related.has(c) ? '' : 'warn'}">${related.has(c) ? '' : '⛔ '}<b>${esc(head(c))}への要望を出せるのは、${esc(who)}です</b>${src}。差出人の住所が${esc(town)}ではありません。${related.has(c) ? `${esc(town)}に関わりがあるとのことなので、${esc(town)}あての要望書も作ります。` : `このままでは${esc(town)}あての要望書は作りません。`}<br><label><input type="checkbox" name="related-commuter" data-related="${esc(c)}"${related.has(c) ? ' checked' : ''}> ${esc(town)}に通勤・通学している（または${esc(town)}にある団体として出す）</label>${related.has(c) ? '<span class="hint-sm">要望書の中で、どう関わっているか（勤め先・学校など）を一言書き添えると伝わります。</span>' : ''}</li>`;
+      if (el === 'resident') return `<li class="warn">注意：<b>${esc(head(c))}への要望を出せるのは、${esc(who)}です</b>${src}。差出人の住所が${esc(town)}ではないので、${esc(town)}あての要望書は作りません。議会あての陳情書なら、住所に関係なく受け付ける議会もあります。</li>`;
+      return `<li class="${related.has(c) ? '' : 'warn'}">${related.has(c) ? '' : '注意：'}<b>${esc(head(c))}への要望を出せるのは、${esc(who)}です</b>${src}。差出人の住所が${esc(town)}ではありません。${related.has(c) ? `${esc(town)}に関わりがあるとのことなので、${esc(town)}あての要望書も作ります。` : `このままでは${esc(town)}あての要望書は作りません。`}<br><label><input type="checkbox" name="related-commuter" data-related="${esc(c)}"${related.has(c) ? ' checked' : ''}> ${esc(town)}に通勤・通学している（または${esc(town)}にある団体として出す）</label>${related.has(c) ? '<span class="hint-sm">要望書の中で、どう関わっているか（勤め先・学校など）を一言書き添えると伝わります。</span>' : ''}</li>`;
     }).filter(Boolean);
     box.hidden = !rows.length;
     box.innerHTML = rows.length ? `<p><b>この要望書を出せる人</b></p><ul>${rows.join('')}</ul>${real().length && !targets().filter((c) => !isNone(c)).length ? '<p class="warn">選んだ自治体には、いまの住所では要望書を出せません。</p>' : ''}` : '';
@@ -1352,8 +1353,8 @@
     const [lat, lng, st, line, d] = a;
     const walk = Math.ceil((d * 1.3) / 80);
     const train = d <= 2500
-      ? `🚃 ${esc(st)}駅（${esc(line)}）から徒歩約${walk}分`
-      : `🚃 最寄りの${esc(st)}駅（${esc(line)}）から約${km(d)}。バスかタクシーが便利です`;
+      ? `${esc(st)}駅（${esc(line)}）から徒歩約${walk}分`
+      : `最寄りの${esc(st)}駅（${esc(line)}）から約${km(d)}。バスかタクシーが便利です`;
     const to = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
     return `<span class="wz-access">${train}</span>
         <span class="wz-links"><a href="${to}&travelmode=transit" target="_blank" rel="noopener">電車での行き方・運賃</a><a href="${to}&travelmode=driving" target="_blank" rel="noopener">車での行き方</a><span>（駐車場は公式サイトで確認してください）</span></span>`;
@@ -1388,7 +1389,7 @@
         : near.map(({ pl, d }) => `<button type="button" class="wz-chip" data-near="${esc(idOf(pl.pref, pl.council))}">${esc(pl.council)}<small class="wz-n">約${km(d)}</small></button>`).join('');
       $('wzNear').hidden = false;
       btn.disabled = false;
-      btn.textContent = '📍 現在地から近い議会を探す';
+      btn.textContent = '現在地から近い議会を探す';
     }, () => {
       btn.disabled = false;
       btn.textContent = '現在地が分かりませんでした。もう一度試す';
@@ -1402,7 +1403,7 @@
     if (!t) return '';
     const [kind, no, src] = t;
     const who = kind === 'gikai' ? '議会事務局' : '役所（「議会事務局につないでください」と伝える）';
-    return `<span class="wz-tel">📞 ${who}：<a href="tel:${esc(no.replace(/-/g, ''))}">${esc(no)}</a>（${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">載っていたページ</a>` : '議会事務局からのメールの署名'}）</span>
+    return `<span class="wz-tel">${who}：<a href="tel:${esc(no.replace(/-/g, ''))}">${esc(no)}</a>（${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">載っていたページ</a>` : '議会事務局からのメールの署名'}）</span>
         ${ask ? '<span class="hint-sm">電話では「陳情を出したいので、出し方と次の締切、郵送でも審査されるか教えてください」と聞けば足ります。平日の昼間につながります。</span>' : ''}`;
   }
 
@@ -1413,7 +1414,7 @@
     const ok = (d.fax || []).some((v) => ['accept', 'review', 'distribute'].includes(v)) && !(d.auto || []).includes('fax');
     if (!f || !ok) return '';
     const [no, src] = f;
-    return `<span class="wz-tel">📠 ${kind === 'c' ? '議会事務局' : '役所'}の FAX：${esc(no)}（${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">載っていたページ</a>` : '事務局からのメールの署名'}。機械で読み取った番号なので、送る前に載っていたページで確かめてください）</span>`;
+    return `<span class="wz-tel">${kind === 'c' ? '議会事務局' : '役所'}の FAX：${esc(no)}（${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">載っていたページ</a>` : '事務局からのメールの署名'}。機械で読み取った番号なので、送る前に載っていたページで確かめてください）</span>`;
   }
 
   // 提出の記録：選んだ内容（「テーマ/項目id」）と、その議会に同じ内容の記録があるか
@@ -1691,7 +1692,7 @@
     if (!window.Report.tipsEnabled) return '';
     const name = esc(municipalityName(id));
     const radio = (k, opts) => opts.map(([v, t]) => `<label><input type="radio" name="${k}" value="${v}"> ${t}</label>`).join('');
-    return `${known ? '' : '<p class="wz-tip-lead">📝 聞いて分かったら、下の「分かったことを共有する」を押して送れます（1分ほど・任意）。次に同じ議会に出す人の助けになります。</p>'}<details class="wz-tip"><summary>${known ? `${name}の情報が古い・違うときは、修正を送る（任意）` : `分かったことを共有する（任意）`}</summary>
+    return `${known ? '' : '<p class="wz-tip-lead">聞いて分かったら、下の「分かったことを共有する」を押して送れます（1分ほど・任意）。次に同じ議会に出す人の助けになります。</p>'}<details class="wz-tip"><summary>${known ? `${name}の情報が古い・違うときは、修正を送る（任意）` : `分かったことを共有する（任意）`}</summary>
       <form data-tip="${esc(id)}">
         <p class="hint-sm">電話や公式サイトで分かった<b>${name}の扱い</b>を送ると、確かめてこのサイトに反映します。次に同じ議会に出す人の助けになります。<b>送るのは下の欄の内容だけ</b>で、陳情書の文面・住所・氏名は送りません。分かったところだけで構いません。</p>
         <fieldset><legend>郵送した陳情は</legend>${radio('mail', [['review', '審査される'], ['distribute', '議員に配るだけ'], ['unknown', '分からない']])}</fieldset>
@@ -1806,7 +1807,7 @@
     box.hidden = !rows.length;
     box.className = 'wz-ref-copies';
     box.innerHTML = rows.length
-      ? `<p><b>⚠ 参考資料を添える議会があります。印刷の部数に足してください。</b>${esc(docNameOf(state.kind))}そのものは、出す先1つにつき1通のままです。</p><ul class="wz-notes">${rows.map((r) => `<li>${esc(r.name)}：参考資料を添える（議員に配ってもらう）ときは<b>${r.n}部</b>（${esc(refCopiesCost(r.n))}）。公式案内：「${esc(r.text)}」</li>`).join('')}</ul><p class="hint-sm">参考資料を添えないなら、不要です。出す前に、議会事務局に今の決まりを確かめてください。</p>`
+      ? `<p><b>注意：参考資料を添える議会があります。印刷の部数に足してください。</b>${esc(docNameOf(state.kind))}そのものは、出す先1つにつき1通のままです。</p><ul class="wz-notes">${rows.map((r) => `<li>${esc(r.name)}：参考資料を添える（議員に配ってもらう）ときは<b>${r.n}部</b>（${esc(refCopiesCost(r.n))}）。公式案内：「${esc(r.text)}」</li>`).join('')}</ul><p class="hint-sm">参考資料を添えないなら、不要です。出す前に、議会事務局に今の決まりを確かめてください。</p>`
       : '';
   }
   // 要望書の出し方のページ。都道府県・政令指定都市・人口の多い市区町村は、公式サイトで確かめたページ（data/request-pages.js）へ直接案内する。
@@ -1892,7 +1893,7 @@
   $('wzAlso').addEventListener('click', onKindClick);
   $('wzKindTabs').addEventListener('click', onKindClick);
 
-  const reqNotes = (id) => { const n = [...intakeNotes(id, 'yobo'), ...((intakeOf(id, 'yobo') || {}).mail ? [] : [`📮 郵送で受け付けるかは、このサイトではまだ確かめられていません（調査中${window.Common.known('yobo', 'mail')}）。郵送するなら、上の案内ページか代表電話で確かめてください。<a href="${esc(window.Common.askUrl(`${municipalityName(id)}の要望の郵送の扱い`, '郵送で受け付けるかが分かる公式の案内ページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">分かる方は、ご意見で教えてください</a>`]), ...kaitoNotes(id)]; return n.length ? `<ul class="wz-notes">${n.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''; };
+  const reqNotes = (id) => { const n = [...intakeNotes(id, 'yobo'), ...((intakeOf(id, 'yobo') || {}).mail ? [] : [`郵送で受け付けるかは、このサイトではまだ確かめられていません（調査中${window.Common.known('yobo', 'mail')}）。郵送するなら、上の案内ページか代表電話で確かめてください。<a href="${esc(window.Common.askUrl(`${municipalityName(id)}の要望の郵送の扱い`, '郵送で受け付けるかが分かる公式の案内ページの URL を教えてください', 'council_procedure'))}" target="_blank" rel="noopener">分かる方は、ご意見で教えてください</a>`]), ...kaitoNotes(id)]; return n.length ? `<ul class="wz-notes">${n.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''; };
   // 「今やること」の1つ目：議会ごとに、分かっている扱いか、電話で聞くことを出す
   // 要望書の宛先の窓口：自治体（役所）の担当課の直通番号か代表番号。data/tel-main.js（なければ tel.js にある役所の番号）
   function telMainHtml(id) {
@@ -1903,8 +1904,8 @@
     if (!t) return '';
     const link = (u) => `（<a href="${esc(u)}" target="_blank" rel="noopener">載っていたページ</a>）`;
     // 直通：要望の出し方のページに載っていた担当課の番号。代表番号も分かっていれば添える
-    if (t[0] === 'direct') return `<span class="wz-tel">📞 ${esc(t[3])}（直通）：<a href="tel:${esc(t[1].replace(/-/g, ''))}">${esc(t[1])}</a>${link(t[2])}${t[4] ? `／役所の代表：<a href="tel:${esc(t[4].replace(/-/g, ''))}">${esc(t[4])}</a>${link(t[5])}` : ''}</span>`;
-    return `<span class="wz-tel">📞 役所の代表：<a href="tel:${esc(t[1].replace(/-/g, ''))}">${esc(t[1])}</a>${link(t[2])}。「要望を出したいので、担当の課につないでください」と伝えます</span>`;
+    if (t[0] === 'direct') return `<span class="wz-tel">${esc(t[3])}（直通）：<a href="tel:${esc(t[1].replace(/-/g, ''))}">${esc(t[1])}</a>${link(t[2])}${t[4] ? `／役所の代表：<a href="tel:${esc(t[4].replace(/-/g, ''))}">${esc(t[4])}</a>${link(t[5])}` : ''}</span>`;
+    return `<span class="wz-tel">役所の代表：<a href="tel:${esc(t[1].replace(/-/g, ''))}">${esc(t[1])}</a>${link(t[2])}。「要望を出したいので、担当の課につないでください」と伝えます</span>`;
   }
   // 「電話で聞くこと」の上に、選んだ議会の電話番号と公式サイトを並べる（data/tel.js・data/sites.js にあるものだけ）
   function renderCallInfo() {
@@ -1931,7 +1932,7 @@
           const { page, title, results } = requestLinks(id);
           return page
             ? `<li><b>${esc(municipalityName(id))}</b>：<a href="${esc(page)}" target="_blank" rel="noopener" class="btn btn-small">要望・意見の出し方のページを開く</a><span class="hint-sm">（${esc(title)}。公式サイトで確かめたページです）</span>${reqNotes(id)}</li>`
-            : `<li><b>${esc(municipalityName(id))}</b>：<span class="wz-notfound">⚠ このサイトでは、${esc(municipalityName(id))}の要望書の出し方のページを見つけられていません。</span>下のボタンで公式サイトの中を検索して、ご自身で探してください。<br><a href="${esc(results)}" target="_blank" rel="noopener" class="btn btn-small">公式サイトで出し方のページを探す</a><span class="hint-sm">（「${esc(headOf(municipalityName(id)))}への手紙」「市民の声」「ご意見・ご提案」などの名前のページです。見つからなければ、代表電話で要望書の受付窓口を聞きます）</span>${reqNotes(id)}</li>`;
+            : `<li><b>${esc(municipalityName(id))}</b>：<span class="wz-notfound">注意：このサイトでは、${esc(municipalityName(id))}の要望書の出し方のページを見つけられていません。</span>下のボタンで公式サイトの中を検索して、ご自身で探してください。<br><a href="${esc(results)}" target="_blank" rel="noopener" class="btn btn-small">公式サイトで出し方のページを探す</a><span class="hint-sm">（「${esc(headOf(municipalityName(id)))}への手紙」「市民の声」「ご意見・ご提案」などの名前のページです。見つからなければ、代表電話で要望書の受付窓口を聞きます）</span>${reqNotes(id)}</li>`;
         }).join('')
         : '<li>出す先を決めたら、その自治体の公式サイトで、要望・意見の受け付け方（窓口・郵送・メール・フォーム）を確かめます。</li>';
     } else if (!list.length) {
@@ -2235,7 +2236,7 @@
   const checks = () => [...document.querySelectorAll('.wz-checklist > ul > li > label > input')].filter((c) => !c.closest('li').hidden);
   function renderCheckLeft() {
     const left = checks().filter((c) => !c.checked).length;
-    $('wzCheckLeft').textContent = left ? `⚠ まだ確かめていない項目が ${left}つ あります。チェックがないまま出すと、${state.kind === 'request' ? '受け付けられなかったり、思わぬ形で公開されたりすることがあります' : '受け付けられなかったり審査されなかったりすることがあります'}。` : '✓ すべて確かめました。印刷して出せます。';
+    $('wzCheckLeft').textContent = left ? `注意：まだ確かめていない項目が ${left}つ あります。チェックがないまま出すと、${state.kind === 'request' ? '受け付けられなかったり、思わぬ形で公開されたりすることがあります' : '受け付けられなかったり審査されなかったりすることがあります'}。` : '✓ すべて確かめました。印刷して出せます。';
     $('wzCheckLeft').classList.toggle('done', !left);
     $('wzNowLeft').hidden = !left;
     $('wzNowLeft').textContent = `下の「出す前に確かめること」を開くと、出す前に見ておくと安心な項目が${left}つあります（印刷はこのままできます）。`;

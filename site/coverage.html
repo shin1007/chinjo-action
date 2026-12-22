@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=969eac10">
+<link rel="stylesheet" href="/css/style.css?v=30ef7f86">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -28,6 +28,7 @@
     <details class="theme-menu">
       <summary>テーマを選ぶ</summary>
       <nav class="theme-nav" aria-label="陳情のテーマ">
+        <span class="theme-nav-cap">テーマを選ぶと、陳情書づくりへ進みます</span>
         <a href="/kodomo/make">子どもを守る</a>
         <a href="/dansei/make">男女平等</a>
         <a href="/nihonjin/make">日本人を守る</a>
@@ -56,6 +57,7 @@
   <p id="cov-asof" class="small">読み込んでいます…</p>
   <p id="cov-verify" class="small">出典の照合：準備中（根拠にした公式サイトの一文が、いまもそのページに載っているかを機械で確かめます。毎月と、議員の改選のあとに行います）</p>
 
+  <nav class="page-toc" aria-label="このページの目次"><b>もくじ</b><a href="#rate">いまのカバー率</a><a href="#ask">まだわからない自治体の確認をお願いします</a><a href="#cov-filter">自治体の一覧</a></nav>
   <h2 id="rate">いまのカバー率</h2>
   <div id="cov-table"><p class="small">JavaScript を有効にすると表示されます。</p></div>
   <ul class="small">
@@ -73,7 +75,7 @@
     <li>議会に電話で確かめた場合は、<a href="/kakunin">議会への出し方を確かめるページ</a>からも送れます。</li>
   </ol>
   <p class="small">氏名・住所・連絡先は書かないでください。</p>
-  <div class="gen-form">
+  <div class="gen-form" id="cov-filter" data-toc="自治体の一覧">
     <label>都道府県 <select id="cov-pref"><option value="">全国</option></select></label>
   </div>
   <p id="cov-count" class="small" role="status"></p>
@@ -90,7 +92,7 @@
   <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="2026-12-17">2026年12月17日</time></p></div>
 </footer>
 <script defer src="/data/asked.js"></script>
-<script defer src="/js/coverage.js?v=f0853927"></script>
+<script defer src="/js/coverage.js?v=57a46021"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

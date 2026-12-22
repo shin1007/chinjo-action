@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=969eac10">
+<link rel="stylesheet" href="/css/style.css?v=30ef7f86">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -28,6 +28,7 @@
     <details class="theme-menu">
       <summary>テーマを選ぶ</summary>
       <nav class="theme-nav" aria-label="陳情のテーマ">
+        <span class="theme-nav-cap">テーマを選ぶと、陳情書づくりへ進みます</span>
         <a href="/kodomo/make">子どもを守る</a>
         <a href="/dansei/make">男女平等</a>
         <a href="/nihonjin/make">日本人を守る</a>
@@ -54,13 +55,8 @@
   <h1>通った要望を探す（自治体の回答から）</h1>
   <p>市長への手紙・県民の声など、自治体が公開している「寄せられた意見と回答」から、回答に「設置しました」「修正しました」のように、したことが書いてあるものを探せます。要望や陳情の文面を考えるときの参考にしてください。</p>
   <p id="ks-asof" class="small">読み込んでいます…</p>
-  <div class="box" id="ks-mineBox">
-    <b>あなたの自治体の回答だけ見る</b>
-    <p class="small">郵便番号か、都道府県・市区町村を選ぶと、その都道府県と市区町村の回答だけに絞れます（国の分は、この一覧には入っていません）。選んだ自治体は、この端末のブラウザにだけ残し、サーバーには送りません。</p>
-    <div id="ks-place"></div>
-    <p><label><input type="checkbox" id="ks-mine"> 選んだ自治体の回答だけ出す</label></p>
-  </div>
-  <form id="ks-form" class="ks-form" role="search">
+  <nav class="page-toc" aria-label="このページの目次"><b>もくじ</b><a href="#ks-form">探す・結果</a><a href="#ks-mineBox">あなたの自治体</a><a href="#about-list">この一覧について</a></nav>
+  <form id="ks-form" class="ks-form" role="search" data-toc="探す・結果">
     <label>都道府県
       <select id="ks-pref"><option value="">すべて</option></select>
     </label>
@@ -77,10 +73,16 @@
       <input id="ks-q" type="search" placeholder="例：喫煙　ベンチ　保育">
     </label>
   </form>
+  <details class="box ks-mine" id="ks-mineBox" data-toc="あなたの自治体">
+    <summary><b>あなたの自治体の回答だけ見る</b></summary>
+    <p class="small">郵便番号か、都道府県・市区町村を選ぶと、その都道府県と市区町村の回答だけに絞れます（国の分は、この一覧には入っていません）。選んだ自治体は、この端末のブラウザにだけ残し、サーバーには送りません。</p>
+    <div id="ks-place"></div>
+    <p><label><input type="checkbox" id="ks-mine"> 選んだ自治体の回答だけ出す</label></p>
+  </details>
   <p id="ks-count" class="small" role="status"></p>
   <ol id="ks-list" class="ks-list"></ol>
   <p><button id="ks-more" class="btn btn-small" type="button" hidden>もっと見る</button></p>
-  <h2>この一覧について</h2>
+  <h2 id="about-list">この一覧について</h2>
   <ul class="small">
     <li>回答のページを機械で開き、回答の部分の文から「反映した・検討する・参考にする・できない」を判定しています。判定のもとにした回答の文をそのまま引いています。判定を間違えていることがあるので、もとのページで確かめてください。</li>
     <li>「確かめた」の印があるものは、引いた文を読んで判定を見直したものです（2026年12月13日の時点で、出しているものはすべて見直しています）。お礼のあいさつだけの回答・どれとも読めない回答は出していません。</li>
@@ -98,7 +100,7 @@
 <script defer src="/data/prefs.js"></script>
 <script defer src="/data/municipalities.js"></script>
 <script defer src="/js/my-place.js?v=ccf91adc"></script>
-<script defer src="/js/kaito-search.js?v=75a6fff1"></script>
+<script defer src="/js/kaito-search.js?v=3c0dcca1"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

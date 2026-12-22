@@ -20,9 +20,8 @@
 
   function cell(x) {
     const td = el('td');
-    const m = el('meter'); m.min = 0; m.max = 100; m.value = Number(pct(x));
-    m.setAttribute('aria-label', `${pct(x)}%`);
-    td.append(m, el('span', ` ${pct(x)}%`), el('br'), el('span', `${fmt(x.n)} / ${fmt(x.of)}`, 'small'));
+    // バーは％と同じ情報なので出さない。％（人口で見た割合）を大きく、自治体の数を小さく
+    td.append(el('b', `${pct(x)}%`), el('br'), el('span', `${fmt(x.n)} / ${fmt(x.of)}`, 'small'));
     return td;
   }
   function renderTable(k) {
@@ -127,6 +126,8 @@
         tb.append(tr);
       }
       $('cov-more').hidden = list.length <= shown;
+      const rest = list.length - shown;
+      $('cov-more').textContent = `もっと見る（あと${fmt(Math.max(rest, 0))}件。次の${Math.min(100, Math.max(rest, 0))}件を出します）`;
     };
     prefSel.addEventListener('change', () => { shown = 50; draw(); });
     $('cov-more').addEventListener('click', () => { shown += 100; draw(); });
