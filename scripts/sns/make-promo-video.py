@@ -8,7 +8,7 @@
 #   python scripts/sns/make-promo-video.py --dry          エンジンなしの確認用。声のかわりに無音（長さは文字数から見積もる）。出力は --out へ
 #   python scripts/sns/make-promo-video.py --out 出力先     出力先のフォルダを指定する
 # 字幕は、画面の下に読み上げと同じ文を焼き込む（X は無音で自動再生されるため）。同じ文と時間を .srt にも書く。
-# 数字は書き出す日に数え直す：262 は node scripts/intake/intake-reach.js（/coverage#reach と同じ数え方）、金額は make-howto-gif.py の STEPS。
+# 数字は書き出す日に数え直す：262 は node scripts/intake/intake-reach.js、金額は make-howto-gif.py の STEPS。
 import importlib.util, json, shutil, subprocess, sys, tempfile, urllib.parse, urllib.request, wave
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -37,7 +37,7 @@ BG, INK, SUB, ACC = howto.BG, howto.INK, howto.SUB, howto.ACC
 
 
 def reach():
-    """「陳情が議員に届くと確かめられた議会」の数。/coverage#reach と同じ数え方（scripts/intake/intake-reach.js）"""
+    """「陳情が議員に届くと確かめられた議会」の数（scripts/intake/intake-reach.js）"""
     return json.loads(subprocess.run(['node', str(ROOT / 'scripts' / 'intake' / 'intake-reach.js')], capture_output=True, check=True, text=True).stdout)
 
 
