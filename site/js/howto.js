@@ -8,7 +8,7 @@
   const tall = window.matchMedia('(orientation: portrait) and (max-width: 700px)');
   const cache = {};
   let current = '';
-  const pick = () => (tall.matches ? { src: '/img/mail-howto-tall.gif', w: 540, h: 960 } : { src: '/img/mail-howto.gif', w: 960, h: 540 });
+  const pick = () => (tall.matches ? { src: '/img/mail-howto-tall.gif?v=a2dfb003', w: 540, h: 960 } : { src: '/img/mail-howto.gif?v=cbf82a26', w: 960, h: 540 });
   async function play() {
     const g = pick();
     img.width = g.w;
@@ -19,7 +19,7 @@
       current = URL.createObjectURL(cache[g.src]);
       img.src = current;
     } catch {
-      img.src = `${g.src}?t=${Date.now()}`; // 読み込めないときは、URL を変えて読み直す
+      img.src = `${g.src}${g.src.includes('?') ? '&' : '?'}t=${Date.now()}`; // 読み込めないときは、URL を変えて読み直す
     }
   }
   box.addEventListener('toggle', () => { if (box.open) play(); });
