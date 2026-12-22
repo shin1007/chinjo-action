@@ -67,14 +67,17 @@
   }
 
   // わからないこと。（　）の中が理由：まだ調べていない／調べたが記載がなかった・足りなかった
+  // 議会・自治体に質問して回答を待っているところ（site/data/asked.js）は、その種類のわからないことを出さない。種類ごとに見る
+  const askedC = new Set(window.ASKED || []);
+  const askedY = new Set(window.ASKED_Y || []);
   function unknowns(r) {
     const out = [];
     const n = r[5] || '';
-    {
+    if (!askedC.has(r[0])) {
       if (r[2] === 0) out.push(n.includes('c') ? '陳情：案内ページ（専用のページがなかった）' : '陳情：案内ページ（まだ調べていない）');
       else if (r[2] === 1) out.push(n.includes('c') ? '陳情：出し方（案内ページの記載が不足）' : '陳情：出し方（案内ページの扱いをまだ読めていない）');
     }
-    {
+    if (!askedY.has(r[0])) {
       if (r[3] === 0) out.push(n.includes('y') ? '要望：案内ページ（記載がなかった）' : '要望：案内ページ（まだ調べていない）');
       else if (r[3] === 1) out.push(n.includes('y') ? '要望：出し方（案内ページの記載が不足）' : '要望：出し方（案内ページの扱いをまだ読めていない）');
     }
@@ -92,7 +95,7 @@
     const draw = () => {
       const pref = prefSel.value;
       const list = rows.filter((r) => (!pref || r[0].startsWith(pref + '/')) && unknowns(r).length);
-      $('cov-count').textContent = `わからないことがある自治体：${list.length} 件（人口 ${fmt(list.reduce((a, r) => a + r[1], 0))} 人分）。人口の多い順です。`;
+      $('cov-count').textContent = `わからないことがある自治体：${list.length} 件（人口 ${fmt(list.reduce((a, r) => a + r[1], 0))} 人分）。人口の多い順です。質問して回答を待っているところは載せていません。`;
       const tb = $('cov-list').tBodies[0]; tb.replaceChildren();
       for (const r of list.slice(0, shown)) {
         const [pf, nm] = r[0].split('/');
