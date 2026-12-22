@@ -480,11 +480,12 @@ details.sum-group[open] > summary::after { content: "▴"; }
 .cost-table { width: 100%; border-collapse: collapse; font-size: .95em; }
 .cost-table th, .cost-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
 .cost-table td + td, .cost-table th + th { text-align: right; white-space: nowrap; }
-/* /coverage の表の文字寄せ：見出し行はすべて中央寄せ。上の表（#cov-table）は、行の見出しを左寄せ・各列の棒と数字を中央にそろえる。
+/* /coverage の表の文字寄せ：見出し行はすべて中央寄せ。上の表（#cov-table）は、行の見出しと各列の棒・%・件数をすべて左寄せにし、
+   棒の左端と数字の左端をそろえる（数字は桁がそろう等幅数字）。
    下の一覧（#cov-list）は、自治体名と「わからないこと」を左寄せ、人口（数字）を右寄せ、ボタンの列を左寄せにする */
 #cov-table thead th, #cov-list thead th { text-align: center; }
 #cov-table tbody th { text-align: left; font-weight: normal; }
-#cov-table tbody td { text-align: center; white-space: nowrap; }
+#cov-table tbody td { text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #cov-list td:nth-child(1), #cov-list td:nth-child(3), #cov-list td:nth-child(4) { text-align: left; }
 #cov-list td:nth-child(1) { white-space: nowrap; }
 #cov-list td:nth-child(2) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
