@@ -66,19 +66,19 @@
     return '';
   }
 
-  // わからないこと。未確認＝まだ調べていない／不明＝調べたが記載がなかった
-  function unknowns(r, kind) {
+  // わからないこと。（　）の中が理由：まだ調べていない／調べたが記載がなかった・足りなかった
+  function unknowns(r) {
     const out = [];
     const n = r[5] || '';
-    if (!kind || kind === 'c') {
-      if (r[2] === 0) out.push(n.includes('c') ? '陳情：案内ページが不明（調べたが専用のページがなかった）' : '陳情：案内ページが未確認（まだ調べていない）');
-      else if (r[2] === 1) out.push(n.includes('c') ? '陳情：出し方が不明（案内ページを調べたが、扱いの記載がなかった）' : '陳情：出し方が未確認（案内ページはあるが、扱いはまだ読めていない）');
+    {
+      if (r[2] === 0) out.push(n.includes('c') ? '陳情：案内ページ（専用のページがなかった）' : '陳情：案内ページ（まだ調べていない）');
+      else if (r[2] === 1) out.push(n.includes('c') ? '陳情：出し方（案内ページの記載が不足）' : '陳情：出し方（案内ページの扱いをまだ読めていない）');
     }
-    if (!kind || kind === 'y') {
-      if (r[3] === 0) out.push(n.includes('y') ? '要望：案内ページが不明（調べたが記載がなかった）' : '要望：案内ページが未確認（まだ調べていない）');
-      else if (r[3] === 1) out.push(n.includes('y') ? '要望：出し方が不明（案内ページを調べたが、扱いの記載がなかった）' : '要望：出し方が未確認（案内ページはあるが、扱いはまだ読めていない）');
+    {
+      if (r[3] === 0) out.push(n.includes('y') ? '要望：案内ページ（記載がなかった）' : '要望：案内ページ（まだ調べていない）');
+      else if (r[3] === 1) out.push(n.includes('y') ? '要望：出し方（案内ページの記載が不足）' : '要望：出し方（案内ページの扱いをまだ読めていない）');
     }
-    if ((!kind || kind === 'p') && !r[4]) out.push('パブコメ：一覧のページが未確認（まだ調べていない）');
+    if (!r[4]) out.push('パブコメ：一覧のページ（まだ調べていない）');
     return out;
   }
   const KIND_OF = (text) => ({ 陳: 'c', 要: 'y', パ: 'p' })[text[0]];
@@ -88,18 +88,17 @@
     for (const p of prefs) prefSel.append(new Option(p, p));
     const q = new URLSearchParams(location.search);
     if (q.get('pref')) prefSel.value = q.get('pref');
-    if (['c', 'y', 'p'].includes(q.get('kind'))) $('cov-kind').value = q.get('kind');
     let shown = 50;
     const draw = () => {
-      const pref = prefSel.value; const kind = $('cov-kind').value;
-      const list = rows.filter((r) => (!pref || r[0].startsWith(pref + '/')) && unknowns(r, kind).length);
+      const pref = prefSel.value;
+      const list = rows.filter((r) => (!pref || r[0].startsWith(pref + '/')) && unknowns(r).length);
       $('cov-count').textContent = `わからないことがある自治体：${list.length} 件（人口 ${fmt(list.reduce((a, r) => a + r[1], 0))} 人分）。人口の多い順です。`;
       const tb = $('cov-list').tBodies[0]; tb.replaceChildren();
       for (const r of list.slice(0, shown)) {
         const [pf, nm] = r[0].split('/');
         const name = nm === '@' ? pf : `${pf} ${nm}`;
         const tr = el('tr');
-        const us = unknowns(r, kind);
+        const us = unknowns(r);
         const td0 = el('td', null, 'small');
         us.forEach((u, j) => { if (j) td0.append(el('br')); td0.append(u); });
         const k0 = KIND_OF(us[0]);
@@ -127,7 +126,6 @@
       $('cov-more').hidden = list.length <= shown;
     };
     prefSel.addEventListener('change', () => { shown = 50; draw(); });
-    $('cov-kind').addEventListener('change', () => { shown = 50; draw(); });
     $('cov-more').addEventListener('click', () => { shown += 100; draw(); });
     draw();
   }
