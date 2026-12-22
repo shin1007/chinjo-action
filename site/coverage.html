@@ -60,7 +60,7 @@
   </ul>
 
   <h2 id="ask">まだわからない自治体の確認をお願いします</h2>
-  <p>お住まいの自治体や、送りたい議会が下の一覧にあれば、公式サイトの案内ページを探して、URL を教えてください。運営が原文を読んで確かめてから反映します。</p>
+  <p>下の一覧は、まだわからないことがある自治体だけを載せています（全部わかっている自治体は載せていません）。「未確認」はまだ調べていないこと、「不明」は調べたが公式サイトに記載がなかったことです。お住まいの自治体や、送りたい議会が一覧にあれば、公式サイトの案内ページを探して、URL を教えてください。運営が原文を読んで確かめてから反映します。</p>
   <ol class="small">
     <li>一覧の「知らせる」を押すと、<a href="/feedback#fb-form">ご意見のページ</a>の入力欄に自治体名が入った状態で開きます。</li>
     <li>見つけた案内ページの URL を「根拠の資料の URL」に入れて送ってください。わかる範囲で、郵送・メール・電子申請で受け付けるか、住民以外も出せるかを書き添えてもらえると助かります。</li>
@@ -71,6 +71,7 @@
     <label>都道府県 <select id="cov-pref"><option value="">全国</option></select></label>
     <label>わからないもの
       <select id="cov-kind">
+        <option value="">すべて</option>
         <option value="c">陳情（議会）の出し方</option>
         <option value="y">要望（知事・市区町村長）の出し方</option>
         <option value="p">パブリックコメントのページ</option>
@@ -78,7 +79,7 @@
     </label>
   </div>
   <p id="cov-count" class="small" role="status"></p>
-  <div class="table-scroll"><table class="cost-table" id="cov-list"><thead><tr><th>自治体</th><th>人口</th><th>わかっていること</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="table-scroll"><table class="cost-table" id="cov-list"><thead><tr><th>自治体</th><th>人口</th><th>わからないこと</th><th></th></tr></thead><tbody></tbody></table></div>
   <p><button id="cov-more" class="btn btn-small" type="button" hidden>もっと見る</button></p>
   <p class="small"><a href="/trouble">運営が困っていること</a>に戻る</p>
 </div>

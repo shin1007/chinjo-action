@@ -381,7 +381,9 @@ function coverageData() {
   const rows = ch.map((r) => {
     const y = yo.get(r.id);
     return { id: r.id, pref: r.pref, name: r.name, level: r.level, pop: r.population || 0,
-      c: level(r), y: y ? level(y) : 0, p: y && y.pubcom_url ? 1 : 0 };
+      c: level(r), y: y ? level(y) : 0, p: y && y.pubcom_url ? 1 : 0,
+      // 調べたが記載がなかった（不明）。c：判定できなかった理由か専用ページなしの記録がある、y：判定できなかった理由がある
+      n: (r.unresolved || r.top_url_note ? 'c' : '') + (y && y.unresolved ? 'y' : '') };
   });
   const sum = (list, k, min) => {
     const total = list.reduce((a, r) => a + r.pop, 0);
@@ -400,8 +402,9 @@ function coverageData() {
   const dates = [...ch, ...yo.values()].flatMap((r) => r.sources.map((s) => s.checked_at || '')).sort();
   return { asOf: dates[dates.length - 1], population_as_of: ch[0].population_as_of, kinds,
     prefs: ch.filter((r) => r.level === 'pref').map((r) => r.pref),
-    // 人口の多い順。c・y は 0 なし／1 案内だけ／2 出し方まで、p は 0/1
-    rows: rows.sort((a, b) => b.pop - a.pop).map(({ id, pop, c, y, p }) => [id, pop, c, y, p]) };
+    // 人口の多い順。c・y は 0 なし／1 案内だけ／2 出し方まで、p は 0/1。
+    // 末尾は「調べたが記載がなかった（不明）」の印（c・y）。c・y・p が足りないのに印がなければ、まだ調べていない（未確認）
+    rows: rows.sort((a, b) => b.pop - a.pop).map(({ id, pop, c, y, p, n }) => [id, pop, c, y, p, n]) };
 }
 const coverageText = () => JSON.stringify(coverageData()) + '\n';
 

@@ -5,7 +5,6 @@
   const fmt = (n) => n.toLocaleString('ja-JP');
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
   const LABEL = { c: '陳情', y: '要望', p: 'パブコメ' };
-  const STATE = { 0: 'まだ', 1: '案内ページだけ', 2: '出し方まで' };
 
   fetch('/data/coverage.json').then((r) => r.json()).then((d) => {
     const [y, m, dd] = d.asOf.split('-').map(Number);
@@ -67,35 +66,57 @@
     return '';
   }
 
+  // わからないこと。未確認＝まだ調べていない／不明＝調べたが記載がなかった
+  function unknowns(r, kind) {
+    const out = [];
+    const n = r[5] || '';
+    if (!kind || kind === 'c') {
+      if (r[2] === 0) out.push(n.includes('c') ? '陳情：案内ページが不明（調べたが専用のページがなかった）' : '陳情：案内ページが未確認（まだ調べていない）');
+      else if (r[2] === 1) out.push(n.includes('c') ? '陳情：出し方が不明（案内ページを調べたが、扱いの記載がなかった）' : '陳情：出し方が未確認（案内ページはあるが、扱いはまだ読めていない）');
+    }
+    if (!kind || kind === 'y') {
+      if (r[3] === 0) out.push(n.includes('y') ? '要望：案内ページが不明（調べたが記載がなかった）' : '要望：案内ページが未確認（まだ調べていない）');
+      else if (r[3] === 1) out.push(n.includes('y') ? '要望：出し方が不明（案内ページを調べたが、扱いの記載がなかった）' : '要望：出し方が未確認（案内ページはあるが、扱いはまだ読めていない）');
+    }
+    if ((!kind || kind === 'p') && !r[4]) out.push('パブコメ：一覧のページが未確認（まだ調べていない）');
+    return out;
+  }
+  const KIND_OF = (text) => ({ 陳: 'c', 要: 'y', パ: 'p' })[text[0]];
+
   function setupList(rows, prefs) {
     const prefSel = $('cov-pref');
     for (const p of prefs) prefSel.append(new Option(p, p));
     const q = new URLSearchParams(location.search);
     if (q.get('pref')) prefSel.value = q.get('pref');
-    if (q.get('kind')) $('cov-kind').value = q.get('kind');
+    if (['c', 'y', 'p'].includes(q.get('kind'))) $('cov-kind').value = q.get('kind');
     let shown = 50;
     const draw = () => {
       const pref = prefSel.value; const kind = $('cov-kind').value;
-      const i = { c: 2, y: 3, p: 4 }[kind]; const need = kind === 'p' ? 1 : 2;
-      const list = rows.filter((r) => (!pref || r[0].startsWith(pref + '/')) && r[i] < need);
-      $('cov-count').textContent = `${list.length} 件（人口 ${fmt(list.reduce((a, r) => a + r[1], 0))} 人分）。人口の多い順です。`;
+      const list = rows.filter((r) => (!pref || r[0].startsWith(pref + '/')) && unknowns(r, kind).length);
+      $('cov-count').textContent = `わからないことがある自治体：${list.length} 件（人口 ${fmt(list.reduce((a, r) => a + r[1], 0))} 人分）。人口の多い順です。`;
       const tb = $('cov-list').tBodies[0]; tb.replaceChildren();
       for (const r of list.slice(0, shown)) {
         const [pf, nm] = r[0].split('/');
         const name = nm === '@' ? pf : `${pf} ${nm}`;
         const tr = el('tr');
-        const known = ['c', 'y', 'p'].map((k, j) => `${LABEL[k]}：${k === 'p' ? (r[4] ? 'ある' : 'まだ') : STATE[r[2 + j]]}`).join('／');
+        const us = unknowns(r, kind);
+        const td0 = el('td', null, 'small');
+        us.forEach((u, j) => { if (j) td0.append(el('br')); td0.append(u); });
+        const k0 = KIND_OF(us[0]);
         const a = el('a', '知らせる');
-        const target = kind === 'c' ? `${nm === '@' ? pf : nm}議会` : kind === 'y' ? `${nm === '@' ? pf + '知事' : nm + '長'}あての要望` : `${nm === '@' ? pf : nm}のパブリックコメント`;
+        const target = k0 === 'c' ? `${nm === '@' ? pf : nm}議会` : k0 === 'y' ? `${nm === '@' ? pf + '知事' : nm + '長'}あての要望` : `${nm === '@' ? pf : nm}のパブリックコメント`;
         a.href = `/feedback?quick=1&kind=council_procedure&target=${encodeURIComponent((name + '：' + target).slice(0, 100))}&ask=${encodeURIComponent('出し方の案内ページの URL を教えてください')}#fb-form`;
-        tr.append(el('td', name), el('td', fmt(r[1])), el('td', known, 'small'));
+        tr.append(el('td', name), el('td', fmt(r[1])), td0);
         const td = el('td', null, 'wrap'); td.append(a);
-        const ask = askText(kind, nm === '@' ? pf : nm, nm === '@');
-        if (ask) {
-          const c = el('button', '事務局に聞く文をコピー', 'btn btn-small cov-copy');
+        for (const u of us) {
+          const k = KIND_OF(u);
+          const ask = askText(k, nm === '@' ? pf : nm, nm === '@');
+          if (!ask) continue;
+          const label = `${LABEL[k]}：事務局に聞く文をコピー`;
+          const c = el('button', label, 'btn btn-small cov-copy');
           c.type = 'button';
           c.addEventListener('click', () => {
-            const done = () => { c.textContent = 'コピーしました'; setTimeout(() => { c.textContent = '事務局に聞く文をコピー'; }, 2500); };
+            const done = () => { c.textContent = 'コピーしました'; setTimeout(() => { c.textContent = label; }, 2500); };
             (navigator.clipboard ? navigator.clipboard.writeText(ask) : Promise.reject()).then(done).catch(() => { window.prompt('コピーして使ってください', ask); });
           });
           td.append(' ', c);
