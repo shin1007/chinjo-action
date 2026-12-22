@@ -1616,3 +1616,14 @@ meter::-moz-meter-bar { background: var(--main); border-radius: 6px; }
 /* 指定のない h3・button は、ブラウザの既定（18.72px・13.33px）でなく、段階の大きさに */
 h3 { font-size: var(--fs-l); }
 button { font-size: var(--fs-s); }
+
+/* 作成画面の選択カード：スマホで比べやすいように詰める（説明は3行まで見せ、全文は「この陳情の意義」へ。選ぶ・外すの操作は変えない） */
+@media (max-width: 640px) {
+  .wz-cards { gap: 4px; }
+  .wz-card { gap: 2px; padding: 8px 12px; }
+  .wz-card .wz-reason { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; line-height: 1.5; }
+  .wz-card .wz-card-row, .wz-card .ask-tags { margin-top: 2px; }
+  .wz-card .ask-tags { display: flex; flex-wrap: wrap; gap: 0 12px; }
+  .wz-card .ask-tag { margin: 0; }
+  .wz-card-item > .wz-bg { min-height: 32px; padding: 2px 4px; }
+}
