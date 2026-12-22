@@ -22,7 +22,10 @@ const files = () => [...walk(SITE), ...walk(path.join(ROOT, 'templates'))];
 
 // 郵送の案内の画像（差し替えたときに古い絵がキャッシュに残らないよう、CSS・JS と同じく指紋を付ける）
 const IMG = '/img/(?:mochimono\\.png|mail-howto(?:-tall)?\\.gif|print-sample\\.png)';
-const RE = new RegExp(`\\b(href|src)="(\\/(?:css|js)\\/[^"?#]+\\.(?:css|js)|${IMG})(?:\\?v=[0-9a-f]+)?"`, 'g');
+// 自治体の一覧など、めったに変わらないデータ（変わると URL も変わる）。asked.js・council-mail.js のように毎日のように書き換わるデータには付けない
+// （付けると、書き換えのたびに全ページの HTML が変わり、同時に作業するセッションの間で衝突する。それらは /data/ の max-age=5分 で配る）
+const DATA = '/data/(?:municipalities|muni-codes|prefs)\\.js';
+const RE = new RegExp(`\\b(href|src)="(\\/(?:css|js)\\/[^"?#]+\\.(?:css|js)|${DATA}|${IMG})(?:\\?v=[0-9a-f]+)?"`, 'g');
 const apply = (html) => html.replace(RE, (m, attr, src) => (fs.existsSync(path.join(SITE, src)) ? `${attr}="${src}?v=${hash(src)}"` : m));
 // howto.js の中の GIF の参照（'/img/mail-howto.gif' のような文字列）。HTML の script の指紋は JS の中身から決まるので、HTML より先に直す
 const JS_RE = new RegExp(`'(${IMG})(?:\\?v=[0-9a-f]+)?'`, 'g');

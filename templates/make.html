@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳情書をつくる｜{{site}}</title>
-<meta name="description" content="「{{label}}」のテーマで、選択肢を押していくだけで、議会に出せる陳情書ができます。">
+<meta name="description" content="「{{label}}」のテーマで、選択肢を押していくだけで、議会に出せる陳情書のPDFができます。住所・氏名はサイトのサーバーに送られず、郵送用の宛名ラベルも印刷できます。">
 <link rel="canonical" href="https://chinjo-action.vercel.app/{{id}}/make">
 <meta property="og:site_name" content="{{site}}">
 <meta property="og:title" content="陳情書をつくる">
@@ -60,6 +60,7 @@
 
       <div class="wz-step" data-step="items">
         <h2>求める内容を選んでください</h2>
+        <p class="hint-sm">各項目の文面は生成AIの助けを借りて作り、事実・数字・条文は運営者が公式の資料で確かめて載せています（<a href="/about#unei">しくみ</a>）。</p>
         <p class="wz-order" data-order-switch><button type="button" id="wzCouncilFirst" class="wz-order-link">出す先の自治体が決まっているなら、先に自治体を選ぶ</button></p>
         <details class="wz-kindbox"><summary>つくるもの：<b data-doc-name>陳情書</b>　<span id="wzRouteCount" class="hint-sm"></span>　<span class="wz-kindbox-change">変える・迷ったら</span></summary>
         <p id="wzRouteNote" class="hint-sm wz-routenote" hidden></p>
@@ -379,12 +380,12 @@
 <p id="toast" class="toast" role="status" aria-live="polite" hidden>コピーしました</p>
 
 <script defer src="/themes/{{id}}/theme.js"></script>
-<script defer src="/data/prefs.js"></script>
+<script defer src="/data/prefs.js?v=d95039c6"></script>
 <script defer src="/themes/{{id}}/asks-national.js"></script>
 <script defer src="/themes/{{id}}/asks-local.js"></script>
 <script defer src="/themes/{{id}}/template.js"></script>
-<script defer src="/data/municipalities.js"></script>
-<script defer src="/data/muni-codes.js"></script>
+<script defer src="/data/municipalities.js?v=a0ad0ae7"></script>
+<script defer src="/data/muni-codes.js?v=42d08c89"></script>
 <script defer src="/js/pref-data.js?v=c271c074"></script>
 <script defer src="/data/council-mail.js"></script>
 <script defer src="/data/asked.js"></script>

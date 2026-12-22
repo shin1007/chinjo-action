@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#252b2f" media="(prefers-color-scheme: dark)">
 <title>いま募集中のパブリックコメント｜陳情アクション</title>
-<meta name="description" content="国（e-Gov）と自治体が、いま意見を募集しているパブリックコメントを、締切が近い順に並べた一覧です。">
+<meta name="description" content="国（e-Gov）と自治体が、いま意見を募集しているパブリックコメントを、締切が近い順に並べた一覧です。案件の元のページへ移って、意見を出せます。">
 <link rel="canonical" href="https://chinjo-action.vercel.app/public-comment">
 <meta property="og:site_name" content="陳情アクション">
 <meta property="og:title" content="いま募集中のパブリックコメント">
@@ -16,7 +16,8 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=2e5e208a">
+<link rel="stylesheet" href="/css/style.css?v=8e5966ee">
+<script type="application/ld+json" data-auto>{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"いま募集中のパブリックコメント｜陳情アクション","description":"国（e-Gov）と自治体が、いま意見を募集しているパブリックコメントを、締切が近い順に並べた一覧です。案件の元のページへ移って、意見を出せます。","url":"https://chinjo-action.vercel.app/public-comment","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"いま募集中のパブリックコメント","item":"https://chinjo-action.vercel.app/public-comment"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -95,7 +96,7 @@
 
   <div class="pc-table-wrap">
     <table class="compare pc-table" id="pcTable" hidden>
-      <thead><tr><th>締切</th><th>募集している機関</th><th>案件（元のページへ）</th></tr></thead>
+      <thead><tr><th scope="col">締切</th><th scope="col">募集している機関</th><th scope="col">案件（元のページへ）</th></tr></thead>
       <tbody id="pcRows"></tbody>
     </table>
   </div>
@@ -109,7 +110,7 @@
     <p class="small">このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>
   <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="2026-12-20">2026年12月20日</time></p></div>
 </footer>
-<script defer src="/data/municipalities.js"></script>
+<script defer src="/data/municipalities.js?v=a0ad0ae7"></script>
 <script defer src="/js/my-place.js?v=42e1ae9c"></script>
 <script defer src="/js/public-comment-list.js?v=4a7bfb99"></script>
 <script defer src="/_vercel/insights/script.js"></script>

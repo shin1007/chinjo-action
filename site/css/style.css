@@ -789,7 +789,7 @@ details.sum-group[open] > summary::after { content: "▴"; }
 }
 .item-search-group { border-bottom: 0 !important; margin-bottom: 12px; }
 .item-search-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 4px; padding: 4px 8px; background: var(--bg-alt); border-radius: 6px; }
-.item-theme-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 0 4px; padding: 8px 0; border-bottom: 2px solid var(--line) !important; scroll-margin-top: 70px; }
+.item-theme-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 0 4px; padding: 8px 0; border-bottom: 2px solid var(--line) !important; scroll-margin-top: 72px; }
 .item-theme-nav b { font-size: var(--fs-m); }
 .item-theme-jump { min-width: 44px; min-height: 36px; }
 .item-search-group ul { list-style: none; padding: 0; margin: 0; }
@@ -1091,7 +1091,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .hero .lead-tiles .lead-tile { margin: 0; max-width: none; padding: 0 16px; }
 .hero .lead-tiles .lead-tile[open] { padding-bottom: 12px; }
 .lead-tile[open] { grid-column: 1 / -1; }
-.lead-tile > summary { margin: 0 -18px; list-style: none; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 12px 16px; border-radius: 8px; font-weight: 400; }
+.lead-tile > summary { margin: 0 -17px; /* タイルの余白16px＋枠線1px */ list-style: none; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 12px 16px; border-radius: 8px; font-weight: 400; }
 .lead-tile > summary::-webkit-details-marker { display: none; }
 .lead-tile > summary::before { content: ""; grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft) center / 18px no-repeat; border: 1px solid var(--accent-line); }
 .lead-howto > summary::before { content: "▶"; display: flex; align-items: center; justify-content: center; color: var(--main); font-size: var(--fs-m); padding-left: 4px; box-sizing: border-box; }
@@ -1505,9 +1505,9 @@ meter::-moz-meter-bar { background: var(--main); border-radius: 6px; }
 
 /* ===== 段階4：導線（2026-12-22） ===== */
 /* 目次（全ページ共通・scripts/tools/pages.js の withToc が出す）。出し方ガイドの「ガイド内メニュー」と同じ札の形で、固定はしない */
-.page-toc { display: flex; flex-wrap: wrap; align-items: center; flex-shrink: 1; white-space: normal; gap: 8px; margin: 16px 0 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.page-toc { display: flex; flex-wrap: wrap; align-items: center; flex-shrink: 1; white-space: normal; gap: 6px 8px; margin: 12px 0 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .page-toc b { margin-right: 4px; font-size: var(--fs-s); color: var(--main-dark); }
-.page-toc a { margin: 0; max-width: 100%; line-height: 1.45; padding: 8px 12px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 6px; background: var(--bg-alt); color: var(--main-dark); font-size: var(--fs-s); text-decoration: none; }
+.page-toc a { margin: 0; max-width: 100%; line-height: 1.45; padding: 6px 12px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 6px; background: var(--bg-alt); color: var(--main-dark); font-size: var(--fs-s); text-decoration: none; }
 .page-toc a:hover { background: var(--accent-soft); }
 /* あらまし：絞り込み欄とすべて開く・閉じる（JavaScript が動くときだけ出る） */
 .sum-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 16px 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-alt); }
@@ -1585,7 +1585,10 @@ meter::-moz-meter-bar { background: var(--main); border-radius: 6px; }
 /* スマホのタップ領域：小さいボタンは44px、目次の札は40px以上 */
 @media (max-width: 640px) {
   .btn-small, .wz-order-link, .pc-x { min-height: 44px; }
-  .page-toc a { min-height: 40px; }
+  /* 目次：スマホでは1行にして、横にスクロールする（何行にも折り返して場所を取らない） */
+  .page-toc { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 6px; padding: 6px 8px; margin: 12px 0 8px; }
+  .page-toc b, .page-toc a { flex: 0 0 auto; white-space: nowrap; }
+  .page-toc a { min-height: 40px; padding: 8px 12px; }
 }
 
 /* スマホのヘッダー：2段（ロゴとテーマ／メニュー）のまま、すき間を詰めて約85pxにする（メニューの高さは40px、押す幅は画面の5分の1以上） */
