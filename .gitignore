@@ -14,6 +14,7 @@ sources/archive/
 
 # リンクの確認の結果
 scripts/.link-check.md
+scripts/.link-check-external.json
 
 # 法令・条例引用の照合（scripts/tools/citation-check.py）の取得データと結果
 scripts/.citation-cache/

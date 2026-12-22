@@ -56,15 +56,14 @@ function render(page, theme) {
 // フッター（全ページ共通・1種類）：注記・出典（ページごとに違えばそのまま残す）・リンクの並び・確かめた日
 const DISCLAIMER = '本サイトは、運営者個人が運営する（団体ではありません）、市民による政策提言のための情報提供サイトです。「全国陳情アクション」など、名前の近い団体・アカウントとは関係ありません。法的助言を行うものではありません。';
 const FOOTER_LINKS = [
-  ['/about', 'しくみと運営者'], ['/trouble', '困っていること'], ['/trouble#support', 'このサイトを支える'], ['/feedback', 'ご意見・質問'],
-  ['/public-comment', '募集中のパブリックコメント'], ['/kaito', '通った要望を探す'], ['/privacy', 'サイトの情報の扱い（外部送信・Cookie）'],
-  ['https://x.com/chinjoaction', 'X（更新のお知らせ）', true], ['https://github.com/shin1007/chinjo-action', 'ソースコード（GitHub）', true],
+  ['/about', 'しくみと運営者'], ['/trouble', '困っていること'], ['/trouble#support', '支える'], ['/feedback', 'ご意見・質問'],
+  ['/public-comment', '募集中のパブコメ'], ['/kaito', '通った要望'], ['/privacy', '情報の扱い・Cookie'],
+  ['https://x.com/chinjoaction', 'X（更新情報）', true], ['https://github.com/shin1007/chinjo-action', 'GitHub（改善の提案も）', true],
 ];
 const footer = (credit, reviewed) => [
   '<footer class="site-footer">',
-  `  <div class="wrap"><p class="small">${DISCLAIMER}</p>${credit ? `\n    ${credit}` : ''}</div>`,
   `  <div class="wrap"><nav class="footer-links" aria-label="サイトの案内">${FOOTER_LINKS.map(([h, t, ext]) => `<a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`).join('')}</nav>`,
-  '    <p class="small">このサイトの改善の提案（Issue・プルリクエスト）を歓迎します</p></div>',
+  `    <p class="small">${DISCLAIMER}</p>${credit ? `\n    ${credit}` : ''}</div>`,
   reviewed.trimEnd(),
   '</footer>',
 ].filter(Boolean).join('\n');

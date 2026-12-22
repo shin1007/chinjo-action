@@ -49,6 +49,25 @@ function shell(theme, { title, desc, url, main, crumbs = [] }) {
 }
 
 const siteName = (theme) => (read(path.join(SITE, theme, 'refs.html')).match(/<title>[^｜]*｜([^<]*)<\/title>/) || [])[1] || '陳情アクション';
+// 長い見出しの項目の、<title> 用の短い言い方（意味は同じ。ページ本文の見出しは元の label のまま）
+const TITLE_SHORT = {
+  'kenko/n_aed_women': 'AEDの使用の免責の明示と、政府広報での周知',
+  'kenko/l_aed_women': '女性へのAEDの使用をためらわせない取組',
+  'kodomo/l_dvcrime': 'DV相談での避難と無断の転居についての案内',
+  'kodomo/l_morahara': 'モラハラの訴えを具体的な言動に分けて記録する',
+  'dansei/l_dv_intake': 'DV相談で安全を最優先に、調停やADRも案内する',
+  'dansei/l_bias_men': '男性への思い込みも研修で扱い、男性の困難も聴く',
+  'shiho/n_bar_statement': '強制加入団体が団体の名で意見を出すときの手続',
+};
+const TITLE_MAX = 60;
+// 項目の説明ページの <title>。長いときは、まず団体名を「陳情アクション」に縮め、それでも長ければ短い言い方（TITLE_SHORT）にする
+const easyTitle = (theme, a) => {
+  const mk = (label, name) => `${label}（陳情の説明）｜${name}`;
+  let t = mk(a.label, siteName(theme));
+  if ([...t].length > TITLE_MAX) t = mk(a.label, '陳情アクション');
+  if ([...t].length > TITLE_MAX && TITLE_SHORT[`${theme}/${a.id}`]) t = mk(TITLE_SHORT[`${theme}/${a.id}`], '陳情アクション');
+  return t;
+};
 const scopeText = (a) => (a.scope === 'national' ? '議会から国に意見書を出してもらう陳情' : '市区町村・都道府県に取り組んでもらう陳情');
 
 function itemPage(theme, a, e) {
@@ -82,7 +101,7 @@ function itemPage(theme, a, e) {
   L.push('  <p class="hint-sm">この説明と陳情の文面は、生成AIの助けを借りて作り、事実・数字・条文は運営者が公式の資料で確かめて載せています（<a href="/about#unei">しくみ</a>・確かめられていないものは<a href="/trouble-sources">一覧</a>）。</p>');
   L.push(`  <p><a class="btn btn-primary" href="/${theme}/make">この陳情書をつくる</a></p>`);
   const desc = e ? e.what : `${a.label}を求める陳情の説明`;
-  return { file: path.join(SITE, theme, 'easy', `${a.id}.html`), html: withParts(shell(theme, { title: `${a.label}（陳情の説明）｜${siteName(theme)}`, desc, url, main: L.join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`], [a.label, url]] })) };
+  return { file: path.join(SITE, theme, 'easy', `${a.id}.html`), html: withParts(shell(theme, { title: easyTitle(theme, a), desc, url, main: L.join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`], [a.label, url]] })) };
 }
 
 // 内容の札（site/js/common.js の tagsOf と同じ決め方）
