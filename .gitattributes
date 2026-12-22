@@ -1,1 +1,11 @@
+* text=auto eol=lf
 site/vendor/** -text
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.ics -text
