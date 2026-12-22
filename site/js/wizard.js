@@ -1807,7 +1807,7 @@
     box.hidden = !rows.length;
     box.className = 'wz-ref-copies';
     box.innerHTML = rows.length
-      ? `<p><b>注意：参考資料を添える議会があります。印刷の部数に足してください。</b>${esc(docNameOf(state.kind))}そのものは、出す先1つにつき1通のままです。</p><ul class="wz-notes">${rows.map((r) => `<li>${esc(r.name)}：参考資料を添える（議員に配ってもらう）ときは<b>${r.n}部</b>（${esc(refCopiesCost(r.n))}）。公式案内：「${esc(r.text)}」</li>`).join('')}</ul><p class="hint-sm">参考資料を添えないなら、不要です。出す前に、議会事務局に今の決まりを確かめてください。</p>`
+      ? `<p><b>注意：参考資料を添える議会があります。印刷の部数に足してください。</b>${esc(docNameOf(state.kind))}そのものは、出す先1つにつき1通のままです。</p><ul class="wz-notes">${rows.map((r) => `<li>${esc(r.name)}：参考資料を添える（議員に配ってもらう）ときは<b>${r.n}部</b>（${esc(refCopiesCost(r.n))}）。公式案内：「${esc(r.text)}」</li>`).join('')}</ul><p class="hint-sm">参考資料を添えないなら、部数を足す必要はありません。出す前に、議会事務局に今の決まりを確かめてください。</p>`
       : '';
   }
   // 要望書の出し方のページ。都道府県・政令指定都市・人口の多い市区町村は、公式サイトで確かめたページ（data/request-pages.js）へ直接案内する。

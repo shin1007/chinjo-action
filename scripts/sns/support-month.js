@@ -52,7 +52,7 @@ function costHtml(data) {
   const label = `目標の${yen(goal)}のうち、自費が約${yen(self)}（${Math.round(wS)}%）、カンパが${yen(kanpa)}、足りない分が約${yen(short)}`;
   return [
     '<figure id="support-cost" class="cost-chart">',
-    `    <figcaption><b>1か月の運営費</b>：目標 ${yen(goal)}（いまは ${[`${c.plan} の約${yen(planYen)}`, ...extra.map((e) => `${e.name}の約${yen(e.yen)}（月${e.usd}ドルの見込み）`)].join('と')}を運営者が自費で払っています）</figcaption>`,
+    `    <figcaption><b>1か月の運営費</b>：目標 ${yen(goal)}（いまは、${[`${c.plan}（約${yen(planYen)}）`, ...extra.map((e) => `${e.name}（約${yen(e.yen)}。月${e.usd}ドルの見込み）`)].join(' と ')}を、運営者が自費で払っています）</figcaption>`,
     `    <svg class="cost-svg" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${label}">`,
     `      <rect class="cost-kanpa" x="0" y="0" width="${wK}" height="10"/>`,
     `      <rect class="cost-self-rect" x="${wK}" y="0" width="${wS}" height="10"/>`,
