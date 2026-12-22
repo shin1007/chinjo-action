@@ -86,32 +86,6 @@
     "first_seen": "2026-12-13"
    }
   ],
-  "京都府/京丹後市": [
-   {
-    "title": "第10期京丹後市高齢者保健福祉計画（案）",
-    "url": "https://www.city.kyotango.lg.jp/top/shisei/2/1/r08/23621.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "第5次京丹後市地域福祉計画・地域福祉活動計画（案）",
-    "url": "https://www.city.kyotango.lg.jp/top/shisei/2/1/r08/23623.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "第4次京丹後市健康増進計画（案）",
-    "url": "https://www.city.kyotango.lg.jp/top/shisei/2/1/r08/23620.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "第8期京丹後市障害福祉計画（案）",
-    "url": "https://www.city.kyotango.lg.jp/top/shisei/2/1/r08/23622.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-01"
-   }
-  ],
   "京都府/京田辺市": [
    {
     "title": "第3次京田辺市生涯学習推進基本計画改定に係るパブリックコメント",
@@ -185,14 +159,6 @@
     "title": "第11次高齢者保健福祉計画・第10期介護保険事業計画・第1期認知症施策推進計画（案）ご意見募集（パブリックコメント）",
     "url": "https://www.town.seika.kyoto.jp/kakuka/koureifukushi/2/1_1/31590.html",
     "deadline": "2027-01-14",
-    "first_seen": "2026-12-13"
-   }
-  ],
-  "京都府/綾部市": [
-   {
-    "title": "第3次綾部市子どもの読書活動推進計画（案）に対するパブリックコメントを募集します",
-    "url": "https://www.city.ayabe.lg.jp/0000006768.html",
-    "deadline": "2026-12-22",
     "first_seen": "2026-12-13"
    }
   ],
@@ -688,14 +654,6 @@
     "first_seen": "2026-12-14"
    }
   ],
-  "北海道/足寄郡足寄町": [
-   {
-    "title": "足寄町農業経営基盤強化促進基本構想の見直しに係る意見募集",
-    "url": "https://www.town.ashoro.hokkaido.jp/kurashi/news/2026/entry_294_1.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-17"
-   }
-  ],
   "千葉県/@": [
    {
     "title": "千葉県一般廃棄物処理長期広域化・集約化計画（素案）に関する意見募集について",
@@ -708,14 +666,6 @@
     "url": "https://www.pref.chiba.lg.jp/suisan/iken/r8/sayori-boshuu.html",
     "deadline": "2027-01-12",
     "first_seen": "2026-12-13"
-   }
-  ],
-  "千葉県/いすみ市": [
-   {
-    "title": "いすみ市高齢者福祉計画・第10期介護保険事業計画（案）の意見募集について",
-    "url": "https://www.city.isumi.lg.jp/gyosei/shiseijoho/machizukuri/public_comment/7954.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-01"
    }
   ],
   "千葉県/君津市": [
@@ -761,12 +711,6 @@
    }
   ],
   "千葉県/山武郡芝山町": [
-   {
-    "title": "地域計画の変更に係る意見募集について",
-    "url": "https://www.town.shibayama.lg.jp/0000006669.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-14"
-   },
    {
     "title": "芝山町高齢者保健福祉計画・第10期介護保険事業計画（素案）に対する意見募集（パブリックコメント）の実施について",
     "url": "https://www.town.shibayama.lg.jp/0000006706.html",
@@ -2198,18 +2142,6 @@
   ],
   "岩手県/盛岡市": [
    {
-    "title": "「盛岡市環境基本計画（第三次）（案）」について",
-    "url": "https://www.city.morioka.iwate.jp/shisei/public_comment/public_comment/1060949.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-13"
-   },
-   {
-    "title": "「盛岡市気候変動対策実行計画（案）」について",
-    "url": "https://www.city.morioka.iwate.jp/shisei/public_comment/public_comment/1060878.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-13"
-   },
-   {
     "title": "盛岡市一般廃棄物処理基本計画改定（案）について",
     "url": "https://www.city.morioka.iwate.jp/shisei/public_comment/public_comment/1059553.html",
     "deadline": "2026-12-28",
@@ -2222,21 +2154,9 @@
     "first_seen": "2026-12-13"
    },
    {
-    "title": "「盛岡市自然環境及び歴史的環境保全計画（案）」について",
-    "url": "https://www.city.morioka.iwate.jp/shisei/public_comment/public_comment/1060912.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-13"
-   },
-   {
     "title": "中央卸売市場経営計画2027（案）について",
     "url": "https://www.city.morioka.iwate.jp/shisei/public_comment/public_comment/1060974.html",
     "deadline": "2026-12-24",
-    "first_seen": "2026-12-13"
-   },
-   {
-    "title": "第2期盛岡市マンション管理適正化推進計画（案）について",
-    "url": "https://www.city.morioka.iwate.jp/shisei/public_comment/public_comment/1060039.html",
-    "deadline": "2026-12-22",
     "first_seen": "2026-12-13"
    }
   ],
@@ -4030,20 +3950,6 @@
     "first_seen": "2026-12-13"
    }
   ],
-  "福井県/小浜市": [
-   {
-    "title": "改定版小浜市環境基本計画(案)に関するパブリックコメントを実施します",
-    "url": "https://www1.city.obama.fukui.jp/shisei/johokokai-paburikkukomento/paburikkukomentojisshiyotei/kankyokeikaku.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "第5期小浜市地域福祉計画（案）のパブリックコメントを実施します",
-    "url": "https://www1.city.obama.fukui.jp/kurashi/fukushi-kaigo/fukushikeikaku/p007295.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-13"
-   }
-  ],
   "福井県/福井市": [
    {
     "title": "第5次福井市食育推進計画（素案）",
@@ -4052,21 +3958,9 @@
     "first_seen": "2026-12-01"
    },
    {
-    "title": "自分らしさ キラリ輝き 実現プラン（素案）",
-    "url": "https://www.city.fukui.lg.jp/kurasi/jinken/jyoureikeikaku/p073392.html",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-01"
-   },
-   {
     "title": "福井市公共施設等総合管理計画（改定素案）",
     "url": "https://www.city.fukui.lg.jp/sisei/zaisei/jyoukyou/p073535.html",
     "deadline": "2026-12-25",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "福井市行財政改革指針〔令和9～13年度〕（素案）",
-    "url": "https://www.city.fukui.lg.jp/sisei/plan/reform/p072997.html",
-    "deadline": "2026-12-22",
     "first_seen": "2026-12-01"
    },
    {
@@ -4363,12 +4257,6 @@
     "title": "太田市高齢者福祉計画・第10期介護保険事業計画・認知症施策推進計画案についての意見を募集します",
     "url": "https://www.city.ota.gunma.jp/page/1066654.html",
     "deadline": "2026-12-31",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "太田市地域公共交通計画中間とりまとめ案についての意見を募集します",
-    "url": "https://www.city.ota.gunma.jp/page/1065185.html",
-    "deadline": "2026-12-22",
     "first_seen": "2026-12-01"
    }
   ],
@@ -5070,14 +4958,6 @@
     "first_seen": "2026-12-13"
    }
   ],
-  "高知県/高岡郡佐川町": [
-   {
-    "title": "佐川町高齢者福祉計画・介護保険事業計画（案）のパブリックコメントを募集します",
-    "url": "https://www.town.sakawa.lg.jp/life/dtl.php?hdnKey=1604",
-    "deadline": "2026-12-22",
-    "first_seen": "2026-12-07"
-   }
-  ],
   "鹿児島県/@": [
    {
     "title": "甲突川水系河川整備計画（案）",
@@ -5101,5 +4981,5 @@
    }
   ]
  },
- "checked": "2026-12-22"
+ "checked": "2026-12-23"
 }
