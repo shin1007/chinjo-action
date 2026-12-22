@@ -25,12 +25,14 @@ const PAGES = ['labels', 'make'];
 
 // ヘッダーの左上に出す、テーマを切り替えるドロップダウン
 // テーマのページの中では、そのテーマに印を付ける。テーマの外のページ（/about など）では「テーマを選ぶ」と出す
-const themeNav = (current) => [
+// テーマを選ぶと、テーマのページの中では「いま見ているページと同じ種類のページ」（出し方・関連資料・宛名ラベル・あらまし）へ移る。ほかは作成の画面へ
+const SAME_PAGE = new Set(['make', 'guide', 'refs', 'labels']);
+const themeNav = (current, page) => [
   '    <details class="theme-menu">',
   `      <summary>${(THEMES.find((t) => t.id === current) || { label: 'テーマを選ぶ' }).label}</summary>`,
   '      <nav class="theme-nav" aria-label="陳情のテーマ">',
-  // テーマを選んだら、すぐ作成の画面へ（テーマの説明は作成画面の上の「説明」から）
-  ...THEMES.map((t) => `        <a href="/${t.id}/make"${t.id === current ? ' aria-current="true"' : ''}>${t.label}</a>`),
+  `        <span class="theme-nav-cap">${current ? 'ほかのテーマへ（同じ種類のページを開きます）' : 'テーマを選ぶと、陳情書づくりへ進みます'}</span>`,
+  ...THEMES.map((t) => `        <a href="/${t.id}/${SAME_PAGE.has(page) ? page : page === 'easy' ? 'easy' : 'make'}"${t.id === current ? ' aria-current="true"' : ''}>${t.label}</a>`),
   '      </nav>',
   '    </details>',
 ].join('\n');
@@ -40,7 +42,7 @@ const read = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 
 function render(page, theme) {
   const src = read(path.join(ROOT, 'templates', `${page}.html`));
-  return src.replace('{{themeNav}}', themeNav(theme.id))
+  return src.replace('{{themeNav}}', themeNav(theme.id, page))
     .replaceAll('{{id}}', theme.id)
     .replaceAll('{{site}}', theme.site ?? `${theme.label}を守る陳情アクション`)
     .replaceAll('{{label}}', theme.label)
@@ -155,12 +157,40 @@ const BEFORE_SHORT = () => {
     '<!-- /part:short-before -->',
   ].join('\n');
 };
-function withParts(html) {
+
+// 長いページの目次（見出しジャンプ）。全ページ共通の1つの形（<nav class="page-toc">）で、見出し（h2）と data-toc を付けた部品から作る
+// 目次を付けるページ：テーマ配下は関連資料・国際比較のデータ、トップ階層は下の TOC_TOP。出し方ガイドは、上部の「ガイド内メニュー」（guide-menu）が目次を兼ねる
+// h2 に data-toc="短い名前" を付けると、目次ではその名前で出す。h2 以外の部品（検索欄など）にも data-toc と id を付ければ目次に入る。id のない h2 には id（toc-番号）を付ける
+const TOC_TOP = new Set(['about', 'privacy', 'coverage', 'kaito', 'trouble', 'trouble-sources', 'unei']);
+const TOC_THEME = new Set(['refs', 'world']);
+function withToc(html, info) {
+  if (!(info.theme ? TOC_THEME.has(info.name) : TOC_TOP.has(info.name))) return html;
+  const body = html.replace(/ *<nav class="page-toc"[\s\S]*?<\/nav>\n/, '');
+  const from = body.indexOf('<main'), to = body.indexOf('</main>');
+  if (from < 0 || to < 0) return html;
+  let n = 0;
+  let main = body.slice(from, to).replace(/<h2\b([^>]*)>/g, (m, attrs) => (/\bid="/.test(attrs) ? m : `<h2 id="toc-${++n}"${attrs}>`));
+  const entries = [];
+  for (const m of main.matchAll(/<(h2)\b([^>]*)>([\s\S]*?)<\/h2>|<([a-z0-9]+)\b([^>]*\bdata-toc="[^"]*"[^>]*)>/g)) {
+    const attrs = m[2] ?? m[5];
+    const id = (attrs.match(/\bid="([^"]*)"/) || [])[1];
+    const label = (attrs.match(/\bdata-toc="([^"]*)"/) || [])[1] ?? (m[3] || '').replace(/<[^>]*>/g, '').trim();
+    if (id && label) entries.push({ id, label, at: m.index });
+  }
+  if (entries.length < 3) return html;
+  const nav = `<nav class="page-toc" aria-label="このページの目次"><b>もくじ</b>${entries.map((e) => `<a href="#${e.id}">${e.label}</a>`).join('')}</nav>\n`;
+  const lineStart = main.lastIndexOf('\n', entries[0].at) + 1;
+  main = `${main.slice(0, lineStart)}  ${nav}${main.slice(lineStart)}`;
+  return body.slice(0, from) + main + body.slice(to);
+}
+
+function withParts(html0) {
+  const html = withToc(html0, pageInfo(html0));
   const info = pageInfo(html);
   return html
     .replace(/<!-- part:before（[\s\S]*?<!-- \/part:before -->/, () => BEFORE())
     .replace(/<!-- part:short-before[\s\S]*?<!-- \/part:short-before -->/, () => BEFORE_SHORT())
-    .replace(/ {4}<details class="theme-menu">[\s\S]*?<\/details>/, () => themeNav(info.theme ? info.theme.id : undefined))
+    .replace(/ {4}<details class="theme-menu">[\s\S]*?<\/details>/, () => themeNav(info.theme ? info.theme.id : undefined, info.item ? 'make' : info.name))
     .replace(/ *<nav class="primary-nav" aria-label="主要メニュー">[\s\S]*?<\/nav>/, () => primaryNav(info))
     // 現在地（パンくず）：古い形（パンくず・「← …へ戻る」）を消して、見出しの前に1つの形で置く
     .replace(/^ *<p class="hero-crumb">.*<\/p>\n/m, '')

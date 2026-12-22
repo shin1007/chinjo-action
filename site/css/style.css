@@ -1037,29 +1037,12 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .faq-compare[open] .faq-compare-btn::before { content: "表を閉じる ▴"; }
 .faq-compare > summary:hover .faq-compare-btn { background: var(--bg-alt); }
 .faq-compare-body { background: var(--surface); border-top: 1px solid var(--accent-line); border-radius: 0 0 8px 8px; padding: 16px 20px 8px; }
-.faq-qa { position: relative; padding: 0; transition: border-color 0.15s; }
-.faq-qa > summary { list-style: none; display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; line-height: 1.6; border-radius: 8px; }
-.faq-qa > summary::-webkit-details-marker { display: none; }
-.faq-qa > summary::before, .faq-qa > summary + *::before { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-size: 0.9rem; font-weight: 700; line-height: 1; }
-.faq-qa > summary::before { content: "Q"; background: var(--main); color: var(--on-main); }
-.faq-qa > summary::after { content: ""; flex: none; margin: 6px 2px 0 auto; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform 0.2s; }
-.faq-qa[open] > summary::after { transform: rotate(-135deg); margin-top: 11px; }
 .faq-qa[open] { border-color: var(--accent-line); }
-.faq-qa[open] > summary { color: var(--main-dark); }
-.faq-qa > summary:hover { background: var(--accent-soft); }
-.faq-qa > summary:focus-visible { outline: 2px solid var(--main); outline-offset: -2px; }
-.faq-qa > :not(summary) { margin: 0 18px 14px 58px; }
-.faq-qa > summary + * { position: relative; margin-top: 2px; }
-.faq-qa > summary + *::before { content: "A"; position: absolute; left: -40px; top: -2px; background: var(--surface); color: var(--main-dark); border: 1px solid var(--accent-line); }
 .faq-more { max-width: 760px; margin: 24px auto 0; text-align: center; color: var(--muted); font-size: 0.92rem; }
 @media (max-width: 600px) {
   .faq-compare > summary { grid-template-columns: 1fr; padding: 16px; }
   .faq-compare-btn { grid-column: 1; grid-row: auto; justify-self: start; }
-  .faq-qa > summary { padding: 12px 14px; gap: 10px; }
-  .faq-qa > :not(summary) { margin: 0 14px 12px 52px; }
-  .faq-qa > summary + *::before { left: -38px; }
 }
-@media (prefers-reduced-motion: reduce) { .faq-qa, .faq-qa > summary::after { transition: none; } }
 
 /* 作成画面の進み具合（2026-12-03）：○●の文字をやめ、番号入りの丸を線でつなぐ。スマホでも読める文字の大きさにする */
 .wz-steps { counter-reset: wzstep; font-size: 0.8rem; line-height: 1.35; }
@@ -1395,7 +1378,6 @@ body { line-break: strict; }
 .hero-crumb a, .hero-crumb b { display: inline-block; }
 .nw { white-space: nowrap; }
 .page-reviewed time { white-space: nowrap; }
-.toc-plain { list-style: none; padding-left: 0; }
 /* /kakunin：説明の箱を詰め、1画面目に「自治体（人口順）」の入力欄まで見えるようにする */
 @media (max-width: 600px) {
   .contribution { padding-top: 12px; }
@@ -1519,3 +1501,81 @@ meter::-moz-meter-bar { background: var(--main); border-radius: 6px; }
 /* 縦のあき：詰める */
 .section { padding: 40px 0; }
 .step-badge { margin-right: 8px; }
+
+/* ===== 段階4：導線（2026-12-22） ===== */
+/* 目次（全ページ共通・scripts/tools/pages.js の withToc が出す）。出し方ガイドの「ガイド内メニュー」と同じ札の形で、固定はしない */
+.page-toc { display: flex; flex-wrap: wrap; align-items: center; flex-shrink: 1; white-space: normal; gap: 6px; margin: 16px 0 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.page-toc b { margin-right: 4px; font-size: 0.9rem; color: var(--main-dark); }
+.page-toc a { margin: 0; max-width: 100%; line-height: 1.45; padding: 6px 10px; min-height: 36px; display: inline-flex; align-items: center; border-radius: 5px; background: var(--bg-alt); color: var(--main-dark); font-size: 0.9rem; text-decoration: none; }
+.page-toc a:hover { background: var(--accent-soft); }
+/* あらまし：絞り込み欄とすべて開く・閉じる（JavaScript が動くときだけ出る） */
+.sum-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 16px 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-alt); }
+.sum-tools[hidden] { display: none; }
+.sum-search { flex: 1 1 14em; display: grid; gap: 4px; font-size: 0.9rem; font-weight: 700; }
+.sum-search input { font-size: 1rem; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; width: 100%; box-sizing: border-box; font-weight: 400; }
+.sum-btns { display: flex; gap: 8px; }
+.sum-btns .btn { margin: 0; min-height: 44px; }
+.sum-count { flex: 1 0 100%; margin: 0; }
+.sum-count:empty { display: none; }
+@media (max-width: 560px) { .sum-btns { flex: 1 0 100%; } .sum-btns .btn { flex: 1; padding-left: 8px; padding-right: 8px; } }
+.sum-item[hidden], details.sum-group[hidden] { display: none; }
+/* 項目ページ：主ボタンを1画面目に入れる（見出し・あらまし直下に同じボタン。下のボタンも残す）。スマホでは余白を詰める */
+.easy-cta { margin: 12px 0 0; }
+.easy-cta .btn { margin-left: 0; }
+@media (max-width: 560px) {
+  main.easy { padding-top: 12px; }
+  main.easy h1 { font-size: 1.4rem; margin: 4px 0 6px; line-height: 1.4; }
+  main.easy h1 + .hint-sm { margin: 0 0 4px; }
+  main.easy h2:first-of-type { margin-top: 12px; }
+  .easy-cta .btn { display: block; text-align: center; margin-right: 0; }
+}
+/* テーマ選択：何をするメニューかを、一覧の先頭に一行で書く */
+.theme-menu .theme-nav .theme-nav-cap { padding: 8px 14px 4px; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+/* スマホではヘッダーを固定しない（2段で約100pxを常に占めていた）。ナビはページの先頭に戻るか、フッターから使う */
+@media (max-width: 560px) {
+  :root { --header-h: 0px; }
+  .site-header { position: static; }
+  html { scroll-padding-top: 16px; }
+  .pc-table .pc-day th { top: 0; }
+}
+/* 作成画面（スマホ）：前置きを詰めて、手順（ウィザード）を1画面目に寄せる。手順の文字は大きく、押せない理由は目立たせる */
+.wz-why:not(:empty) { font-size: 0.9rem; font-weight: 700; color: var(--main-dark); }
+@media (max-width: 560px) {
+  #generator.section { padding: 8px 0 24px; }
+  #generator > .wrap > .hero-crumb { margin-bottom: 0; }
+  #generator > .wrap > h1 { font-size: 1.4rem; margin: 0 0 2px; }
+  #generator > .wrap > .lead-sm { font-size: 0.9rem; margin: 0 auto 6px; text-wrap: pretty; }
+  #generator > .wrap > .theme-intro { font-size: 0.85rem; line-height: 1.55; margin: 4px auto 6px; }
+  #generator > .wrap > .theme-adopted { margin-bottom: 10px; }
+  #generator > .wrap > .theme-adopted > summary { padding-top: 6px; padding-bottom: 6px; min-height: 40px; }
+  .wizard { padding: 12px; }
+  .wz-steps { font-size: 0.85rem; margin-top: 8px; }
+  .wz-steps li.is-current { font-size: 0.9rem; }
+  .wz-stepno { display: none; } /* 上の段階の表示と同じ内容なので、スマホでは出さない */
+  .wz-step > h2 { margin: 12px 0 8px; font-size: 1.2rem; }
+}
+/* トップ（スマホ）：テーマカードとキーワード検索を1画面目〜直下に収める。上の余白とカードの余白を詰め、検索欄を「自治体から選ぶ」リンクより上にする */
+@media (max-width: 640px) {
+  .hero { padding: 16px 0 28px; }
+  .hero h1 { font-size: 1.5rem; margin-bottom: 12px; }
+  .hero-lead { margin: -4px 0 8px; font-size: 1rem; }
+  .hero .small { margin: 0 0 4px; }
+  .hero-themes { margin-top: 12px; display: flex; flex-direction: column; }
+  .hero-themes h2 { margin-bottom: 8px; }
+  .hero-themes .theme-list { gap: 8px; }
+  .hero-themes .theme-list a { padding: 10px 6px; }
+  .hero-themes .theme-list small { font-size: 0.75rem; line-height: 1.4; margin-top: 2px; }
+  .hero-themes .theme-omakase { grid-column: 1 / -1; }
+  .hero-themes .theme-omakase a { padding-top: 8px; padding-bottom: 8px; }
+  .hero-themes .item-search { order: 2; margin-top: 12px; }
+  .hero-themes .start-council { order: 3; }
+  .hero-themes .hero-sub { order: 4; }
+  .hero-themes > h2 { order: 0; }
+  .hero-themes .theme-list { order: 1; }
+}
+
+/* よくある質問：Q・A の丸い印と専用の矢印をやめ、ほかの折りたたみ（details）と同じ型にする（2026-12-22） */
+.faq-qa { padding: 2px 16px; }
+.faq-qa[open] { border-color: var(--accent-line); }
+.faq-qa[open] > summary { color: var(--main-dark); }
+.faq-qa > :not(summary) { margin: 0 0 12px; }

@@ -55,12 +55,13 @@ function itemPage(theme, a, e) {
   const url = `/${theme}/easy/${a.id}`;
   const L = [`  <p class="hint-sm"><a href="/${theme}/easy">← 陳情の内容のあらまし</a></p>`, `  <h1>${esc(a.label)}</h1>`, `  <p class="hint-sm">${scopeText(a)}</p>`];
   if (e) {
-    L.push('  <h2>この陳情でお願いすること</h2>', `  <p>${esc(e.what)}</p>`,
+    // 主ボタンは1画面目（あらまし直下）にも置く。下のボタンは残す（2026-12-22）
+    L.push('  <h2>この陳情でお願いすること</h2>', `  <p>${esc(e.what)}</p>`, `  <p class="easy-cta"><a class="btn btn-primary" href="/${theme}/make">この陳情書をつくる</a></p>`,
       '  <h2>いまは、どうなっている？</h2>', `  <p>${esc(e.now)}</p>`,
       '  <h2>どうして大事なの？</h2>', `  <p>${esc(e.why)}</p>`,
       '  <h2>変わると、どうなる？</h2>', `  <p>${esc(e.after)}</p>`);
   } else {
-    L.push('  <p class="wz-notfound">説明は準備中です。下の「陳情の理由（原文）」をご覧ください。</p>');
+    L.push('  <p class="wz-notfound">説明は準備中です。下の「陳情の理由（原文）」をご覧ください。</p>', `  <p class="easy-cta"><a class="btn btn-primary" href="/${theme}/make">この陳情書をつくる</a></p>`);
   }
   if (a.figs && a.figs.length) {
     L.push('  <h2>数字で見ると</h2>');
@@ -95,8 +96,14 @@ function indexPage(theme, asks, easy) {
   const nat = asks.filter((a) => a.scope === 'national').length;
   const L = [`  <h1>陳情の内容のあらまし</h1>`,
     `  <p>「${esc(LABEL[theme])}」について出せる陳情の内容を、1ページにまとめました。全${asks.length}件（国への意見書を求めるもの${nat}件、自治体の取り組みを求めるもの${asks.length - nat}件）で、1件が1通の陳情書です。名前を押すと、詳しい説明・数字・資料が開きます。</p>`,
-    '  <p class="hint-sm">札の意味：<span class="ask-tag ask-tag-research">研究の裏づけあり</span>論文や公的機関の報告がある　<span class="ask-tag ask-tag-precedent">他自治体で実例あり</span>ほかの自治体ですでに行っている　<span class="ask-tag ask-tag-lowcost">低予算で実現可能</span>予算がほとんど要らない。印刷するときは、ブラウザの印刷を使ってください。</p>'];
-  L.push('  <p class="hint-sm sum-tools" hidden><button type="button" class="btn btn-small" data-sum="open">すべて開く</button> <button type="button" class="btn btn-small" data-sum="close">すべて閉じる</button></p>');
+  ];
+  // 項目名で絞り込む欄と、すべて開く・閉じる（JavaScript が動くときだけ出す：site/js/easy-index.js）。札の意味の説明は、その下
+  L.push('  <div class="sum-tools" hidden>',
+    '    <label class="sum-search">項目名・言葉で絞り込む<input type="search" id="sum-q" placeholder="例：養育費　相談　税" autocomplete="off"></label>',
+    '    <div class="sum-btns"><button type="button" class="btn" data-sum="open">すべて開く</button><button type="button" class="btn" data-sum="close">すべて閉じる</button></div>',
+    '    <p class="small sum-count" id="sum-count" role="status"></p>',
+    '  </div>',
+    '  <p class="hint-sm">札の意味：<span class="ask-tag ask-tag-research">研究の裏づけあり</span>論文や公的機関の報告がある　<span class="ask-tag ask-tag-precedent">他自治体で実例あり</span>ほかの自治体ですでに行っている　<span class="ask-tag ask-tag-lowcost">低予算で実現可能</span>予算がほとんど要らない。印刷するときは、ブラウザの印刷を使ってください。</p>');
   const cats = [...new Set(asks.map((a) => a.category || 'そのほか'))];
   for (const c of cats) {
     // 長くならないよう、分類ごとに折りたたむ（見出しを押すと開く。印刷するときと「すべて開く」で全部開く：site/js/easy-index.js）

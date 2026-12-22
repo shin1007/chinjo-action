@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=969eac10">
+<link rel="stylesheet" href="/css/style.css?v=30ef7f86">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -24,6 +24,7 @@
     <details class="theme-menu">
       <summary>テーマを選ぶ</summary>
       <nav class="theme-nav" aria-label="陳情のテーマ">
+        <span class="theme-nav-cap">テーマを選ぶと、陳情書づくりへ進みます</span>
         <a href="/kodomo/make">子どもを守る</a>
         <a href="/dansei/make">男女平等</a>
         <a href="/nihonjin/make">日本人を守る</a>
@@ -71,6 +72,7 @@
   </form>
 
   <div id="pcActive" class="pc-active" aria-live="polite" hidden></div>
+  <p id="pcStatus" class="hint-sm pc-status" role="status">読み込んでいます…</p>
 
   <details id="pcBox" class="pc-box" open>
     <summary id="pcSummary">区分・分野・並び替え</summary>
@@ -88,7 +90,6 @@
     </div>
   </details>
 
-  <p id="pcStatus" class="hint-sm" role="status">読み込んでいます…</p>
   <div class="pc-table-wrap">
     <table class="compare pc-table" id="pcTable" hidden>
       <thead><tr><th>締切</th><th>募集している機関</th><th>案件（元のページへ）</th></tr></thead>

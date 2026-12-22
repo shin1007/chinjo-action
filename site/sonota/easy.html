@@ -20,7 +20,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=969eac10">
+<link rel="stylesheet" href="/css/style.css?v=30ef7f86">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"税の公平と教育など","item":"https://chinjo-action.vercel.app/sonota/make"},{"@type":"ListItem","position":3,"name":"陳情の内容のあらまし","item":"https://chinjo-action.vercel.app/sonota/easy"}]}</script>
 </head>
 <body>
@@ -30,12 +30,13 @@
     <details class="theme-menu">
       <summary>その他（税・教育）</summary>
       <nav class="theme-nav" aria-label="陳情のテーマ">
-        <a href="/kodomo/make">子どもを守る</a>
-        <a href="/dansei/make">男女平等</a>
-        <a href="/nihonjin/make">日本人を守る</a>
-        <a href="/shiho/make">司法への参加</a>
-        <a href="/kenko/make">国民の健康</a>
-        <a href="/sonota/make" aria-current="true">その他（税・教育）</a>
+        <span class="theme-nav-cap">ほかのテーマへ（同じ種類のページを開きます）</span>
+        <a href="/kodomo/easy">子どもを守る</a>
+        <a href="/dansei/easy">男女平等</a>
+        <a href="/nihonjin/easy">日本人を守る</a>
+        <a href="/shiho/easy">司法への参加</a>
+        <a href="/kenko/easy">国民の健康</a>
+        <a href="/sonota/easy" aria-current="true">その他（税・教育）</a>
       </nav>
     </details>
     <a href="/" class="logo">陳情アクション</a>
@@ -53,8 +54,12 @@
   <p class="hero-crumb"><a href="/">陳情アクション</a><span class="sep" aria-hidden="true">＞</span><span>その他（税・教育）</span><span class="sep" aria-hidden="true">＞</span><b aria-current="page">陳情の内容のあらまし</b></p>
   <h1>陳情の内容のあらまし</h1>
   <p>「税の公平と教育など」について出せる陳情の内容を、1ページにまとめました。全16件（国への意見書を求めるもの10件、自治体の取り組みを求めるもの6件）で、1件が1通の陳情書です。名前を押すと、詳しい説明・数字・資料が開きます。</p>
+  <div class="sum-tools" hidden>
+    <label class="sum-search">項目名・言葉で絞り込む<input type="search" id="sum-q" placeholder="例：養育費　相談　税" autocomplete="off"></label>
+    <div class="sum-btns"><button type="button" class="btn" data-sum="open">すべて開く</button><button type="button" class="btn" data-sum="close">すべて閉じる</button></div>
+    <p class="small sum-count" id="sum-count" role="status"></p>
+  </div>
   <p class="hint-sm">札の意味：<span class="ask-tag ask-tag-research">研究の裏づけあり</span>論文や公的機関の報告がある　<span class="ask-tag ask-tag-precedent">他自治体で実例あり</span>ほかの自治体ですでに行っている　<span class="ask-tag ask-tag-lowcost">低予算で実現可能</span>予算がほとんど要らない。印刷するときは、ブラウザの印刷を使ってください。</p>
-  <p class="hint-sm sum-tools" hidden><button type="button" class="btn btn-small" data-sum="open">すべて開く</button> <button type="button" class="btn btn-small" data-sum="close">すべて閉じる</button></p>
   <details class="sum-group">
     <summary><h2>税と法人の会計</h2> <small class="ask-scope">5件</small></summary>
   <section class="sum-item">
@@ -147,7 +152,7 @@
     <p class="ask-tags"><small class="ask-tag ask-tag-lowcost">低予算で実現可能</small></p>
   </section>
   </details>
-  <script defer src="/js/easy-index.js?v=07e505fc"></script>
+  <script defer src="/js/easy-index.js?v=9f92e19f"></script>
   <p><a class="btn btn-primary" href="/sonota/make">陳情書をつくる</a>　<a href="/sonota/refs">関連資料の一覧</a></p>
 </main>
 
