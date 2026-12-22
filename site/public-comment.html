@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=91f610e4">
+<link rel="stylesheet" href="/css/style.css?v=5ae8ff2a">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -45,6 +45,7 @@
 <main id="main" class="wrap guide pc-page">
   <p class="hero-crumb"><a href="/">陳情アクション</a><span class="sep" aria-hidden="true">＞</span><b aria-current="page">いま募集中のパブリックコメント</b></p>
   <h1>いま募集中のパブリックコメント</h1>
+  <noscript><p class="notice"><strong>JavaScript が使えない設定になっています。</strong>この一覧は JavaScript で表示します。国の分は e-Gov のパブリック・コメント（https://public-comment.e-gov.go.jp/）で探せます。ブラウザの設定で JavaScript を有効にして、開き直してください。</p></noscript>
   <details class="box pc-notes">
     <summary><b>見るときの注意（データの出どころ・載っていないもの）</b></summary>
     <ul>
@@ -61,6 +62,7 @@
     </ul>
   </details>
 
+  <div class="pc-find">
   <section class="box" id="pcMineBox" aria-labelledby="pcMineTitle">
     <h2 id="pcMineTitle" class="pc-h">地域</h2>
     <div id="pcPlace"></div>
@@ -68,13 +70,14 @@
 
   <form id="pcFilter" aria-labelledby="pcWordTitle">
     <h2 id="pcWordTitle" class="pc-h">ことば</h2>
-    <input id="pcWord" type="search" class="pc-word" aria-label="ことば（題名・機関名・市区町村名）" placeholder="例：子ども 総合計画、札幌市 条例、kodomo">
+    <input id="pcWord" type="search" class="pc-word" aria-label="ことば（題名・機関名・市区町村名）" placeholder="例：子ども 総合計画、札幌市">
   </form>
+  </div>
 
   <div id="pcActive" class="pc-active" aria-live="polite" hidden></div>
   <p id="pcStatus" class="hint-sm pc-status" role="status">読み込んでいます…</p>
 
-  <details id="pcBox" class="pc-box" open>
+  <details id="pcBox" class="pc-box">
     <summary id="pcSummary">区分・分野・並び替え</summary>
     <fieldset class="pc-group"><legend>区分</legend><div id="pcLevels"></div></fieldset>
     <fieldset class="pc-group"><legend>分野（案件の内容）</legend><div id="pcFields"></div></fieldset>
@@ -107,8 +110,8 @@
   <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="2026-12-20">2026年12月20日</time></p></div>
 </footer>
 <script defer src="/data/municipalities.js"></script>
-<script defer src="/js/my-place.js?v=ccf91adc"></script>
-<script defer src="/js/public-comment-list.js?v=0c493a35"></script>
+<script defer src="/js/my-place.js?v=42e1ae9c"></script>
+<script defer src="/js/public-comment-list.js?v=4a7bfb99"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
