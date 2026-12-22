@@ -129,7 +129,7 @@ test('Supabase：テーブルは RLS を有効にし、anon に渡すのは決�
     'grant select on private.action_totals to anon;',
     'grant select on public.action_totals to anon;',
     'grant insert (pref, council, mail, bring, online, online_url, deadline, copies, source_url, note) on public.council_tips to anon;',
-    'grant insert (kind, theme, target, body, source_url, file_path) on public.feedback to anon;',
+    'grant insert (kind, theme, target, body, source_url, file_path, reply_to) on public.feedback to anon;',
     'grant select on private.feedback_public to anon;',
     'grant select on public.feedback_public to anon;',
     'grant insert (pref, council, stage, result) on public.outcomes to anon;',

@@ -1,4 +1,4 @@
-// トップの「これまでの歩み」に、この端末で印刷したまま記録していない陳情を出し、作成画面の「出したら記録する」へ戻れるようにする。
+// トップページに、この端末で印刷したまま記録していない陳情を出し、作成画面の「出したら記録する」へ戻れるようにする。
 // 中身は作成画面（wizard.js の rememberPrinted）が localStorage の chinjo-printed に残した、議会名と画面へのリンクだけ（サーバーには送らない）。
 (() => {
   const box = document.getElementById('reportLater');

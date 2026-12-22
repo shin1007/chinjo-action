@@ -184,7 +184,7 @@ revoke all on public.council_tips from anon, authenticated;
 grant insert (pref, council, mail, bring, online, online_url, deadline, copies, source_url, note) on public.council_tips to anon;
 
 -- 利用者のご意見（陳情の項目の追加案・誤りの指摘・根拠の資料・議会の手続きの違いなど）を受け取る。
--- 氏名・住所・連絡先の列は作らない。支払いの有無の列も作らない（応援しても採否は変わらない）。
+-- 氏名・住所の列は作らない。連絡先は、返信先のメールアドレス（reply_to・任意）だけ。支払いの有無の列も作らない（応援しても採否は変わらない）。
 -- 設計：docs/自治体と議会/設計/ご意見データベースの設計.md
 create table if not exists public.feedback (
   id bigint generated always as identity primary key,
@@ -211,6 +211,8 @@ alter table public.feedback add column if not exists published boolean not null 
 alter table public.feedback add column if not exists public_text text check (char_length(public_text) <= 1000);
 -- 添えられた資料のファイル（開示請求で得た文書・公式の資料の写しなど）の、Storage の sources バケットでの名前
 alter table public.feedback add column if not exists file_path text check (file_path ~ '^[0-9a-f-]{36}\.(pdf|jpg|png)$');
+-- 返信先のメールアドレス（任意）。返信のためだけに使い、公開しない。anon は書き込めるだけで読めない（feedback_public にも含めない）
+alter table public.feedback add column if not exists reply_to text check (char_length(reply_to) <= 254 and reply_to ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$');
 
 -- 同じ接続元から1日5件まで、同じ本文は1日1回だけ（report_guard を「fb:」付きで使う。IP は残さない）
 create or replace function public.check_feedback() returns trigger
@@ -253,7 +255,7 @@ create policy "anyone can send feedback" on public.feedback for insert to anon w
 -- トリガーの関数は API から呼ばせない（トリガーとしては動く）
 revoke execute on function public.check_feedback() from public, anon, authenticated;
 revoke all on public.feedback from anon, authenticated;
-grant insert (kind, theme, target, body, source_url, file_path) on public.feedback to anon;
+grant insert (kind, theme, target, body, source_url, file_path, reply_to) on public.feedback to anon;
 
 -- 資料のファイルの置き場所（Storage）。非公開のバケットで、anon は置けるだけ（読めない・上書きできない・消せない）。
 -- PDF・JPEG・PNG だけ、1つ10MBまで。運営が中身を確かめ、個人情報を除いてから使う。ファイルそのものは公開しない
@@ -266,7 +268,7 @@ create policy "anyone can add source files" on storage.objects for insert to ano
 
 -- 運営が見るためのビュー（anon・authenticated には渡さない。管理画面の SQL エディタ・テーブルエディタから開く）
 create or replace view public.feedback_inbox as
-  select id, created_at, kind, theme, target, body, source_url
+  select id, created_at, kind, theme, target, body, source_url, reply_to
   from public.feedback where status = 'new' order by created_at;
 -- 指摘が集まっている項目が上に来る
 create or replace view public.feedback_by_target as

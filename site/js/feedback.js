@@ -1,6 +1,6 @@
 // ご意見・質問（/feedback）。送るのは feedback テーブルへの書き込みだけ（anon は読めない）。
 // 寄せられたご意見と答えは、運営が載せると決めたもの（feedback_public ビュー）だけを読む。
-// 送るのは種類・テーマ・対象・本文・根拠 URL だけ。氏名・住所・連絡先の欄は持たない。
+// 送るのは種類・テーマ・対象・本文・根拠 URL だけ。氏名・住所の欄は持たない。返信先のメールアドレスは任意で、返信のためだけに使う（公開しない）。
 (() => {
   const URL = 'https://oquuysfeistgpgrpeswq.supabase.co';
   const KEY = 'sb_publishable_IAXFoFaXZ3bjk-49Z-pD9w_SQZEgzXE';
@@ -9,7 +9,7 @@
   // false の間は入力欄を出さず「準備中」と表示する（書き込みが失敗する欄を見せないため）
   const LIVE = true;
   // schema.sql の「grant insert (...) on public.feedback to anon」と同じ列だけを送る（test/feedback.test.js が突き合わせる）
-  const FIELDS = ['kind', 'theme', 'target', 'body', 'source_url', 'file_path'];
+  const FIELDS = ['kind', 'theme', 'target', 'body', 'source_url', 'file_path', 'reply_to'];
   // 資料のファイルを添える欄。schema.sql の feedback.file_path 列と Storage の sources バケットを反映して確かめたら true にする
   const FILES_LIVE = true;
   const FILE_TYPES = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png' };
