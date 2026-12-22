@@ -9,7 +9,7 @@ const NEED = [/\/data\/prefs\.js/, /\/asks-(national|local)\.js/, /\/template\.j
 
 test('common.js を読むページは、文面のデータをそろえて読むか、data-skip-data-check を付けている', () => {
   for (const { file, html } of pages()) {
-    if (!/src="\/js\/common\.js"/.test(html) || /<body[^>]*data-skip-data-check/.test(html)) continue;
+    if (!/src="\/js\/common\.js(\?v=[0-9a-f]+)?"/.test(html) || /<body[^>]*data-skip-data-check/.test(html)) continue;
     const miss = NEED.filter((re) => !re.test(html));
     assert.deepStrictEqual(miss, [], `${path.relative(path.join(__dirname, '..'), file)}：足りないデータがある（使わないなら <body data-skip-data-check="1">）`);
   }
@@ -32,7 +32,7 @@ test('作成画面・ラベル画面・おまかせ画面とそのJSの <input> 
 // PDF の道具は最後の段階で wizard.js が読み込む。作成画面の初期読み込みに入れない
 test('作成画面の初期読み込みに、PDF・Word まわりの script がない', () => {
   const lazy = [/\/js\/docxdoc\.js/, /\/js\/pdfdoc\.js/, /\/js\/figs\.js/, /\/js\/postage\.js/, /\/js\/send-memo\.js/];
-  const makes = pages().filter(({ html }) => /src="\/js\/wizard\.js"/.test(html) && /id="wzNowPdf"/.test(html));
+  const makes = pages().filter(({ html }) => /src="\/js\/wizard\.js(\?v=[0-9a-f]+)?"/.test(html) && /id="wzNowPdf"/.test(html));
   assert.ok(makes.length > 0, '作成画面が見つからない');
   for (const { file, html } of makes) {
     for (const re of lazy) assert.ok(!re.test(html), `${path.relative(path.join(__dirname, '..'), file)}：初期読み込みに ${re.source} がある`);

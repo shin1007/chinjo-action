@@ -105,15 +105,14 @@ test('/public-comment：JS が使う要素の id が、HTML にすべてある',
   assert.deepStrictEqual(missing, [], `HTML に無い id：${missing.join(', ')}`);
 });
 
-test('/public-comment：JS の指紋（?v=）が最新（直したら node scripts/tools/asset-version.js）', () => {
+test('全ページ：CSS・JS の指紋（?v=）が最新（直したら node scripts/tools/asset-version.js）', () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const { PAGES, apply } = require('../scripts/tools/asset-version.js');
-  for (const page of Object.keys(PAGES)) {
-    const html = fs.readFileSync(path.join(__dirname, '..', 'site', page), 'utf8');
-    assert.strictEqual(apply(page, html), html, `${page} の JS の ?v= が古い`);
-    for (const src of PAGES[page]) assert.match(html, new RegExp(`src="${src.replace(/[./]/g, '\\$&')}\\?v=[0-9a-f]{8}"`), `${src} に ?v= が無い`);
-  }
+  const { files, apply } = require('../scripts/tools/asset-version.js');
+  const stale = files().filter((f) => { const h = fs.readFileSync(f, 'utf8'); return apply(h) !== h; });
+  assert.deepStrictEqual(stale.map((f) => path.relative(path.join(__dirname, '..'), f)), [], 'CSS・JS の ?v= が古い、または無い');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'site', 'coverage.html'), 'utf8');
+  assert.match(css, /href="\/css\/style\.css\?v=[0-9a-f]{8}"/, 'style.css に ?v= が無い');
 });
 
 test('ことばの検索：ローマ字（ヘボン式・訓令式）で、かなの語と市区町村・都道府県の読みに当たる', () => {

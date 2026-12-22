@@ -118,12 +118,14 @@ function indexPage(theme, asks, easy) {
   return { file: path.join(SITE, theme, 'easy.html'), html: withParts(shell(theme, { title: `陳情の内容のあらまし｜${name}`, desc: `「${LABEL[theme]}」のテーマで出せる陳情の内容を1ページにまとめ、何をお願いしているかを一文で説明します。`, url: `/${theme}/easy`, main: L.filter(Boolean).join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`]] }), theme, 'easy') };
 }
 
+const { apply: withVersions } = require('./asset-version.js');
+
 function all() {
   return THEMES.flatMap((theme) => {
     const { asks, easy } = load(theme);
     for (const id of Object.keys(easy)) if (!asks.some((a) => a.id === id)) throw new Error(`${theme}/easy.js の ${id} は asks にありません`);
     return [indexPage(theme, asks, easy), ...asks.map((a) => itemPage(theme, a, easy[a.id]))];
-  });
+  }).map(({ file, html }) => ({ file, html: withVersions(html) })); // CSS・JS の ?v=（scripts/tools/asset-version.js）を付ける
 }
 
 if (require.main === module) {
