@@ -133,6 +133,15 @@
   const value = (name) => (new FormData(form).get(name) || '').toString().trim();
   const indent = (text) => `　${text.replace(/\n/g, '\n　')}`;
 
+  // 日付は右寄せにしたいので全角の空白を前に置くが、枠の幅より長いと日付が割れる。枠の1行に入る字数から数える（最大24字）
+  function datePad() {
+    const box = getComputedStyle(output);
+    const em = parseFloat(box.fontSize) || 16;
+    const inner = output.clientWidth - (parseFloat(box.paddingLeft) || 0) - (parseFloat(box.paddingRight) || 0);
+    const cols = inner > 0 ? Math.floor(inner / em) : 36;
+    return '　'.repeat(Math.max(0, Math.min(24, cols - DATE_BLANK.length - 1)));
+  }
+
   function buildLetter() {
     const theme = THEMES.find((item) => item.id === themeSelect.value) || THEMES[0];
     const selected = new Set(new FormData(form).getAll('issue'));
@@ -142,7 +151,7 @@
     const name = value('name') || BLANK_TEXT;
     const contact = value('contact') || BLANK_TEXT;
     const lines = [
-      `　　　　　　　　　　　　　　　　　　　　　　　　${DATE_BLANK}`,
+      `${datePad()}${DATE_BLANK}`,
       '',
       `${council ? `${council}議会　` : ''}${member}　先生`,
       '',
