@@ -106,7 +106,7 @@
 .letter-layout { grid-template-columns: 1fr; }
 .letter-preview { position: static; }
 .letter-fields { grid-template-columns: 1fr; }
-.letter-paper { min-height: 560px; padding: 16px; }
+.letter-paper { min-height: 360px; padding: 16px; }
 .find-grid, .find-filters { grid-template-columns: 1fr; }
 }
 .wz-count { flex: 1; margin: 0; text-align: center; font-size: var(--fs-s); font-weight: 700; color: var(--main-dark); }
