@@ -1376,3 +1376,46 @@ body.wz-noscroll { overflow: hidden; }
   /* カードの機関名：上を少し開け、下（案件名との間）は詰める */
   .pc-table td[data-label="機関・対象"] { padding-top: 8px; padding-bottom: 0; }
 }
+
+/* スマホの表（2026-12-22 全ページ点検）：行の見出しが1〜2字幅で縦書きにならないよう最低幅を持たせ、
+   横にはみ出す表は .table-scroll で包み、影と案内（.scroll-hint）で横にスクロールできると分かるようにする */
+.guide th[scope="row"] { min-width: 4.5em; }
+.table-scroll th[scope="row"] { min-width: 6.5em; }
+.scroll-hint { display: none; margin: 4px 0; font-size: 0.85rem; color: var(--muted); }
+.table-scroll { background: linear-gradient(to right, var(--bg) 30%, transparent) left center / 24px 100% no-repeat local, linear-gradient(to left, var(--bg) 30%, transparent) right center / 24px 100% no-repeat local, radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.22), transparent) left center / 10px 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.22), transparent) right center / 10px 100% no-repeat scroll; }
+@media (max-width: 600px) {
+  .scroll-hint { display: block; }
+  .guide table, .cost-table { font-size: 0.85rem; }
+  .guide th, .guide td { padding: 6px 5px; }
+  .cost-table th:last-child, .cost-table td:last-child { white-space: normal; }
+  /* /unei の表：スマホでは1行を1枚の札に積む（日付の列が細くなって縦に割れるのを防ぐ） */
+  .unei-table, .unei-table tbody, .unei-table tr, .unei-table td { display: block; }
+  .unei-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .unei-table tr { padding: 8px 0; border-bottom: 1px solid var(--accent-line); }
+  .unei-table td { border: 0; padding: 2px 4px; }
+  .unei-table td:first-child { font-weight: 700; }
+}
+
+/* パンくず・折り返し：日本語は句（文節）の途中で割らず、長音・小書きの仮名を行頭に出さない（Chrome 系。ほかのブラウザは通常の折り返し） */
+body { line-break: strict; }
+/* 句ごとの折り返し（auto-phrase）は、表など長い文でははみ出しの原因になるので、短い見出し・パンくず・カードの説明だけに使う */
+.hero-crumb, h1, h2, h3, summary, .card, li > a > small { word-break: auto-phrase; }
+.hero-crumb a, .hero-crumb b { display: inline-block; }
+.nw { white-space: nowrap; }
+.page-reviewed time { white-space: nowrap; }
+.toc-plain { list-style: none; padding-left: 0; }
+/* /kakunin：説明の箱を詰め、1画面目に「自治体（人口順）」の入力欄まで見えるようにする */
+@media (max-width: 600px) {
+  .contribution { padding-top: 12px; }
+  .contribution #contributionForm { margin-top: 8px; }
+  .contribution .box { padding: 10px 14px; }
+  .contribution .box ul { padding-left: 1.2em; margin: 6px 0 0; }
+  .contribution form .form-label { margin: 4px 0 2px; }
+  .contribution form .hint-sm { margin: 0 0 6px; }
+  .contribution h1 { font-size: 1.6rem; margin-bottom: 8px; }
+}
+/* 404：本文が短いので、主要リンクをボタンにして余白を取り、暗いフッターが画面の半分を占めないようにする */
+.page-404 { min-height: 60vh; }
+.page-404 .nf-top { margin: 20px 0; }
+.page-404 .nf-h { font-size: 1.1rem; margin: 24px 0 4px; }
+.page-404 .nf-links { margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 0; }
