@@ -80,7 +80,7 @@ function itemPage(theme, a, e) {
   }
   L.push(`  <p><a class="btn" href="/${theme}/make">この陳情書をつくる</a></p>`);
   const desc = e ? e.what : `${a.label}を求める陳情の説明`;
-  return { file: path.join(SITE, theme, 'easy', `${a.id}.html`), html: withParts(shell(theme, { title: `${a.label}（陳情の説明）｜${siteName(theme)}`, desc, url, main: L.join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`], [a.label, url]] }), theme, 'easy') };
+  return { file: path.join(SITE, theme, 'easy', `${a.id}.html`), html: withParts(shell(theme, { title: `${a.label}（陳情の説明）｜${siteName(theme)}`, desc, url, main: L.join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`], [a.label, url]] })) };
 }
 
 // 内容の札（site/js/common.js の tagsOf と同じ決め方）
@@ -115,7 +115,7 @@ function indexPage(theme, asks, easy) {
   }
   L.push('  <script defer src="/js/easy-index.js"></script>');
   L.push(`  <p><a class="btn" href="/${theme}/make">陳情書をつくる</a>　<a href="/${theme}/refs">関連資料の一覧</a></p>`);
-  return { file: path.join(SITE, theme, 'easy.html'), html: withParts(shell(theme, { title: `陳情の内容のあらまし｜${name}`, desc: `「${LABEL[theme]}」のテーマで出せる陳情の内容を1ページにまとめ、何をお願いしているかを一文で説明します。`, url: `/${theme}/easy`, main: L.filter(Boolean).join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`]] }), theme, 'easy') };
+  return { file: path.join(SITE, theme, 'easy.html'), html: withParts(shell(theme, { title: `陳情の内容のあらまし｜${name}`, desc: `「${LABEL[theme]}」のテーマで出せる陳情の内容を1ページにまとめ、何をお願いしているかを一文で説明します。`, url: `/${theme}/easy`, main: L.filter(Boolean).join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`]] })) };
 }
 
 const { apply: withVersions } = require('./asset-version.js');
