@@ -52,7 +52,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
   const jpDate = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d); return m ? `${m[1]}年${+m[2]}月${+m[3]}日` : ''; };
   const jpDay = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d); return m ? `${+m[2]}月${+m[3]}日（${wday(d)}）` : ''; };
   const daysLeft = (d) => Math.round((Date.parse(`${d}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86400000);
-  const leftText = (d) => { const n = daysLeft(d); return n <= 0 ? '今日まで' : `あと${n}日`; };
+  // 締切の時刻が分かっている案件は、今日の締切でその時刻を過ぎたら「過ぎました」と出し、一覧の後ろへ回す（読み込んだ時点の時刻で判定）
+  const nowHM = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(11, 16);
+  const passed = (i) => !!i.time && i.deadline === today && /^\d{1,2}:\d{2}$/.test(i.time) && i.time.padStart(5, '0') < nowHM;
+  const leftText = (d, over) => { const n = daysLeft(d); return over ? '時刻を過ぎました' : n <= 0 ? '今日まで' : `あと${n}日`; };
   const PREFS = '北海道,青森県,岩手県,宮城県,秋田県,山形県,福島県,茨城県,栃木県,群馬県,埼玉県,千葉県,東京都,神奈川県,新潟県,富山県,石川県,福井県,山梨県,長野県,岐阜県,静岡県,愛知県,三重県,滋賀県,京都府,大阪府,兵庫県,奈良県,和歌山県,鳥取県,島根県,岡山県,広島県,山口県,徳島県,香川県,愛媛県,高知県,福岡県,佐賀県,長崎県,熊本県,大分県,宮崎県,鹿児島県,沖縄県'.split(',');
   const LEVEL_ORDER = ['国', '都道府県', '市区町村', 'その他'];
   const NONE = '分類なし'; // 分野が1つも付いていない案件
@@ -210,9 +213,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     const yr = i.deadline.slice(0, 4) === today.slice(0, 4) ? '' : `${i.deadline.slice(0, 4)}年`;
     const main = el('div', 'pc-dl');
     main.appendChild(el('span', 'pc-date', `${yr}${jpDay(i.deadline)}`));
-    main.appendChild(el('span', 'pc-left', leftText(i.deadline)));
+    main.appendChild(el('span', 'pc-left', leftText(i.deadline, passed(i))));
     box.appendChild(main);
-    const tags = el('div', `pc-tags hint-sm${i.time ? '' : ' pc-notime'}`, i.time ? `${i.time}まで` : i.tchecked ? '時刻は不明（元のページに記載なし）' : '時刻は未確認（元のページで確認）');
+    const tags = el('div', `pc-tags hint-sm${i.time ? '' : ' pc-notime'}`, i.time ? `${i.time}まで${passed(i) ? '（過ぎました）' : ''}` : i.tchecked ? '時刻は不明（元のページに記載なし）' : '時刻は未確認（元のページで確認）');
     // スマホ用：時刻の右に機関名を出す（ふつうの画面では隠す。時刻があるカードだけ、下の機関名は隠してだぶらせない）
     if (i.time) {
       const sp = el('span', 'pc-org-sp', i.org); sp.title = i.org; tags.appendChild(sp);
@@ -222,25 +225,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     return box;
   };
   // スマホでは、締切順のとき日付ごとにまとめる（見出し「12月25日（木）　あと5日」）。ふつうの画面では見出しを隠し、締切の列に日付を出す
-  const dayHead = (d) => {
+  const dayHead = (d, over) => {
     const tr = document.createElement('tr');
-    tr.className = 'pc-day';
-    const th = el('th', null, `${d.slice(0, 4) === today.slice(0, 4) ? '' : `${d.slice(0, 4)}年`}${jpDay(d)}　${leftText(d)}`);
+    tr.className = over ? 'pc-day pc-day-over' : 'pc-day';
+    const th = el('th', null, `${d.slice(0, 4) === today.slice(0, 4) ? '' : `${d.slice(0, 4)}年`}${jpDay(d)}　${leftText(d, over)}`);
     th.colSpan = 3;
     tr.appendChild(th);
     return tr;
   };
 
   const render = () => {
-    const list = all.filter((i) => matches(i)).sort(sorters[sel.sort]);
+    const sorted = all.filter((i) => matches(i)).sort(sorters[sel.sort]);
+    const list = [...sorted.filter((i) => !passed(i)), ...sorted.filter(passed)]; // 時刻を過ぎたものは、どの並び順でも最後
     rowsEl.textContent = '';
     const shown = list.slice(0, limit);
     rowsEl.classList.toggle('pc-grouped', sel.sort === 'deadline');
     let lastDay = '';
     for (const i of shown) {
-      if (sel.sort === 'deadline' && i.deadline !== lastDay) { rowsEl.appendChild(dayHead(i.deadline)); lastDay = i.deadline; }
+      const over = passed(i);
+      const dayKey = `${i.deadline}${over ? '!' : ''}`;
+      if (sel.sort === 'deadline' && dayKey !== lastDay) { rowsEl.appendChild(dayHead(i.deadline, over)); lastDay = dayKey; }
       const tr = document.createElement('tr');
-      if (i.time) tr.className = 'pc-has-sp';
+      tr.className = `${i.time ? 'pc-has-sp' : ''}${over ? ' pc-passed' : ''}`.trim();
       addCell(tr, '締切', deadlineCell(i)).className = 'pc-dl-cell';
       // 機関の欄には機関名（と、確かめた「対象」）だけを出す。区分・分野は上の条件欄で絞る
       const orgCell = el('div', 'pc-orgline');
@@ -312,8 +318,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     place = MyPlace.mountSearch($('pcPlace'), (pl) => { place = pl; sel.mine = !!pl; change(); });
     readUrl();
     if (needRoma(sel.q)) await ensureRoma();
-    // スマホでは、条件を選んでいなければ、絞り込みを閉じて始める
-    if (window.matchMedia('(max-width: 640px)').matches && !location.search) $('pcBox').open = false;
+    // 区分・分野は、条件を選んで開いたとき（URL に条件があるとき）だけ開いて始める。閉じておけば、最初の案件が1画面目に見える
+    if (location.search && (sel.level.size || sel.field.size)) $('pcBox').open = true;
     render();
   };
 

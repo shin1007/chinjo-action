@@ -10,6 +10,10 @@ const path = require('path');
 const SITE = path.join(__dirname, '..', '..', 'site');
 const OUT = path.join(SITE, 'sitemap.xml');
 const REVIEWED = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'templates', 'reviewed.json'), 'utf8'));
+// 項目ページ（/<テーマ>/easy/<項目id>）の多くは、項目ごとの確かめた日を持たず、一括の日付（2026-11-20）のまま実際の更新と離れてしまった。
+// 実際の更新日を項目ごとに取れる元がない（Git の日付は共通の部品を直すたびに全ページでずれる）ので、嘘の日付を出さず、この一括の日付のページは lastmod を付けない。
+// 項目ごとに確かめ直して日付を直したページ（一括の日付でないもの）には、これまでどおり lastmod を付ける。
+const BULK_DAY = '2026-11-20';
 const SKIP_DIRS = new Set(['data', 'vendor', 'fonts', 'img', 'css', 'js']);
 
 function htmlFiles(dir) {
@@ -35,7 +39,8 @@ function build() {
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     urls().map((u) => {
-    const day = REVIEWED[new URL(u).pathname];
+    const pathname = new URL(u).pathname;
+    const day = REVIEWED[pathname] === BULK_DAY ? '' : REVIEWED[pathname];
     return `  <url><loc>${esc(u)}</loc>${day ? `<lastmod>${day}</lastmod>` : ''}</url>\n`;
   }).join('')}</urlset>\n`;
 }

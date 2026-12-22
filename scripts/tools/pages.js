@@ -223,10 +223,7 @@ const htmlFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(
 function pages() {
   const made = THEMES.flatMap((t) => PAGES.map((p) => ({ file: path.join(SITE, t.id, `${p}.html`), html: withParts(render(p, t)) })));
   const done = new Set(made.map((m) => m.file));
-  const rest = htmlFiles(SITE).filter((f) => !done.has(f)).map((file) => {
-    const [theme, name] = path.relative(SITE, file).split(path.sep);
-    return { file, html: withParts(read(file)) };
-  });
+  const rest = htmlFiles(SITE).filter((f) => !done.has(f)).map((file) => ({ file, html: withParts(read(file)) }));
   return [...made, ...rest];
 }
 
