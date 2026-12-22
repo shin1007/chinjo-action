@@ -72,13 +72,18 @@ test('403 判定：403 だけがブラウザでの取り直しの対象', () => 
 });
 
 test('ブラウザ候補：CHROME_PATH が先、なければ PATH の候補を順に', () => {
+  // OS ごとの区切り（Windows は ; と \）に合わせて作る
+  const path = require('node:path');
+  const j = (...a) => path.join(...a);
   const has = (...list) => (f) => list.includes(f);
-  assert.strictEqual(pickBrowser({ CHROME_PATH: '/x/chrome', PATH: '/usr/bin' }, has('/x/chrome', '/usr/bin/chromium')), '/x/chrome');
+  const usr = path.resolve('/usr/bin');
+  const PATH = [path.resolve('/a'), usr].join(path.delimiter);
+  assert.strictEqual(pickBrowser({ CHROME_PATH: '/x/chrome', PATH: usr }, has('/x/chrome', j(usr, 'chromium'))), '/x/chrome');
   // CHROME_PATH が実在しなければ PATH の候補へ
-  assert.strictEqual(pickBrowser({ CHROME_PATH: '/x/none', PATH: '/a:/usr/bin' }, has('/usr/bin/chromium')), '/usr/bin/chromium');
+  assert.strictEqual(pickBrowser({ CHROME_PATH: '/x/none', PATH }, has(j(usr, 'chromium'))), j(usr, 'chromium'));
   // 候補の順（google-chrome が chromium より先）
-  assert.strictEqual(pickBrowser({ PATH: '/usr/bin' }, has('/usr/bin/chromium', '/usr/bin/google-chrome')), '/usr/bin/google-chrome');
-  assert.strictEqual(pickBrowser({ PATH: '/usr/bin' }, has()), null);
+  assert.strictEqual(pickBrowser({ PATH: usr }, has(j(usr, 'chromium'), j(usr, 'google-chrome'))), j(usr, 'google-chrome'));
+  assert.strictEqual(pickBrowser({ PATH: usr }, has()), null);
   assert.strictEqual(pickBrowser({}, has()), null);
 });
 
