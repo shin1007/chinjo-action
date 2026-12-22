@@ -1,27 +1,33 @@
-// /public-comment が読む JS に、中身の指紋（?v=...）を付ける。
-// JS は max-age=1時間 + stale-while-revalidate=7日 で配るので、HTML だけ新しく JS が古いままの組み合わせで開かれることがある
-// （2026-12-20：HTML に新しい入力欄の id が無く、古い JS が途中で止まり、地域の入力欄・区分・分野のチェックボックスが出なかった）。
-// JS を直したら、このスクリプトを実行する（npm test の test/pubcom-list.test.js が付け忘れを見つける）。
+// サイトの HTML が読む CSS・JS（/css/*.css・/js/*.js）の URL に、中身の指紋（?v=...）を付ける。
+// CSS・JS は max-age=1時間 + stale-while-revalidate=7日 で配るので、HTML だけ新しく CSS・JS が古いままの組み合わせで開かれることがある
+// （2026-12-20：古い JS が途中で止まった。2026-12-22：古い CSS が残り、/coverage の表の文字寄せが違って見えた）。
+// 指紋は中身から決まるので、CSS・JS を直すと URL が変わり、古いキャッシュは使われない。直さなければ URL は変わらない。
+// 対象：site/ の全 HTML と templates/ の HTML（pages.js・easy.js・refs.js は、これらを元にページを作る）。
+// CSS・JS を直したら、このスクリプトを実行する（npm test の test/pubcom-list.test.js が付け忘れを見つける）。
 //   node scripts/tools/asset-version.js
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const SITE = path.join(__dirname, '..', '..', 'site');
-const PAGES = { 'public-comment.html': ['/js/my-place.js', '/js/public-comment-list.js'] };
-const hash = (file) => crypto.createHash('sha1').update(fs.readFileSync(path.join(SITE, file))).digest('hex').slice(0, 8);
+const ROOT = path.join(__dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
+const hash = (src) => crypto.createHash('sha1').update(fs.readFileSync(path.join(SITE, src))).digest('hex').slice(0, 8);
 
-const apply = (page, html) => PAGES[page].reduce((h, src) => h.replace(
-  new RegExp(`(src="${src.replace(/[./]/g, '\\$&')})(\\?v=[0-9a-f]+)?"`),
-  `$1?v=${hash(src)}"`,
-), html);
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+  const p = path.join(dir, e.name);
+  if (e.isDirectory()) return e.name === 'node_modules' ? [] : walk(p);
+  return e.name.endsWith('.html') ? [p] : [];
+});
+const files = () => [...walk(SITE), ...walk(path.join(ROOT, 'templates'))];
+
+const RE = /\b(href|src)="(\/(?:css|js)\/[^"?#]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"/g;
+const apply = (html) => html.replace(RE, (m, attr, src) => (fs.existsSync(path.join(SITE, src)) ? `${attr}="${src}?v=${hash(src)}"` : m));
 
 if (require.main === module) {
-  for (const page of Object.keys(PAGES)) {
-    const f = path.join(SITE, page);
+  for (const f of files()) {
     const before = fs.readFileSync(f, 'utf8');
-    const after = apply(page, before);
-    if (after !== before) { fs.writeFileSync(f, after); console.log(`更新: ${page}`); }
+    const after = apply(before);
+    if (after !== before) { fs.writeFileSync(f, after); console.log(`更新: ${path.relative(ROOT, f)}`); }
   }
 }
-module.exports = { PAGES, hash, apply };
+module.exports = { files, hash, apply };
