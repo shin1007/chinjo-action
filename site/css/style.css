@@ -480,6 +480,7 @@ details.sum-group[open] > summary::after { content: "▴"; }
 .cost-table { width: 100%; border-collapse: collapse; font-size: .95em; }
 .cost-table th, .cost-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
 .cost-table td + td, .cost-table th + th { text-align: right; white-space: nowrap; }
+#cov-table thead th, #cov-list thead th { text-align: center; } /* /coverage の表の見出し行は中央寄せ */
 .cost-table td.small, .cost-table td.wrap { white-space: normal; text-align: left; min-width: 8em; } /* 説明の列は折り返す（スマホで横にはみ出さない） */
 .cost-sum td { border-bottom: 0; padding-top: 8px; }
 /* 郵送・持参の扱い */
