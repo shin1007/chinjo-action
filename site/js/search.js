@@ -83,7 +83,7 @@
   if (allBtn) allBtn.addEventListener('click', () => {
     showAll = !showAll;
     allBtn.setAttribute('aria-expanded', String(showAll));
-    allBtn.textContent = showAll ? '一覧を閉じる' : '陳情内容の一覧を見る';
+    allBtn.textContent = showAll ? 'あらましを閉じる' : '陳情の内容のあらましを見る';
     if (showAll) input.value = '';
     render();
   });

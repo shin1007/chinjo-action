@@ -245,7 +245,7 @@ def petition_strip(row, w, hgt):
     import re
     root = OUT.parent.parent
     themes = [('kodomo', '子どもを守る', 20), ('dansei', '男女平等', 200), ('nihonjin', '日本人を守る', 350),
-              ('shiho', '司法への参加', 260), ('kenko', '国民の健康', 150), ('sonota', 'その他の陳情', 40)]
+              ('shiho', '司法への参加', 260), ('kenko', '国民の健康', 150), ('sonota', 'その他（税・教育）', 40)]
     lists = []
     for key, name, hue in themes:
         src = ''.join((root / 'themes' / key / fn).read_text(encoding='utf-8')

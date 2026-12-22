@@ -18,7 +18,7 @@ const { submitUrl, isSpecific } = require('../intake/intake-forms');
 const ROOT = path.join(__dirname, '..', '..');
 const DATA = path.join(ROOT, 'site/data/unei.js');
 const THEMES = ['kodomo', 'nihonjin', 'shiho', 'dansei', 'kenko', 'sonota'];
-const THEME_NAME = { kodomo: '子どもを守る', dansei: '男女平等', nihonjin: '日本人を守る', shiho: '司法への参加', kenko: '国民の健康', sonota: 'その他の陳情' };
+const THEME_NAME = { kodomo: '子どもを守る', dansei: '男女平等', nihonjin: '日本人を守る', shiho: '司法への参加', kenko: '国民の健康', sonota: 'その他（税・教育）' };
 const WEEK = '日月火水木金土';
 
 const load = () => {

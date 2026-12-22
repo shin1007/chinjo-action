@@ -557,7 +557,6 @@ details.sum-group[open] > summary::after { content: "▴"; }
 .about-flow li::before { content: counter(step); position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--main); color: var(--on-main); width: 24px; height: 24px; border-radius: 50%; font-size: 0.85rem; font-weight: 700; line-height: 24px; }
 .about-flow li:not(:last-child)::after { content: "▶"; position: absolute; right: -13px; top: 50%; transform: translateY(-50%); color: var(--main); font-size: 0.9rem; }
 .about-flow span { font-size: 0.88rem; color: var(--muted); }
-.about-flow .about-icon { font-size: 2rem; color: inherit; }
 .about-flow .about-goal { border-color: var(--main); background: var(--accent-soft); }
 .about-vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; margin-top: 16px; }
 .about-side { border-radius: 12px; padding: 16px 20px; border: 2px solid var(--line); }
@@ -1453,3 +1452,70 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .wz-card-item > .wz-bg { display: inline-flex; align-items: center; min-height: 40px; }
 p > label:has(> input[type="checkbox"], > input[type="radio"]) { display: inline-flex; align-items: center; min-height: 40px; padding-block: 0; }
 .wz-steps li { padding: 0; white-space: nowrap; letter-spacing: -0.02em; }
+
+/* ===== 型の統一（全ページ点検の段階3） =====
+   見出し・ボタン・折りたたみ・囲み・色の「型」を、ここに1か所にまとめる（前の方の個別の指定を、あとから上書きする）。
+   型を足したり変えたりするときは、まずここを直す。
+   - 見出し：h1 は左寄せ（トップの明朝体だけ演出として残す）。h2 は「ページの見出し」（1.4rem・左の線）と「枠の中の見出し」（1.15rem・線なし）の2つだけ。
+   - ボタン：主ボタン＝塗り（.btn-primary）、副ボタン＝枠線（.btn）。文字は1rem、角は6px。小さいボタン（.btn-small）は余白だけ小さくする。
+   - 折りたたみ：白いカード（details）に、1rem・太字・上下10px の summary。枠の中の補足も同じ形。
+   - 囲み：入力欄のまとまりは白いカード（.gen-form）1種類。色付きの外枠は付けない。
+   - 色：緑＝問題なし・安心、橙＝注意・必ず確認、灰＝補足・案内。バーや図の色もサイトの茶系に合わせる。 */
+
+/* 見出し */
+.letter-page h1, .labels h1 { text-align: left; }
+.letter-page .lead-sm, .labels .lead-sm { text-align: left; max-width: none; margin-left: 0; }
+.privacy, .letter-page .privacy { max-width: none; margin: 12px 0; text-align: left; font-size: 0.9rem; }
+.section h2, .guide h2, main h2.page-h { font-size: 1.4rem; text-align: left; line-height: 1.4; margin: 40px 0 16px; padding-left: 10px; border-left: 6px solid var(--main); }
+.section h2 { margin-top: 0; }
+.section-title-row h2 { margin: 0; }
+:is(.wz-step, .letter-form, .letter-preview, .letter-find, .lb-box, .guide-must, .hero-themes, details, .box, .pc-group, fieldset, .wz-part) :is(h2, .pc-h) { font-size: 1.15rem; text-align: left; margin: 4px 0 12px; padding-left: 0; border-left: 0; }
+.guide .pc-h, .guide-must h2 { font-size: 1.15rem; margin: 0 0 6px; }
+h2 > small, .wz-step h2 small { font-weight: 400; }
+@media (max-width: 640px) {
+  .section h2, .guide h2 { font-size: 1.25rem; margin-top: 32px; }
+  h1 { font-size: 1.6rem; }
+}
+
+/* ボタン */
+.btn { font-size: 1rem; border-radius: 6px; padding: 10px 20px; }
+.btn-small { font-size: 1rem; padding: 6px 14px; }
+.wz-card, .wz-cat, .wz-flow-box, .wz-resume, .wz-checklist, .guide-must, .lb-box, .wz-part, .about-flow li { border-radius: 8px; }
+.wz-card { border-width: 1px; }
+.wz-card.on { box-shadow: 0 0 0 1px var(--main); }
+
+/* 折りたたみ */
+details { padding: 2px 16px; margin-bottom: 8px; border-radius: 8px; }
+details > summary { font-size: 1rem; font-weight: 700; padding: 10px 0; }
+details[open] > summary { margin-bottom: 4px; }
+details.sum-group { padding: 2px 16px; margin-bottom: 8px; }
+.wz-more summary, .consult > summary, .guide-more > summary, .about-more > summary, .wz-check > summary, .wz-fold > summary, .wz-tip summary,
+.advanced > summary, .compare-details > summary, .cost-more > summary, .wz-preview summary, .send-howto summary, .stationery-box > summary, .zip-names summary, .theme-adopted > summary { font-size: 1rem; font-weight: 700; padding: 10px 0; }
+.wz-kindbox > summary { border: 0; border-radius: 0; background: none; padding: 10px 0; }
+.wz-tip > summary { display: block; border: 0; border-radius: 0; background: none; padding: 10px 0; }
+.wz-doc { padding: 2px 16px; }
+details.tr-more { padding: 0; margin: 0 0 .3em; border: 0; background: none; }
+details.tr-more > summary { font-size: inherit; font-weight: inherit; padding: 4px 0; }
+
+/* 入力欄のまとまり：色付きの外枠は付けない（白いカードの .gen-form だけ） */
+.guide #ks-mineBox.box { background: none; border: 0; border-radius: 0; padding: 0; }
+
+/* 注意枠の色の意味：緑＝問題なし、橙＝注意・必ず確認、灰＝補足・案内 */
+.notice { border: 1px solid var(--line); background: var(--bg-alt); }
+.guide-must { border: 1px solid var(--warn-line); background: var(--warn-bg); }
+.wz-resume, .wz-checklist { border-color: var(--line); background: var(--bg-alt); }
+
+/* 色：サイトの茶系に合わせる */
+meter { width: 6em; height: 12px; accent-color: var(--main); }
+meter::-webkit-meter-bar { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 6px; height: 12px; }
+meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value { background: var(--main); border-radius: 6px; }
+meter::-moz-meter-bar { background: var(--main); border-radius: 6px; }
+.cost-key-self { background: var(--main); }
+.cost-key-kanpa { background: var(--highlight); }
+.cost-svg .cost-self-rect { fill: var(--main); }
+.cost-svg .cost-kanpa { fill: var(--highlight); }
+.wz-mk.online { color: var(--info); }
+
+/* 縦のあき：詰める */
+.section { padding: 40px 0; }
+.step-badge { margin-right: 8px; }
