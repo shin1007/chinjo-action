@@ -1632,6 +1632,15 @@
       "localPath": null
     },
     {
+      "id": "src-884e2a1a67",
+      "title": "文部科学省「令和8年度学校基本統計（学校基本調査の結果）確定値について」",
+      "url": "https://www.mext.go.jp/content/20261216-mxt_chousa01-000050842_01.pdf.pdf",
+      "note": "表1 高等学校（全日制・定時制）の学校数・在学者数",
+      "kind": "official",
+      "fetchedAt": null,
+      "localPath": null
+    },
+    {
       "id": "src-8a1b879cbd",
       "title": "澤田康幸・崔允禎・菅野早紀「不況・失業と自殺の関係についての一考察」『日本労働研究雑誌』No.598（2010年5月）",
       "url": "https://www.jil.go.jp/institute/zassi/backnumber/2010/05/pdf/058-066.pdf",
@@ -2257,15 +2266,6 @@
       "title": "総務省「令和6年度会計年度任用職員制度の施行状況等に関する調査結果（任用件数等）」（令和6年12月27日）",
       "url": "https://www.soumu.go.jp/main_content/000985059.pdf",
       "note": "6ページ：教員講師（義務教育）の1時間当たりの給料（報酬）の基本額の団体数の分布（任用1,207団体、単純平均1,697円）。7ページ：臨時的任用職員7.6万人のうち教員・講師64,981人（85.5％）。会計年度任用職員（令和6年度の調査時点。66.1万人）の職種別では「教員・講師」32,077人（4.9％。フルタイム2,576人・パートタイム29,501人）。これは会計年度任用職員の人数で、臨時的任用教員（常勤）の人数ではない",
-      "kind": "official",
-      "fetchedAt": null,
-      "localPath": null
-    },
-    {
-      "id": "src-beffcc49b3",
-      "title": "文部科学省「令和8年度学校基本調査の公表について（速報）」",
-      "url": "https://www.mext.go.jp/content/20260826-mxt_chousa01-000050842_01.pdf",
-      "note": "表1 高等学校（全日制・定時制）の学校数・在学者数",
       "kind": "official",
       "fetchedAt": null,
       "localPath": null

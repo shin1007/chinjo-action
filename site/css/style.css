@@ -1630,3 +1630,18 @@ button { font-size: var(--fs-s); }
   .wz-card .ask-tag { margin: 0; }
   .wz-card-item > .wz-bg { min-height: 32px; padding: 2px 4px; }
 }
+
+/* 新しいタブで開くリンクの印（見た目は「↗」、読み上げは「新しいタブで開きます」。CSS だけなので、JS が作るリンクにも付く） */
+a[target="_blank"]::after { content: "\2197\FE0E"; content: "\2197\FE0E" / "（新しいタブで開きます）"; display: inline; margin-left: 0.15em; font-size: 0.85em; font-weight: 400; text-decoration: none; white-space: nowrap; }
+@media print { a[target="_blank"]::after { content: none; } }
+
+/* 封筒の図の小さい文字（図の中で 8〜10px 相当）：スマホでは図を横いっぱいに広げ、13px 前後で読めるようにする */
+@media (max-width: 600px) { .send-figs svg { max-width: 100%; } }
+
+/* フッターを小さく（リンクの名前を短くして3つ前後ずつ並べ、注記・出典・確認日を続けて小さく） */
+.site-footer { padding: 16px 0 20px; }
+.site-footer .wrap + .wrap { margin-top: 4px; }
+.site-footer p.small { margin: 8px 0 0; font-size: var(--fs-xs); line-height: 1.6; }
+.site-footer .credit { margin: 4px 0 0; }
+.footer-links a { padding: 0 6px; font-size: var(--fs-xs); }
+.site-footer .page-reviewed { margin-top: 4px; }

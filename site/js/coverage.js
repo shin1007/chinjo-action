@@ -8,7 +8,7 @@
 
   fetch('/data/coverage.json').then((r) => r.json()).then((d) => {
     const [y, m, dd] = d.asOf.split('-').map(Number);
-    $('cov-asof').textContent = `${y}年${m}月${dd}日時点（人口は${d.population_as_of.slice(0, 4)}年1月1日現在）`;
+    $('cov-asof').textContent = `${y}年${m}月${dd}日時点（人口は${d.population_as_of.slice(0, 4)}年1月1日時点）`;
     renderTable(d.kinds);
     setupList(d.rows, d.prefs);
   }).catch(() => { $('cov-asof').textContent = '読み込めませんでした。時間をおいて開き直してください。'; });
