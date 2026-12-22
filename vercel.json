@@ -77,6 +77,11 @@
   ],
   "redirects": [
     {
+      "source": "/((?!docs(?:/|$)|ai(?:/|$)).+)/",
+      "destination": "/$1",
+      "permanent": true
+    },
+    {
       "source": "/docs",
       "destination": "/docs/",
       "permanent": true
