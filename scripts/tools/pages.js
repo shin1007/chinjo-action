@@ -184,8 +184,32 @@ function withToc(html, info) {
   return body.slice(0, from) + main + body.slice(to);
 }
 
+// 構造化データ（schema.org・JSON-LD）。ページ自身が持つもの（トップの WebSite・項目ページの BreadcrumbList など）が無いページに、
+// <title>・説明・URL から作った WebPage（ページの種類に合うもの）とパンくず（BreadcrumbList）を、data-auto を付けた1つの script で書く
+const ORIGIN = 'https://chinjo-action.vercel.app';
+const LD_TYPE = { about: 'AboutPage', feedback: 'ContactPage', coverage: 'CollectionPage', kaito: 'CollectionPage', 'public-comment': 'CollectionPage', unei: 'CollectionPage' };
+function withJsonLd(html, info) {
+  const body = html.replace(/<script type="application\/ld\+json" data-auto>[\s\S]*?<\/script>\n/, '');
+  if (/application\/ld\+json/.test(body) || /<meta name="robots"[^>]*noindex/.test(body) || !info.path) return body;
+  const title = (body.match(/<title>([^<]*)<\/title>/) || [])[1];
+  const desc = (body.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+  if (!title || !desc) return body;
+  const unesc = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  const url = ORIGIN + info.path;
+  const site = { '@type': 'WebSite', name: '陳情アクション', url: `${ORIGIN}/` };
+  const page = info.theme && info.name === 'make'
+    ? { '@type': 'WebApplication', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'JPY' } }
+    : { '@type': LD_TYPE[info.name] || 'WebPage' };
+  const graph = [{ ...page, name: unesc(title), description: unesc(desc), url, inLanguage: 'ja', isPartOf: site }];
+  const names = info.theme ? [info.theme.label, THEME_TITLES[info.name]] : [TOP_TITLES[info.name]];
+  const trail = [['陳情アクション', '/'], ...(info.theme ? [[names[0], `/${info.theme.id}/make`]] : []), ...(hasCrumb(info) ? [[unesc(title).split('｜')[0], info.path]] : [])];
+  if (trail.length > 1) graph.push({ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + u })) });
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+  return body.replace('</head>', () => `<script type="application/ld+json" data-auto>${json}</script>\n</head>`);
+}
+
 function withParts(html0) {
-  const html = withToc(html0, pageInfo(html0));
+  const html = withJsonLd(withToc(html0, pageInfo(html0)), pageInfo(html0));
   const info = pageInfo(html);
   return html
     .replace(/<!-- part:before（[\s\S]*?<!-- \/part:before -->/, () => BEFORE())

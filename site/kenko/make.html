@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#252b2f" media="(prefers-color-scheme: dark)">
 <title>陳情書をつくる｜国民の健康を守る陳情アクション</title>
-<meta name="description" content="「国民の健康」のテーマで、選択肢を押していくだけで、議会に出せる陳情書ができます。">
+<meta name="description" content="「国民の健康」のテーマで、選択肢を押していくだけで、議会に出せる陳情書のPDFができます。住所・氏名はサイトのサーバーに送られず、郵送用の宛名ラベルも印刷できます。">
 <link rel="canonical" href="https://chinjo-action.vercel.app/kenko/make">
 <meta property="og:site_name" content="国民の健康を守る陳情アクション">
 <meta property="og:title" content="陳情書をつくる">
@@ -20,7 +20,8 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=2e5e208a">
+<link rel="stylesheet" href="/css/style.css?v=94211c4b">
+<script type="application/ld+json" data-auto>{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"JPY"},"name":"陳情書をつくる｜国民の健康を守る陳情アクション","description":"「国民の健康」のテーマで、選択肢を押していくだけで、議会に出せる陳情書のPDFができます。住所・氏名はサイトのサーバーに送られず、郵送用の宛名ラベルも印刷できます。","url":"https://chinjo-action.vercel.app/kenko/make","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"国民の健康","item":"https://chinjo-action.vercel.app/kenko/make"},{"@type":"ListItem","position":3,"name":"陳情書をつくる","item":"https://chinjo-action.vercel.app/kenko/make"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -89,6 +90,7 @@
 
       <div class="wz-step" data-step="items">
         <h2>求める内容を選んでください</h2>
+        <p class="hint-sm">各項目の文面は生成AIの助けを借りて作り、事実・数字・条文は運営者が公式の資料で確かめて載せています（<a href="/about#unei">しくみ</a>）。</p>
         <p class="wz-order" data-order-switch><button type="button" id="wzCouncilFirst" class="wz-order-link">出す先の自治体が決まっているなら、先に自治体を選ぶ</button></p>
         <details class="wz-kindbox"><summary>つくるもの：<b data-doc-name>陳情書</b>　<span id="wzRouteCount" class="hint-sm"></span>　<span class="wz-kindbox-change">変える・迷ったら</span></summary>
         <p id="wzRouteNote" class="hint-sm wz-routenote" hidden></p>
@@ -422,12 +424,12 @@
 <p id="toast" class="toast" role="status" aria-live="polite" hidden>コピーしました</p>
 
 <script defer src="/themes/kenko/theme.js"></script>
-<script defer src="/data/prefs.js"></script>
+<script defer src="/data/prefs.js?v=d95039c6"></script>
 <script defer src="/themes/kenko/asks-national.js"></script>
 <script defer src="/themes/kenko/asks-local.js"></script>
 <script defer src="/themes/kenko/template.js"></script>
-<script defer src="/data/municipalities.js"></script>
-<script defer src="/data/muni-codes.js"></script>
+<script defer src="/data/municipalities.js?v=a0ad0ae7"></script>
+<script defer src="/data/muni-codes.js?v=42d08c89"></script>
 <script defer src="/js/pref-data.js?v=c271c074"></script>
 <script defer src="/data/council-mail.js"></script>
 <script defer src="/data/asked.js"></script>

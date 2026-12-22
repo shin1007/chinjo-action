@@ -158,7 +158,7 @@
     },
     {
       "source": "/:theme(kodomo|dansei|nihonjin|shiho|kenko|sonota)",
-      "destination": "/:theme/make",
+      "destination": "/:theme/easy",
       "permanent": false
     }
   ],

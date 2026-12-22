@@ -79,6 +79,7 @@ function itemPage(theme, a, e) {
     L.push('  <h2>もっと調べる（資料）</h2>',
       ...(long ? [`  <details>`, `    <summary>資料${a.refs.length}件を開く</summary>`, '  <ul>', ...items, '  </ul>', '  </details>'] : ['  <ul>', ...items, '  </ul>']));
   }
+  L.push('  <p class="hint-sm">この説明と陳情の文面は、生成AIの助けを借りて作り、事実・数字・条文は運営者が公式の資料で確かめて載せています（<a href="/about#unei">しくみ</a>・確かめられていないものは<a href="/trouble-sources">一覧</a>）。</p>');
   L.push(`  <p><a class="btn btn-primary" href="/${theme}/make">この陳情書をつくる</a></p>`);
   const desc = e ? e.what : `${a.label}を求める陳情の説明`;
   return { file: path.join(SITE, theme, 'easy', `${a.id}.html`), html: withParts(shell(theme, { title: `${a.label}（陳情の説明）｜${siteName(theme)}`, desc, url, main: L.join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`], [a.label, url]] })) };
@@ -122,7 +123,7 @@ function indexPage(theme, asks, easy) {
   }
   L.push('  <script defer src="/js/easy-index.js"></script>');
   L.push(`  <p><a class="btn btn-primary" href="/${theme}/make">陳情書をつくる</a>　<a href="/${theme}/refs">関連資料の一覧</a></p>`);
-  return { file: path.join(SITE, theme, 'easy.html'), html: withParts(shell(theme, { title: `陳情の内容のあらまし｜${name}`, desc: `「${LABEL[theme]}」のテーマで出せる陳情の内容を1ページにまとめ、何をお願いしているかを一文で説明します。`, url: `/${theme}/easy`, main: L.filter(Boolean).join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`]] })) };
+  return { file: path.join(SITE, theme, 'easy.html'), html: withParts(shell(theme, { title: `陳情の内容のあらまし｜${name}`, desc: `「${LABEL[theme]}」のテーマで出せる陳情の内容を1ページにまとめ、何をお願いしているかを一文で説明します。項目ごとに、中学生にも読める「この陳情の意義」のページへ進めます。`, url: `/${theme}/easy`, main: L.filter(Boolean).join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`]] })) };
 }
 
 const { apply: withVersions } = require('./asset-version.js');
