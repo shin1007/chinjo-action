@@ -19,7 +19,7 @@ const THEMES = [
   { id: 'nihonjin', label: '日本人を守る', site: '日本人を守る陳情アクション', ogAlt: '税と社会保障のルールの見直しを、地方議会に。' },
   { id: 'shiho', label: '司法への参加', site: '司法に国民の声を届ける陳情アクション', ogAlt: '司法に国民の声が届く仕組みを、地方議会から国に。' },
   { id: 'kenko', label: '国民の健康', ogAlt: '病気を防ぎ、早く見つける施策を、地方議会に。' },
-  { id: 'sonota', label: 'その他の陳情', site: '税の公平と教育を守る陳情アクション', ogAlt: '税の公平と、公立の学校を守る施策を、地方議会に。' },
+  { id: 'sonota', label: 'その他（税・教育）', site: '税の公平と教育を守る陳情アクション', ogAlt: '税の公平と、公立の学校を守る施策を、地方議会に。' },
 ];
 const PAGES = ['labels', 'make'];
 
@@ -109,13 +109,13 @@ function pageInfo(html) {
   return { path: path_, theme, name, item, nav: theme ? NAV_OF[name] : NAV_OF_TOP[name] };
 }
 
-// 現在地（パンくず）。全ページこの1つの形（トップページ自体は除く）。項目のページは最後が「陳情の内容のあらまし（一覧）」へのリンク
+// 現在地（パンくず）。全ページこの1つの形（トップページ自体は除く）。項目のページは最後が「陳情の内容のあらまし」へのリンク
 function crumb(info) {
   const a = (h, t) => `<a href="${h}">${t}</a>`;
   const trail = [a('/', '陳情アクション')];
   if (info.theme) {
     trail.push(`<span>${info.theme.label}</span>`);
-    if (info.item) trail.push(a(`/${info.theme.id}/easy`, '陳情の内容のあらまし（一覧）'));
+    if (info.item) trail.push(a(`/${info.theme.id}/easy`, '陳情の内容のあらまし'));
     else trail.push(`<b aria-current="page">${THEME_TITLES[info.name]}</b>`);
   } else {
     if (info.name === 'coverage' || info.name === 'trouble-sources') trail.push(a('/trouble', info.name === 'coverage' ? '運営が困っていること' : '困っていること'));
@@ -161,10 +161,10 @@ function withParts(html) {
     .replace(/<!-- part:before（[\s\S]*?<!-- \/part:before -->/, () => BEFORE())
     .replace(/<!-- part:short-before[\s\S]*?<!-- \/part:short-before -->/, () => BEFORE_SHORT())
     .replace(/ {4}<details class="theme-menu">[\s\S]*?<\/details>/, () => themeNav(info.theme ? info.theme.id : undefined))
-    .replace(/ {4}<nav class="primary-nav" aria-label="主要メニュー">[\s\S]*?<\/nav>/, () => primaryNav(info))
+    .replace(/ *<nav class="primary-nav" aria-label="主要メニュー">[\s\S]*?<\/nav>/, () => primaryNav(info))
     // 現在地（パンくず）：古い形（パンくず・「← …へ戻る」）を消して、見出しの前に1つの形で置く
     .replace(/^ *<p class="hero-crumb">.*<\/p>\n/m, '')
-    .replace(/^ *<p class="hint-sm"><a href="\/[a-z]+\/easy">← 陳情の内容のあらまし（一覧）<\/a><\/p>\n/m, '')
+    .replace(/^ *<p class="hint-sm"><a href="\/[a-z]+\/easy">← 陳情の内容のあらまし<\/a><\/p>\n/m, '')
     .replace(/\n*^ *<p class="small"><a href="\/trouble">← 困っていること[^\n]*\n/m, '\n')
     .replace(/^( *)(<h1\b)/m, (m, ind, h1) => (hasCrumb(info) ? `${ind}${crumb(info)}\n${ind}${h1}` : m))
     // フッター（1種類。注記・出典はページにあるものを残し、リンクと確かめた日は共通）

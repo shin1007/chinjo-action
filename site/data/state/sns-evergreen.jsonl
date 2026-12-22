@@ -1,7 +1,7 @@
 {"id":"eg-dansei-l_bias_men","theme":"dansei","scope":"local","title":"男性に向けた思い込みも研修・啓発で扱い、施策を考える場で男性の困難を指摘する意見も聴く","after":"","url":"https://chinjo-action.vercel.app/dansei/easy/l_bias_men"}
 {"id":"eg-kodomo-l_advance","theme":"kodomo","scope":"local","title":"養育費の立替払いの実施","after":"子どもの生活を守るとともに、払うべき親に責任を果たしてもらうことにもつながります。","url":"https://chinjo-action.vercel.app/kodomo/easy/l_advance"}
 {"id":"eg-nihonjin-l_civil_service_nationality","theme":"nihonjin","scope":"local","title":"自治体の管理職を日本国籍の人に限る","after":"任用の基準がはっきりし、住民にもわかるようになります。","url":"https://chinjo-action.vercel.app/nihonjin/easy/l_civil_service_nationality"}
-{"id":"eg-kenko-l_aed_women","theme":"kenko","scope":"local","title":"女性へのＡＥＤの使用をためらわせない取組（救命講習・学校の教育・広報・ＡＥＤへの目隠しの備え）","after":"","url":"https://chinjo-action.vercel.app/kenko/easy/l_aed_women"}
+{"id":"eg-kenko-l_aed_women","theme":"kenko","scope":"local","title":"女性へのAEDの使用をためらわせない取組（救命講習・学校の教育・広報・AEDへの目隠しの備え）","after":"","url":"https://chinjo-action.vercel.app/kenko/easy/l_aed_women"}
 {"id":"eg-shiho-l_prosecution_review","theme":"shiho","scope":"local","title":"検察審査会の制度を、住民に分かりやすく知らせる","after":"","url":"https://chinjo-action.vercel.app/shiho/easy/l_prosecution_review"}
 {"id":"eg-sonota-l_book_display","theme":"sonota","scope":"local","title":"性的な描写のある本（ボーイズラブ作品を含む）を児童書と分けて置かせる","after":"同じ基準で分けて置かれるようになれば、子どもが年齢に合わない本に出あいにくくなります。","url":"https://chinjo-action.vercel.app/sonota/easy/l_book_display"}
 {"id":"eg-dansei-l_consult","theme":"dansei","scope":"local","title":"男性向けの相談窓口の設置","after":"夜間や電話、オンラインなど使いやすい形で窓口を開き、広く知らせれば、悩みを抱えた男性が早く支援につながれます。","url":"https://chinjo-action.vercel.app/dansei/easy/l_consult"}
@@ -43,7 +43,7 @@
 {"id":"eg-dansei-l_homeless","theme":"dansei","scope":"local","title":"路上生活・生活困窮の支援で、男性に届く訪問と相談を","after":"見回りによる声かけや、仕事・住まい・健康をまとめて相談できる場があれば、支援が必要な人に届きやすくなります。","url":"https://chinjo-action.vercel.app/dansei/easy/l_homeless"}
 {"id":"eg-kodomo-l_disaster","theme":"kodomo","scope":"local","title":"災害時の連絡先に別居親を加える","after":"DVや虐待などの心配がある場合を除いて登録できるようにすれば、名簿の使い方を見直すだけで、大きな予算をかけずに実現できます。","url":"https://chinjo-action.vercel.app/kodomo/easy/l_disaster"}
 {"id":"eg-nihonjin-l_school_culture","theme":"nihonjin","scope":"local","title":"学校の食文化・伝統行事を守る（宗教食は持参で対応）","after":"一人ひとりの事情に配慮しながら、みんなが受けついできた学校の食文化を守れます。","url":"https://chinjo-action.vercel.app/nihonjin/easy/l_school_culture"}
-{"id":"eg-kenko-n_aed_women","theme":"kenko","scope":"national","title":"救命のためのＡＥＤの使用が（重大な過失がない限り）罪や賠償に問われないことの明示と、テレビ・新聞などでの政府広報","after":"","url":"https://chinjo-action.vercel.app/kenko/easy/n_aed_women"}
+{"id":"eg-kenko-n_aed_women","theme":"kenko","scope":"national","title":"救命のためのAEDの使用が（重大な過失がない限り）罪や賠償に問われないことの明示と、テレビ・新聞などでの政府広報","after":"","url":"https://chinjo-action.vercel.app/kenko/easy/n_aed_women"}
 {"id":"eg-shiho-n_family_open","theme":"shiho","scope":"national","title":"家庭裁判所の審理の取材と、匿名にした公開","after":"プライバシーを守りながら、裁判所の判断を社会が確かめられるようになれば、裁判所への信頼が高まります。","url":"https://chinjo-action.vercel.app/shiho/easy/n_family_open"}
 {"id":"eg-sonota-n_media_graph","theme":"sonota","scope":"national","title":"報道のグラフで、誤解を招く見せ方をしない","after":"報道の正確さが見せ方にまで広がれば、見る人が事実を正しく受け取れるようになります。","url":"https://chinjo-action.vercel.app/sonota/easy/n_media_graph"}
 {"id":"eg-dansei-l_joshiwaku","theme":"dansei","scope":"local","title":"公立大学の入試で「女子枠」を設けない","after":"自治体が作った大学の入試を、だれもが同じ条件で受けられるようになります。","url":"https://chinjo-action.vercel.app/dansei/easy/l_joshiwaku"}

@@ -18,7 +18,7 @@ W, H = 600, 750
 SITE = 'chinjo-action.vercel.app'
 # [フォルダ, テーマ名, 色相]（scripts/sns/make-howto-gif.py の陳情書の帯と同じ）
 THEMES = [('kodomo', '子どもを守る', 20), ('dansei', '男女平等', 200), ('nihonjin', '日本人を守る', 350),
-          ('shiho', '司法への参加', 260), ('kenko', '国民の健康', 150), ('sonota', 'その他の陳情', 40)]
+          ('shiho', '司法への参加', 260), ('kenko', '国民の健康', 150), ('sonota', 'その他（税・教育）', 40)]
 PER = 3
 
 # asks-national.js と easy.js を node で読んで、件名と説明を取り出す

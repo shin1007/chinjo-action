@@ -53,7 +53,7 @@ const scopeText = (a) => (a.scope === 'national' ? '議会から国に意見書�
 
 function itemPage(theme, a, e) {
   const url = `/${theme}/easy/${a.id}`;
-  const L = [`  <p class="hint-sm"><a href="/${theme}/easy">← 陳情の内容のあらまし（一覧）</a></p>`, `  <h1>${esc(a.label)}</h1>`, `  <p class="hint-sm">${scopeText(a)}</p>`];
+  const L = [`  <p class="hint-sm"><a href="/${theme}/easy">← 陳情の内容のあらまし</a></p>`, `  <h1>${esc(a.label)}</h1>`, `  <p class="hint-sm">${scopeText(a)}</p>`];
   if (e) {
     L.push('  <h2>この陳情でお願いすること</h2>', `  <p>${esc(e.what)}</p>`,
       '  <h2>いまは、どうなっている？</h2>', `  <p>${esc(e.now)}</p>`,
@@ -78,7 +78,7 @@ function itemPage(theme, a, e) {
     L.push('  <h2>もっと調べる（資料）</h2>',
       ...(long ? [`  <details>`, `    <summary>資料${a.refs.length}件を開く</summary>`, '  <ul>', ...items, '  </ul>', '  </details>'] : ['  <ul>', ...items, '  </ul>']));
   }
-  L.push(`  <p><a class="btn" href="/${theme}/make">この陳情書をつくる</a></p>`);
+  L.push(`  <p><a class="btn btn-primary" href="/${theme}/make">この陳情書をつくる</a></p>`);
   const desc = e ? e.what : `${a.label}を求める陳情の説明`;
   return { file: path.join(SITE, theme, 'easy', `${a.id}.html`), html: withParts(shell(theme, { title: `${a.label}（陳情の説明）｜${siteName(theme)}`, desc, url, main: L.join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`], [a.label, url]] })) };
 }
@@ -114,7 +114,7 @@ function indexPage(theme, asks, easy) {
     L.push('  </details>');
   }
   L.push('  <script defer src="/js/easy-index.js"></script>');
-  L.push(`  <p><a class="btn" href="/${theme}/make">陳情書をつくる</a>　<a href="/${theme}/refs">関連資料の一覧</a></p>`);
+  L.push(`  <p><a class="btn btn-primary" href="/${theme}/make">陳情書をつくる</a>　<a href="/${theme}/refs">関連資料の一覧</a></p>`);
   return { file: path.join(SITE, theme, 'easy.html'), html: withParts(shell(theme, { title: `陳情の内容のあらまし｜${name}`, desc: `「${LABEL[theme]}」のテーマで出せる陳情の内容を1ページにまとめ、何をお願いしているかを一文で説明します。`, url: `/${theme}/easy`, main: L.filter(Boolean).join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`]] })) };
 }
 
