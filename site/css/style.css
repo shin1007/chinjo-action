@@ -1645,3 +1645,12 @@ a[target="_blank"]::after { content: "\2197\FE0E"; content: "\2197\FE0E" / "（�
 .site-footer .credit { margin: 4px 0 0; }
 .footer-links a { padding: 0 6px; font-size: var(--fs-xs); }
 .site-footer .page-reviewed { margin-top: 4px; }
+
+/* サイト内をさがす（/search） */
+.ss-form { margin: 16px 0 8px; }
+.ss-form input { display: block; width: 100%; margin-top: 4px; }
+.ss-sec { margin: 24px 0; }
+.ss-list { list-style: none; margin: 0; padding: 0; }
+.ss-list li { padding: 8px 0; border-top: 1px solid var(--line); }
+.ss-list a { font-weight: 700; }
+.ss-meta { display: block; color: var(--muted); }

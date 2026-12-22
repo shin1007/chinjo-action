@@ -72,7 +72,7 @@ const footer = (credit, reviewed) => [
 // テーマの外のページ（トップ・/about など）では、つくる＝トップのテーマ一覧、出し方＝出し方ガイド（どのテーマのものも共通の内容が中心）
 // いま開いているページが属する項目に aria-current を付ける（そのページ自体なら "page"、同じ分類の別ページなら "true"）
 const NAV_OF = { make: 'make', labels: 'make', easy: 'make', refs: 'make', world: 'make', guide: 'guide' };
-const NAV_OF_TOP = { letter: 'make', omakase: 'make', kakunin: 'guide', 'public-comment': 'pubcom', kaito: 'pubcom', about: 'about', privacy: 'about', horitsu: 'about', unei: 'about', feedback: 'about', trouble: 'support', coverage: 'support', 'trouble-sources': 'support', ouen: 'support' };
+const NAV_OF_TOP = { letter: 'make', omakase: 'make', kakunin: 'guide', 'public-comment': 'pubcom', kaito: 'pubcom', about: 'about', privacy: 'about', horitsu: 'about', unei: 'about', feedback: 'about', search: 'search', trouble: 'support', coverage: 'support', 'trouble-sources': 'support', ouen: 'support' };
 const primaryNav = (info) => {
   const t = info.theme ? info.theme.id : 'kodomo';
   const items = [
@@ -81,6 +81,7 @@ const primaryNav = (info) => {
     ['pubcom', '/public-comment', 'パブコメ', ' title="パブリックコメント"'],
     ['about', '/about', 'しくみ'],
     ['support', '/trouble#support', '支える'],
+    ['search', '/search', 'さがす'],
   ];
   return [
     '    <nav class="primary-nav" aria-label="主要メニュー">',
@@ -97,7 +98,7 @@ const TOP_TITLES = {
   about: 'しくみと運営者', coverage: '人口カバー率', kaito: '通った要望を探す', kakunin: '議会への出し方を確かめる', letter: '議員への手紙',
   'public-comment': 'いま募集中のパブリックコメント', feedback: 'ご意見・質問', horitsu: '法律相談・代筆をしない理由', omakase: 'おまかせ郵送',
   ouen: '応援について', privacy: 'サイトの情報の扱い', trouble: '困っていること', 'trouble-sources': '一次資料が見つからないこと', unei: '運営が出したもの・出す予定',
-  404: 'ページが見つかりません',
+  404: 'ページが見つかりません', search: 'サイト内をさがす',
 };
 const THEME_TITLES = { make: '陳情書をつくる', labels: '郵送用の宛名ラベル', guide: '出し方ガイド', refs: '関連資料', easy: '陳情の内容のあらまし', world: '国際比較のデータ' };
 function pageInfo(html) {
