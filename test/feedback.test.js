@@ -26,7 +26,10 @@ test('フォームの種類・テーマの値は、schema.sql の check と合�
 test('feedback：支払いの有無・連絡先の列は作らず、フォームにも連絡先の欄がない', () => {
   const table = sql.match(/create table if not exists public\.feedback \(([\s\S]*?)\n\);/)[1];
   for (const col of ['paid', 'payment', 'amount', 'email', 'mail', 'phone', 'name', 'address']) assert.ok(!new RegExp(`^\\s+${col}\\b`, 'm').test(table), `${col} 列がある`);
-  assert.ok(!/type="(email|tel)"/.test(html));
+  assert.ok(!/type="tel"/.test(html));
+  // 連絡先は、返信先のメールアドレス（任意・anon は書くだけで読めない）だけ
+  assert.match(html, /<input type="email" name="reply_to"/);
+  assert.ok(!/reply_to[^;]*to anon/.test(sql.replace(/grant insert \([^)]*\) on public\.feedback to anon;/, '')));
   assert.match(html, /個別の事案は、弁護士や行政書士などの専門家にご相談ください/);
 });
 

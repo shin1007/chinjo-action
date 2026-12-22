@@ -860,17 +860,11 @@ details.sum-group[open] > summary::after { content: "▴"; }
 .cost-svg .cost-short-rect { fill: #eee; }
 
 /* トップページの「これまでの歩み」：控えめに、数字だけを並べる */
-.tally { padding: 16px 0 8px; border-bottom: 1px solid var(--line); }
-.tally-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; margin: 0; text-align: center; }
-.tally-list[hidden], .tally-list > div[hidden] { display: none; } /* 0件のうちは数字を出さない */
-.tally-list dt { color: var(--muted); font-size: var(--fs-s); }
-.tally-list dd { margin: 4px 0 0; font-size: var(--fs-xxl); font-weight: 700; color: var(--main-dark); }
-.tally .report-later { max-width: 640px; margin: 8px auto 4px; padding: 12px 12px; border: 1px solid var(--accent-line); border-radius: 8px; background: var(--accent-soft); text-align: left; }
+.report-later-section:has(#reportLater:not([hidden])) { padding: 16px 0 8px; border-bottom: 1px solid var(--line); }
+.report-later-section .report-later { max-width: 640px; margin: 8px auto 4px; padding: 12px 12px; border: 1px solid var(--accent-line); border-radius: 8px; background: var(--accent-soft); text-align: left; }
 .report-later[hidden] { display: none; }
 .report-later ul { margin: 8px 0 0; padding-left: 1.2em; }
 .report-later li { margin: 4px 0; }
-.tally-list dd small { font-size: var(--fs-xs); font-weight: 400; color: var(--muted); margin-left: 4px; }
-.tally .small { text-align: center; margin: 8px 0 0; }
 
 /* 印刷・提出の「今やること」：結論の下の「くわしく」 */
 .wz-more, .wz-more[open] { margin: 4px 0 8px; padding: 0; border: 0; background: none; box-shadow: none; font-size: var(--fs-s); }
@@ -1008,8 +1002,6 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .hero .lead-steps li::before { content: counter(step); position: absolute; left: 0; top: 0.2em; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--main); color: var(--on-main); font-size: var(--fs-s); font-weight: 700; line-height: 1.6em; text-align: center; }
 .hero .print-sample, .hero .lead-howto, .hero .lead-cost, #before .consult, #faq details { max-width: 760px; }
 .hero .lead-howto, .hero .lead-cost { margin-left: auto; margin-right: auto; text-align: left; }
-.tally .small { max-width: 760px; margin-left: auto; margin-right: auto; text-align: left; }
-.tally .small:first-of-type { text-align: center; }
 /* 作成画面：パンくず・見出し・説明を、下の作成の枠（760px）と同じ左端にそろえる */
 #generator > .wrap > :is(.hero-crumb, h1, .lead-sm, .theme-intro, .theme-adopted) { max-width: 760px; margin-left: auto; margin-right: auto; text-align: left; }
 #generator > .wrap > h1 { margin-top: 4px; margin-bottom: 4px; }
