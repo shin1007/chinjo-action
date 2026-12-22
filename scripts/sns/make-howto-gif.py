@@ -7,12 +7,15 @@ from PIL import Image, ImageDraw, ImageFont
 OUT = Path(__file__).resolve().parent.parent.parent / 'site' / 'img' / 'mail-howto.gif'  # トップページ（/）からリンクしている
 FONT_B = 'C:/Windows/Fonts/BIZ-UDGothicB.ttc'
 FONT_R = 'C:/Windows/Fonts/BIZ-UDGothicR.ttc'
+if not Path(FONT_B).exists():  # Windows 以外では Noto Sans CJK JP で代用する（見た目は少し変わる）
+    FONT_B, FONT_R = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
 f = lambda size, bold=True: ImageFont.truetype(FONT_B if bold else FONT_R, size)
 
-BG, INK, SUB, ACC, LINE = '#f7f8f9', '#2b2b2b', '#6b6b6b', '#b85a2e', '#d7dde2'  # サイトの色（site/css/style.css の --bg・--main・--line）に合わせる
-PAPER, BLUE, GREEN = '#ffffff', '#3b6fb6', '#4a8f5a'
+BG, INK, SUB, ACC, LINE = '#f7f8f9', '#2b2b2b', '#6b6b6b', '#ad5329', '#d7dde2'  # サイトの色（site/css/style.css の --bg・--main・--line）に合わせる
+PAPER, BLUE, GREEN = '#ffffff', '#5f7896', '#4a8f5a'  # BLUE は物（USB・クリアファイル・印刷機）の色。彩度を落として茶系の中で浮かないようにする
+BLUE_LIGHT, SCREEN_LIGHT = '#b3c1d3', '#b9cddc'
 
-NOTE = '金額は陳情書5件（1件3枚）＋送付状を1通で郵送するときの目安。2026年11月時点'
+NOTE = '陳情書5件（1件3枚）＋送付状を1通で郵送するときの目安。金額は2026年11月時点、議会の数は2026年12月時点'
 
 # 手順：（見出し、補足、金額の表示、合計に足す円、絵）
 STEPS = [
@@ -70,7 +73,7 @@ def icon(d, kind, cx, cy):
         d.rectangle((cx - 95, cy - 70, cx + 75, cy + 110), fill='#e9ebee', outline=INK, width=5)
         d.rectangle((cx - 100, cy - 95, cx + 80, cy - 70), fill='#c9ccd1', outline=INK, width=5)
         d.polygon([(cx - 60, cy - 30), (cx + 50, cy - 30), (cx + 60, cy + 10), (cx - 70, cy + 10)], fill='#8a8f98', outline=INK)
-        d.rectangle((cx - 50, cy - 24, cx + 5, cy + 4), fill='#9fd0f0', outline=INK, width=2)
+        d.rectangle((cx - 50, cy - 24, cx + 5, cy + 4), fill=SCREEN_LIGHT, outline=INK, width=2)
         d.rectangle((cx + 18, cy - 22, cx + 42, cy - 14), fill=INK)
         d.ellipse((cx + 24, cy - 8, cx + 36, cy + 4), fill='#e0b030')
         for i in range(3):
@@ -102,7 +105,7 @@ def icon(d, kind, cx, cy):
     elif kind == 'file':
         d.rectangle((cx - 70, cy - 95, cx + 75, cy + 95), fill=PAPER, outline=INK, width=3)
         d.rectangle((cx - 85, cy - 105, cx + 85, cy + 105), fill=None, outline=BLUE, width=6)
-        d.line((cx - 85, cy - 105, cx + 85, cy - 105), fill='#9fbfe6', width=10)
+        d.line((cx - 85, cy - 105, cx + 85, cy - 105), fill=BLUE_LIGHT, width=10)
         for i in range(5):
             d.line((cx - 50, cy - 60 + i * 26, cx + 50, cy - 60 + i * 26), fill=LINE, width=6)
     elif kind == 'envelope':
@@ -114,7 +117,7 @@ def icon(d, kind, cx, cy):
     elif kind == 'stamp':
         # 縦長の封筒：切手は左上、宛名は中央に縦長のラベル
         d.rectangle((cx - 75, cy - 110, cx + 75, cy + 110), fill='#d8b37c', outline=INK, width=5)
-        d.rectangle((cx - 65, cy - 100, cx - 25, cy - 52), fill='#f7ede8', outline=ACC, width=4)
+        d.rectangle((cx - 65, cy - 100, cx - 25, cy - 52), fill='#f6ebe5', outline=ACC, width=4)
         d.text((cx - 45, cy - 76), '切手', font=f(14), fill=ACC, anchor='mm')
         d.rectangle((cx - 50, cy - 35, cx + 55, cy + 95), fill=PAPER, outline=INK, width=3)
         d.text((cx + 2, cy - 5), '〇〇議会', font=f(20), fill=INK, anchor='mm')
@@ -189,7 +192,7 @@ def frame(i, total, safe, size):
         if cost:
             fnt = f(24)
             tw = d.textlength(cost, font=fnt)
-            d.rounded_rectangle((w - 40 - tw - 36, 300, w - 40, 346), 23, fill='#f7ede8')
+            d.rounded_rectangle((w - 40 - tw - 36, 300, w - 40, 346), 23, fill='#f6ebe5')
             d.text((w - 40 - 18, 323), cost, font=fnt, fill=ACC, anchor='rm')
         fy = h - 40
         d.line((40, fy - 30, w - 40, fy - 30), fill=LINE, width=2)
@@ -227,7 +230,7 @@ def frame(i, total, safe, size):
     if cost:
         fnt = f(26)
         tw = d.textlength(cost, font=fnt)
-        d.rounded_rectangle((bx, y, bx + tw + 40, y + 52), 26, fill='#f7ede8')
+        d.rounded_rectangle((bx, y, bx + tw + 40, y + 52), 26, fill='#f6ebe5')
         d.text((bx + 20, y + 26), cost, font=fnt, fill=ACC, anchor='lm')
     fy = h - 58 if not tall else h - 110
     d.line((40, fy - 30, w - 40, fy - 30), fill=LINE, width=2)

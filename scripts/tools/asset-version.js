@@ -20,14 +20,25 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =
 });
 const files = () => [...walk(SITE), ...walk(path.join(ROOT, 'templates'))];
 
-const RE = /\b(href|src)="(\/(?:css|js)\/[^"?#]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"/g;
+// 郵送の案内の画像（差し替えたときに古い絵がキャッシュに残らないよう、CSS・JS と同じく指紋を付ける）
+const IMG = '/img/(?:mochimono\\.png|mail-howto(?:-tall)?\\.gif|print-sample\\.png)';
+const RE = new RegExp(`\\b(href|src)="(\\/(?:css|js)\\/[^"?#]+\\.(?:css|js)|${IMG})(?:\\?v=[0-9a-f]+)?"`, 'g');
 const apply = (html) => html.replace(RE, (m, attr, src) => (fs.existsSync(path.join(SITE, src)) ? `${attr}="${src}?v=${hash(src)}"` : m));
+// howto.js の中の GIF の参照（'/img/mail-howto.gif' のような文字列）。HTML の script の指紋は JS の中身から決まるので、HTML より先に直す
+const JS_RE = new RegExp(`'(${IMG})(?:\\?v=[0-9a-f]+)?'`, 'g');
+const applyJs = (js) => js.replace(JS_RE, (m, src) => (fs.existsSync(path.join(SITE, src)) ? `'${src}?v=${hash(src)}'` : m));
+const JS_FILES = [path.join(SITE, 'js', 'howto.js')];
 
 if (require.main === module) {
+  for (const f of JS_FILES) {
+    const before = fs.readFileSync(f, 'utf8');
+    const after = applyJs(before);
+    if (after !== before) { fs.writeFileSync(f, after); console.log(`更新: ${path.relative(ROOT, f)}`); }
+  }
   for (const f of files()) {
     const before = fs.readFileSync(f, 'utf8');
     const after = apply(before);
     if (after !== before) { fs.writeFileSync(f, after); console.log(`更新: ${path.relative(ROOT, f)}`); }
   }
 }
-module.exports = { files, hash, apply };
+module.exports = { files, hash, apply, applyJs, JS_FILES };

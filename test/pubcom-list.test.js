@@ -108,8 +108,9 @@ test('/public-comment：JS が使う要素の id が、HTML にすべてある',
 test('全ページ：CSS・JS の指紋（?v=）が最新（直したら node scripts/tools/asset-version.js）', () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const { files, apply } = require('../scripts/tools/asset-version.js');
-  const stale = files().filter((f) => { const h = fs.readFileSync(f, 'utf8'); return apply(h) !== h; });
+  const { files, apply, applyJs, JS_FILES } = require('../scripts/tools/asset-version.js');
+  const stale = files().filter((f) => { const h = fs.readFileSync(f, 'utf8'); return apply(h) !== h; })
+    .concat(JS_FILES.filter((f) => { const h = fs.readFileSync(f, 'utf8'); return applyJs(h) !== h; }));
   assert.deepStrictEqual(stale.map((f) => path.relative(path.join(__dirname, '..'), f)), [], 'CSS・JS の ?v= が古い、または無い');
   const css = fs.readFileSync(path.join(__dirname, '..', 'site', 'coverage.html'), 'utf8');
   assert.match(css, /href="\/css\/style\.css\?v=[0-9a-f]{8}"/, 'style.css に ?v= が無い');
