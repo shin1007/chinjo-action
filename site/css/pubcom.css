@@ -1,0 +1,155 @@
+/* /public-comment：いま募集中のパブリックコメントの絞り込み（チェックボックスのタグ） */
+.pc-box { margin: 16px 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.pc-box > summary { cursor: pointer; font-weight: 700; }
+.pc-group { margin: 12px 0; padding: 8px 12px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.pc-group legend { padding: 0 8px; font-weight: 700; font-size: var(--fs-s); }
+.pc-chip { display: inline-flex; align-items: center; gap: 4px; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--surface); font-size: var(--fs-s); cursor: pointer; }
+.pc-chip input { margin: 0; width: 1rem; height: 1rem; accent-color: var(--main); }
+.pc-chip:has(input:checked) { background: var(--accent-soft); border-color: var(--main); font-weight: 700; }
+.pc-chip:has(input:focus-visible) { outline: 2px solid var(--main); outline-offset: 2px; }
+.pc-chip .pc-n { color: var(--muted); font-weight: 400; }
+.pc-chip.pc-zero { opacity: 0.55; }
+.pc-tags { margin-top: 4px; }
+@media (min-width: 641px) {
+#pcTable td:nth-child(1) { white-space: nowrap; vertical-align: top; width: 1%; }
+#pcTable td:nth-child(2) { width: 24%; }
+#pcTable td:nth-child(3) { width: auto; }
+#pcTable td { vertical-align: top; }
+}
+/* スマホ：機関名の右に「対象」を並べる（display: contents は details の中身の並びが崩れるので使わない） */
+.pc-orgline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.8em; }
+.pc-orgline .pc-org { flex: 0 1 auto; }
+.pc-orgline .pc-who { flex: 1 1 9em; min-width: 0; }
+@media (min-width: 641px) {
+.pc-orgline { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 4px 0; }
+.pc-orgline .pc-who { flex: 0 0 auto; max-width: 100%; }
+}
+.pc-who .pc-badge { margin-top: 0; white-space: nowrap; }
+.pc-tags .pc-who { display: none; }
+/* 「ことば」の入力欄は「地域」の欄と同じ、本文の幅いっぱい */
+.pc-word { display: block; width: 100%; box-sizing: border-box; margin-bottom: 12px; }
+/* 通った要望を探す（/kaito） */
+.ks-form { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin: 16px 0 8px; }
+.ks-form label { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-s); }
+.ks-form input[type="search"] { min-width: 14em; }
+/* 選択欄と言葉の欄は、ほかのフォームと同じ見た目に。iPhone で押したときに画面が拡大されないよう、文字は 16px 以上にする */
+.ks-form select, .ks-form input[type="search"], .ks-form input[type="text"] { font-size: max(1rem, 16px); }
+.ks-list { list-style: none; padding: 0; margin: 0; }
+.ks-item { border-top: 1px solid var(--line); padding: 12px 0; }
+.ks-meta { margin: 0 0 4px; color: var(--muted); }
+.ks-title { margin: 0; font-weight: 600; }
+.ks-quote { margin: 8px 0 0; padding: 4px 0 4px 12px; border-left: 3px solid var(--line); color: var(--ink); }
+.ks-badge { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: var(--fs-xs); }
+.ks-reflected { color: var(--ok); font-weight: 700; }
+.ks-not_reflected { color: var(--muted); }
+/* /public-comment（パブリックコメント一覧） */
+.pc-notes > summary { cursor: pointer; }
+.pc-group input[type="search"] { display: block; width: 100%; }
+.pc-dl > span { display: block; }
+.pc-table .pc-day { display: none; }
+.pc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 12px 0 0; }
+.pc-sort { display: inline-flex; align-items: center; gap: 8px; }
+.pc-active { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; padding: 8px 12px; border: 1px solid var(--main); border-radius: 8px; background: var(--surface); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); font-size: var(--fs-s); }
+.pc-active[hidden] { display: none; }
+.pc-x { min-height: 36px; padding: 4px 12px; border: 1px solid var(--main); border-radius: 999px; background: var(--accent-soft); color: inherit; font: inherit; cursor: pointer; }
+.pc-table-wrap { overflow: visible; }
+.pc-table thead th { position: sticky; top: var(--pc-bar, 0px); z-index: 4; }
+.pc-table .pc-day th { position: static; scroll-margin-top: 80px; background: var(--accent-soft); font-size: var(--fs-m); }
+.pc-left { font-weight: 700; }
+.pc-org-sp { display: none; }
+.pc-org { overflow-wrap: anywhere; line-height: 1.5; }
+.pc-title { display: inline-block; padding: 4px 0; font-weight: 600; }
+/* 「対象」はバッジにせず、ただの文字列（枠・背景・角丸なし。区別は文字色と太さだけ） */
+.pc-badge { display: inline; margin-top: 4px; padding: 0; border: 0; border-radius: 0; background: none; font-size: var(--fs-xs); }
+.pc-badge-open { color: var(--muted, inherit); font-weight: 400; }
+.pc-badge-limit { color: #92400e; font-weight: 700; }
+/* 全体の details の枠・背景・余白を、この「対象」には付けない（PC・スマホとも外枠なし） */
+.pc-table details.pc-who { border: 0; border-radius: 0; background: none; padding: 0; margin: 0; max-width: none; box-shadow: none; }
+.pc-who > summary { outline: 0; }
+.pc-who > summary:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+.pc-who > summary { cursor: pointer; list-style: none; }
+.pc-who > summary::-webkit-details-marker { display: none; }
+.pc-top { position: fixed; right: 16px; bottom: 16px; z-index: 6; min-width: 44px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--main); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+.pc-top[hidden] { display: none; }
+@media (max-width: 640px) {
+.pc-chip { min-height: 44px; padding: 8px 12px; }
+.pc-box > summary, .pc-notes > summary { min-height: 44px; display: flex; align-items: center; }
+.pc-title { padding: 8px 0; min-height: 44px; }
+.pc-who > summary, .pc-x { min-height: 44px; display: inline-flex; align-items: center; }
+/* スマホでは表をカードにする */
+.pc-table, .pc-table tbody, .pc-table tr, .pc-table td, .pc-table .pc-day th { display: block; width: 100%; }
+.pc-table thead { position: absolute; left: -9999px; }
+.pc-table tr:not(.pc-day) { margin: 0 0 12px; padding: 8px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.pc-table td { border: 0; padding: 4px 12px; white-space: normal; font-size: var(--fs-s); color: var(--muted); }
+.pc-table td.pc-dl-cell { font-weight: 700; color: var(--main-dark); }
+.pc-table td[data-label="案件"] { margin-top: 0; padding-top: 0; padding-bottom: 0; font-size: var(--fs-m); color: inherit; }
+.pc-title { display: block; }
+/* ラベル行は出さない。日付と「あと○日」は1行 */
+.pc-dl { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; }
+.pc-dl > span { display: inline; }
+.pc-table .pc-day { display: block; }
+.pc-grouped .pc-dl-cell .pc-dl, .pc-grouped .pc-dl-cell .pc-notime { display: none; }
+.pc-grouped .pc-dl-cell { padding: 0 12px; }
+.pc-grouped .pc-dl-cell:not(:has(.pc-tags:not(.pc-notime))) { display: none; }
+.pc-notime { display: none; }
+/* 時刻の右に機関名を出す（時刻があるカードは、下の機関名の行を隠す。「対象」は残す） */
+/* 時刻と機関名は1行だけ使う。入り切らない機関名は「…」で省く（全文は title と詳細に出る） */
+.pc-tags:has(.pc-org-sp) { display: flex; flex-wrap: wrap; align-items: baseline; white-space: nowrap; }
+.pc-org-sp { display: block; flex: 1 1 0; min-width: 0; margin-left: 0.8em; color: inherit; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.pc-tags .pc-who { display: block; flex: 0 1 auto; min-width: 0; white-space: normal; }
+.pc-tags .pc-who > summary { white-space: nowrap; }
+/* 時刻のあるカードは、機関名も「対象」も時刻の行に出すので、下の機関の欄は丸ごと隠す（空白を残さない） */
+.pc-has-sp td[data-label="機関・対象"] { display: none; }
+.pc-table .pc-day th { position: sticky; top: 56px; z-index: 3; margin: 16px 0 8px; border-radius: 6px; }
+.pc-grouped .pc-day:first-child th { margin-top: 0; }
+}
+.pc-page h1 { margin: 0 0 16px; }
+.pc-notes ul { margin: 8px 0 0; padding-left: 1.4em; }
+.pc-notes li { margin: 0 0 8px; }
+.pc-notes li:last-child { margin-bottom: 0; }
+.pc-group { padding: 8px 12px; }
+#pcFilter { margin: 0 0 16px; }
+.pc-word { margin-bottom: 0; }
+.pc-active { margin: 0 0 16px; }
+.pc-group:first-of-type { margin-top: 12px; }
+.pc-group:last-of-type { margin-bottom: 0; }
+.pc-actions { margin: 12px 0 0; }
+.pc-sort select { margin: 0; }
+#pcStatus { margin: 0 0 8px; }
+#pcMore { margin: 0; }
+.pc-table-wrap + p { margin: 16px 0 0; }
+.pc-table-wrap + p:has(#pcMore[hidden]) { display: none; }
+@media (max-width: 640px) {
+/* iPhone で押したときに画面が拡大されないよう、文字は 16px 以上。高さも「地域」「ことば」「並び順」で同じ 44px に */
+.pc-word, #pcPlace input, .pc-box select { min-height: 44px; font-size: max(1rem, 16px); }
+.pc-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+.pc-sort { display: flex; flex-wrap: wrap; }
+.pc-sort select { flex: 1 1 12em; min-width: 0; }
+#pcMore { width: 100%; min-height: 44px; }
+.pc-top { right: 12px; bottom: 12px; }
+/* カードの機関名：上を少し開け、下（案件名との間）は詰める */
+.pc-table td[data-label="機関・対象"] { padding-top: 8px; padding-bottom: 0; }
+}
+.pc-chip input { width: 1rem; height: 1rem; margin: 0; }
+.pc-chip:has(input) { padding-block: 4px; }
+@media (max-width: 560px) {
+.pc-table .pc-day th { top: 0; }
+}
+/* 募集中のパブリックコメント：「地域」と「ことば」を横に並べ、注意書き・区分分野の枠は閉じて、最初の案件を1画面目に見せる */
+.pc-find { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin: 0 0 16px; }
+.pc-find > #pcMineBox, .pc-find > #pcFilter { margin: 0; min-width: 0; }
+.pc-find .pc-h { font-size: var(--fs-m); margin: 0 0 4px; padding-left: 0; border-left: 0; }
+.pc-find .pc-word { margin-bottom: 0; }
+.pc-page .pc-notes { padding-block: 0; margin-bottom: 12px; }
+.pc-page .pc-notes > summary { padding-block: 8px; min-height: 44px; display: flex; align-items: center; }
+.pc-page .pc-box > summary { padding-block: 8px; min-height: 44px; display: flex; align-items: center; }
+.pc-passed .pc-left, .pc-passed .pc-date { color: var(--muted); }
+.pc-day-over th { color: var(--muted); }
+@media (max-width: 640px) {
+.pc-find { grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; }
+.pc-page h1 { margin-bottom: 8px; }
+#pcStatus { margin-bottom: 4px; }
+.pc-active { margin-bottom: 8px; }
+}
+/* 元の順序を保つ：共通の .guide td（style.css）は、もとはこの表の指定より後ろにあって勝っていた */
+@media (max-width: 600px) { .guide th, .guide td { padding: 8px 4px; } }

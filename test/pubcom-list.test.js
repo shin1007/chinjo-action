@@ -57,7 +57,7 @@ test('一覧の表示：チェックボックス・未確認バッジ・日付�
   const fs = require('node:fs');
   const html = fs.readFileSync(`${__dirname}/../site/public-comment.html`, 'utf8');
   const js = fs.readFileSync(`${__dirname}/../site/js/public-comment-list.js`, 'utf8');
-  const css = fs.readFileSync(`${__dirname}/../site/css/style.css`, 'utf8');
+  const css = fs.readFileSync(`${__dirname}/../site/css/style.css`, 'utf8') + fs.readFileSync(`${__dirname}/../site/css/pubcom.css`, 'utf8');
   for (const id of ['pcMine', 'pcOther']) assert.ok(!html.includes(`id="${id}"`) && !js.includes(`$('${id}')`), id);
   assert.ok(!js.includes('対象：未確認') && !js.includes('NONE}`'), '未確認・区分/分野の小文字');
   assert.ok(!/\.pc-table td::before/.test(css), 'スマホのカードに「締切」「案件」のラベル行を出さない');
@@ -140,7 +140,7 @@ test('ことばの検索：ローマ字（ヘボン式・訓令式）で、か�
 test('スマホの一覧：締切順は日付ごとにまとめ、日付と「あと○日」を1行にする', () => {
   const fs = require('node:fs');
   const js = fs.readFileSync(`${__dirname}/../site/js/public-comment-list.js`, 'utf8');
-  const css = fs.readFileSync(`${__dirname}/../site/css/style.css`, 'utf8');
+  const css = fs.readFileSync(`${__dirname}/../site/css/style.css`, 'utf8') + fs.readFileSync(`${__dirname}/../site/css/pubcom.css`, 'utf8');
   assert.ok(js.includes("'pc-day'") && js.includes("'pc-dl'"));
   assert.ok(/\.pc-table \.pc-day \{ display: none; \}/.test(css), 'ふつうの画面では日付見出しを隠す');
   assert.ok(/\.pc-grouped \.pc-dl-cell \.pc-dl/.test(css), 'まとめたときはカードの日付を繰り返さない');

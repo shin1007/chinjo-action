@@ -208,12 +208,30 @@ function withJsonLd(html, info) {
   return body.replace('</head>', () => `<script type="application/ld+json" data-auto>${json}</script>\n</head>`);
 }
 
+// ページの種類ごとの CSS。全ページ共通の style.css に加えて、その種類のページだけが使う分を読む（軽いページの読み込みを減らす）。
+//   app.css … 作成画面・ラベル・手紙・おまかせ ／ top.css … トップ ／ pubcom.css … パブコメ・通った要望 ／ misc.css … そのほかの単独ページ
+//   ガイド・資料・項目の説明（/<テーマ>/guide・refs・world・easy）は style.css だけ。
+// どのクラスがどの CSS にあるかは、test/css-bundles.test.js が確かめる（ページが使うクラスの CSS を読み込み忘れていないか）。
+const cssBundle = (info) => {
+  if (info.theme) return ['make', 'labels'].includes(info.name) ? 'app' : null;
+  if (info.path === '/') return 'top';
+  if (['letter', 'omakase'].includes(info.name)) return 'app';
+  if (['public-comment', 'kaito'].includes(info.name)) return 'pubcom';
+  return info.name ? 'misc' : null;
+};
+
 function withParts(html0) {
   const html = withJsonLd(withToc(html0, pageInfo(html0)), pageInfo(html0));
   const info = pageInfo(html);
   return html
     .replace(/<!-- part:before（[\s\S]*?<!-- \/part:before -->/, () => BEFORE())
     .replace(/<!-- part:short-before[\s\S]*?<!-- \/part:short-before -->/, () => BEFORE_SHORT())
+    .replace(/(<link rel="stylesheet" href="\/css\/style\.css[^>]*>)\n((?:<link rel="stylesheet" href="\/css\/(?:app|top|pubcom|misc)\.css[^>]*>\n)*)/, (_, base, old) => {
+      const b = cssBundle(info);
+      if (!b) return `${base}\n`;
+      const keep = old.match(new RegExp(`<link rel="stylesheet" href="/css/${b}\\.css[^>]*>\\n`)); // 指紋（?v=）は asset-version.js が付けるので、あれば残す
+      return `${base}\n${keep ? keep[0] : `<link rel="stylesheet" href="/css/${b}.css">\n`}`;
+    })
     .replace(/ {4}<details class="theme-menu">[\s\S]*?<\/details>/, () => themeNav(info.theme ? info.theme.id : undefined, info.item ? 'make' : info.name))
     .replace(/ *<nav class="primary-nav" aria-label="主要メニュー">[\s\S]*?<\/nav>/, () => primaryNav(info))
     // 現在地（パンくず）：古い形（パンくず・「← …へ戻る」）を消して、見出しの前に1つの形で置く
@@ -263,4 +281,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { pages, withParts, REVIEWED };
+module.exports = { cssBundle, pages, withParts, REVIEWED };
