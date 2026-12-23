@@ -98,7 +98,7 @@ function itemPage(theme, a, e) {
     L.push('  <h2>もっと調べる（資料）</h2>',
       ...(long ? [`  <details>`, `    <summary>資料${a.refs.length}件を開く</summary>`, '  <ul>', ...items, '  </ul>', '  </details>'] : ['  <ul>', ...items, '  </ul>']));
   }
-  L.push('  <p class="hint-sm">この説明と陳情の文面は、生成AIの助けを借りて作り、事実・数字・条文は運営者が公式の資料で確かめて載せています（<a href="/about#unei">しくみ</a>・確かめられていないものは<a href="/trouble-sources">一覧</a>）。</p>');
+  L.push('  <p class="hint-sm">この説明と陳情の文面は生成AIの助けを借りて作り、事実・数字・条文は運営者が公式資料で確かめて載せています（<a href="/about#unei">しくみ</a>・確かめられていないものは<a href="/trouble-sources">一覧</a>）。</p>');
   L.push(`  <p><a class="btn btn-primary" href="/${theme}/make">この陳情書をつくる</a></p>`);
   const desc = e ? e.what : `${a.label}を求める陳情の説明`;
   return { file: path.join(SITE, theme, 'easy', `${a.id}.html`), html: withParts(shell(theme, { title: easyTitle(theme, a), desc, url, main: L.join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`], [a.label, url]] })) };
@@ -115,7 +115,7 @@ function indexPage(theme, asks, easy) {
   const name = siteName(theme);
   const nat = asks.filter((a) => a.scope === 'national').length;
   const L = [`  <h1>陳情の内容のあらまし</h1>`,
-    `  <p>「${esc(LABEL[theme])}」について出せる陳情の内容を、1ページにまとめました。全${asks.length}件（国への意見書を求めるもの${nat}件、自治体の取り組みを求めるもの${asks.length - nat}件）で、1件が1通の陳情書です。名前を押すと、詳しい説明・数字・資料が開きます。</p>`,
+    `  <p>「${esc(LABEL[theme])}」について出せる陳情の内容を、1ページにまとめました。全${asks.length}件（国への意見書を求めるもの${nat}件、自治体の取り組みを求めるもの${asks.length - nat}件）で、1件が1通の陳情書です。名前を押すと、説明・数字・資料が開きます。</p>`,
   ];
   // 項目名で絞り込む欄と、すべて開く・閉じる（JavaScript が動くときだけ出す：site/js/easy-index.js）。札の意味の説明は、その下
   L.push('  <div class="sum-tools" hidden>',
@@ -123,7 +123,7 @@ function indexPage(theme, asks, easy) {
     '    <div class="sum-btns"><button type="button" class="btn" data-sum="open">すべて開く</button><button type="button" class="btn" data-sum="close">すべて閉じる</button></div>',
     '    <p class="small sum-count" id="sum-count" role="status"></p>',
     '  </div>',
-    '  <p class="hint-sm">札の意味：<span class="ask-tag ask-tag-research">研究の裏づけあり</span>論文や公的機関の報告がある　<span class="ask-tag ask-tag-precedent">他自治体で実例あり</span>ほかの自治体ですでに行っている　<span class="ask-tag ask-tag-lowcost">低予算で実現可能</span>予算がほとんど要らない。印刷するときは、ブラウザの印刷を使ってください。</p>');
+    '  <p class="hint-sm">札の意味：<span class="ask-tag ask-tag-research">研究の裏づけあり</span>論文や公的機関の報告がある　<span class="ask-tag ask-tag-precedent">他自治体で実例あり</span>ほかの自治体ですでに行っている　<span class="ask-tag ask-tag-lowcost">低予算で実現可能</span>予算がほとんど要らない。</p>');
   const cats = [...new Set(asks.map((a) => a.category || 'そのほか'))];
   for (const c of cats) {
     // 長くならないよう、分類ごとに折りたたむ（見出しを押すと開く。印刷するときと「すべて開く」で全部開く：site/js/easy-index.js）
