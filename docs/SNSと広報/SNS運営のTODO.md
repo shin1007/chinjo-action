@@ -31,7 +31,7 @@
 |---|---|---|
 | X：運営者のアカウント | [#738](https://github.com/shin1007/chinjo-action/issues/738) | 4/5（残り：最初の1週間の投稿） |
 | X：ボット（有料 API） | [#739](https://github.com/shin1007/chinjo-action/issues/739) | 6/7（残り：請求の記録） |
-| note | [#740](https://github.com/shin1007/chinjo-action/issues/740) | 2/4（[note.com/chinjoaction](https://note.com/chinjoaction) を作成し、1本目を公開。2本目「どこまで届くのか」の下書きを `docs/SNSと広報/投稿/note/` に置いた（12/4（金）公開。以後毎週金曜）。収益化の手続きの確認は済み、チップから始める） |
+| note | [#740](https://github.com/shin1007/chinjo-action/issues/740) | 4本公開済み（[note.com/chinjoaction](https://note.com/chinjoaction)。公開された4本の本文を `docs/SNSと広報/投稿/note/` に01〜04として取り込み済み）。収益化の手続きの確認は済み、チップから始める） |
 | 投稿の材料 | [#741](https://github.com/shin1007/chinjo-action/issues/741) | 0/3（下書きは書いた。運営者が型を選ぶ） |
 | 時間・フォロー | [#742](https://github.com/shin1007/chinjo-action/issues/742) | 閉じた（2026-12-02。手で出す前提のため。残りはボットの運用の Issue へ） |
 | 運用のきまり | [#743](https://github.com/shin1007/chinjo-action/issues/743) | 2/3（残り：二段階認証） |
