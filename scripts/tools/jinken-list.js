@@ -1,0 +1,104 @@
+// 人権関係団体・機関リストの TSV（docs/調査/人権関係団体・機関リスト/一覧.tsv）から、読む用の一覧.md を作る。
+// 実行：node scripts/tools/jinken-list.js（--check なら書き換えずに、古ければ終了コード1）
+// TSV が正本。一覧.md は手で直さない。サイトには載せない（リスト作りまで）。
+const fs = require('node:fs');
+const path = require('node:path');
+
+const DIR = path.join(__dirname, '..', '..', 'docs', '調査', '人権関係団体・機関リスト');
+const TSV = path.join(DIR, '一覧.tsv');
+const MD = path.join(DIR, '一覧.md');
+const COLS = ['id', '種類', '区分', '名称', '地域', '対応テーマ', '公式サイトURL', 'URL確認日', '問い合わせページURL', 'メール', 'フォーム', '電話', '相談窓口の概要', '相談窓口ページURL', '備考'];
+
+function parse(src = fs.readFileSync(TSV, 'utf8')) {
+  const lines = src.split(/\r?\n/).filter(Boolean);
+  const head = lines[0].split('\t');
+  const rows = lines.slice(1).map(l => Object.fromEntries(l.split('\t').map((v, i) => [head[i], v])));
+  return { head, rows, cells: lines.slice(1).map(l => l.split('\t')) };
+}
+
+const isUrl = s => /^https?:\/\/\S+$/.test(s);
+const isUnconfirmed = s => s.startsWith('未確認');
+const link = r => isUrl(r.公式サイトURL) ? `[${r.名称}](${r.公式サイトURL})` : r.名称;
+
+function contactCell(r) {
+  const out = [];
+  if (isUrl(r.問い合わせページURL)) out.push(`[問い合わせ](${r.問い合わせページURL})`); else if (r.問い合わせページURL) out.push(`問い合わせページ：${r.問い合わせページURL}`);
+  if (r.メール !== '不明' && r.メール) out.push(`メール：${r.メール.replace(/ /g, '、')}`); else out.push(`メール：${r.メール}`);
+  if (isUrl(r.フォーム)) out.push(`[フォーム](${r.フォーム})`); else out.push(`フォーム：${r.フォーム}`);
+  out.push(`電話：${r.電話}`);
+  return out.join('<br>');
+}
+
+function table(rows) {
+  const h = '| 名称 | テーマ | 問い合わせ先 | 相談窓口の概要 | 備考 |';
+  const lines = [h, '|---|---|---|---|---|'];
+  for (const r of rows) {
+    const sum = [r.相談窓口の概要, isUrl(r.相談窓口ページURL) ? `[窓口のページ](${r.相談窓口ページURL})` : ''].filter(Boolean).join('<br>');
+    const note = r.備考.replace(/(https?:\/\/\S+)/g, '<$1>');
+    lines.push(`| ${link(r)}（${r.id}） | ${r.対応テーマ.replace(/\|/g, '、')} | ${contactCell(r)} | ${sum} | ${note} |`);
+  }
+  return lines.join('\n');
+}
+
+function count(rows, key) { const m = {}; for (const r of rows) m[r[key]] = (m[r[key]] || 0) + 1; return m; }
+
+function render() {
+  const { rows } = parse();
+  const unconf = rows.filter(r => isUnconfirmed(r.公式サイトURL));
+  const byKind = count(rows, '種類'), byKu = count(rows, '区分');
+  const themes = {};
+  for (const r of rows) for (const t of r.対応テーマ.split('|')) themes[t] = (themes[t] || 0) + 1;
+  const fmt = o => Object.entries(o).map(([k, v]) => `${k} ${v}`).join('、');
+  const sec = (title, filt) => `## ${title}\n\n${table(rows.filter(filt))}\n`;
+  return `# 人権関係団体・機関リスト（第1版）
+
+陳情の提出先・要望先、連携・周知先、サイトに載せる相談先に使うための、人権に関わる団体・機関の一覧。**サイトにはまだ載せていない**（リスト作りまで）。正本は [一覧.tsv](一覧.tsv)（タブ区切り・UTF-8）で、この一覧.md は \`node scripts/tools/jinken-list.js\` が TSV から作る（手で直さない。\`npm test\` が古さを見つける）。
+
+- 作成日：2026-12-24。URLは、この日に本文だけを取得して開けたもの（HTTP 200、転送後のURLを書いた）だけを書いた。開けなかったものは URL を書かず「未確認（U-番号）」とし、試したURLと理由は [一次資料に当たれていない資料.md](../一次資料に当たれていない資料.md) の U-064・U-065・U-066 に残した。
+- 件数（${rows.length}件）：種類別 ${fmt(byKind)}／区分別 ${fmt(byKu)}／公式サイトURLが未確認 ${unconf.length}件。テーマ別（複数に数える）：${fmt(themes)}。
+- 「未確認」は、ページを開けず確かめられなかったもの。「不明」は、ページは開けたが、確認したページ（公式サイトのページと、そこから辿った問い合わせのリンク先）に載っていなかったもの。「記載なし」とは言い切れない。
+- メール・フォーム・電話は、公式ページから機械的に抜いた値。担当課の直通とは限らず（県庁の代表番号が先に出ることがある）、サイト全体の問い合わせ先のこともある。使う前に当該ページで確かめること。メールのうち webmaster・広報・メルマガの宛先は除いたが、取りこぼしがありうる。フォームは、入力欄（textarea）のあるページだけを書いた。
+- 男女共同参画の担当課・センターの名称・住所・電話は、内閣府男女共同参画局の一覧（[担当部署](https://www.gender.go.jp/policy/chihou_renkei/pref_tantou.html)・[総合的な施設](https://www.gender.go.jp/policy/chihou_renkei/pref_shisetsu.html)）による。各 URL は、その一覧の「リンク」ページから辿った先。
+- 都道府県の人権担当部署は、各県の公式サイトのトップページと分野ページから、人権のページを機械的に探して決めた。部署名が県のページに書いてあるものは部署名、分野のページだけのものは「（…の分野ページ）」と書いた。担当課の確認は、県のページで行うこと。
+- 対応テーマ：人権一般・男女共同参画・DV・性暴力・子ども・親子・男性支援・ひとり親・障害・外国人・司法・陳情・請願の提出先。
+- 範囲の外：市区町村、民間企業、個人。次に広げるなら、政令指定都市・中核市の人権担当課と男女共同参画センター、各地の弁護士会・社会福祉協議会、当事者団体の都道府県組織。
+
+${sec('1. 国の機関', r => r.種類 === '国')}
+${sec('2. 専門職団体', r => r.種類 === '専門職団体')}
+${sec('3. 全国規模のNPO・当事者団体など', r => r.種類 === 'NPO等')}
+${sec('4. 都道府県の人権担当部署', r => r.区分 === '人権担当部署')}
+${sec('5. 都道府県の男女共同参画担当課', r => r.区分 === '男女共同参画担当課')}
+${sec('6. 都道府県の男女共同参画センター', r => r.区分 === '男女共同参画センター')}`;
+}
+
+function validate() {
+  const { head, rows, cells } = parse();
+  const errors = [];
+  if (head.join('\t') !== COLS.join('\t')) errors.push('列の並びが違う');
+  const ids = new Set();
+  rows.forEach((r, i) => {
+    const w = `${r.id || i + 2}`;
+    if (cells[i].length !== COLS.length) errors.push(`${w}：列の数が違う`);
+    if (ids.has(r.id)) errors.push(`${w}：id が重なっている`); ids.add(r.id);
+    if (!['国', '専門職団体', 'NPO等', '都道府県'].includes(r.種類)) errors.push(`${w}：種類が決まりにない`);
+    const u = r.公式サイトURL;
+    if (isUnconfirmed(u)) {
+      if (!/^未確認（U-\d{3}）$/.test(u)) errors.push(`${w}：未確認には（U-番号）を付ける`);
+      if (r.URL確認日) errors.push(`${w}：未確認なのに確認日がある`);
+    } else {
+      if (!/^https?:\/\/[^\s]+$/.test(u)) errors.push(`${w}：公式サイトURLが URL でも「未確認」でもない`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(r.URL確認日)) errors.push(`${w}：確認日がない`);
+    }
+    for (const k of ['問い合わせページURL', 'メール', 'フォーム', '電話', '相談窓口の概要']) if (/未確認/.test(r[k]) && !/（U-\d{3}）/.test(r[k])) errors.push(`${w}：${k}の未確認に番号がない`);
+    if (!r.対応テーマ) errors.push(`${w}：対応テーマが空`);
+  });
+  return errors;
+}
+
+if (require.main === module) {
+  const md = render();
+  if (process.argv.includes('--check')) {
+    if (!fs.existsSync(MD) || fs.readFileSync(MD, 'utf8') !== md) { console.error('一覧.md が古い。node scripts/tools/jinken-list.js'); process.exit(1); }
+  } else fs.writeFileSync(MD, md);
+}
+module.exports = { render, parse, validate, MD, TSV };
