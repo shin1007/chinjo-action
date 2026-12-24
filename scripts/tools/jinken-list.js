@@ -18,11 +18,6 @@ function parse(src = fs.readFileSync(TSV, 'utf8')) {
 
 const isUrl = s => /^https?:\/\/\S+$/.test(s);
 const isUnconfirmed = s => s.startsWith('未確認');
-const cell = (v, label) => {
-  if (!v) return '';
-  const parts = v.split(' ').filter(Boolean);
-  return parts.map(p => isUrl(p) ? `[${label || 'リンク'}](${p})` : p).join('<br>');
-};
 const link = r => isUrl(r.公式サイトURL) ? `[${r.名称}](${r.公式サイトURL})` : r.名称;
 
 function contactCell(r) {
@@ -34,8 +29,8 @@ function contactCell(r) {
   return out.join('<br>');
 }
 
-function table(rows, withRegion) {
-  const h = withRegion ? '| 名称 | テーマ | 問い合わせ先 | 相談窓口の概要 | 備考 |' : '| 名称 | テーマ | 問い合わせ先 | 相談窓口の概要 | 備考 |';
+function table(rows) {
+  const h = '| 名称 | テーマ | 問い合わせ先 | 相談窓口の概要 | 備考 |';
   const lines = [h, '|---|---|---|---|---|'];
   for (const r of rows) {
     const sum = [r.相談窓口の概要, isUrl(r.相談窓口ページURL) ? `[窓口のページ](${r.相談窓口ページURL})` : ''].filter(Boolean).join('<br>');
@@ -54,7 +49,7 @@ function render() {
   const themes = {};
   for (const r of rows) for (const t of r.対応テーマ.split('|')) themes[t] = (themes[t] || 0) + 1;
   const fmt = o => Object.entries(o).map(([k, v]) => `${k} ${v}`).join('、');
-  const sec = (title, filt, withRegion) => `## ${title}\n\n${table(rows.filter(filt), withRegion)}\n`;
+  const sec = (title, filt) => `## ${title}\n\n${table(rows.filter(filt))}\n`;
   return `# 人権関係団体・機関リスト（第1版）
 
 陳情の提出先・要望先、連携・周知先、サイトに載せる相談先に使うための、人権に関わる団体・機関の一覧。**サイトにはまだ載せていない**（リスト作りまで）。正本は [一覧.tsv](一覧.tsv)（タブ区切り・UTF-8）で、この一覧.md は \`node scripts/tools/jinken-list.js\` が TSV から作る（手で直さない。\`npm test\` が古さを見つける）。
