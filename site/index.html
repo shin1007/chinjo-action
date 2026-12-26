@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#252b2f" media="(prefers-color-scheme: dark)">
-<title>陳情アクション｜地方議会への陳情書をつくる</title>
-<meta name="description" content="地方議会への陳情・請願を、誰でも簡単に作成・提出できるサイトです。子どもを守る・男女平等・日本人を守る・司法・健康・税と教育の陳情を選べます。">
+<title>陳情アクション｜議会・役所・議員に声を届ける</title>
+<meta name="description" content="議会・役所・議員・パブコメ。目的から選んで、地元の議会などに声を届けられるサイトです。陳情・請願、意見書（役所への要望）、議員への手紙、パブコメの4つの方法を、選択肢を選んでつくれます。">
 <link rel="canonical" href="https://chinjo-action.vercel.app/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/","inLanguage":"ja","description":"子どもを守る・男女平等・日本人を守る・司法・健康・税と教育の6つのテーマから、地方議会への陳情書・要望書や議員への手紙を、選択肢を選んでつくれます。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/","inLanguage":"ja","description":"議会・役所・議員・パブコメ。目的から選んで、地元の議会などに声を届けられるサイトです。陳情・請願、意見書（役所への要望）、議員への手紙、パブコメの4つの方法を、選択肢を選んでつくれます。"}</script>
 <meta property="og:site_name" content="陳情アクション">
 <meta property="og:title" content="陳情アクション">
-<meta property="og:description" content="子どもを守る・男女平等・日本人を守る・司法・健康・税と教育の6つのテーマから、地方議会への陳情書・要望書や議員への手紙を、選択肢を選んでつくれます。">
+<meta property="og:description" content="議会・役所・議員・パブコメ。目的から選んで、地元の議会などに声を届けられるサイトです。陳情・請願、意見書（役所への要望）、議員への手紙、パブコメの4つの方法を、選択肢を選んでつくれます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chinjo-action.vercel.app/">
 <meta property="og:image" content="https://chinjo-action.vercel.app/og-image.png">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=e716fb22">
+<link rel="stylesheet" href="/css/style.css?v=9e940e2d">
 <link rel="stylesheet" href="/css/top.css?v=38bdbac9">
 </head>
 <body>
@@ -43,12 +43,12 @@
     <a href="/" class="logo">陳情アクション</a>
 
     <nav class="primary-nav" aria-label="主要メニュー">
-      <a href="/#themes">つくる</a>
-      <a href="/kodomo/guide">出し方</a>
-      <a href="/public-comment" title="パブリックコメント">パブコメ</a>
+      <a href="/chinjo" title="陳情・請願">陳情・請願</a>
+      <a href="/iken" title="意見書（役所への要望）">意見書</a>
+      <a href="/letter" title="議員への手紙">手紙</a>
+      <a href="/public-comment" title="パブコメ（意見募集）">パブコメ</a>
       <a href="/about">しくみ</a>
       <a href="/trouble#support">支える</a>
-      <a href="/search">さがす</a>
     </nav>
   </div>
 </header>
@@ -57,11 +57,23 @@
 <section class="hero">
   <div class="wrap">
     <h1>500円以内で、議会に声を届けよう</h1>
-    <p class="hero-lead">気になっている国内の問題を、地元の議会に正式に届ける。</p>
-    <p class="small hero-cost-note">500円以内は、1つの議会に<b>5件以内</b>を郵送する場合の目安です（1件約270円、5件約480円、<b>10件は約680円</b>。持参なら10件で約330円＋交通費。<a href="#cost">内訳</a>）。</p>
+    <p class="hero-lead">気になっている国内の問題を、地元の議会・役所・議員に、正式に届ける。</p>
+    <p class="small hero-cost-note">500円以内は、陳情を1つの議会に<b>5件以内</b>郵送する場合の目安です（1件約270円、5件約480円、<b>10件は約680円</b>。持参なら10件で約330円＋交通費。<a href="#cost">内訳</a>）。</p>
     <p class="small">運営は個人です（団体・政党とは関係ありません。<a href="/about" class="nw">しくみと運営者</a>）。</p>
+<!-- part:pillar-choose（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
+    <nav class="pillar-choose" aria-labelledby="pillar-choose-h">
+      <h2 id="pillar-choose-h">どれを選ぶ？ 目的から選べます</h2>
+      <ul class="pillar-grid">
+        <li class="pillar-card"><a href="/chinjo"><span class="pillar-no">1</span><span class="pillar-goal">ルールや予算を変えてほしい</span><b class="pillar-name">陳情・請願</b><span class="pillar-who">届く先：議会（議長あて）</span></a></li>
+        <li class="pillar-card"><a href="/iken"><span class="pillar-no">2</span><span class="pillar-goal">役所のやり方を、担当部署の判断で直せる範囲で直してほしい</span><b class="pillar-name">意見書（役所への要望）</b><span class="pillar-who">届く先：市区町村長・知事と、担当の部署</span></a></li>
+        <li class="pillar-card"><a href="/letter"><span class="pillar-no">3</span><span class="pillar-goal">議員に知ってほしい・請願の紹介議員になってほしい</span><b class="pillar-name">議員への手紙</b><span class="pillar-who">届く先：議員ひとり</span></a></li>
+        <li class="pillar-card"><a href="/public-comment"><span class="pillar-no">4</span><span class="pillar-goal">募集中の計画や条例案に、言いたいことがある</span><b class="pillar-name">パブコメ（意見募集）</b><span class="pillar-who">届く先：案を出した国の省庁・自治体</span></a></li>
+      </ul>
+    </nav>
+<!-- /part:pillar-choose -->
     <div id="themes" class="hero-themes">
-      <h2>テーマを選んでつくる</h2>
+      <h2>陳情・請願：テーマを選んでつくる</h2>
+      <p class="small">いちばん多く使われる入口です。説明は<a href="/chinjo">陳情・請願のページ</a>にあります。</p>
       <ul class="theme-list">
         <li><a href="/kodomo/make">子どもを守る<small>離婚前後の親子・連れ去り・養育費</small></a></li>
         <li><a href="/dansei/make">男女平等<small>男性への相談と支援・制度の男女差</small></a></li>
@@ -79,8 +91,9 @@
         <p><button type="button" id="itemListAll" class="btn btn-small" aria-expanded="false" aria-controls="itemSearchResults">陳情の内容のあらましを見る</button></p>
         <ul id="itemSearchResults" class="item-search-results"></ul>
       </div>
-      <p class="hero-sub small">陳情書のほかに、要望書・議員への手紙にも作成画面で切り替えられます（<a href="#compare">違い</a>）。</p>
+      <p class="hero-sub small">役所への要望は<a href="/iken">意見書</a>、議員への連絡は<a href="/letter">議員への手紙</a>、募集中の案への意見は<a href="/public-comment">パブコメ</a>へ。違いは<a href="#compare">表</a>にもまとめています。</p>
     </div>
+    <h2 class="lead-steps-h">陳情・請願を出すまでの流れ</h2>
     <ol class="lead-steps">
       <li><b>内容を選ぶ</b>（テーマを1つに決めて、内容は3つまでに絞るのがおすすめです）</li>
       <li><b>住所・氏名を入れる</b>（このサイトのサーバーには送られません）</li>
@@ -222,7 +235,7 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap"><nav class="footer-links" aria-label="サイトの案内"><a href="/about">しくみと運営者</a><a href="/trouble">困っていること</a><a href="/trouble#support">支える</a><a href="/feedback">ご意見・質問</a><a href="/public-comment">募集中のパブコメ</a><a href="/kaito">通った要望</a><a href="/privacy">情報の扱い・Cookie</a><a href="https://x.com/chinjoaction" target="_blank" rel="noopener">X（更新情報）</a><a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">GitHub（改善の提案も）</a></nav>
+  <div class="wrap"><nav class="footer-links" aria-label="サイトの案内"><a href="/about">しくみと運営者</a><a href="/trouble">困っていること</a><a href="/trouble#support">支える</a><a href="/feedback">ご意見・質問</a><a href="/public-comment">募集中のパブコメ</a><a href="/search">さがす</a><a href="/kaito">通った要望</a><a href="/privacy">情報の扱い・Cookie</a><a href="https://x.com/chinjoaction" target="_blank" rel="noopener">X（更新情報）</a><a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">GitHub（改善の提案も）</a></nav>
     <p class="small">本サイトは、運営者個人が運営する（団体ではありません）、市民による政策提言のための情報提供サイトです。「全国陳情アクション」など、名前の近い団体・アカウントとは関係ありません。法的助言を行うものではありません。</p></div>
   <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="2026-12-17">2026年12月17日</time></p></div>
 </footer>

@@ -773,3 +773,22 @@ a[target="_blank"]::after { content: none; }
 .site-footer .credit { margin: var(--space-1) 0 0; }
 .footer-links a { padding: 0 6px; font-size: var(--font-size-xs); }
 .site-footer .page-reviewed { margin-top: var(--space-1); }
+
+/* 4本柱（陳情・請願／意見書／議員への手紙／パブコメ）の案内。トップの「どれを選ぶ？」・各入口の3つの説明・「ほかの届け方」。色・余白は上の変数だけを使う */
+.pillar-grid { list-style: none; margin: var(--space-3) 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-3); }
+.pillar-card a { display: grid; gap: var(--space-1); height: 100%; padding: var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); color: var(--ink); text-decoration: none; }
+.pillar-card a:hover, .pillar-card a:focus-visible { border-color: var(--main); }
+.pillar-no { justify-self: start; min-width: 1.6em; padding: 0 var(--space-2); border-radius: var(--radius-s); background: var(--accent-soft); color: var(--main-dark); font-weight: 700; text-align: center; }
+.pillar-goal { font-size: var(--font-size-m); font-weight: 700; line-height: var(--lh-normal); }
+.pillar-name { color: var(--main-dark); font-size: var(--font-size-l); }
+.pillar-who { color: var(--muted); font-size: var(--font-size-s); }
+.pillar-lead { font-size: var(--font-size-l); line-height: var(--lh-normal); }
+.pillar-facts { display: grid; gap: var(--space-2); margin: var(--space-3) 0; }
+.pillar-facts > div { padding: var(--space-3) var(--space-4); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--radius-m); }
+.pillar-facts dt { margin: 0 0 var(--space-1); color: var(--main-dark); font-weight: 700; }
+.pillar-facts dd { margin: 0; line-height: var(--lh-normal); }
+.pillar-others { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.pillar-others ul { padding-left: 1.2em; }
+.pillar-others li { margin: var(--space-2) 0; }
+.pillar-line { margin: var(--space-3) 0; padding: var(--space-3) var(--space-4); border-left: 4px solid var(--main); background: var(--surface); }
+@media (min-width: 720px) { .pillar-facts { grid-template-columns: repeat(3, 1fr); } }
