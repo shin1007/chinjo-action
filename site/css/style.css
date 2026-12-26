@@ -795,3 +795,16 @@ a[target="_blank"]::after { content: none; }
 .pillar-others li { margin: var(--space-2) 0; }
 .pillar-line { margin: var(--space-3) 0; padding: var(--space-3) var(--space-4); border-left: 4px solid var(--main); background: var(--surface); }
 @media (min-width: 720px) { .pillar-facts { grid-template-columns: repeat(3, 1fr); } }
+/* トップの4本柱（2026-12-27）：4枚を同じ大きさ・同じ中身の並びにする。色・余白は変数で共通化 */
+.pillar-choose h2 { margin: var(--space-5) 0 var(--space-2); font-size: var(--font-size-xl); }
+.pillar-choose-lead { margin: 0 0 var(--space-3); color: var(--muted); word-break: auto-phrase; text-wrap: balance; }
+.hero-lead { word-break: auto-phrase; text-wrap: balance; }
+.pillar-card a { text-align: left; align-content: start; }
+.pillar-desc, .pillar-cost { font-size: var(--font-size-s); line-height: var(--lh-normal); }
+.pillar-cost { color: var(--muted); }
+.pillar-go { margin-top: var(--space-1); color: var(--main-dark); font-weight: 700; }
+.pillar-compare-link { text-align: center; }
+.section-kicker { margin: 0 0 var(--space-1); color: var(--main-dark); font-size: var(--font-size-s); font-weight: 700; letter-spacing: 0.06em; }
+.hero-chinjo { padding: var(--space-8) 0; background: var(--bg); }
+.hero-chinjo .wrap { max-width: var(--w-text); }
+@media (min-width: 801px) { .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

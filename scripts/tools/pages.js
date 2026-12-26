@@ -95,10 +95,12 @@ const PILLARS = JSON.parse(read(path.join(ROOT, 'templates', 'pillars.json')));
 const pillarChoose = () => [
   '<!-- part:pillar-choose（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->',
   '    <nav class="pillar-choose" aria-labelledby="pillar-choose-h">',
-  '      <h2 id="pillar-choose-h">どれを選ぶ？ 目的から選べます</h2>',
+  '      <h2 id="pillar-choose-h">4つの方法から、目的に合うものを選ぶ</h2>',
+  '      <p class="pillar-choose-lead">伝えたい相手と目的で、方法が変わります。4つは並んだ選択肢で、どれが上ということはありません。</p>',
   '      <ul class="pillar-grid">',
-  ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span></a></li>`),
+  ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-desc">${p.lead}</span><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span><span class="pillar-cost">お金と手間：${p.cost}</span><span class="pillar-go">この方法を見る →</span></a></li>`),
   '      </ul>',
+  '      <p class="pillar-compare-link small">迷ったときは、<a href="#compare">7つの手段の違いをまとめた表</a>を見てください。</p>',
   '    </nav>',
   '<!-- /part:pillar-choose -->',
 ].join('\n');
