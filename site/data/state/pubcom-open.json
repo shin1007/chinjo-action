@@ -2138,12 +2138,6 @@
   ],
   "愛知県/@": [
    {
-    "title": "「あいち観光戦略2027-2030(仮称)」(案)",
-    "url": "http://www.pref.aichi.jp/press-release/publiccomment2027-2030.html",
-    "deadline": "2026-12-26",
-    "first_seen": "2026-12-01"
-   },
-   {
     "title": "あいち交通ビジョン-第二次愛知県地域公共交通計画-（案）",
     "url": "http://www.pref.aichi.jp/soshiki/kotsu/ikenbosyu26.html",
     "deadline": "2027-01-10",
@@ -3704,14 +3698,6 @@
     "first_seen": "2026-12-14"
    }
   ],
-  "茨城県/つくばみらい市": [
-   {
-    "title": "つくばみらい市地区計画の区域内における建築物の制限に関する条例の一部を改正する条例（案）",
-    "url": "https://www.city.tsukubamirai.lg.jp/gyousei/public-comment/r08/page007995.html",
-    "deadline": "2026-12-26",
-    "first_seen": "2026-12-01"
-   }
-  ],
   "茨城県/つくば市": [
    {
     "title": "意見募集している案件",
@@ -3954,12 +3940,6 @@
   ],
   "長野県/@": [
    {
-    "title": "長野県出資等外郭団体「改革基本方針」の改訂（案）について",
-    "url": "https://www.pref.nagano.lg.jp/gyokaku/kensei/soshiki/soshiki/gaikaku/hoshin/r8hoshin-pub.html",
-    "deadline": "2026-12-26",
-    "first_seen": "2026-12-01"
-   },
-   {
     "title": "令和10年度からの建設工事入札参加資格における審査項目の見直し（案）に対するご意見について",
     "url": "https://www.pref.nagano.lg.jp/gijukan/kensei/nyusatsu/koji/2026public-comment.html",
     "deadline": "2027-01-05",
@@ -4084,14 +4064,6 @@
     "url": "https://www.city.aomori.aomori.jp/shisei/kouchou/1006880/1006882/1011596.html",
     "deadline": "2026-12-31",
     "first_seen": "2026-12-13"
-   }
-  ],
-  "静岡県/伊豆の国市": [
-   {
-    "title": "第3次伊豆の国市子ども読書活動推進計画（案）に対するパブリックコメント",
-    "url": "https://www.city.izunokuni.shizuoka.jp/tosyo/manabi/toshokan/dai3jikodomodokusyosuishinnkeikakupaburikku.html",
-    "deadline": "2026-12-26",
-    "first_seen": "2026-12-01"
    }
   ],
   "静岡県/沼津市": [
@@ -4237,5 +4209,5 @@
    }
   ]
  },
- "checked": "2026-12-26"
+ "checked": "2026-12-27"
 }
