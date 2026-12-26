@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#252b2f" media="(prefers-color-scheme: dark)">
-<title>議員への手紙をつくる｜陳情アクション</title>
+<title>議員への手紙｜紹介議員のお願いにも｜陳情アクション</title>
 <meta name="description" content="地方議員へ制度や運用の課題を伝える手紙を、入力内容をサイトのサーバーに送らずに作成できます。陳情書に書けない事情や、紹介議員のお願いにも使えます。">
 <link rel="canonical" href="https://chinjo-action.vercel.app/letter">
 <meta property="og:site_name" content="陳情アクション">
@@ -20,9 +20,9 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=e716fb22">
+<link rel="stylesheet" href="/css/style.css?v=9e940e2d">
 <link rel="stylesheet" href="/css/app.css?v=c7663ac5">
-<script type="application/ld+json" data-auto>{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"議員への手紙をつくる｜陳情アクション","description":"地方議員へ制度や運用の課題を伝える手紙を、入力内容をサイトのサーバーに送らずに作成できます。陳情書に書けない事情や、紹介議員のお願いにも使えます。","url":"https://chinjo-action.vercel.app/letter","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"議員への手紙をつくる","item":"https://chinjo-action.vercel.app/letter"}]}]}</script>
+<script type="application/ld+json" data-auto>{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"議員への手紙｜紹介議員のお願いにも｜陳情アクション","description":"地方議員へ制度や運用の課題を伝える手紙を、入力内容をサイトのサーバーに送らずに作成できます。陳情書に書けない事情や、紹介議員のお願いにも使えます。","url":"https://chinjo-action.vercel.app/letter","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"議員への手紙","item":"https://chinjo-action.vercel.app/letter"}]}]}</script>
 </head>
 <body data-skip-data-check="true">
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -42,12 +42,12 @@
     </details>
     <a href="/" class="logo">陳情アクション</a>
     <nav class="primary-nav" aria-label="主要メニュー">
-      <a href="/#themes" aria-current="true">つくる</a>
-      <a href="/kodomo/guide">出し方</a>
-      <a href="/public-comment" title="パブリックコメント">パブコメ</a>
+      <a href="/chinjo" title="陳情・請願">陳情・請願</a>
+      <a href="/iken" title="意見書（役所への要望）">意見書</a>
+      <a href="/letter" title="議員への手紙" aria-current="page">手紙</a>
+      <a href="/public-comment" title="パブコメ（意見募集）">パブコメ</a>
       <a href="/about">しくみ</a>
       <a href="/trouble#support">支える</a>
-      <a href="/search">さがす</a>
     </nav>
   </div>
 </header>
@@ -58,6 +58,23 @@
     <p class="hero-crumb"><a href="/">陳情アクション</a><span class="sep" aria-hidden="true">＞</span><b aria-current="page">議員への手紙</b></p>
     <h1>議員への手紙をつくる</h1>
     <noscript><p class="notice"><strong>JavaScript が使えない設定になっています。</strong>手紙の作成は JavaScript で動きます。ブラウザの設定で JavaScript を有効にして、開き直してください。</p></noscript>
+<!-- part:pillar-facts（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
+<p class="pillar-lead">議員ひとりに、事情や考えを伝えます。請願を出すときに必要な「紹介議員」のお願いにも使えます。</p>
+<dl class="pillar-facts">
+  <div><dt>誰に届くか</dt><dd>議員ひとり。手紙は公開されません。</dd></div>
+  <div><dt>何が起きるか</dt><dd>議員が読みます。返事や対応は議員しだいで、正式な手続ではありません。</dd></div>
+  <div><dt>お金と手間</dt><dd>手紙を作るのは無料です。メールなら無料、郵送なら切手代がかかります。</dd></div>
+</dl>
+<!-- /part:pillar-facts -->
+    <section class="pillar-line" aria-labelledby="shokai-h">
+      <h2 id="shokai-h">請願には紹介議員が要ります。手紙で頼めます</h2>
+      <ul>
+        <li><b>請願</b>は、議員の紹介がないと出せません。紹介議員は、請願を議会に取り次ぐ議員です。</li>
+        <li><b>陳情</b>は、紹介議員なしで、誰でも出せます（<a href="/chinjo#which">陳情と請願の違い</a>）。</li>
+        <li>流れ：①請願にすると決める → ②地元の議会の議員を探し、下の手紙の「お願いしたいこと」で紹介議員のお願いを選ぶ → ③引き受けてくれたら、議員が請願書に名前を書く → ④請願書を議会に出す。</li>
+        <li>引き受けるかどうかは議員が決めます。断られることもあるので、複数の議員に頼んでかまいません。</li>
+      </ul>
+    </section>
     <p class="lead-sm">制度や運用の課題を、地域の議員へ丁寧に伝える手紙です。陳情書とは別に、かんたんに作成できます。</p>
     <p class="privacy">入力内容はこのサイトのサーバーに送信・保存されません。</p>
 
@@ -126,11 +143,22 @@
         <p>郵送：事務所または議会事務局（名簿の住所）／メール：公開アドレスがある場合のみ／X：公開アカウントへ。長文は貼らず、趣旨と「詳細は手紙で」程度に／FAX：名簿に載っている場合</p>
       </div>
     </section>
+<!-- part:pillar-others（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
+<nav class="pillar-others" aria-labelledby="pillar-others-h">
+  <h2 id="pillar-others-h">ほかの届け方</h2>
+  <ul>
+    <li><a href="/chinjo"><b>陳情・請願</b></a>：ルールや予算を変えてほしい</li>
+    <li><a href="/iken"><b>意見書（役所への要望）</b></a>：役所のやり方を、担当部署の判断で直せる範囲で直してほしい</li>
+    <li><a href="/public-comment"><b>パブコメ（意見募集）</b></a>：募集中の計画や条例案に、言いたいことがある</li>
+    <li><a href="/#compare">7つの手段の違いの表</a>も、トップページにあります。</li>
+  </ul>
+</nav>
+<!-- /part:pillar-others -->
   </div>
 </section>
 </main>
 <footer class="site-footer">
-  <div class="wrap"><nav class="footer-links" aria-label="サイトの案内"><a href="/about">しくみと運営者</a><a href="/trouble">困っていること</a><a href="/trouble#support">支える</a><a href="/feedback">ご意見・質問</a><a href="/public-comment">募集中のパブコメ</a><a href="/kaito">通った要望</a><a href="/privacy">情報の扱い・Cookie</a><a href="https://x.com/chinjoaction" target="_blank" rel="noopener">X（更新情報）</a><a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">GitHub（改善の提案も）</a></nav>
+  <div class="wrap"><nav class="footer-links" aria-label="サイトの案内"><a href="/about">しくみと運営者</a><a href="/trouble">困っていること</a><a href="/trouble#support">支える</a><a href="/feedback">ご意見・質問</a><a href="/public-comment">募集中のパブコメ</a><a href="/search">さがす</a><a href="/kaito">通った要望</a><a href="/privacy">情報の扱い・Cookie</a><a href="https://x.com/chinjoaction" target="_blank" rel="noopener">X（更新情報）</a><a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">GitHub（改善の提案も）</a></nav>
     <p class="small">本サイトは、運営者個人が運営する（団体ではありません）、市民による政策提言のための情報提供サイトです。「全国陳情アクション」など、名前の近い団体・アカウントとは関係ありません。法的助言を行うものではありません。</p></div>
   <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="2026-12-03">2026年12月3日</time></p></div>
 </footer>

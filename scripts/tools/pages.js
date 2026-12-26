@@ -1,6 +1,6 @@
 // 1. templates/ のページから、テーマごとのページ（kodomo/labels.html など）を作る。
 //    テーマの間で名前と URL しか違わないページだけをここで作る。index.html・guide.html・refs.html は中身がテーマごとに違うので、直接直す。
-// 2. 全ページに共通の部品（ヘッダーのテーマ切り替えと5項目のメニュー、現在地のパンくず、フッター）を、ここに書いた1つの形にそろえる。
+// 2. 全ページに共通の部品（ヘッダーのテーマ切り替えと6項目のメニュー、現在地のパンくず、フッター）を、ここに書いた1つの形にそろえる。
 //    部品を直すときは、このファイルの themeNav・primaryNav・crumb・footer を直して実行する（HTML を1ページずつ直さない）。
 // 3. フッターのいちばん下に「このページの内容を最後に確かめた日」を出す。日付は templates/reviewed.json に、ページの URL ごとに書く。
 //    ページの文面・事実・数字・リンクを一次資料で確かめ直したら、その日付に直して実行する（ファイルを変えただけでは直さない）。
@@ -57,7 +57,7 @@ function render(page, theme) {
 const DISCLAIMER = '本サイトは、運営者個人が運営する（団体ではありません）、市民による政策提言のための情報提供サイトです。「全国陳情アクション」など、名前の近い団体・アカウントとは関係ありません。法的助言を行うものではありません。';
 const FOOTER_LINKS = [
   ['/about', 'しくみと運営者'], ['/trouble', '困っていること'], ['/trouble#support', '支える'], ['/feedback', 'ご意見・質問'],
-  ['/public-comment', '募集中のパブコメ'], ['/kaito', '通った要望'], ['/privacy', '情報の扱い・Cookie'],
+  ['/public-comment', '募集中のパブコメ'], ['/search', 'さがす'], ['/kaito', '通った要望'], ['/privacy', '情報の扱い・Cookie'],
   ['https://x.com/chinjoaction', 'X（更新情報）', true], ['https://github.com/shin1007/chinjo-action', 'GitHub（改善の提案も）', true],
 ];
 const footer = (credit, reviewed) => [
@@ -68,20 +68,16 @@ const footer = (credit, reviewed) => [
   '</footer>',
 ].filter(Boolean).join('\n');
 
-// ヘッダーの右側のメニュー（つくる・出し方・パブコメ・しくみ・支える）。全ページ5項目で、移動しても増減しない
-// テーマの外のページ（トップ・/about など）では、つくる＝トップのテーマ一覧、出し方＝出し方ガイド（どのテーマのものも共通の内容が中心）
+// ヘッダーの右側のメニュー（4本柱：陳情・請願／手紙／意見書／パブコメ、と しくみ・支える）。全ページ6項目で、移動しても増減しない
+// 4本柱の入口は /chinjo・/letter・/iken・/public-comment。テーマのページ・出し方・おまかせ・受け付け方は「陳情・請願」、通った要望は「意見書」に属する
 // いま開いているページが属する項目に aria-current を付ける（そのページ自体なら "page"、同じ分類の別ページなら "true"）
-const NAV_OF = { make: 'make', labels: 'make', easy: 'make', refs: 'make', world: 'make', guide: 'guide' };
-const NAV_OF_TOP = { letter: 'make', omakase: 'make', kakunin: 'guide', 'public-comment': 'pubcom', kaito: 'pubcom', about: 'about', privacy: 'about', horitsu: 'about', unei: 'about', feedback: 'about', search: 'search', trouble: 'support', coverage: 'support', 'trouble-sources': 'support', ouen: 'support' };
+const NAV_OF = { make: 'chinjo', labels: 'chinjo', easy: 'chinjo', refs: 'chinjo', world: 'chinjo', guide: 'chinjo' };
+const NAV_OF_TOP = { chinjo: 'chinjo', iken: 'iken', letter: 'letter', omakase: 'chinjo', kakunin: 'chinjo', 'public-comment': 'pubcom', kaito: 'iken', about: 'about', privacy: 'about', horitsu: 'about', unei: 'about', feedback: 'about', search: 'search', trouble: 'support', coverage: 'support', 'trouble-sources': 'support', ouen: 'support' };
 const primaryNav = (info) => {
-  const t = info.theme ? info.theme.id : 'kodomo';
   const items = [
-    ['make', info.theme ? `/${t}/make` : '/#themes', 'つくる'],
-    ['guide', `/${t}/guide`, '出し方'],
-    ['pubcom', '/public-comment', 'パブコメ', ' title="パブリックコメント"'],
+    ...PILLARS.map((p) => [p.key, p.href, p.nav, ` title="${p.name}"`]),
     ['about', '/about', 'しくみ'],
     ['support', '/trouble#support', '支える'],
-    ['search', '/search', 'さがす'],
   ];
   return [
     '    <nav class="primary-nav" aria-label="主要メニュー">',
@@ -93,11 +89,47 @@ const primaryNav = (info) => {
   ].join('\n');
 };
 
+// 4本柱（陳情・請願／意見書／議員への手紙／パブコメ）。名前・目的・「誰に届くか・何が起きるか・お金と手間」は templates/pillars.json の1か所に書く。
+// ヘッダーのメニュー・トップの「どれを選ぶ？」・各入口ページの3つの説明・「ほかの届け方」は、すべてここから作る
+const PILLARS = JSON.parse(read(path.join(ROOT, 'templates', 'pillars.json')));
+const pillarChoose = () => [
+  '<!-- part:pillar-choose（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->',
+  '    <nav class="pillar-choose" aria-labelledby="pillar-choose-h">',
+  '      <h2 id="pillar-choose-h">どれを選ぶ？ 目的から選べます</h2>',
+  '      <ul class="pillar-grid">',
+  ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span></a></li>`),
+  '      </ul>',
+  '    </nav>',
+  '<!-- /part:pillar-choose -->',
+].join('\n');
+const pillarFacts = (p) => [
+  '<!-- part:pillar-facts（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->',
+  `<p class="pillar-lead">${p.lead}</p>`,
+  '<dl class="pillar-facts">',
+  `  <div><dt>誰に届くか</dt><dd>${p.who}</dd></div>`,
+  `  <div><dt>何が起きるか</dt><dd>${p.what}</dd></div>`,
+  `  <div><dt>お金と手間</dt><dd>${p.cost}</dd></div>`,
+  '</dl>',
+  '<!-- /part:pillar-facts -->',
+].join('\n');
+const pillarOthers = (self) => [
+  '<!-- part:pillar-others（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->',
+  '<nav class="pillar-others" aria-labelledby="pillar-others-h">',
+  '  <h2 id="pillar-others-h">ほかの届け方</h2>',
+  '  <ul>',
+  ...PILLARS.filter((p) => p.key !== self).map((p) => `    <li><a href="${p.href}"><b>${p.name}</b></a>：${p.goal}</li>`),
+  '    <li><a href="/#compare">7つの手段の違いの表</a>も、トップページにあります。</li>',
+  '  </ul>',
+  '</nav>',
+  '<!-- /part:pillar-others -->',
+].join('\n');
+
 // ページの種類（canonical の URL から決める）。テーマのページは /<テーマ>/<ページ>、項目のページは /<テーマ>/easy/<項目>
 const TOP_TITLES = {
   about: 'しくみと運営者', coverage: '人口カバー率', kaito: '通った要望を探す', kakunin: '議会への出し方を確かめる', letter: '議員への手紙',
   'public-comment': 'いま募集中のパブリックコメント', feedback: 'ご意見・質問', horitsu: '法律相談・代筆をしない理由', omakase: 'おまかせ郵送',
   ouen: '応援について', privacy: 'サイトの情報の扱い', trouble: '困っていること', 'trouble-sources': '一次資料が見つからないこと', unei: '運営が出したもの・出す予定',
+  chinjo: '陳情・請願', iken: '意見書（役所への要望）',
   404: 'ページが見つかりません', search: 'サイト内をさがす',
 };
 const THEME_TITLES = { make: '陳情書をつくる', labels: '郵送用の宛名ラベル', guide: '出し方ガイド', refs: '関連資料', easy: '陳情の内容のあらまし', world: '国際比較のデータ' };
@@ -116,10 +148,13 @@ function crumb(info) {
   const a = (h, t) => `<a href="${h}">${t}</a>`;
   const trail = [a('/', '陳情アクション')];
   if (info.theme) {
+    trail.push(a('/chinjo', '陳情・請願'));
     trail.push(`<span>${info.theme.label}</span>`);
     if (info.item) trail.push(a(`/${info.theme.id}/easy`, '陳情の内容のあらまし'));
     else trail.push(`<b aria-current="page">${THEME_TITLES[info.name]}</b>`);
   } else {
+    if (['omakase', 'kakunin'].includes(info.name)) trail.push(a('/chinjo', '陳情・請願'));
+    if (info.name === 'kaito') trail.push(a('/iken', '意見書'));
     if (info.name === 'coverage' || info.name === 'trouble-sources') trail.push(a('/trouble', info.name === 'coverage' ? '運営が困っていること' : '困っていること'));
     trail.push(`<b aria-current="page">${TOP_TITLES[info.name]}</b>`);
   }
@@ -216,6 +251,7 @@ const cssBundle = (info) => {
   if (info.theme) return ['make', 'labels'].includes(info.name) ? 'app' : null;
   if (info.path === '/') return 'top';
   if (['letter', 'omakase'].includes(info.name)) return 'app';
+  if (['chinjo', 'iken'].includes(info.name)) return null;
   if (['public-comment', 'kaito'].includes(info.name)) return 'pubcom';
   return info.name ? 'misc' : null;
 };
@@ -224,6 +260,9 @@ function withParts(html0) {
   const html = withJsonLd(withToc(html0, pageInfo(html0)), pageInfo(html0));
   const info = pageInfo(html);
   return html
+    .replace(/<!-- part:pillar-choose[\s\S]*?<!-- \/part:pillar-choose -->/, () => pillarChoose())
+    .replace(/<!-- part:pillar-facts[\s\S]*?<!-- \/part:pillar-facts -->/, (m) => { const p = PILLARS.find((x) => x.href === `/${info.name}`); return p ? pillarFacts(p) : m; })
+    .replace(/<!-- part:pillar-others[\s\S]*?<!-- \/part:pillar-others -->/, (m) => { const p = PILLARS.find((x) => x.href === `/${info.name}`); return p ? pillarOthers(p.key) : m; })
     .replace(/<!-- part:before（[\s\S]*?<!-- \/part:before -->/, () => BEFORE())
     .replace(/<!-- part:short-before[\s\S]*?<!-- \/part:short-before -->/, () => BEFORE_SHORT())
     .replace(/(<link rel="stylesheet" href="\/css\/style\.css[^>]*>)\n((?:<link rel="stylesheet" href="\/css\/(?:app|top|pubcom|misc)\.css[^>]*>\n)*)/, (_, base, old) => {

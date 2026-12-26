@@ -2,6 +2,13 @@
 
 > 地方議会・自治体に出す陳情書・要望書を作るサイト。陳情の文面・理由・参考資料と、調べた記録を Markdown・JSON で公開している。事実・数字・条文の誤りや、言い回しの点検（添削）を歓迎する。誤りは https://chinjo-action.vercel.app/feedback から伝えられる。
 
+## 4本柱の入口
+
+- [陳情・請願](https://chinjo-action.vercel.app/chinjo): 議会に出す。陳情と請願の違い、国への意見書、テーマ別の作成画面
+- [議員への手紙](https://chinjo-action.vercel.app/letter): 議員ひとりに伝える。請願の紹介議員のお願いにも
+- [意見書（役所への要望）](https://chinjo-action.vercel.app/iken): 市区町村長・知事に出す。担当部署の判断で直せる範囲
+- [パブコメ](https://chinjo-action.vercel.app/public-comment): 募集中の案に意見を出す
+
 ## 陳情書の文面
 
 - [資料の一覧](https://chinjo-action.vercel.app/docs/): docs/README.md。見本・調査・設計の全ファイルへのリンク
