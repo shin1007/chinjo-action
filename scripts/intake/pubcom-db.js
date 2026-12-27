@@ -16,6 +16,7 @@ const tags = require('./pubcom-tags.js');
 const ROOT = path.join(__dirname, '..', '..');
 const DB = path.join(ROOT, 'site/data/pubcom/items.jsonl');
 const OPEN = path.join(ROOT, 'site/data/pubcom/open.json');
+const COUNTS = path.join(ROOT, 'site/data/pubcom/counts.json');
 const OPEN_BY_ORG = path.join(ROOT, 'site/data/state/pubcom-open.json');
 
 const LEVELS = ['国', '都道府県', '市区町村', 'その他'];
@@ -143,16 +144,33 @@ function buildOpen(items, now = today()) {
   return { open: { checked: now, fields: tags.FIELD_NAMES, types: tags.TYPE_NAMES, items: list }, byOrg: { items: ordered, checked: now } };
 }
 
+// トップの地域入力が使う、募集中の締切だけの軽い一覧（open.json は大きいのでトップでは読まない）。
+// 国・その他は全員に関係する（nat）。都道府県は広域連合なら複数の県。市区町村は 県 → 市区町村名。
+// 件数は「締切が今日以降」を画面で数える（日がたっても古い件数にならないように、締切の日付を持つ）
+function buildCounts(list, now = today()) {
+  const out = { checked: now, nat: [], pref: {}, muni: {} };
+  for (const i of list) {
+    if (i.level === '国' || i.level === 'その他') out.nat.push(i.deadline);
+    else if (i.level === '都道府県') for (const p of (i.prefs && i.prefs.length ? i.prefs : [i.pref])) (out.pref[p] ||= []).push(i.deadline);
+    else ((out.muni[i.pref] ||= {})[i.org.replace(i.pref, '').trim()] ||= []).push(i.deadline);
+  }
+  out.nat.sort();
+  for (const v of Object.values(out.pref)) v.sort();
+  for (const m of Object.values(out.muni)) for (const v of Object.values(m)) v.sort();
+  return out;
+}
+
 function exportAll(now = today()) {
   const items = classify(load(), now);
   save(items);
   const { open, byOrg } = buildOpen(items, now);
   fs.writeFileSync(OPEN, JSON.stringify(open) + '\n');
   fs.writeFileSync(OPEN_BY_ORG, JSON.stringify(byOrg, null, 1) + '\n');
+  fs.writeFileSync(COUNTS, JSON.stringify(buildCounts(open.items, now)) + '\n');
   return { items, open, byOrg };
 }
 
-module.exports = { kouikiPrefs, assignKouiki, KOUIKI_PREFS, normTitle, cleanTitle, tags, LEVELS, SOURCES, GENERIC, NOT_YET, MAX_DAYS, DB, OPEN, OPEN_BY_ORG, today, makeId, fromOrgId, load, save, classify, upsert, buildOpen, exportAll };
+module.exports = { kouikiPrefs, assignKouiki, KOUIKI_PREFS, normTitle, cleanTitle, tags, LEVELS, SOURCES, GENERIC, NOT_YET, MAX_DAYS, DB, OPEN, COUNTS, buildCounts, OPEN_BY_ORG, today, makeId, fromOrgId, load, save, classify, upsert, buildOpen, exportAll };
 
 if (require.main === module) {
   const cmd = process.argv[2];

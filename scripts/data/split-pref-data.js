@@ -28,12 +28,14 @@ function load() {
 const pad = (i) => String(i + 1).padStart(2, '0');
 
 // 都道府県ごとの中身（書き出すものと、テストで比べるもの）
-function build(w = load()) {
+function build(w = load(), roster = JSON.parse(fs.readFileSync(path.join(DATA, 'roster.json'), 'utf8'))) {
   const prefOf = (k) => k.slice(0, k.indexOf('/'));
   return w.PREFS.map((pref) => {
     const d = {};
     for (const g of Object.keys(NESTED)) d[g] = w[g][pref] || {};
     for (const g of Object.keys(FLAT)) d[g] = Object.fromEntries(Object.entries(w[g]).filter(([k]) => prefOf(k) === pref));
+    // 議員名簿の公式ページ：1＝見つかっている、0＝探したが見つかっていない（鍵がない＝まだ探していない）。トップの地域入力が使う（roster.json の本体は読まない）
+    d.ROSTER = Object.fromEntries(Object.entries(roster).filter(([k]) => prefOf(k) === pref).map(([k, v]) => [k, v && v.url ? 1 : 0]));
     d.INTAKE = Object.fromEntries(Object.entries(w.INTAKE).map(([kind, rows]) => [kind, Object.fromEntries(Object.entries(rows).filter(([k]) => prefOf(k) === pref))]));
     return [pref, d];
   });
