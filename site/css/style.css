@@ -803,3 +803,13 @@ a[target="_blank"]::after { content: none; }
 .consult-group h3 { margin: 0 0 var(--space-2); font-size: var(--font-size-m); color: var(--info); }
 .consult-group ul { margin: var(--space-2) 0 0 1.2em; padding: 0; }
 .consult-group li { margin-bottom: var(--space-3); }
+/* トップの地域入力（任意）と、カードの「この地域の場合」（site/js/top-region.js）。色・余白・文字は共通の変数だけ使う */
+.top-region { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); text-align: left; }
+.top-region-label { display: block; margin: 0 0 var(--space-2); font-size: var(--font-size-s); font-weight: 700; line-height: var(--lh-normal); }
+.top-region-box input[type="search"] { display: block; width: 100%; box-sizing: border-box; min-height: var(--tap); }
+.top-region-now { margin: 0; line-height: var(--lh-normal); overflow-wrap: anywhere; }
+.top-region-btn { margin-left: var(--space-3); padding: var(--space-1) var(--space-2); min-height: var(--tap); background: none; border: 0; color: var(--main-dark); font: inherit; text-decoration: underline; cursor: pointer; }
+.top-region-note { margin: var(--space-2) 0 0; font-size: var(--font-size-xs); color: var(--muted); line-height: var(--lh-normal); }
+.top-region .my-place [role="status"] { margin: var(--space-1) 0 0; }
+.pillar-here:not([hidden]) { display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-3); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--radius-s); font-size: var(--font-size-s); line-height: var(--lh-normal); overflow-wrap: anywhere; }
+.pillar-here b { color: var(--main-dark); }
