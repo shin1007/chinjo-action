@@ -140,3 +140,20 @@
 .faq-group { max-width: var(--w-text); margin: var(--space-5) auto var(--space-2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--font-size-m); line-height: var(--lh-snug); overflow-wrap: anywhere; }
 .faq-tag { background: var(--main); color: var(--on-main); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); font-size: var(--font-size-s); font-weight: 700; white-space: nowrap; }
 #faq .faq-qa { max-width: var(--w-text); margin-left: auto; margin-right: auto; overflow-wrap: anywhere; }
+/* 「迷ったとき」の質問（shindan.js）。色・余白・角丸は変数だけを使う */
+.shindan { max-width: var(--w-text); margin: 0 auto var(--space-5); padding: var(--space-4); background: var(--surface); border: 1px solid var(--accent-line); border-radius: var(--radius-m); }
+.shindan[hidden], .shindan-q[hidden], .shindan-opts[hidden], .shindan-result[hidden] { display: none; }
+.shindan-q { margin: 0 0 var(--space-3); font-size: var(--font-size-l); font-weight: 700; line-height: var(--lh-snug); overflow-wrap: anywhere; }
+.shindan-q:focus { outline: none; }
+.shindan-opts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.shindan .btn { margin: 0; }
+.shindan-opt { display: block; width: 100%; min-height: var(--tap); text-align: left; line-height: var(--lh-snug); overflow-wrap: anywhere; }
+.shindan-opt:hover, .shindan-opt:focus-visible { background: var(--accent-soft); }
+.shindan-result { padding: var(--space-3) var(--space-4); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--radius-m); overflow-wrap: anywhere; }
+.shindan-result:focus { outline: none; }
+.shindan-result p { margin: 0 0 var(--space-2); }
+.shindan-lead { color: var(--muted); font-size: var(--font-size-s); }
+.shindan-name { font-size: var(--font-size-xl); font-weight: 700; color: var(--main-dark); line-height: var(--lh-tight); }
+.shindan-why { font-weight: 700; }
+.shindan-result .btn-primary { display: block; text-align: center; margin: var(--space-3) 0; }
+.shindan-nav { margin: var(--space-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }

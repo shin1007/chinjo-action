@@ -17,12 +17,12 @@
 <meta property="og:image" content="https://chinjo-action.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="陳情アクションの案内図（4つの方法のうち、陳情書づくりの例）：内容を選ぶ→議会を選ぶ→PDFで印刷。陳情5件を1つの議会に郵送して約480円。">
+<meta property="og:image:alt" content="陳情アクションの案内図：議会・役所・議員に、声を届けよう。4つの方法から選べます。1 陳情・請願（ルールや予算を変えてほしい）、2 要望書（役所あて）、3 議員への手紙、4 パブコメ。">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css?v=c056c03d">
-<link rel="stylesheet" href="/css/top.css?v=346229f5">
+<link rel="stylesheet" href="/css/top.css?v=76f10a0c">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -75,7 +75,7 @@
         <li class="pillar-card"><a href="/letter"><span class="pillar-no">3</span><span class="pillar-goal">議員に知ってほしい・請願の紹介議員になってほしい</span><b class="pillar-name">議員への手紙</b><span class="pillar-desc">議員ひとりに、事情や考えを伝えます。請願を出すときに必要な「紹介議員」のお願いにも使えます。</span><span class="pillar-eg">たとえば：「議員に実情を知ってほしい」</span><span class="pillar-who">届く先：議員ひとり</span><span class="pillar-cost">お金と手間：手紙を作るのは無料です。メールなら無料、郵送なら切手代がかかります。</span><span class="pillar-here" data-here="letter" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
         <li class="pillar-card"><a href="/public-comment"><span class="pillar-no">4</span><span class="pillar-goal">募集中の計画や条例案に、言いたいことがある</span><b class="pillar-name">パブコメ（意見募集）</b><span class="pillar-desc">パブコメ（パブリックコメント）は、役所が計画や条例の案を決める前に、広く意見を聞く手続です。</span><span class="pillar-eg">たとえば：「いま案が出ている計画に意見したい」</span><span class="pillar-who">届く先：案を出した国の省庁・自治体</span><span class="pillar-cost">お金と手間：意見を出すのは無料です（郵送の場合は切手代）。募集期間内に、その案についてだけ出せます。</span><span class="pillar-here" data-here="pubcom" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
       </ul>
-      <p class="pillar-compare-link small">迷ったときは、<a href="#compare">7つの手段の違いをまとめた表</a>を見てください。</p>
+      <p class="pillar-compare-link small">迷ったときは、<a href="#lost">2〜3問の質問</a>に答えると、合う方法が分かります。</p>
       <div class="pillar-other small">
         <p class="pillar-other-h">ほかの方法</p>
         <ul>
@@ -95,9 +95,15 @@
 <section id="lost" class="section">
   <div class="wrap">
     <h2 id="lost-h">迷ったとき</h2>
-    <p class="faq-lead">どの方法か決められないときは、伝えたい相手と目的を、下の表で見比べられます。</p>
+    <p class="faq-lead">どの方法か決められないときは、2〜3問の質問に答えてください。合う方法を1つ、お知らせします。</p>
+    <div id="shindan" class="shindan" hidden>
+      <p class="shindan-q" id="shindanQ" tabindex="-1"></p>
+      <ul class="shindan-opts" id="shindanOpts"></ul>
+      <div class="shindan-result" id="shindanResult" role="status" hidden></div>
+      <p class="shindan-nav small"><button type="button" class="btn btn-small btn-ghost" id="shindanBack" hidden>1つ前の質問にもどる</button> <button type="button" class="btn btn-small btn-ghost" id="shindanReset" hidden>最初からやり直す</button></p>
+    </div>
     <details id="compare" class="faq-compare"><summary>
-      <span class="faq-compare-title"><small>早見表</small>どの手段で伝える？ 7つの手段の違い</span>
+      <span class="faq-compare-title"><small>くわしく比べたい人へ</small>7つの手段の違いを表で見る</span>
       <span class="faq-compare-chips"><span>陳情</span><span>請願</span><span>要望書</span><span>議員への手紙</span><span>国への提案</span><span>パブリックコメント</span><span>開示請求</span></span>
       <span class="faq-compare-btn" aria-hidden="true"></span>
     </summary>
@@ -185,7 +191,7 @@
 <script defer src="/js/top-region.js?v=97e6ff29"></script>
 <script defer src="/js/followup.js?v=3160f0ce"></script>
 <script defer src="/js/report-later.js?v=096b7f18"></script>
-<script defer src="/js/shindan.js?v=dc979799"></script>
+<script defer src="/js/shindan.js?v=f357a189"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
