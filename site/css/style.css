@@ -787,6 +787,10 @@ a[target="_blank"]::after { content: none; }
 .pillar-cost { color: var(--muted); }
 .pillar-go { margin-top: var(--space-1); color: var(--main-dark); font-weight: 700; }
 .pillar-compare-link { text-align: center; }
+.pillar-other { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--line); color: var(--muted); overflow-wrap: anywhere; }
+.pillar-other-h { margin: 0 0 var(--space-1); font-weight: 700; }
+.pillar-other ul { margin: 0; padding-left: 1.2em; }
+.pillar-other li + li { margin-top: var(--space-1); }
 .section-kicker { margin: 0 0 var(--space-1); color: var(--main-dark); font-size: var(--font-size-s); font-weight: 700; letter-spacing: 0.06em; }
 .hero-chinjo { padding: var(--space-8) 0; background: var(--bg); }
 .hero-chinjo .wrap { max-width: var(--w-text); }
