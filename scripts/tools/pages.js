@@ -101,6 +101,13 @@ const pillarChoose = () => [
   ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-desc">${p.lead}</span><span class="pillar-eg">たとえば：「${p.example}」</span><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span><span class="pillar-cost">お金と手間：${p.cost}</span><span class="pillar-go">この方法を見る →</span></a></li>`),
   '      </ul>',
   '      <p class="pillar-compare-link small">迷ったときは、<a href="#compare">7つの手段の違いをまとめた表</a>を見てください。</p>',
+  '      <div class="pillar-other small">',
+  '        <p class="pillar-other-h">ほかの方法</p>',
+  '        <ul>',
+  '          <li><a href="https://form.cao.go.jp/kokumin_koe/opinion-0016.html" target="_blank" rel="noopener">国への提案</a>：国の法律や決まりを見直してほしいとき、内閣府の受付フォームから送れます（外部サイト）。</li>',
+  '          <li><a href="/kodomo/guide#kaiji">役所の書類を見せてもらう（開示請求）</a>：予算や件数など、役所が持つ資料を確かめたいとき。意見を伝える方法ではありません。</li>',
+  '        </ul>',
+  '      </div>',
   '    </nav>',
   '<!-- /part:pillar-choose -->',
 ].join('\n');
