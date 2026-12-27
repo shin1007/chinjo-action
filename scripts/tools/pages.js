@@ -106,7 +106,7 @@ const pillarChoose = () => [
   '      <ul class="pillar-grid">',
   ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-desc">${p.lead}</span><span class="pillar-eg">たとえば：「${p.example}」</span><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span><span class="pillar-cost">お金と手間：${p.cost}</span><span class="pillar-here" data-here="${p.key}" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>`),
   '      </ul>',
-  '      <p class="pillar-compare-link small">迷ったときは、<a href="#compare">7つの手段の違いをまとめた表</a>を見てください。</p>',
+  '      <p class="pillar-compare-link small">迷ったときは、<a href="#lost">2〜3問の質問</a>に答えると、合う方法が分かります。</p>',
   '      <div class="pillar-other small">',
   '        <p class="pillar-other-h">ほかの方法</p>',
   '        <ul>',

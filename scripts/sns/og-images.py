@@ -1,7 +1,9 @@
 # リンクカード（og:image、1200×630）を作る。サイトのトップとテーマのページの見出しに合わせている。
-#   python scripts/sns/og-images.py
-# Windows の游ゴシック（YuGothB.ttc・YuGothM.ttc）を使う。見出しを変えたら、ここも直して作り直す。
+#   python scripts/sns/og-images.py          全部作り直す
+#   python scripts/sns/og-images.py top      トップのカード（site/og-image.png）だけ作り直す
+# Windows の游ゴシック（YuGothB.ttc・YuGothM.ttc）を使う。なければ Noto Sans CJK JP（Linux）で代わりにする。見出しを変えたら、ここも直して作り直す。
 import os
+import sys
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'site')
@@ -33,8 +35,15 @@ CARDS = [
 ]
 
 
+NOTO = {'YuGothB.ttc': 'NotoSansCJK-Bold.ttc', 'YuGothM.ttc': 'NotoSansCJK-Regular.ttc'}
+NOTO_DIR = '/usr/share/fonts/opentype/noto'
+
+
 def font(name, size):
-    return ImageFont.truetype(os.path.join(FONTS, name), size)
+    path = os.path.join(FONTS, name)
+    if os.path.exists(path):
+        return ImageFont.truetype(path, size)
+    return ImageFont.truetype(os.path.join(NOTO_DIR, NOTO[name]), size, index=0)  # index 0 = JP
 
 
 def draw_card(out, crumb, title, tags):
@@ -73,15 +82,9 @@ def draw_card(out, crumb, title, tags):
     img.save(os.path.join(ROOT, out), optimize=True)
 
 
-# 手順とできあがる書類を見せるカード（トップ・おまかせ）
+# 手順とできあがる書類を見せるカード（おまかせ）
 STEP_CARDS = [
     # (書き出す先, 上の小さな見出し, 大見出し, 手順, 自動でそろうもの)
-    ('og-image.png', '6つのテーマから選べます',
-     '地方議会への陳情書を、選ぶだけで。',
-     ['内容を選ぶ', '議会を選ぶ', 'PDFで印刷'],
-     ['陳情書', '送付状', '宛名', '出し方メモ', 'Word版も'],
-     # 金額は index.html の「費用の目安」の表と合わせる
-     '費用の目安：陳情5件を1つの議会に郵送して約480円（印刷・封筒・切手こみ）'),
     ('omakase-og.png', 'おまかせで3つの議会に郵送する',
      '押すのは2回。3議会ぶんを1つのPDFに。',
      ['くじを引く', 'PDFを保存', '署名して郵送'],
@@ -138,8 +141,52 @@ def draw_steps(out, crumb, title, steps, outputs, cost=None):
            font=font('YuGothM.ttc', 22), fill=MUTED)
     img.save(os.path.join(ROOT, out), optimize=True)
 
+# トップのカード：4つの方法（templates/pillars.json の name・goal と同じ言い方）。小さく表示されても読めるよう、字を大きくして2×2に並べる
+PILLARS = [
+    ('1', '陳情・請願', 'ルールや予算を変えてほしい'),
+    ('2', '要望書（役所あて）', '窓口ややり方を直してほしい'),
+    ('3', '議員への手紙', '議員に知ってほしい'),
+    ('4', 'パブコメ', '募集中の案に意見したい'),
+]
+TOP_ALT = ('陳情アクションの案内図：議会・役所・議員に、声を届けよう。4つの方法から選べます。'
+           '1 陳情・請願（ルールや予算を変えてほしい）、2 要望書（役所あて）、3 議員への手紙、4 パブコメ。')
+
+
+def draw_pillars(out='og-image.png'):
+    img = Image.new('RGB', (W, H))
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        t = y / H
+        d.line([(0, y), (W, y)], fill=tuple(round(a + (b - a) * t) for a, b in zip(BG_FROM, BG_TO)))
+    d.rectangle([0, 0, 16, H], fill=MAIN)
+    x0, y0 = 80, 44
+    d.rounded_rectangle([x0, y0, x0 + 64, y0 + 64], radius=14, fill=MAIN)
+    d.rectangle([x0 + 18, y0 + 13, x0 + 46, y0 + 51], fill='#fff')
+    for i, w in enumerate([20, 20, 13]):
+        d.rectangle([x0 + 23, y0 + 22 + i * 9, x0 + 23 + w, y0 + 25 + i * 9], fill=MAIN)
+    d.text((x0 + 84, y0 + 32), '陳情アクション', font=font('YuGothB.ttc', 40), fill=MAIN_DARK, anchor='lm')
+    d.text((80, 128), '議会・役所・議員に、声を届けよう', font=font('YuGothB.ttc', 64), fill=INK)
+    d.text((80, 218), '目的に合う方法を、4つから選べます', font=font('YuGothM.ttc', 34), fill=MUTED)
+
+    cw, ch, gx, gy, top = 508, 128, 36, 24, 282
+    fn, fname, fgoal = font('YuGothB.ttc', 34), font('YuGothB.ttc', 42), font('YuGothM.ttc', 28)
+    for i, (no, name, goal) in enumerate(PILLARS):
+        x, y = 80 + (i % 2) * (cw + gx), top + (i // 2) * (ch + gy)
+        d.rounded_rectangle([x, y, x + cw, y + ch], radius=20, fill='#fff', outline=LINE, width=2)
+        cx, cy = x + 52, y + ch // 2
+        d.ellipse([cx - 28, cy - 28, cx + 28, cy + 28], fill=MAIN)
+        d.text((cx, cy), no, font=fn, fill='#fff', anchor='mm')
+        d.text((x + 100, y + 44), name, font=fname, fill=INK, anchor='lm')
+        d.text((x + 100, y + 92), goal, font=fgoal, fill=MUTED, anchor='lm')
+    d.text((80, 586), 'chinjo-action.vercel.app　登録不要・無料', font=font('YuGothM.ttc', 26), fill=MUTED)
+    img.save(os.path.join(ROOT, out), optimize=True)
+
 
 if __name__ == '__main__':
+    draw_pillars()
+    print('og-image.png')
+    if sys.argv[1:] == ['top']:
+        sys.exit(0)
     for card in STEP_CARDS:
         draw_steps(*card)
         print(card[0])
