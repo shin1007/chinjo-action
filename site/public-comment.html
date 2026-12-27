@@ -16,17 +16,17 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=3afa657e">
-<link rel="stylesheet" href="/css/pubcom.css?v=bf23b754">
+<link rel="stylesheet" href="/css/style.css?v=dc48b12c">
+<link rel="stylesheet" href="/css/pubcom.css?v=3af9321d">
 <script type="application/ld+json" data-auto>{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"いま募集中のパブリックコメント｜陳情アクション","description":"国（e-Gov）と自治体が、いま意見を募集しているパブリックコメントを、締切が近い順に並べた一覧です。案件の元のページへ移って、意見を出せます。","url":"https://chinjo-action.vercel.app/public-comment","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"いま募集中のパブリックコメント","item":"https://chinjo-action.vercel.app/public-comment"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
 <header class="site-header"><div class="wrap header-inner">
     <details class="theme-menu">
-      <summary>テーマを選ぶ</summary>
+      <summary>陳情のテーマ</summary>
       <nav class="theme-nav" aria-label="陳情のテーマ">
-        <span class="theme-nav-cap">テーマを選ぶと、陳情書づくりへ進みます</span>
+        <span class="theme-nav-cap">陳情書づくりのテーマを選びます（選ぶと、陳情・請願の作成画面へ進みます）</span>
         <a href="/kodomo/make">子どもを守る</a>
         <a href="/dansei/make">男女平等</a>
         <a href="/nihonjin/make">日本人を守る</a>
@@ -38,8 +38,8 @@
   <a href="/" class="logo">陳情アクション</a>
     <nav class="primary-nav" aria-label="主要メニュー">
       <a href="/chinjo" title="陳情・請願">陳情・請願</a>
-      <a href="/iken" title="意見書（役所への要望）">意見書</a>
-      <a href="/letter" title="議員への手紙">手紙</a>
+      <a href="/iken" title="要望書（役所あて）">要望書</a>
+      <a href="/letter" title="議員への手紙">議員へ</a>
       <a href="/public-comment" title="パブコメ（意見募集）" aria-current="page">パブコメ</a>
       <a href="/about">しくみ</a>
       <a href="/trouble#support">支える</a>
@@ -58,10 +58,17 @@
 <!-- /part:pillar-facts -->
   <p class="pillar-line">陳情や請願のように議会に出すものではありません。役所が計画や条例の案を決める前に意見を聞いている、その<b>募集期間中</b>だけ出せます。下の一覧から、気になる案を探してください。</p>
   <noscript><p class="notice"><strong>JavaScript が使えない設定になっています。</strong>この一覧は JavaScript で表示します。国の分は e-Gov のパブリック・コメント（https://public-comment.e-gov.go.jp/）で探せます。ブラウザの設定で JavaScript を有効にして、開き直してください。</p></noscript>
-  <details class="box pc-notes">
-    <summary><b>見るときの注意（データの出どころ・載っていないもの）</b></summary>
+  <div class="box pc-must">
+    <p class="pc-must-h"><b>出す前に、この3つだけ確かめてください</b></p>
     <ul>
-      <li>パブリックコメントは、陳情とは別の手続です。国や自治体が計画・条例などの「案」について、募集期間内に、その案についてだけ意見を出せます。</li>
+      <li><b>期間と出し方：</b>出す前に、元のページで、募集期間と出し方を確かめてください。</li>
+      <li><b>住民以外：</b>住んでいない人も出せるかは、案件ごとに違います。元のページで確かめてください。</li>
+      <li><b>載っていない募集：</b>この一覧に載っていない募集もあります（自治体の分は、意見募集のページが見つかっていない自治体が約550あります）。国の分は<a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov</a>、自治体の分はその自治体のホームページでも探してください。</li>
+    </ul>
+  </div>
+  <details class="box pc-notes">
+    <summary><b>くわしい説明（データの出どころ・締切の時刻・広域連合・探し方）</b></summary>
+    <ul>
       <li>国の分は e-Gov の新着の一覧を毎日（2026年12月17日に、募集中の一覧ページからも一度取り込みました）、自治体の分は各自治体の意見募集のページを週1回、機械で調べてためた結果です。自治体の分は、募集中でも載っていないことがあります（見つかっていない自治体が約550あります）。</li>
       <li>締切が読み取れないものは載せていません。応募できる人は案件ごとに違うので、出す前に必ず元のページで、募集期間・出し方・対象（住民以外も出せるか）を確かめてください。機関名の下の「対象」の印は、自治体の公式ページの文言を確かめたものだけに付いています（一部の自治体のみ。印がないものは未確認です）。</li>
       <li>締切の時刻は、読み取れたものだけ「23:59まで」のように出しています。「時刻は未確認」は元のページをまだ調べていないもの、「時刻は不明」は調べたが記載がなかった・「0時0分」など使えなかった・ページが読めなかったものです。どちらも元のページで確かめてください。</li>
@@ -119,7 +126,7 @@
   <h2 id="pillar-others-h">ほかの届け方</h2>
   <ul>
     <li><a href="/chinjo"><b>陳情・請願</b></a>：ルールや予算を変えてほしい</li>
-    <li><a href="/iken"><b>意見書（役所への要望）</b></a>：役所のやり方を、担当部署の判断で直せる範囲で直してほしい</li>
+    <li><a href="/iken"><b>要望書（役所あて）</b></a>：役所のやり方を、担当部署の判断で直せる範囲で直してほしい</li>
     <li><a href="/letter"><b>議員への手紙</b></a>：議員に知ってほしい・請願の紹介議員になってほしい</li>
     <li><a href="/#compare">7つの手段の違いの表</a>も、トップページにあります。</li>
   </ul>

@@ -6,22 +6,22 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#252b2f" media="(prefers-color-scheme: dark)">
 <title>陳情アクション｜議会・役所・議員に声を届ける</title>
-<meta name="description" content="議会・役所・議員・パブコメ。目的から選んで、地元の議会などに声を届けられるサイトです。陳情・請願、意見書（役所への要望）、議員への手紙、パブコメの4つの方法を、選択肢を選んでつくれます。">
+<meta name="description" content="議会・役所・議員・パブコメ。目的から選んで、地元の議会などに声を届けられるサイトです。陳情・請願、要望書（役所あて）、議員への手紙、パブコメの4つの方法を、選択肢を選んでつくれます。">
 <link rel="canonical" href="https://chinjo-action.vercel.app/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/","inLanguage":"ja","description":"議会・役所・議員・パブコメ。目的から選んで、地元の議会などに声を届けられるサイトです。陳情・請願、意見書（役所への要望）、議員への手紙、パブコメの4つの方法を、選択肢を選んでつくれます。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/","inLanguage":"ja","description":"議会・役所・議員・パブコメ。目的から選んで、地元の議会などに声を届けられるサイトです。陳情・請願、要望書（役所あて）、議員への手紙、パブコメの4つの方法を、選択肢を選んでつくれます。"}</script>
 <meta property="og:site_name" content="陳情アクション">
 <meta property="og:title" content="陳情アクション">
-<meta property="og:description" content="議会・役所・議員・パブコメ。目的から選んで、地元の議会などに声を届けられるサイトです。陳情・請願、意見書（役所への要望）、議員への手紙、パブコメの4つの方法を、選択肢を選んでつくれます。">
+<meta property="og:description" content="議会・役所・議員・パブコメ。目的から選んで、地元の議会などに声を届けられるサイトです。陳情・請願、要望書（役所あて）、議員への手紙、パブコメの4つの方法を、選択肢を選んでつくれます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chinjo-action.vercel.app/">
 <meta property="og:image" content="https://chinjo-action.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="陳情アクション ― 地方議会への陳情書を、選ぶだけで。内容を選ぶ→議会を選ぶ→PDFで印刷。陳情書・送付状・宛名・出し方メモが自動でそろいます。">
+<meta property="og:image:alt" content="陳情アクションの案内図（4つの方法のうち、陳情書づくりの例）：内容を選ぶ→議会を選ぶ→PDFで印刷。陳情5件を1つの議会に郵送して約480円。">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=3afa657e">
+<link rel="stylesheet" href="/css/style.css?v=dc48b12c">
 <link rel="stylesheet" href="/css/top.css?v=346229f5">
 </head>
 <body>
@@ -29,9 +29,9 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <details class="theme-menu">
-      <summary>テーマを選ぶ</summary>
+      <summary>陳情のテーマ</summary>
       <nav class="theme-nav" aria-label="陳情のテーマ">
-        <span class="theme-nav-cap">テーマを選ぶと、陳情書づくりへ進みます</span>
+        <span class="theme-nav-cap">陳情書づくりのテーマを選びます（選ぶと、陳情・請願の作成画面へ進みます）</span>
         <a href="/kodomo/make">子どもを守る</a>
         <a href="/dansei/make">男女平等</a>
         <a href="/nihonjin/make">日本人を守る</a>
@@ -44,8 +44,8 @@
 
     <nav class="primary-nav" aria-label="主要メニュー">
       <a href="/chinjo" title="陳情・請願">陳情・請願</a>
-      <a href="/iken" title="意見書（役所への要望）">意見書</a>
-      <a href="/letter" title="議員への手紙">手紙</a>
+      <a href="/iken" title="要望書（役所あて）">要望書</a>
+      <a href="/letter" title="議員への手紙">議員へ</a>
       <a href="/public-comment" title="パブコメ（意見募集）">パブコメ</a>
       <a href="/about">しくみ</a>
       <a href="/trouble#support">支える</a>
@@ -64,101 +64,14 @@
       <h2 id="pillar-choose-h">4つの方法から、目的に合うものを選ぶ</h2>
       <p class="pillar-choose-lead">伝えたい相手と目的で、方法が変わります。4つは並んだ選択肢で、どれが上ということはありません。</p>
       <ul class="pillar-grid">
-        <li class="pillar-card"><a href="/chinjo"><span class="pillar-no">1</span><span class="pillar-goal">ルールや予算を変えてほしい</span><b class="pillar-name">陳情・請願</b><span class="pillar-desc">条例（地域のルール）・予算・国への意見書など、議会が決めることを求めます。</span><span class="pillar-who">届く先：議会（議長あて）</span><span class="pillar-cost">お金と手間：1件を郵送して約270円（切手180円ほか）。持参なら印刷代と交通費だけです。内容は選ぶだけで文書ができます。</span><span class="pillar-go">この方法を見る →</span></a></li>
-        <li class="pillar-card"><a href="/iken"><span class="pillar-no">2</span><span class="pillar-goal">役所のやり方を、担当部署の判断で直せる範囲で直してほしい</span><b class="pillar-name">意見書（役所への要望）</b><span class="pillar-desc">窓口での対応、案内の書き方、知らせ方、運用の改善など、担当部署が自分で決められることを求めます。</span><span class="pillar-who">届く先：市区町村長・知事と、担当の部署</span><span class="pillar-cost">お金と手間：持参・郵送のほか、自治体によってはフォームやメールでも出せます。郵送なら切手代です。内容は選ぶだけで文書ができます。</span><span class="pillar-go">この方法を見る →</span></a></li>
-        <li class="pillar-card"><a href="/letter"><span class="pillar-no">3</span><span class="pillar-goal">議員に知ってほしい・請願の紹介議員になってほしい</span><b class="pillar-name">議員への手紙</b><span class="pillar-desc">議員ひとりに、事情や考えを伝えます。請願を出すときに必要な「紹介議員」のお願いにも使えます。</span><span class="pillar-who">届く先：議員ひとり</span><span class="pillar-cost">お金と手間：手紙を作るのは無料です。メールなら無料、郵送なら切手代がかかります。</span><span class="pillar-go">この方法を見る →</span></a></li>
-        <li class="pillar-card"><a href="/public-comment"><span class="pillar-no">4</span><span class="pillar-goal">募集中の計画や条例案に、言いたいことがある</span><b class="pillar-name">パブコメ（意見募集）</b><span class="pillar-desc">パブコメ（パブリックコメント）は、役所が計画や条例の案を決める前に、広く意見を聞く手続です。</span><span class="pillar-who">届く先：案を出した国の省庁・自治体</span><span class="pillar-cost">お金と手間：意見を出すのは無料です（郵送の場合は切手代）。募集期間内に、その案についてだけ出せます。</span><span class="pillar-go">この方法を見る →</span></a></li>
+        <li class="pillar-card"><a href="/chinjo"><span class="pillar-no">1</span><span class="pillar-goal">ルールや予算を変えてほしい</span><b class="pillar-name">陳情・請願</b><span class="pillar-desc">条例（地域のルール）・予算・国への意見書など、議会が決めることを求めます。</span><span class="pillar-eg">たとえば：「保育料を下げてほしい」</span><span class="pillar-who">届く先：議会（議長あて）</span><span class="pillar-cost">お金と手間：1件を郵送して約270円（切手180円ほか）。持参なら印刷代と交通費だけです。内容は選ぶだけで文書ができます。</span><span class="pillar-go">この方法を見る →</span></a></li>
+        <li class="pillar-card"><a href="/iken"><span class="pillar-no">2</span><span class="pillar-goal">役所のやり方を、担当部署の判断で直せる範囲で直してほしい</span><b class="pillar-name">要望書（役所あて）</b><span class="pillar-desc">窓口での対応、案内の書き方、知らせ方、運用の改善など、担当部署が自分で決められることを求めます。</span><span class="pillar-eg">たとえば：「窓口の説明が分かりにくい」</span><span class="pillar-who">届く先：市区町村長・知事と、担当の部署</span><span class="pillar-cost">お金と手間：持参・郵送のほか、自治体によってはフォームやメールでも出せます。郵送なら切手代です。内容は選ぶだけで文書ができます。</span><span class="pillar-go">この方法を見る →</span></a></li>
+        <li class="pillar-card"><a href="/letter"><span class="pillar-no">3</span><span class="pillar-goal">議員に知ってほしい・請願の紹介議員になってほしい</span><b class="pillar-name">議員への手紙</b><span class="pillar-desc">議員ひとりに、事情や考えを伝えます。請願を出すときに必要な「紹介議員」のお願いにも使えます。</span><span class="pillar-eg">たとえば：「議員に実情を知ってほしい」</span><span class="pillar-who">届く先：議員ひとり</span><span class="pillar-cost">お金と手間：手紙を作るのは無料です。メールなら無料、郵送なら切手代がかかります。</span><span class="pillar-go">この方法を見る →</span></a></li>
+        <li class="pillar-card"><a href="/public-comment"><span class="pillar-no">4</span><span class="pillar-goal">募集中の計画や条例案に、言いたいことがある</span><b class="pillar-name">パブコメ（意見募集）</b><span class="pillar-desc">パブコメ（パブリックコメント）は、役所が計画や条例の案を決める前に、広く意見を聞く手続です。</span><span class="pillar-eg">たとえば：「いま案が出ている計画に意見したい」</span><span class="pillar-who">届く先：案を出した国の省庁・自治体</span><span class="pillar-cost">お金と手間：意見を出すのは無料です（郵送の場合は切手代）。募集期間内に、その案についてだけ出せます。</span><span class="pillar-go">この方法を見る →</span></a></li>
       </ul>
       <p class="pillar-compare-link small">迷ったときは、<a href="#compare">7つの手段の違いをまとめた表</a>を見てください。</p>
     </nav>
 <!-- /part:pillar-choose -->
-  </div>
-</section>
-<section class="hero hero-chinjo">
-  <div class="wrap">
-    <div id="themes" class="hero-themes">
-      <p class="section-kicker">方法 1：陳情・請願</p>
-      <h2>陳情・請願をつくる：テーマを選ぶ</h2>
-      <p class="small">議会に出す文書（陳情書）を、テーマを選ぶところからつくれます。方法の説明は<a href="/chinjo">陳情・請願のページ</a>にあります。ほかの3つの方法は、上のカードから進めます。</p>
-      <ul class="theme-list">
-        <li><a href="/kodomo/make">子どもを守る<small>離婚前後の親子・連れ去り・養育費</small></a></li>
-        <li><a href="/dansei/make">男女平等<small>男性への相談と支援・制度の男女差</small></a></li>
-        <li><a href="/nihonjin/make">日本人を守る<small>在留と治安・社会保障・国籍と公職</small></a></li>
-        <li><a href="/shiho/make">司法への参加<small>裁判員・国民審査・家庭裁判所</small></a></li>
-        <li><a href="/kenko/make">国民の健康<small>たばこ・お酒・砂糖・検診</small></a></li>
-        <li><a href="/sonota/make">その他（税・教育）<small>教育・税・地域の交通</small></a></li>
-        <li class="theme-omakase"><a href="/omakase">おまかせ<small>1つのテーマの陳情を、郵送を受け付ける3つの議会へ自動で</small></a></li>
-      </ul>
-      <p class="start-council"><a href="/sonota/make?pick=theme">出す先の自治体が決まっているなら、自治体から選ぶ</a></p>
-      <div class="item-search">
-        <label for="itemSearch">どのテーマか分からないときは、言葉でさがす</label>
-        <input type="search" id="itemSearch" class="wz-filter" placeholder="例：受動喫煙、養育費" autocomplete="off">
-        <p id="itemSearchCount" class="hint-sm" aria-live="polite"></p>
-        <p><button type="button" id="itemListAll" class="btn btn-small" aria-expanded="false" aria-controls="itemSearchResults">陳情の内容のあらましを見る</button></p>
-        <ul id="itemSearchResults" class="item-search-results"></ul>
-      </div>
-    </div>
-    <p class="small hero-cost-note">陳情を1つの議会に<b>5件以内</b>、郵送する場合は<b>500円以内</b>で出せます（1件約270円、5件約480円、<b>10件は約680円</b>。持参なら10件で約330円＋交通費。<a href="#cost">内訳</a>）。</p>
-    <h2 class="lead-steps-h">陳情・請願を出すまでの流れ（4ステップ）</h2>
-    <ol class="lead-steps">
-      <li><b>内容を選ぶ</b>（テーマを1つに決めて、内容は3つまでに絞るのがおすすめです）</li>
-      <li><b>住所・氏名を入れる</b>（このサイトのサーバーには送られません）</li>
-      <li><b>印刷する</b>（陳情書と宛先ラベル）</li>
-      <li><b>署名・押印して出す</b>（郵送か持参。メール・電子申請で出せる議会もあります。作成画面で議会を選ぶと出し方を表示）</li>
-    </ol>
-    <figure class="print-sample">
-      <img src="/img/print-sample.png?v=ef278806" width="1354" height="936" loading="lazy" alt="印刷される書類の見本。左は陳情書の1ページ目、右は封筒に貼る宛名と差出人の用紙。">
-      <figcaption class="hint-sm">印刷される書類の見本（左：陳情書の1ページ目、右：封筒に貼る宛名と差出人。〇〇市・見本 太郎は架空の例です）。住所・氏名・日付は、印刷してから手で書くこともできます。</figcaption>
-    </figure>
-    <div class="lead-tiles">
-    <details class="lead-howto lead-tile"><summary><span class="lead-tile-label">動画</span><b>郵送で出すまでの流れを見る</b><small>約50秒・印刷から投函まで、金額つき</small></summary>
-      <img width="960" height="540" alt="郵送で出すまでの9つの手順：サイトで入力、PDFを保存、コンビニで印刷、日付を書いて署名、宛名と差出人を切る、クリアファイルに入れる、角2封筒に入れる、宛名と切手を貼る、ポストに出す。陳情5件で約480円（切手270円）。最後に「下からテーマを選ぶ」">
-    </details>
-    <details id="cost" class="lead-cost lead-tile"><summary><span class="lead-tile-label">費用の目安</span><b>陳情1件を郵送して約270円</b><small>5件まとめて約480円（10件は約680円）・<span class="lead-cost-more">内訳を見る</span></small></summary>
-      <p><b>1つの議会に5件の陳情をまとめて出すとき</b>（PDFをUSBメモリーに入れて、コンビニで印刷する場合）</p>
-      <table class="cost-table">
-        <tr><th scope="col"></th><th scope="col">郵送（1通にまとめる）</th><th scope="col">持参</th></tr>
-        <tr><td>印刷（コンビニの白黒A4・USBから1枚10円）</td><td>19枚 190円</td><td>17枚 170円</td></tr>
-        <tr><td>　うち陳情書（3枚×5件）</td><td>15枚</td><td>15枚</td></tr>
-        <tr><td>　うち送付状</td><td>1枚</td><td>－</td></tr>
-        <tr><td>　うち宛名・差出人用紙</td><td>1枚</td><td>－</td></tr>
-        <tr><td>　うち送り方メモ（手元に残す）</td><td>2枚</td><td>2枚</td></tr>
-        <tr><td>クリアファイル（全部をまとめて1枚）</td><td>約11円</td><td>約11円</td></tr>
-        <tr><td>封筒（角2）</td><td>約10円</td><td>－</td></tr>
-        <tr><td>切手（定形外・150gまで）</td><td>270円</td><td>－</td></tr>
-        <tr class="cost-sum"><td>合計</td><td><b>約480円</b></td><td><b>約180円</b>＋交通費</td></tr>
-      </table>
-      <ul class="cost-tips">
-        <li><b>USB経由での印刷がいちばん安く</b>、PDFをUSBメモリーやSDカードに入れてマルチコピー機で印刷すると、<a href="https://www.sej.co.jp/services/multicopy/print.html" target="_blank" rel="noopener">セブン‐イレブン</a>・<a href="https://www.lawson.co.jp/service/others/multicopy/" target="_blank" rel="noopener">ローソン</a>・<a href="https://www.family.co.jp/services/print/print.html" target="_blank" rel="noopener">ファミリーマート</a>とも白黒A4が1枚10円です（2026年11月時点）。スマホから登録するセブン‐イレブンの<a href="https://www.printing.ne.jp/support/common/pricelist.html" target="_blank" rel="noopener">ネットプリント</a>や、ファミリーマート・ローソンの<a href="https://networkprint.ne.jp/info/howto/top.html" target="_blank" rel="noopener">ネットワークプリント</a>は1枚20円なので、上の例なら、郵送では190円、持参では170円、それぞれ高くなります。家庭のプリンターなら1枚数円で済みます。</li>
-        <li><b>送り方メモは、PDFをスマホで見られれば印刷しなくてかまいません。</b>印刷するものの選択から外すと、20円安くなります。持参するときは送付状と宛名も外せます。</li>
-        <li>クリアファイル・封筒は100円ショップのまとめ買いの値段、切手は<b>2026年11月時点</b>の料金です。</li>
-        <li>封筒の中身（紙16枚＝陳情書15枚と送付状、クリアファイル1枚、宛名・差出人）は約100gで、100gまでの料金（180円）に収まるかの境目です。そこで<b>切手は150gまでの270円を標準</b>にしています。厚手の紙（上質紙90g/m²ほど）や厚めの封筒・クリアファイルでも合計130g前後で、270円で届きます。画用紙のようにとても厚い紙（1枚8g以上）だと150gを超えることがあるので、そのときは320円（250gまで）にしてください。</li>
-      </ul>
-      <details class="cost-more"><summary>件数を変えたとき・重さと切手の料金</summary>
-      <p><b>件数を変えるとき</b>（どれも1通にまとめた合計。USBから1枚10円で印刷する場合）</p>
-      <table class="cost-table">
-        <tr><th scope="col">件数</th><th scope="col">郵送</th><th scope="col">持参</th></tr>
-        <tr><td>1件</td><td>約270円（切手180円）</td><td>約60円＋交通費</td></tr>
-        <tr><td>5件</td><td>約480円（切手270円）</td><td>約180円＋交通費</td></tr>
-        <tr><td>10件</td><td>約680円（切手320円）</td><td>約330円＋交通費</td></tr>
-        <tr><td>15件</td><td>約830円（切手320円）</td><td>約480円＋交通費</td></tr>
-        <tr><td>20件</td><td>約1,170円（切手510円）</td><td>約630円＋交通費</td></tr>
-      </table>
-      <p class="hint-sm">5件はちょうど100gの境目なので、150gまでの270円にしています。20件では重さが250gを超え、切手は500gまでの510円になります。</p>
-      <p><b>重さと切手の料金</b>（角2封筒の定形外郵便・規格内、2026年11月時点）</p>
-      <table class="cost-table">
-        <tr><th scope="col">重さ</th><th scope="col">切手</th><th scope="col">入る陳情の目安（1件＝3枚。送付状1枚とクリアファイル1枚を含む）</th></tr>
-        <tr><td>50gまで</td><td>140円</td><td>送付状をつけなければ1件</td></tr>
-        <tr><td>100gまで</td><td>180円</td><td>5件</td></tr>
-        <tr><td>150gまで</td><td>270円</td><td>9件</td></tr>
-        <tr><td>250gまで</td><td>320円</td><td>17件</td></tr>
-        <tr><td>500gまで</td><td>510円</td><td>38件</td></tr>
-        <tr><td>1kgまで</td><td>750円</td><td>80件</td></tr>
-      </table>
-      <p class="hint-sm">料金は<a href="https://www.post.japanpost.jp/send/fee/kokunai/one_two.html" target="_blank" rel="noopener">日本郵便の料金表</a>によります。厚さが3cmを超えると規格外になり、料金が上がります。境目に近いときは1つ上の料金分を貼っておくと安心です。</p>
-      </details>
-    </details>
-    </div>
   </div>
 </section>
 <section id="reportLaterBox" class="report-later-section" aria-label="印刷したあとの記録">
@@ -166,50 +79,10 @@
     <div id="reportLater" class="report-later small" hidden></div>
   </div>
 </section>
-<section id="before" class="section">
+<section id="lost" class="section">
   <div class="wrap">
-    <p class="section-kicker">方法 1：陳情・請願</p>
-<!-- part:before（templates/parts/before.html から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
-    <h2 id="before-h">出す前に知っておいてほしいこと</h2>
-    <div class="before-groups">
-      <div class="before-group before-warn">
-        <h3>気をつけること</h3>
-        <ul class="before-list">
-          <li><b>内容や氏名が公開されることがあります。</b>陳情の要旨や本文、出した人の住所・氏名が、会議録・議会のホームページ・議会だよりなどに載ることがあります。誰でも見られ、検索で見つかり、一度広まると消せません（住所を町名までにするなど、扱いは議会ごとに違います）。気になるときは、出す前に議会事務局に確かめてください。</li>
-          <li><b>扱いは議会ごとに違います。</b>審査ではなく、議員への配付になる議会もあります。作成画面で議会を選ぶと、分かっている扱いを表示します。分からない議会でも、電話せずに出せます（住んでいる議会への持参が確実です）。</li>
-          <li><b>確実に審査してほしいなら請願も。</b>紹介議員（議会に取り次いでくれる議員）がつく「請願」は、法律にもとづいて審査されます（<a href="/#compare">違い</a>）。</li>
-        </ul>
-      </div>
-      <div class="before-group">
-        <h3>出したあとのこと</h3>
-        <ul class="before-list">
-          <li><b>採択されたら。</b>議会がその内容を認めたことが正式な記録に残ります。国への意見書を求める陳情なら、議会が国会や関係行政庁に意見書を出すことがあります（議会が国などへ意見を送れる決まり。地方自治法第99条）。ただし、市や県・国を従わせる強制力まではありません。</li>
-          <li><b>不採択や「継続審査」もよくあります。</b>いろいろな議会に何度も出すことに意味があります。</li>
-        </ul>
-      </div>
-    </div>
-    <details class="consult">
-      <summary>人権侵害・DV・虐待などで今困っているときは、陳情の前に専門の窓口へ相談できます（みんなの人権110番・DV相談ナビ #8008・児童相談所 189 など）</summary>
-      <p class="hint-sm">受付時間は各窓口のページで確かめてください。</p>
-      <ul>
-            <li><b><a href="https://www.moj.go.jp/JINKEN/jinken20.html" target="_blank" rel="noopener">みんなの人権110番</a>（法務省）</b> <a href="tel:0570003110">0570-003-110</a>：差別・虐待・ハラスメントなど、さまざまな人権問題。最寄りの法務局につながります。女性の人権の相談は、ここで1番を選びます（以前の「女性の人権ホットライン」は統合されました）。ネットからは<a href="https://www.moj.go.jp/JINKEN/jinken113.html" target="_blank" rel="noopener">インターネット人権相談</a>も使えます。</li>
-            <li><b><a href="https://www.moj.go.jp/JINKEN/jinken112.html" target="_blank" rel="noopener">こどもの人権110番</a>（法務省）</b> <a href="tel:0120007110">0120-007-110</a>（無料）：いじめ・家庭で嫌なことをされるなど、子どもの悩み。子ども本人のほか、子どものことで悩む大人も相談できます。</li>
-            <li><b>児童相談所 虐待対応ダイヤル</b> <a href="tel:189">189</a>：子どもへの虐待の通告・相談。近くの児童相談所につながります（<a href="https://www.cfa.go.jp/policies/jidougyakutai/gyakutai-taiou-dial" target="_blank" rel="noopener">こども家庭庁</a>）。</li>
-            <li><b><a href="https://www.toben.or.jp/bengoshi/center/tel/children.html" target="_blank" rel="noopener">子どもの人権110番</a>（東京弁護士会）</b> <a href="tel:0335030110">03-3503-0110</a>：いじめ・不登校・体罰・虐待など、子どもの人権に関わることすべて。弁護士が無料で相談に乗ります。</li>
-            <li><b><a href="https://www.gender.go.jp/policy/no_violence/dv_navi/" target="_blank" rel="noopener">DV相談ナビ</a></b> <a href="tel:%238008">#8008</a>：配偶者からの暴力。お近くの配偶者暴力相談支援センターにつながります。24時間の電話やチャットは同じページの「DV相談＋」から。</li>
-            <li><b><a href="https://www.soumu.go.jp/main_sosiki/hyouka/soudan_n/" target="_blank" rel="noopener">行政相談</a>（総務省）</b> <a href="tel:0570090110">0570-090110</a>：国の行政への苦情・意見・要望。規制の見直しの提案は、内閣府の<a href="https://form.cao.go.jp/kokumin_koe/opinion-0016.html" target="_blank" rel="noopener">規制改革・行政改革ホットライン</a>へ。</li>
-            <li><b><a href="https://www.sotsui.go.jp/claim/index.html" target="_blank" rel="noopener">裁判官の罷免の訴追請求</a>（裁判官訴追委員会・国会）</b>：裁判官に、職務上の義務への著しい違反や、裁判官の威信を著しく失わせる非行があったとき、日本国民ならだれでも、罷免の訴追を求められます。書面を郵送し、手数料はいりません。判決が間違っている・主張を採用してくれないといった不満は、原則として対象にならず、控訴などの裁判の手続で争います。</li>
-            <li><b><a href="https://www.nichibenren.or.jp/activity/human.html" target="_blank" rel="noopener">人権救済申立て</a>（日本弁護士連合会・各地の弁護士会）</b>：人権侵害を受けた人からの申立てを受けて調査します。子ども・高齢者・障がい者・外国人・女性・性的少数者などの人権問題。</li>
-            <li><b><a href="https://www.bpo.gr.jp/?page_id=1126" target="_blank" rel="noopener">放送人権委員会</a>（BPO）</b>：あなたや家族が、個別の番組で名誉やプライバシーなどの人権を侵害されたときの申立て。</li>
-            <li><b><a href="https://www.houterasu.or.jp/" target="_blank" rel="noopener">法テラス</a></b> <a href="tel:0570078374">0570-078374</a>：法的なトラブル全般で、どこに相談すればよいかの案内。犯罪被害者支援ダイヤル <a href="tel:0120079714">0120-079714</a> もあります。</li>
-      </ul>
-    </details>
-<!-- /part:before -->
-  </div>
-</section>
-<section id="faq" class="section alt">
-  <div class="wrap">
-    <h2>よくある質問</h2>
+    <h2 id="lost-h">迷ったとき</h2>
+    <p class="faq-lead">どの方法か決められないときは、伝えたい相手と目的を、下の表で見比べられます。</p>
     <details id="compare" class="faq-compare"><summary>
       <span class="faq-compare-title"><small>早見表</small>どの手段で伝える？ 7つの手段の違い</span>
       <span class="faq-compare-chips"><span>陳情</span><span>請願</span><span>要望書</span><span>議員への手紙</span><span>国への提案</span><span>パブリックコメント</span><span>開示請求</span></span>
@@ -233,17 +106,53 @@
     <p class="hint-sm">郵送や住民以外の陳情書を「配るだけ」にする議会もあります（<a href="/kakunin">議会ごとの扱い</a>。作成画面で議会を選ぶと表示します）。</p>
     </div>
     </details>
-    <p class="faq-lead">4つの方法（<a href="/chinjo">陳情・請願</a>、<a href="/iken">意見書</a>、<a href="/letter">議員への手紙</a>、<a href="/public-comment">パブコメ</a>）それぞれの、迷いやすいことをまとめました。見出しの色のついた札で、どの方法の質問か分かります。</p>
+  </div>
+</section>
+<section id="consult" class="section alt">
+  <div class="wrap">
+<!-- part:consult（templates/parts/consult.html から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
+    <h2 id="consult-h">相談窓口</h2>
+    <p class="consult-lead">人権侵害・DV・虐待などで困っているときは、どの方法で出す前にも、専門の窓口に相談できます。受付時間は、各窓口のページで確かめてください。</p>
+    <div class="consult-groups">
+      <div class="consult-group">
+        <h3>今すぐ困っているときの電話</h3>
+        <ul>
+        <li><b><a href="https://www.moj.go.jp/JINKEN/jinken20.html" target="_blank" rel="noopener">みんなの人権110番</a>（法務省）</b> <a href="tel:0570003110">0570-003-110</a>：差別・虐待・ハラスメントなど、さまざまな人権問題。最寄りの法務局につながります。女性の人権の相談は、ここで1番を選びます（以前の「女性の人権ホットライン」は統合されました）。ネットからは<a href="https://www.moj.go.jp/JINKEN/jinken113.html" target="_blank" rel="noopener">インターネット人権相談</a>も使えます。</li>
+        <li><b><a href="https://www.moj.go.jp/JINKEN/jinken112.html" target="_blank" rel="noopener">こどもの人権110番</a>（法務省）</b> <a href="tel:0120007110">0120-007-110</a>（無料）：いじめ・家庭で嫌なことをされるなど、子どもの悩み。子ども本人のほか、子どものことで悩む大人も相談できます。</li>
+        <li><b>児童相談所 虐待対応ダイヤル</b> <a href="tel:189">189</a>：子どもへの虐待の通告・相談。近くの児童相談所につながります（<a href="https://www.cfa.go.jp/policies/jidougyakutai/gyakutai-taiou-dial" target="_blank" rel="noopener">こども家庭庁</a>）。</li>
+        <li><b><a href="https://www.toben.or.jp/bengoshi/center/tel/children.html" target="_blank" rel="noopener">子どもの人権110番</a>（東京弁護士会）</b> <a href="tel:0335030110">03-3503-0110</a>：いじめ・不登校・体罰・虐待など、子どもの人権に関わることすべて。弁護士が無料で相談に乗ります。</li>
+        <li><b><a href="https://www.gender.go.jp/policy/no_violence/dv_navi/" target="_blank" rel="noopener">DV相談ナビ</a></b> <a href="tel:%238008">#8008</a>：配偶者からの暴力。お近くの配偶者暴力相談支援センターにつながります。24時間の電話やチャットは同じページの「DV相談＋」から。</li>
+        <li><b><a href="https://www.houterasu.or.jp/" target="_blank" rel="noopener">法テラス</a></b> <a href="tel:0570078374">0570-078374</a>：法的なトラブル全般で、どこに相談すればよいかの案内。犯罪被害者支援ダイヤル <a href="tel:0120079714">0120-079714</a> もあります。</li>
+        </ul>
+      </div>
+      <div class="consult-group">
+        <h3>制度や個別の被害で申し立てるとき</h3>
+        <p class="hint-sm">「申し立て」は、調べて対応してほしいと、窓口に訴え出ることです。</p>
+        <ul>
+        <li><b><a href="https://www.soumu.go.jp/main_sosiki/hyouka/soudan_n/" target="_blank" rel="noopener">行政相談</a>（総務省）</b> <a href="tel:0570090110">0570-090110</a>：国の行政への苦情・意見・要望。規制の見直しの提案は、内閣府の<a href="https://form.cao.go.jp/kokumin_koe/opinion-0016.html" target="_blank" rel="noopener">規制改革・行政改革ホットライン</a>へ。</li>
+        <li><b><a href="https://www.sotsui.go.jp/claim/index.html" target="_blank" rel="noopener">裁判官の罷免の訴追請求</a>（裁判官訴追委員会・国会）</b>：裁判官に、職務上の義務への著しい違反や、裁判官の威信を著しく失わせる非行があったとき、日本国民ならだれでも、罷免の訴追を求められます。書面を郵送し、手数料はいりません。判決が間違っている・主張を採用してくれないといった不満は、原則として対象にならず、控訴などの裁判の手続で争います。</li>
+        <li><b><a href="https://www.nichibenren.or.jp/activity/human.html" target="_blank" rel="noopener">人権救済申立て</a>（日本弁護士連合会・各地の弁護士会）</b>：人権侵害を受けた人からの申立てを受けて調査します。子ども・高齢者・障がい者・外国人・女性・性的少数者などの人権問題。</li>
+        <li><b><a href="https://www.bpo.gr.jp/?page_id=1126" target="_blank" rel="noopener">放送人権委員会</a>（BPO）</b>：あなたや家族が、個別の番組で名誉やプライバシーなどの人権を侵害されたときの申立て。</li>
+        </ul>
+      </div>
+    </div>
+<!-- /part:consult -->
+  </div>
+</section>
+<section id="faq" class="section">
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <p class="faq-lead">4つの方法（<a href="/chinjo">陳情・請願</a>、<a href="/iken">要望書</a>、<a href="/letter">議員への手紙</a>、<a href="/public-comment">パブコメ</a>）それぞれの、迷いやすいことをまとめました。見出しの色のついた札で、どの方法の質問か分かります。</p>
     <h3 class="faq-group" id="faq-all"><span class="faq-tag">どの方法にも</span>選び方と、入力した内容</h3>
-    <details class="faq-qa" open><summary>どの方法を選べばいいですか？</summary><p>伝えたい相手と目的で選びます。ルールや予算を変えてほしいなら陳情・請願、役所のやり方を担当部署に直してほしいなら意見書、議員に知ってほしいなら議員への手紙、いま募集中の計画や条例の案に言いたいことがあるならパブコメです。迷ったら、上の<a href="#compare">早見表</a>を見てください。同じ内容を、議会（陳情）と市区町村長（意見書）の両方に出してもかまいません。</p></details>
-    <details class="faq-qa"><summary>入力した個人情報は保存されますか？</summary><p>サーバーには送信・保存されません。陳情書・意見書・手紙の作成はすべてお使いのブラウザ内で行います。サーバーに送るのは、「提出を報告」（議会名だけ）と「分かったことを共有する」（議会の扱いだけ）の2つだけで、どちらも自分でボタンを押したときに送ります。生成AIで文面を直すときは、趣旨と理由の本文だけが、選んだAIのサービスに渡ります。お使いの端末のブラウザには、続きから使えるように、選んだ内容と直した文面が残ります。住所・氏名は「覚えておく」にチェックしたときだけ残ります。「最初からやり直す」で選んだ内容と文面が、「この端末から消す」で住所・氏名が消えます。</p></details>
+    <details class="faq-qa" open><summary>どの方法を選べばいいですか？</summary><p>伝えたい相手と目的で選びます。ルールや予算を変えてほしいなら陳情・請願、役所のやり方を担当部署に直してほしいなら要望書、議員に知ってほしいなら議員への手紙、いま募集中の計画や条例の案に言いたいことがあるならパブコメです。迷ったら、<a href="#compare">「迷ったとき」の早見表</a>を見てください。同じ内容を、議会（陳情）と市区町村長（要望書）の両方に出してもかまいません。</p></details>
+    <details class="faq-qa"><summary>入力した個人情報は保存されますか？</summary><p>サーバーには送信・保存されません。陳情書・要望書・手紙の作成はすべてお使いのブラウザ内で行います。サーバーに送るのは、「提出を報告」（議会名だけ）と「分かったことを共有する」（議会の扱いだけ）の2つだけで、どちらも自分でボタンを押したときに送ります。生成AIで文面を直すときは、趣旨と理由の本文だけが、選んだAIのサービスに渡ります。お使いの端末のブラウザには、続きから使えるように、選んだ内容と直した文面が残ります。住所・氏名は「覚えておく」にチェックしたときだけ残ります。「最初からやり直す」で選んだ内容と文面が、「この端末から消す」で住所・氏名が消えます。</p></details>
     <h3 class="faq-group" id="faq-chinjo"><span class="faq-tag">陳情・請願</span>議会に出す</h3>
     <details class="faq-qa" open><summary>陳情と請願は、どちらで出せばいいですか？</summary><p>違いは、紹介議員が要るかどうかです。紹介議員とは、請願を議会に取り次いでくれる議員のことです。陳情は、紹介議員なしで、誰でも自分で出せます。請願は、紹介議員がいないと出せませんが、法律にもとづいて審査されます。陳情は、議員に配るだけの議会もあります。まず出してみたい人や、紹介議員が見つからない人は陳情、確実に審査してほしい人は請願が向いています。詳しくは<a href="/chinjo">陳情・請願のページ</a>へ。</p></details>
     <details class="faq-qa"><summary>住んでいない自治体の議会にも出せますか？</summary><p>多くの議会で可能ですが、運用は議会ごとに異なります（例：「市内在住者に限る」「郵送は配布のみ」）。作成画面で議会を選ぶと、このサイトで分かっている扱いを表示します。分かっていない議会には、議会事務局の電話番号と、電話で聞く内容を示します。</p></details>
-    <details class="faq-qa"><summary>特定の個人・団体を裁いてほしいです</summary><p>お気持ちはもっともですが、陳情や請願は制度や運用の見直しを求める手続で、特定の個人・団体の処分や、個別の事件の白黒をつける場ではありません。陳情書は役所の記録として公開されることがあるため、個人名・事件を特定できる記載・誹謗中傷は避け、「同じことが起きないように、制度のここを変えてほしい」という形で書いてください。個別の事件は、弁護士や<a href="#before">相談窓口</a>に相談してください。</p></details>
-    <h3 class="faq-group" id="faq-iken"><span class="faq-tag">意見書</span>市区町村長・知事に出す</h3>
-    <details class="faq-qa"><summary>意見書では、どこまで求められますか？</summary><p>目安は、担当部署が自分の判断で直せることかどうかです。窓口での対応、案内文や申請書の分かりにくさ、知らせ方、通知・研修・公表などの運用の改善は、意見書に向いています。条例を変える、予算をつける、新しい制度を作るといったことは議会が決めるので、陳情・請願で出します。詳しくは<a href="/iken#line">意見書のページ</a>へ。</p></details>
-    <details class="faq-qa"><summary>意見書はどこに送ればいいですか？ 返事はもらえますか？</summary><p>宛名は「○○市長　氏名　様」のように、首長の氏名まで書きます（都道府県なら知事）。届け先は、内容を担当する課です。分からなければ、秘書課や広聴課（「市長への手紙」「市民の声」などの窓口）に送れば、担当課に回されます。議会のような審査や採択はありません。回答を希望する欄は付けられますが、回答や公的な記録がもらえるとは決まっていません。</p></details>
+    <details class="faq-qa"><summary>特定の個人・団体を裁いてほしいです</summary><p>お気持ちはもっともですが、陳情や請願は制度や運用の見直しを求める手続で、特定の個人・団体の処分や、個別の事件の白黒をつける場ではありません。陳情書は役所の記録として公開されることがあるため、個人名・事件を特定できる記載・誹謗中傷は避け、「同じことが起きないように、制度のここを変えてほしい」という形で書いてください。個別の事件は、弁護士や<a href="#consult">相談窓口</a>に相談してください。</p></details>
+    <h3 class="faq-group" id="faq-iken"><span class="faq-tag">要望書</span>市区町村長・知事に出す</h3>
+    <details class="faq-qa"><summary>要望書では、どこまで求められますか？</summary><p>目安は、担当部署が自分の判断で直せることかどうかです。窓口での対応、案内文や申請書の分かりにくさ、知らせ方、通知・研修・公表などの運用の改善は、要望書に向いています。条例を変える、予算をつける、新しい制度を作るといったことは議会が決めるので、陳情・請願で出します。詳しくは<a href="/iken#line">要望書のページ</a>へ。</p></details>
+    <details class="faq-qa"><summary>要望書はどこに送ればいいですか？ 返事はもらえますか？</summary><p>宛名は「○○市長　氏名　様」のように、首長の氏名まで書きます（都道府県なら知事）。届け先は、内容を担当する課です。分からなければ、秘書課や広聴課（「市長への手紙」「市民の声」などの窓口）に送れば、担当課に回されます。議会のような審査や採択はありません。回答を希望する欄は付けられますが、回答や公的な記録がもらえるとは決まっていません。</p></details>
     <h3 class="faq-group" id="faq-letter"><span class="faq-tag">議員への手紙</span>議員ひとりに伝える</h3>
     <details class="faq-qa"><summary>請願の紹介議員は、どう頼めばいいですか？</summary><p>地元の議会の議員を探し、<a href="/letter">議員への手紙</a>の「お願いしたいこと」で紹介議員のお願いを選んで、手紙を送ります。引き受けてくれたら、議員が請願書に名前を書き、それを議会に出します。引き受けるかどうかは議員が決めます。断られることもあるので、複数の議員に頼んでかまいません。</p></details>
     <details class="faq-qa"><summary>手紙は公開されますか？ 返事はもらえますか？</summary><p>手紙は公開されません。議員ひとりに届きます。ただし、正式な手続ではないので、返事や対応は議員しだいです。個別の事案ではなく、制度や運用の課題として書くのがおすすめです。メールなら無料、郵送なら切手代がかかります。</p></details>
@@ -261,11 +170,9 @@
     <p class="small">本サイトは、運営者個人が運営する（団体ではありません）、市民による政策提言のための情報提供サイトです。「全国陳情アクション」など、名前の近い団体・アカウントとは関係ありません。法的助言を行うものではありません。</p></div>
   <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="2026-12-17">2026年12月17日</time></p></div>
 </footer>
-<script defer src="/js/howto.js?v=163d1885"></script>
-<script defer src="/js/followup.js?v=3160f0ce" defer></script>
+<script defer src="/js/followup.js?v=3160f0ce"></script>
 <script defer src="/js/report-later.js?v=096b7f18"></script>
-<script defer src="/js/shindan.js?v=cd7647b5" defer></script>
-<script defer src="/js/search.js?v=840b1916" defer></script>
+<script defer src="/js/shindan.js?v=dc979799"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

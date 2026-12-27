@@ -475,12 +475,8 @@ body > *:not(#printArea):not(#printRoot) { display: none !important; }
 .hero-themes .theme-omakase { grid-column: 1 / -1; }
 .recent-fold > summary { cursor: pointer; }
 .recent-fold > summary h2 { display: inline; }
-.consult { margin-top: var(--space-3); }
-.consult > summary { cursor: pointer; font-size: var(--font-size-s); }
 .guide-more, .about-more { margin: var(--space-2) 0; }
 .guide-more > summary, .about-more > summary { cursor: pointer; font-size: var(--font-size-s); }
-.consult ul { margin: var(--space-2) 0 0 1.2em; }
-.consult li { margin-bottom: var(--space-2); }
 .zip-names .btn { margin: var(--space-1) 0; }
 /* 提出したあとの確認（followup.js） */
 .followup { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: var(--space-3) 0; }
@@ -498,7 +494,7 @@ body > *:not(#printArea):not(#printRoot) { display: none !important; }
 .wz-legend b.unknown, .wz-legend b.none { color: var(--muted); font-weight: 400; }
 /* 見た目の整理（2026-12-02）：トップページの本文を 760px の1本の列にそろえ、見出しを文節で折り返す */
 h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
-.hero .print-sample, .hero .lead-howto, .hero .lead-cost, #before .consult, #faq details { max-width: var(--w-text); }
+.hero .print-sample, .hero .lead-howto, .hero .lead-cost, #faq details { max-width: var(--w-text); }
 /* 作成画面：パンくず・見出し・説明を、下の作成の枠（760px）と同じ左端にそろえる */
 #generator > .wrap > :is(.hero-crumb, h1, .lead-sm, .theme-intro, .theme-adopted) { max-width: var(--w-text); margin-left: auto; margin-right: auto; text-align: left; }
 #generator > .wrap > h1 { margin-top: var(--space-1); margin-bottom: var(--space-1); }
@@ -520,20 +516,6 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .primary-nav a[aria-current] { box-shadow: var(--bar-bottom); }
 }
 .faq-qa[open] { border-color: var(--accent-line); }
-#before .consult { padding: 0; border: 1px solid var(--line); border-left: 4px solid var(--info); margin-top: var(--space-4); }
-#before .consult > summary { list-style: none; display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) var(--space-4); font-weight: 400; line-height: var(--lh-normal); }
-#before .consult > summary::-webkit-details-marker { display: none; }
-#before .consult > summary::before { content: "相談窓口"; flex: none; padding: 1px var(--space-3); border-radius: var(--radius-pill); background: var(--info); color: var(--surface); font-size: var(--font-size-xs); font-weight: 700; margin-top: var(--space-1); }
-#before .consult > summary::after { content: "開く ▾"; flex: none; margin-left: auto; color: var(--info); font-size: var(--font-size-s); font-weight: 700; white-space: nowrap; margin-top: var(--space-1); }
-#before .consult[open] > summary::after { content: "閉じる ▴"; }
-#before .consult > summary:hover { background: var(--bg-alt); }
-#before .consult > summary:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
-#before .consult > :not(summary) { margin-left: var(--space-4); margin-right: var(--space-4); }
-#before .consult > ul { padding-bottom: var(--space-3); }
-@media (max-width: 600px) {
-#before .consult > summary { flex-wrap: wrap; padding: var(--space-3) var(--space-3); }
-#before .consult > summary::after { margin-left: 0; }
-}
 .wz-how-res .wz-chip.wz-how-name.on::before { content: "✓"; content: "✓" / ""; border-color: var(--main); background: var(--main); color: var(--surface); font-size: 12px; line-height: 14px; text-align: center; }
 .wz-how-res tbody tr.on > * { background: var(--accent-soft); }
 .wz-how-res tbody tr.on > th { box-shadow: inset 4px 0 0 var(--main); }
@@ -656,7 +638,7 @@ details { padding: var(--space-1) var(--space-4); margin-bottom: var(--space-2);
 details > summary { font-size: var(--font-size-m); font-weight: 700; padding: var(--space-3) 0; }
 details[open] > summary { margin-bottom: var(--space-1); }
 details.sum-group { padding: var(--space-1) var(--space-4); margin-bottom: var(--space-2); }
-.wz-more summary, .consult > summary, .guide-more > summary, .about-more > summary, .wz-check > summary, .wz-fold > summary, .wz-tip summary,
+.wz-more summary, .guide-more > summary, .about-more > summary, .wz-check > summary, .wz-fold > summary, .wz-tip summary,
 .advanced > summary, .compare-details > summary, .cost-more > summary, .wz-preview summary, .send-howto summary, .stationery-box > summary, .zip-names summary, .theme-adopted > summary { font-size: var(--font-size-m); font-weight: 700; padding: var(--space-3) 0; }
 /* 入力欄のまとまり：色付きの外枠は付けない（白いカードの .gen-form だけ） */
 .guide #ks-mineBox.box { background: none; border: 0; border-radius: 0; padding: 0; }
@@ -784,13 +766,14 @@ a[target="_blank"]::after { content: none; }
 .pillar-no { justify-self: start; min-width: 1.6em; padding: 0 var(--space-2); border-radius: var(--radius-s); background: var(--accent-soft); color: var(--main-dark); font-weight: 700; text-align: center; }
 .pillar-goal { font-size: var(--font-size-m); font-weight: 700; line-height: var(--lh-normal); }
 .pillar-name { color: var(--main-dark); font-size: var(--font-size-l); }
+.pillar-eg { color: var(--ink); font-size: var(--font-size-s); font-weight: 600; }
 .pillar-who { color: var(--muted); font-size: var(--font-size-s); }
 .pillar-lead { font-size: var(--font-size-l); line-height: var(--lh-normal); }
 .pillar-facts { display: grid; gap: var(--space-2); margin: var(--space-3) 0; }
 .pillar-facts > div { padding: var(--space-3) var(--space-4); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--radius-m); }
 .pillar-facts dt { margin: 0 0 var(--space-1); color: var(--main-dark); font-weight: 700; }
 .pillar-facts dd { margin: 0; line-height: var(--lh-normal); }
-.pillar-others { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.pillar-others { display: block; white-space: normal; margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--line); }
 .pillar-others ul { padding-left: 1.2em; }
 .pillar-others li { margin: var(--space-2) 0; }
 .pillar-line { margin: var(--space-3) 0; padding: var(--space-3) var(--space-4); border-left: 4px solid var(--main); background: var(--surface); }
@@ -808,3 +791,11 @@ a[target="_blank"]::after { content: none; }
 .hero-chinjo { padding: var(--space-8) 0; background: var(--bg); }
 .hero-chinjo .wrap { max-width: var(--w-text); }
 @media (min-width: 801px) { .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 相談窓口（2026-12-27）：折りたたみをやめて独立した区切りにし、「今すぐ困っているときの電話」と「制度や個別の被害で申し立てるとき」に分ける。色は変数だけを使う */
+.consult-lead, .consult-groups { max-width: var(--w-text); margin-left: auto; margin-right: auto; }
+.consult-groups { display: grid; gap: var(--space-4); margin-top: var(--space-3); }
+.consult-group { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--info); border-radius: var(--radius-m); padding: var(--space-3) var(--space-4) var(--space-2); overflow-wrap: anywhere; }
+.consult-group h3 { margin: 0 0 var(--space-2); font-size: var(--font-size-m); color: var(--info); }
+.consult-group ul { margin: var(--space-2) 0 0 1.2em; padding: 0; }
+.consult-group li { margin-bottom: var(--space-3); }

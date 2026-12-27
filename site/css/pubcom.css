@@ -153,3 +153,10 @@
 }
 /* 元の順序を保つ：共通の .guide td（style.css）は、もとはこの表の指定より後ろにあって勝っていた */
 @media (max-width: 600px) { .guide th, .guide td { padding: var(--space-2) var(--space-1); } }
+
+/* 出す前に確かめる3点（2026-12-27）：くわしい説明は下の折りたたみへ移した */
+.pc-must { margin: 0 0 var(--space-3); }
+.pc-must-h { margin: 0 0 var(--space-1); }
+.pc-must ul { margin: 0; padding-left: 1.4em; }
+.pc-must li { margin: 0 0 var(--space-2); overflow-wrap: anywhere; }
+.pc-must li:last-child { margin-bottom: 0; }
