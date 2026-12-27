@@ -26,7 +26,7 @@
     as_request: (w) => `${w}で出せますが、陳情ではなく「要望書」として扱われます。`,
     no: (w) => `${w}では受け付けていません。`,
   };
-  const missing = (what, unk) => (unk ? `${what}は、調べましたが、公式の案内に書かれていませんでした。` : `${what}は、まだ調べていません。`);
+  const missing = (what, unk) => (unk ? `${what}は、調べましたが、公式の案内からは確かめられませんでした。` : `${what}は、まだ調べていません。`);
   const chinjoLines = (d, unk) => {
     const m = (sure(d, 'mail') || [])[0];
     const h = (sure(d, 'hand') || [])[0];
@@ -34,7 +34,9 @@
     if (known(m) && known(h) && m === h) return [council[m]('郵送・持参')];
     const out = [];
     if (known(m)) out.push(council[m]('郵送'));
+    else if (known(h)) out.push(missing('郵送の扱い', unk && !known(m)));
     if (known(h)) out.push(council[h]('持参'));
+    else if (known(m)) out.push(missing('持参の扱い', false));
     return out.length ? out : [missing('郵送・持参の扱い', unk)];
   };
   const yoboLines = (d, unk) => {
@@ -43,7 +45,7 @@
     const out = [];
     if (ok(f)) out.push('フォームから出せます。');
     else if (f === 'no') out.push('フォームでは受け付けていません。');
-    if (r === 'yes') out.push('回答をもらえます（希望したときや、内容によります）。');
+    if (r === 'yes') out.push('回答をもらえると案内されています。');
     else if (r === 'no') out.push('個別の回答はしないと案内されています。');
     if (!out.length) return [missing('フォームの有無と、回答の有無', unk)];
     if (!(ok(f) || f === 'no')) out.unshift(missing('フォームの有無', unk));
@@ -51,7 +53,10 @@
     return out;
   };
 
+  let seq = 0; // 地域を続けて変えたとき、前の読み込みの結果で上書きしないための番号
   const paint = (place) => {
+    const mine = ++seq;
+    if (!window.MyPlace || !window.PrefData) return;
     const cards = document.querySelectorAll('.pillar-here');
     const put = (c, who, lines) => {
       c.textContent = '';
@@ -62,11 +67,13 @@
     const M = (window.MUNICIPALITIES || {})[place.pref] || [];
     const key = place.muni ? M.find((m) => window.MyPlace.norm(place.pref, m) === window.MyPlace.norm(place.pref, place.muni)) : '';
     const name = place.muni ? (key || place.muni) : place.pref;
+    if (place.muni && !key) { cards.forEach((c) => put(c, `${place.pref}${place.muni}の場合`, ['この地域は、サイトの一覧にありません。選び直してください。'])); return; }
     if (!place.muni) { // 都道府県だけでは、市区町村の議会・役所の扱いは言えない
       cards.forEach((c) => put(c, `${place.pref}の場合`, ['市区町村まで選ぶと、その市区町村の扱いが出ます。']));
       return;
     }
     window.PrefData.load([place.pref]).then(() => {
+      if (mine !== seq) return;
       const I = window.INTAKE || {};
       const id = `${place.pref}/${key || place.muni}`;
       const unk = (I.unk || {})[id] || '';
@@ -91,7 +98,8 @@
       deps().then(() => paint(place));
       return;
     }
-    const mount = () => deps().then(() => {
+    const mount = (typed) => deps().then(() => {
+      if (!window.MyPlace) return;
       box.textContent = '';
       box.id = 'topRegionBox';
       if (editing) {
@@ -100,14 +108,16 @@
       }
       window.MyPlace.mountSearch(box, (p) => { paint(p); if (p) { const c = box.parentNode.querySelector('.top-region-btn'); if (c) c.remove(); setTimeout(() => draw(false), 0); } }, { quiet: true });
       const q = box.querySelector('input');
-      if (q) q.focus();
+      if (q) { q.setAttribute('aria-labelledby', 'topRegionLabel'); if (typeof typed === 'string' && typed) { q.value = typed; q.dispatchEvent(new Event('input')); } q.focus(); }
     });
     // 最初は軽い見かけだけの入力欄。触ったときに、部品を読み込んで本物に差し替える
     const dummy = el('input', null, { type: 'search', id: 'topRegionBox-q', placeholder: '例：100-0001、新宿区、愛知県', autocomplete: 'off' });
-    dummy.setAttribute('aria-label', '郵便番号、または自治体の名前');
+    dummy.setAttribute('aria-labelledby', 'topRegionLabel');
     if (editing) { mount(); return; }
-    dummy.addEventListener('focus', mount, { once: true });
-    dummy.addEventListener('pointerdown', mount, { once: true });
+    let started = false;
+    const start = () => { if (!started) { started = true; mount(dummy.value); } };
+    dummy.addEventListener('focus', start);
+    dummy.addEventListener('pointerdown', start);
     box.append(dummy);
   };
   draw(false);
