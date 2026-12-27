@@ -145,16 +145,18 @@ function buildOpen(items, now = today()) {
 }
 
 // トップの地域入力が使う、募集中の締切だけの軽い一覧（open.json は大きいのでトップでは読まない）。
-// 国・その他は全員に関係する（nat）。都道府県は広域連合なら複数の県。市区町村は 県 → 市区町村名。
+// 国（nat）・その他＝独立行政法人など（oth）は全員に関係する。都道府県は広域連合なら複数の県。市区町村は 県 → 市区町村名。
 // 件数は「締切が今日以降」を画面で数える（日がたっても古い件数にならないように、締切の日付を持つ）
 function buildCounts(list, now = today()) {
-  const out = { checked: now, nat: [], pref: {}, muni: {} };
+  const out = { checked: now, nat: [], oth: [], pref: {}, muni: {} };
   for (const i of list) {
-    if (i.level === '国' || i.level === 'その他') out.nat.push(i.deadline);
+    if (i.level === '国') out.nat.push(i.deadline);
+    else if (i.level === 'その他') out.oth.push(i.deadline); // 独立行政法人など（/public-comment では「国」と別の区分）
     else if (i.level === '都道府県') for (const p of (i.prefs && i.prefs.length ? i.prefs : [i.pref])) (out.pref[p] ||= []).push(i.deadline);
     else ((out.muni[i.pref] ||= {})[i.org.replace(i.pref, '').trim()] ||= []).push(i.deadline);
   }
   out.nat.sort();
+  out.oth.sort();
   for (const v of Object.values(out.pref)) v.sort();
   for (const m of Object.values(out.muni)) for (const v of Object.values(m)) v.sort();
   return out;
