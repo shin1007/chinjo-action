@@ -144,7 +144,7 @@
     let active = -1;
     box.textContent = '';
     box.className = `${box.className} my-place`.trim();
-    const input = el('input', null, { type: 'search', id: `${box.id || 'mp'}-q`, autocomplete: 'off', placeholder: '例：100-0001、新宿区、愛知県', role: 'combobox' });
+    const input = el('input', null, { type: 'search', id: `${box.id || 'mp'}-q`, autocomplete: 'off', placeholder: '例：新宿区、横浜市、100-0001', role: 'combobox' });
     input.setAttribute('aria-expanded', 'false');
     input.setAttribute('aria-autocomplete', 'list');
     const list = el('ul', null, { className: 'my-place-list', role: 'listbox', hidden: true });

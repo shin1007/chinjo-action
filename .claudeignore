@@ -13,3 +13,6 @@
 # 必要な場合は、対象ファイルを明示して読み込むこと。
 /site/vendor/*.min.js
 /site/vendor/qrcode.js
+
+# 作業用worktree（本体の複製なので読まない）
+/.claude/worktrees/
