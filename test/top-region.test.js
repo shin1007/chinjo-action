@@ -69,7 +69,7 @@ test('パブコメ：0件のときは、見つかっていないと言い、国�
 
 test('パブコメ：国も県もなければ、0件と言うだけ。都道府県だけなら県・県内・国の件数', () => {
   assert.strictEqual(pubcomLines({ checked: '2026-12-27', nat: [], pref: {}, muni: {} }, { ...P, muni: '札幌市', name: '札幌市' }).length, 2);
-  assert.match(pubcomLines(C, { ...P, muni: '' })[0], /北海道の募集1件、県内の市区町村の募集2件、国の募集2件/);
+  assert.match(pubcomLines(C, { ...P, muni: '' })[0], /北海道の募集1件、道内の市区町村の募集2件、国の募集2件/);
 });
 
 test('パブコメ：読み込めなかったときは、件数を言わない', () => {
@@ -80,4 +80,9 @@ test('議員名簿：見つかっている・探したが見つかっていな�
   assert.match(letterLines(1, '札幌市')[0], /公式ページは、見つかっています/);
   assert.match(letterLines(0, '札幌市')[0], /まだ見つけられていません（調査中）/);
   assert.match(letterLines(undefined, '札幌市')[0], /まだ探していません/);
+});
+
+test('パブコメ：国とその他（独立行政法人など）は分けて数える', () => {
+  const C = { checked: '2026-12-20', nat: ['2027-01-10'], oth: ['2027-01-10', '2027-01-11'], pref: {}, muni: {} };
+  assert.match(pubcomLines(C, { pref: '東京都', muni: '', today: '2026-12-28', name: '東京都' })[0], /国の募集1件、独立行政法人などの募集2件/);
 });

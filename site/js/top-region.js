@@ -51,6 +51,7 @@ const TopRegionText = (() => {
     if (!c) return ['募集の件数を読み込めませんでした。時間をおいて、もう一度お試しください。'];
     const n = (a) => (a || []).filter((d) => d >= today).length;
     const K = n(c.nat);
+    const O = n(c.oth); // 独立行政法人など（/public-comment の「その他」）。国とは分けて数える
     const P = n(c.pref && c.pref[pref]);
     const rows = (c.muni && c.muni[pref]) || {};
     const parts = (xs) => xs.filter(([, v]) => v).map(([t, v]) => `${t}${v}件`).join('、');
@@ -59,12 +60,12 @@ const TopRegionText = (() => {
     const out = [];
     if (!muni) {
       const S = Object.values(rows).reduce((a, v) => a + n(v), 0);
-      const t = parts([[`${pref}の募集`, P], ['県内の市区町村の募集', S], ['国の募集', K]]);
+      const t = parts([[`${pref}の募集`, P], [`${pref.slice(-1)}内の市区町村の募集`, S], ['国の募集', K], ['独立行政法人などの募集', O]]);
       out.push(t ? `いま、${t}が見つかっています。` : `${pref}の募集は、このサイトでは、いまは見つかっていません。`);
     } else {
       const k = Object.keys(rows).find((x) => x === muni || norm(x) === norm(muni));
       const N = k ? n(rows[k]) : 0;
-      const more = parts([['国の募集', K], [`${pref}の募集`, P]]);
+      const more = parts([['国の募集', K], ['独立行政法人などの募集', O], [`${pref}の募集`, P]]);
       if (N) { out.push(`${name}の募集が${N}件あります。`); if (more) out.push(`ほかに、${more}があります。`); }
       else { out.push(`${name}の募集は、このサイトでは、いまは見つかっていません。`); if (more) out.push(`国や都道府県の募集はあります：${more}。`); }
     }
@@ -96,7 +97,7 @@ if (typeof document !== 'undefined') (() => {
     .then(() => Promise.all(['/js/my-place.js', '/js/pref-data.js'].map(load))));
 
   let counts;
-  const loadCounts = () => (counts ||= fetch('/data/pubcom/counts.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  const loadCounts = () => (counts ||= fetch('/data/pubcom/counts.json').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch(() => { counts = undefined; return null; })); // 失敗は覚えない（選び直したら取り直す）
   const todayStr = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
   const say = (t) => { if (status) status.textContent = t; };
 
@@ -149,7 +150,7 @@ if (typeof document !== 'undefined') (() => {
       deps().then(() => paint(place));
       return;
     }
-    const mount = (dummyBox, composing) => deps().then(() => (composing && composing.on ? new Promise((r) => dummyBox.addEventListener('compositionend', r, { once: true })) : 0)).then(() => {
+    const mount = (dummyBox, composing) => deps().then(() => (composing && composing.on ? new Promise((r) => { const f = () => { dummyBox.removeEventListener('compositionend', f); dummyBox.removeEventListener('blur', f); r(); }; dummyBox.addEventListener('compositionend', f); dummyBox.addEventListener('blur', f); }) /* 変換が確定しないまま離れても、待ち続けない */ : 0)).then(() => {
       if (!window.MyPlace) return;
       const typed = dummyBox ? dummyBox.value : ''; // 読み込みが終わった時点で読む（読み込み中に打った文字を落とさない）。変換中なら確定まで待つ
       const hadFocus = !dummyBox || document.activeElement === dummyBox; // 読み込み中に別の所へ移っていたら、フォーカスを奪い返さない

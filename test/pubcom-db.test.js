@@ -159,7 +159,7 @@ test('buildCounts：トップの地域入力用の軽い一覧が、open.json �
     { level: '市区町村', pref: '三重県', org: '三重県 熊野市', deadline: '2026-12-21' },
   ];
   const c = db.buildCounts(list, NOW);
-  assert.deepStrictEqual(c, { checked: NOW, nat: ['2026-12-19', '2026-12-20'], pref: { 高知県: ['2026-12-25'], 三重県: ['2026-12-22'], 愛知県: ['2026-12-22'] }, muni: { 三重県: { 熊野市: ['2026-12-21'] } } });
+  assert.deepStrictEqual(c, { checked: NOW, nat: ['2026-12-20'], oth: ['2026-12-19'], pref: { 高知県: ['2026-12-25'], 三重県: ['2026-12-22'], 愛知県: ['2026-12-22'] }, muni: { 三重県: { 熊野市: ['2026-12-21'] } } });
   const open = JSON.parse(fs.readFileSync(db.OPEN, 'utf8'));
   const disk = JSON.parse(fs.readFileSync(db.COUNTS, 'utf8'));
   assert.deepStrictEqual(disk, db.buildCounts(open.items, open.checked), 'site/data/pubcom/counts.json が open.json と合っていない（node scripts/intake/pubcom-db.js export）');
