@@ -509,7 +509,7 @@ h2 > small, .wz-step h2 small { font-weight: 400; }
 .wz-card-item > .wz-bg { min-height: 32px; padding: 2px var(--space-1); }
 }
 /* 元の順序を保つ：共通の指定（style.css）は、もとは下の指定より後ろにあって勝っていた。同じ指定をここに置き直す */
-.wz-more summary, .consult > summary, .guide-more > summary, .about-more > summary, .wz-check > summary, .wz-fold > summary, .wz-tip summary,
+.wz-more summary, .guide-more > summary, .about-more > summary, .wz-check > summary, .wz-fold > summary, .wz-tip summary,
 .advanced > summary, .compare-details > summary, .cost-more > summary, .wz-preview summary, .send-howto summary, .stationery-box > summary, .zip-names summary, .theme-adopted > summary { font-size: var(--font-size-m); font-weight: 700; padding: var(--space-3) 0; }
 /* 作成画面の選択カード：スマホで比べやすいように詰める（説明は3行まで見せ、全文は「この陳情の意義」へ。選ぶ・外すの操作は変えない） */
 @media (max-width: 640px) {

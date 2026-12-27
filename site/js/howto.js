@@ -1,4 +1,4 @@
-// トップページ（/）の紹介GIF。開くたびに最初から再生する。
+// 陳情・請願のページ（/chinjo）の紹介GIF（2026-12-27 にトップから移した）。開くたびに最初から再生する。
 // GIF は1回だけ読み込んで取っておき、開くたびに新しい blob の URL を作って入れ直す（同じ URL のままだと続きから流れる）。
 // 縦長の画面（スマホ）では縦長の GIF を使う。
 (() => {
@@ -23,4 +23,14 @@
     }
   }
   box.addEventListener('toggle', () => { if (box.open) play(); });
+})();
+
+// 「費用の目安」へのリンク（/chinjo#cost、昔の /#cost）で来たときは、費用の枠を開く
+(() => {
+  const open = () => {
+    const t = location.hash === '#cost' && document.getElementById('cost');
+    if (t && t.tagName === 'DETAILS') t.open = true;
+  };
+  open();
+  window.addEventListener('hashchange', open);
 })();

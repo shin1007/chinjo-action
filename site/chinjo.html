@@ -16,11 +16,12 @@
 <meta property="og:image" content="https://chinjo-action.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="陳情アクション ― 地方議会への陳情書を、選ぶだけで。内容を選ぶ→議会を選ぶ→PDFで印刷。陳情書・送付状・宛名・出し方メモが自動でそろいます。">
+<meta property="og:image:alt" content="陳情アクションの案内図（4つの方法のうち、陳情書づくりの例）：内容を選ぶ→議会を選ぶ→PDFで印刷。陳情5件を1つの議会に郵送して約480円。">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=3afa657e">
+<link rel="stylesheet" href="/css/style.css?v=dc48b12c">
+<link rel="stylesheet" href="/css/top.css?v=346229f5">
 <script type="application/ld+json" data-auto>{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"陳情・請願：議会に出す｜陳情アクション","description":"条例や予算、国への意見書など、議会が決めることを求める陳情・請願の入口です。誰に届くか、何が起きるか、お金と手間を最初に説明します。紹介議員が要る請願と、要らない陳情の違いも分かります。","url":"https://chinjo-action.vercel.app/chinjo","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"陳情・請願：議会に出す","item":"https://chinjo-action.vercel.app/chinjo"}]}]}</script>
 </head>
 <body>
@@ -28,9 +29,9 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <details class="theme-menu">
-      <summary>テーマを選ぶ</summary>
+      <summary>陳情のテーマ</summary>
       <nav class="theme-nav" aria-label="陳情のテーマ">
-        <span class="theme-nav-cap">テーマを選ぶと、陳情書づくりへ進みます</span>
+        <span class="theme-nav-cap">陳情書づくりのテーマを選びます（選ぶと、陳情・請願の作成画面へ進みます）</span>
         <a href="/kodomo/make">子どもを守る</a>
         <a href="/dansei/make">男女平等</a>
         <a href="/nihonjin/make">日本人を守る</a>
@@ -42,8 +43,8 @@
     <a href="/" class="logo">陳情アクション</a>
     <nav class="primary-nav" aria-label="主要メニュー">
       <a href="/chinjo" title="陳情・請願" aria-current="page">陳情・請願</a>
-      <a href="/iken" title="意見書（役所への要望）">意見書</a>
-      <a href="/letter" title="議員への手紙">手紙</a>
+      <a href="/iken" title="要望書（役所あて）">要望書</a>
+      <a href="/letter" title="議員への手紙">議員へ</a>
       <a href="/public-comment" title="パブコメ（意見募集）">パブコメ</a>
       <a href="/about">しくみ</a>
       <a href="/trouble#support">支える</a>
@@ -85,9 +86,123 @@
       <li>作成画面では、こうした内容に「<b>陳情向け</b>」の印が付いています。</li>
       <li>国の役所に直接伝える方法もあります（内閣府の<a href="https://form.cao.go.jp/kokumin_koe/opinion-0016.html" target="_blank" rel="noopener">規制改革・行政改革ホットライン</a>）。違いは<a href="/#compare">7つの手段の表</a>にあります。</li>
     </ul>
-
-    <h2 id="themes">テーマを選んでつくる</h2>
-    <p>テーマは、この柱の中の分類です。選ぶと、内容を選ぶだけで陳情書（請願書にも使えます）と宛名ラベルができます。</p>
+  </div>
+</section>
+<section class="hero hero-chinjo">
+  <div class="wrap">
+    <div id="themes" class="hero-themes">
+      <h2>テーマを選んでつくる</h2>
+      <p class="small">テーマは、この方法の中の分類です。選ぶと、内容を選ぶだけで、議会に出す文書（陳情書。請願書にも使えます）と宛名ラベルができます。</p>
+      <ul class="theme-list">
+        <li><a href="/kodomo/make">子どもを守る<small>離婚前後の親子・連れ去り・養育費</small></a></li>
+        <li><a href="/dansei/make">男女平等<small>男性への相談と支援・制度の男女差</small></a></li>
+        <li><a href="/nihonjin/make">日本人を守る<small>在留と治安・社会保障・国籍と公職</small></a></li>
+        <li><a href="/shiho/make">司法への参加<small>裁判員・国民審査・家庭裁判所</small></a></li>
+        <li><a href="/kenko/make">国民の健康<small>たばこ・お酒・砂糖・検診</small></a></li>
+        <li><a href="/sonota/make">その他（税・教育）<small>教育・税・地域の交通</small></a></li>
+        <li class="theme-omakase"><a href="/omakase">おまかせ<small>1つのテーマの陳情を、郵送を受け付ける3つの議会へ自動で</small></a></li>
+      </ul>
+      <p class="start-council"><a href="/sonota/make?pick=theme">出す先の自治体が決まっているなら、自治体から選ぶ</a></p>
+      <div class="item-search">
+        <label for="itemSearch">どのテーマか分からないときは、言葉でさがす</label>
+        <input type="search" id="itemSearch" class="wz-filter" placeholder="例：受動喫煙、養育費" autocomplete="off">
+        <p id="itemSearchCount" class="hint-sm" aria-live="polite"></p>
+        <p><button type="button" id="itemListAll" class="btn btn-small" aria-expanded="false" aria-controls="itemSearchResults">陳情の内容のあらましを見る</button></p>
+        <ul id="itemSearchResults" class="item-search-results"></ul>
+      </div>
+    </div>
+    <p class="small hero-cost-note">陳情を1つの議会に<b>5件以内</b>、郵送する場合は<b>500円以内</b>で出せます（1件約270円、5件約480円、<b>10件は約680円</b>。持参なら10件で約330円＋交通費。<a href="#cost">内訳</a>）。</p>
+    <h2 id="flow" class="lead-steps-h">陳情・請願を出すまでの流れ（4ステップ）</h2>
+    <ol class="lead-steps">
+      <li><b>内容を選ぶ</b>（テーマを1つに決めて、内容は3つまでに絞るのがおすすめです）</li>
+      <li><b>住所・氏名を入れる</b>（このサイトのサーバーには送られません）</li>
+      <li><b>印刷する</b>（陳情書と宛先ラベル）</li>
+      <li><b>署名・押印して出す</b>（郵送か持参。メール・電子申請で出せる議会もあります。作成画面で議会を選ぶと出し方を表示）</li>
+    </ol>
+    <p class="small lead-steps-note">請願にするときは、先に<a href="/letter">議員への手紙</a>で紹介議員を探し、引き受けてもらってから出します。</p>
+    <figure class="print-sample">
+      <img src="/img/print-sample.png?v=ef278806" width="1354" height="936" loading="lazy" alt="印刷される書類の見本。左は陳情書の1ページ目、右は封筒に貼る宛名と差出人の用紙。">
+      <figcaption class="hint-sm">印刷される書類の見本（左：陳情書の1ページ目、右：封筒に貼る宛名と差出人。〇〇市・見本 太郎は架空の例です）。住所・氏名・日付は、印刷してから手で書くこともできます。</figcaption>
+    </figure>
+    <div class="lead-tiles">
+    <details class="lead-howto lead-tile"><summary><span class="lead-tile-label">動画</span><b>郵送で出すまでの流れを見る</b><small>約50秒・印刷から投函まで、金額つき</small></summary>
+      <img width="960" height="540" alt="郵送で出すまでの9つの手順：サイトで入力、PDFを保存、コンビニで印刷、日付を書いて署名、宛名と差出人を切る、クリアファイルに入れる、角2封筒に入れる、宛名と切手を貼る、ポストに出す。陳情5件で約480円（切手270円）。最後に「下からテーマを選ぶ」">
+    </details>
+    <details id="cost" class="lead-cost lead-tile"><summary><span class="lead-tile-label">費用の目安</span><b>陳情1件を郵送して約270円</b><small>5件まとめて約480円（10件は約680円）・<span class="lead-cost-more">内訳を見る</span></small></summary>
+      <p><b>1つの議会に5件の陳情をまとめて出すとき</b>（PDFをUSBメモリーに入れて、コンビニで印刷する場合）</p>
+      <table class="cost-table">
+        <tr><th scope="col"></th><th scope="col">郵送（1通にまとめる）</th><th scope="col">持参</th></tr>
+        <tr><td>印刷（コンビニの白黒A4・USBから1枚10円）</td><td>19枚 190円</td><td>17枚 170円</td></tr>
+        <tr><td>　うち陳情書（3枚×5件）</td><td>15枚</td><td>15枚</td></tr>
+        <tr><td>　うち送付状</td><td>1枚</td><td>－</td></tr>
+        <tr><td>　うち宛名・差出人用紙</td><td>1枚</td><td>－</td></tr>
+        <tr><td>　うち送り方メモ（手元に残す）</td><td>2枚</td><td>2枚</td></tr>
+        <tr><td>クリアファイル（全部をまとめて1枚）</td><td>約11円</td><td>約11円</td></tr>
+        <tr><td>封筒（角2）</td><td>約10円</td><td>－</td></tr>
+        <tr><td>切手（定形外・150gまで）</td><td>270円</td><td>－</td></tr>
+        <tr class="cost-sum"><td>合計</td><td><b>約480円</b></td><td><b>約180円</b>＋交通費</td></tr>
+      </table>
+      <ul class="cost-tips">
+        <li><b>USB経由での印刷がいちばん安く</b>、PDFをUSBメモリーやSDカードに入れてマルチコピー機で印刷すると、<a href="https://www.sej.co.jp/services/multicopy/print.html" target="_blank" rel="noopener">セブン‐イレブン</a>・<a href="https://www.lawson.co.jp/service/others/multicopy/" target="_blank" rel="noopener">ローソン</a>・<a href="https://www.family.co.jp/services/print/print.html" target="_blank" rel="noopener">ファミリーマート</a>とも白黒A4が1枚10円です（2026年11月時点）。スマホから登録するセブン‐イレブンの<a href="https://www.printing.ne.jp/support/common/pricelist.html" target="_blank" rel="noopener">ネットプリント</a>や、ファミリーマート・ローソンの<a href="https://networkprint.ne.jp/info/howto/top.html" target="_blank" rel="noopener">ネットワークプリント</a>は1枚20円なので、上の例なら、郵送では190円、持参では170円、それぞれ高くなります。家庭のプリンターなら1枚数円で済みます。</li>
+        <li><b>送り方メモは、PDFをスマホで見られれば印刷しなくてかまいません。</b>印刷するものの選択から外すと、20円安くなります。持参するときは送付状と宛名も外せます。</li>
+        <li>クリアファイル・封筒は100円ショップのまとめ買いの値段、切手は<b>2026年11月時点</b>の料金です。</li>
+        <li>封筒の中身（紙16枚＝陳情書15枚と送付状、クリアファイル1枚、宛名・差出人）は約100gで、100gまでの料金（180円）に収まるかの境目です。そこで<b>切手は150gまでの270円を標準</b>にしています。厚手の紙（上質紙90g/m²ほど）や厚めの封筒・クリアファイルでも合計130g前後で、270円で届きます。画用紙のようにとても厚い紙（1枚8g以上）だと150gを超えることがあるので、そのときは320円（250gまで）にしてください。</li>
+      </ul>
+      <details class="cost-more"><summary>件数を変えたとき・重さと切手の料金</summary>
+      <p><b>件数を変えるとき</b>（どれも1通にまとめた合計。USBから1枚10円で印刷する場合）</p>
+      <table class="cost-table">
+        <tr><th scope="col">件数</th><th scope="col">郵送</th><th scope="col">持参</th></tr>
+        <tr><td>1件</td><td>約270円（切手180円）</td><td>約60円＋交通費</td></tr>
+        <tr><td>5件</td><td>約480円（切手270円）</td><td>約180円＋交通費</td></tr>
+        <tr><td>10件</td><td>約680円（切手320円）</td><td>約330円＋交通費</td></tr>
+        <tr><td>15件</td><td>約830円（切手320円）</td><td>約480円＋交通費</td></tr>
+        <tr><td>20件</td><td>約1,170円（切手510円）</td><td>約630円＋交通費</td></tr>
+      </table>
+      <p class="hint-sm">5件はちょうど100gの境目なので、150gまでの270円にしています。20件では重さが250gを超え、切手は500gまでの510円になります。</p>
+      <p><b>重さと切手の料金</b>（角2封筒の定形外郵便・規格内、2026年11月時点）</p>
+      <table class="cost-table">
+        <tr><th scope="col">重さ</th><th scope="col">切手</th><th scope="col">入る陳情の目安（1件＝3枚。送付状1枚とクリアファイル1枚を含む）</th></tr>
+        <tr><td>50gまで</td><td>140円</td><td>送付状をつけなければ1件</td></tr>
+        <tr><td>100gまで</td><td>180円</td><td>5件</td></tr>
+        <tr><td>150gまで</td><td>270円</td><td>9件</td></tr>
+        <tr><td>250gまで</td><td>320円</td><td>17件</td></tr>
+        <tr><td>500gまで</td><td>510円</td><td>38件</td></tr>
+        <tr><td>1kgまで</td><td>750円</td><td>80件</td></tr>
+      </table>
+      <p class="hint-sm">料金は<a href="https://www.post.japanpost.jp/send/fee/kokunai/one_two.html" target="_blank" rel="noopener">日本郵便の料金表</a>によります。厚さが3cmを超えると規格外になり、料金が上がります。境目に近いときは1つ上の料金分を貼っておくと安心です。</p>
+      </details>
+    </details>
+    </div>
+  </div>
+</section>
+<section id="before" class="section">
+  <div class="wrap">
+<!-- part:before（templates/parts/before.html から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
+    <h2 id="before-h">出す前に知っておいてほしいこと</h2>
+    <div class="before-groups">
+      <div class="before-group before-warn">
+        <h3>気をつけること</h3>
+        <ul class="before-list">
+          <li><b>内容や氏名が公開されることがあります。</b>陳情の要旨や本文、出した人の住所・氏名が、会議録・議会のホームページ・議会だよりなどに載ることがあります。誰でも見られ、検索で見つかり、一度広まると消せません（住所を町名までにするなど、扱いは議会ごとに違います）。気になるときは、出す前に議会事務局に確かめてください。</li>
+          <li><b>扱いは議会ごとに違います。</b>審査ではなく、議員への配付になる議会もあります。作成画面で議会を選ぶと、分かっている扱いを表示します。分からない議会でも、電話せずに出せます（住んでいる議会への持参が確実です）。</li>
+          <li><b>確実に審査してほしいなら請願も。</b>紹介議員（議会に取り次いでくれる議員）がつく「請願」は、法律にもとづいて審査されます（<a href="/#compare">違い</a>）。</li>
+        </ul>
+      </div>
+      <div class="before-group">
+        <h3>出したあとのこと</h3>
+        <ul class="before-list">
+          <li><b>採択されたら。</b>議会がその内容を認めたことが正式な記録に残ります。国への意見書を求める陳情なら、議会が国会や関係行政庁に意見書を出すことがあります（議会が国などへ意見を送れる決まり。地方自治法第99条）。ただし、市や県・国を従わせる強制力まではありません。</li>
+          <li><b>不採択や「継続審査」もよくあります。</b>いろいろな議会に何度も出すことに意味があります。</li>
+        </ul>
+      </div>
+    </div>
+<!-- /part:before -->
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2 id="theme-pages">テーマごとの出し方・関連資料</h2>
+    <p>テーマごとに、出し方のガイド、関連資料、内容のあらましがあります。</p>
     <div class="table-scroll">
     <table class="compare pillar-themes">
       <tr><th scope="col">テーマ</th><th scope="col">主な内容</th><th scope="col">ページ</th></tr>
@@ -100,27 +215,14 @@
     </table>
     </div>
     <ul>
-      <li><a href="/omakase"><b>おまかせ郵送</b></a>：1つのテーマの陳情を、郵送を受け付ける3つの議会へ自動で出します。</li>
-      <li><a href="/sonota/make?pick=theme">出す先の自治体が決まっているなら、自治体から選ぶ</a></li>
       <li><a href="/kakunin"><b>議会ごとの受け付け方</b></a>：郵送・メール・電子申請・住民以外の扱いを、議会ごとに調べたデータです。</li>
-      <li>どのテーマか分からないときは、<a href="/#themes">トップの「言葉でさがす」</a>から探せます。</li>
     </ul>
-
-    <h2 id="flow">出すまでの流れ</h2>
-    <ol>
-      <li><b>内容を選ぶ</b>（テーマを1つに決めて、内容は3つまでに絞るのがおすすめです）</li>
-      <li><b>住所・氏名を入れる</b>（このサイトのサーバーには送られません）</li>
-      <li><b>印刷する</b>（陳情書と宛先ラベル）</li>
-      <li><b>署名・押印して出す</b>（郵送か持参。メール・電子申請で出せる議会もあります）</li>
-    </ol>
-    <p>費用の内訳は<a href="/#cost">トップページ</a>にあります。請願にするときは、先に<a href="/letter">議員への手紙</a>で紹介議員を探し、引き受けてもらってから出します。</p>
-    <p class="hint-sm">出す前に知っておいてほしいこと（内容や氏名が公開されることがあります）は、<a href="/#before-h">トップページ</a>にまとめています。</p>
 
 <!-- part:pillar-others（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
 <nav class="pillar-others" aria-labelledby="pillar-others-h">
   <h2 id="pillar-others-h">ほかの届け方</h2>
   <ul>
-    <li><a href="/iken"><b>意見書（役所への要望）</b></a>：役所のやり方を、担当部署の判断で直せる範囲で直してほしい</li>
+    <li><a href="/iken"><b>要望書（役所あて）</b></a>：役所のやり方を、担当部署の判断で直せる範囲で直してほしい</li>
     <li><a href="/letter"><b>議員への手紙</b></a>：議員に知ってほしい・請願の紹介議員になってほしい</li>
     <li><a href="/public-comment"><b>パブコメ（意見募集）</b></a>：募集中の計画や条例案に、言いたいことがある</li>
     <li><a href="/#compare">7つの手段の違いの表</a>も、トップページにあります。</li>
@@ -130,12 +232,13 @@
   </div>
 </section>
 </main>
-</main>
 <footer class="site-footer">
   <div class="wrap"><nav class="footer-links" aria-label="サイトの案内"><a href="/about">しくみと運営者</a><a href="/trouble">困っていること</a><a href="/trouble#support">支える</a><a href="/feedback">ご意見・質問</a><a href="/public-comment">募集中のパブコメ</a><a href="/search">さがす</a><a href="/kaito">通った要望</a><a href="/privacy">情報の扱い・Cookie</a><a href="https://x.com/chinjoaction" target="_blank" rel="noopener">X（更新情報）</a><a href="https://github.com/shin1007/chinjo-action" target="_blank" rel="noopener">GitHub（改善の提案も）</a></nav>
     <p class="small">本サイトは、運営者個人が運営する（団体ではありません）、市民による政策提言のための情報提供サイトです。「全国陳情アクション」など、名前の近い団体・アカウントとは関係ありません。法的助言を行うものではありません。</p></div>
   <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="2026-12-26">2026年12月26日</time></p></div>
 </footer>
+<script defer src="/js/howto.js?v=073d4ee3"></script>
+<script defer src="/js/search.js?v=840b1916"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

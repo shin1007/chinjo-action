@@ -29,9 +29,9 @@ const PAGES = ['labels', 'make'];
 const SAME_PAGE = new Set(['make', 'guide', 'refs', 'labels']);
 const themeNav = (current, page) => [
   '    <details class="theme-menu">',
-  `      <summary>${(THEMES.find((t) => t.id === current) || { label: 'テーマを選ぶ' }).label}</summary>`,
+  `      <summary>${(THEMES.find((t) => t.id === current) || { label: '陳情のテーマ' }).label}</summary>`,
   '      <nav class="theme-nav" aria-label="陳情のテーマ">',
-  `        <span class="theme-nav-cap">${current ? 'ほかのテーマへ（同じ種類のページを開きます）' : 'テーマを選ぶと、陳情書づくりへ進みます'}</span>`,
+  `        <span class="theme-nav-cap">${current ? 'ほかのテーマへ（同じ種類のページを開きます）' : '陳情書づくりのテーマを選びます（選ぶと、陳情・請願の作成画面へ進みます）'}</span>`,
   ...THEMES.map((t) => `        <a href="/${t.id}/${SAME_PAGE.has(page) ? page : page === 'easy' ? 'easy' : 'make'}"${t.id === current ? ' aria-current="true"' : ''}>${t.label}</a>`),
   '      </nav>',
   '    </details>',
@@ -98,7 +98,7 @@ const pillarChoose = () => [
   '      <h2 id="pillar-choose-h">4つの方法から、目的に合うものを選ぶ</h2>',
   '      <p class="pillar-choose-lead">伝えたい相手と目的で、方法が変わります。4つは並んだ選択肢で、どれが上ということはありません。</p>',
   '      <ul class="pillar-grid">',
-  ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-desc">${p.lead}</span><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span><span class="pillar-cost">お金と手間：${p.cost}</span><span class="pillar-go">この方法を見る →</span></a></li>`),
+  ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-desc">${p.lead}</span><span class="pillar-eg">たとえば：「${p.example}」</span><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span><span class="pillar-cost">お金と手間：${p.cost}</span><span class="pillar-go">この方法を見る →</span></a></li>`),
   '      </ul>',
   '      <p class="pillar-compare-link small">迷ったときは、<a href="#compare">7つの手段の違いをまとめた表</a>を見てください。</p>',
   '    </nav>',
@@ -131,7 +131,7 @@ const TOP_TITLES = {
   about: 'しくみと運営者', coverage: '人口カバー率', kaito: '通った要望を探す', kakunin: '議会への出し方を確かめる', letter: '議員への手紙',
   'public-comment': 'いま募集中のパブリックコメント', feedback: 'ご意見・質問', horitsu: '法律相談・代筆をしない理由', omakase: 'おまかせ郵送',
   ouen: '応援について', privacy: 'サイトの情報の扱い', trouble: '困っていること', 'trouble-sources': '一次資料が見つからないこと', unei: '運営が出したもの・出す予定',
-  chinjo: '陳情・請願', iken: '意見書（役所への要望）',
+  chinjo: '陳情・請願', iken: '要望書（役所あて）',
   404: 'ページが見つかりません', search: 'サイト内をさがす',
 };
 const THEME_TITLES = { make: '陳情書をつくる', labels: '郵送用の宛名ラベル', guide: '出し方ガイド', refs: '関連資料', easy: '陳情の内容のあらまし', world: '国際比較のデータ' };
@@ -156,7 +156,7 @@ function crumb(info) {
     else trail.push(`<b aria-current="page">${THEME_TITLES[info.name]}</b>`);
   } else {
     if (['omakase', 'kakunin'].includes(info.name)) trail.push(a('/chinjo', '陳情・請願'));
-    if (info.name === 'kaito') trail.push(a('/iken', '意見書'));
+    if (info.name === 'kaito') trail.push(a('/iken', '要望書（役所あて）'));
     if (info.name === 'coverage' || info.name === 'trouble-sources') trail.push(a('/trouble', info.name === 'coverage' ? '運営が困っていること' : '困っていること'));
     trail.push(`<b aria-current="page">${TOP_TITLES[info.name]}</b>`);
   }
@@ -176,21 +176,21 @@ const reviewedLine = (html) => {
   return `  <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="${day}">${y}年${mo}月${d}日</time></p></div>\n`;
 };
 const BEFORE = () => read(path.join(ROOT, 'templates', 'parts', 'before.html')).trimEnd();
-// /about では、同じ部品を「要点（太字の見出しだけ）＋トップへのリンク」に縮め、相談窓口の折りたたみはそのまま残す（ページが長くならないように）。
+// 相談窓口（トップと /about で同じものを出す）。templates/parts/consult.html を直して実行する
+const CONSULT = () => read(path.join(ROOT, 'templates', 'parts', 'consult.html')).trimEnd();
+// /about では、同じ部品を「要点（太字の見出しだけ）＋陳情・請願のページへのリンク」に縮める（ページが長くならないように）。
 // 事実は足さず、before.html の「気をつけること」の太字の見出しを抜き出して並べる。トップ（/）は全文を出す
 const BEFORE_SHORT = () => {
   const full = BEFORE();
   const warn = full.slice(full.indexOf('<div class="before-group before-warn">'), full.indexOf('</ul>'));
   const leads = [...warn.matchAll(/<li><b>([^<]*)<\/b>/g)].map((m) => m[1]);
-  const consult = full.slice(full.indexOf('    <details class="consult">'), full.indexOf('<!-- /part:before -->')).trimEnd();
   return [
-    '<!-- part:short-before（templates/parts/before.html から scripts/tools/pages.js で書き込む。ここを直接直さない。トップは全文、ここは要点だけ） -->',
+    '<!-- part:short-before（templates/parts/before.html から scripts/tools/pages.js で書き込む。ここを直接直さない。陳情・請願のページは全文、ここは要点だけ） -->',
     '    <h2 id="before-h">出す前に知っておいてほしいこと</h2>',
-    '    <p>気をつけることの要点です。くわしい説明と、採択されたとき・不採択や「継続審査」になったときのことは、<a href="/#before-h">トップページの「出す前に知っておいてほしいこと」</a>にあります。</p>',
+    '    <p>気をつけることの要点です。くわしい説明と、採択されたとき・不採択や「継続審査」になったときのことは、<a href="/chinjo#before-h">陳情・請願のページの「出す前に知っておいてほしいこと」</a>にあります。</p>',
     '    <ul>',
     ...leads.map((t) => `      <li>${t}</li>`),
     '    </ul>',
-    consult,
     '<!-- /part:short-before -->',
   ].join('\n');
 };
@@ -253,7 +253,8 @@ const cssBundle = (info) => {
   if (info.theme) return ['make', 'labels'].includes(info.name) ? 'app' : null;
   if (info.path === '/') return 'top';
   if (['letter', 'omakase'].includes(info.name)) return 'app';
-  if (['chinjo', 'iken'].includes(info.name)) return null;
+  if (info.name === 'chinjo') return 'top';
+  if (info.name === 'iken') return null;
   if (['public-comment', 'kaito'].includes(info.name)) return 'pubcom';
   return info.name ? 'misc' : null;
 };
@@ -267,6 +268,7 @@ function withParts(html0) {
     .replace(/<!-- part:pillar-others[\s\S]*?<!-- \/part:pillar-others -->/, (m) => { const p = PILLARS.find((x) => x.href === `/${info.name}`); return p ? pillarOthers(p.key) : m; })
     .replace(/<!-- part:before（[\s\S]*?<!-- \/part:before -->/, () => BEFORE())
     .replace(/<!-- part:short-before[\s\S]*?<!-- \/part:short-before -->/, () => BEFORE_SHORT())
+    .replace(/<!-- part:consult（[\s\S]*?<!-- \/part:consult -->/, () => CONSULT())
     .replace(/(<link rel="stylesheet" href="\/css\/style\.css[^>]*>)\n((?:<link rel="stylesheet" href="\/css\/(?:app|top|pubcom|misc)\.css[^>]*>\n)*)/, (_, base, old) => {
       const b = cssBundle(info);
       if (!b) return `${base}\n`;
