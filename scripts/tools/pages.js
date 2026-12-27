@@ -101,7 +101,7 @@ const pillarChoose = () => [
   '      <div class="top-region" id="topRegion" hidden>',
   '        <p class="top-region-label" id="topRegionLabel">住んでいる地域（任意）：入れると、下のカードにその地域の扱いが出ます</p>',
   '        <div class="top-region-box" id="topRegionBox"></div>',
-  '        <p class="top-region-note">入力はこのブラウザの中だけで使い、サーバーには送りません。</p>',
+  '        <p class="top-region-note">入力した地域は、このブラウザにだけ保存します。表示のために、その地域のデータ（都道府県ごと、郵便番号は上3けた）をこのサイトから読み込みます（<a href="/privacy">くわしく</a>）。</p>',
   '      </div>',
   '      <ul class="pillar-grid">',
   ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-desc">${p.lead}</span><span class="pillar-eg">たとえば：「${p.example}」</span><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span><span class="pillar-cost">お金と手間：${p.cost}</span>${HERE.has(p.key) ? `<span class="pillar-here" data-here="${p.key}" aria-live="polite" hidden></span>` : ''}<span class="pillar-go">この方法を見る →</span></a></li>`),
