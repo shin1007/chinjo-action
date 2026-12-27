@@ -304,6 +304,15 @@ function exportData() {
       if (Object.keys(e).length) out[kind][r.id] = { ...e, ...(left.length ? { auto: left } : {}), at };
     }
   }
+  // unk：調べたが記載がなかった（不明）の印。c＝陳情、y＝要望（coverage.json の n と同じ決め）。
+  // 印がなく、確かめた値もない自治体は「まだ調べていない（未確認）」。トップの地域の表示（site/js/top-region.js）が言い分けに使う
+  out.unk = {};
+  const yo = new Map(readJsonl(FILES.yobo).map((r) => [r.id, r]));
+  for (const r of readJsonl(FILES.chinjo)) {
+    const y = yo.get(r.id);
+    const n = (r.unresolved || r.top_url_note ? 'c' : '') + (y && y.unresolved ? 'y' : '');
+    if (n) out.unk[r.id] = n;
+  }
   return out;
 }
 function exportText() {

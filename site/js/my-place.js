@@ -137,7 +137,8 @@
     return [...prefHit, ...muniHit].slice(0, 12);
   };
 
-  const mountSearch = (box, onChange) => {
+  const mountSearch = (box, onChange, opts) => {
+    const quiet = !!(opts && opts.quiet); // 呼び出し側が「いま：…」を自分で出すとき（トップ）。保存と通知は同じ
     let place = get();
     let items = [];
     let active = -1;
@@ -155,8 +156,8 @@
     const wrap = el('div', null, { className: 'my-place-search' });
     wrap.append(input, list);
     const show = () => {
-      status.textContent = place ? `いま：${place.pref}${place.muni}（この端末のブラウザに保存しています）` : '';
-      forget.hidden = !place;
+      status.textContent = place && !quiet ? `いま：${place.pref}${place.muni}（この端末のブラウザに保存しています）` : '';
+      forget.hidden = !place || quiet;
     };
     const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
     const paint = () => {
@@ -182,7 +183,7 @@
           const p = await lookup(digits);
           if (p) { input.value = ''; close(); set(p); return; }
           status.textContent = 'その郵便番号は見つかりませんでした。自治体の名前でも探せます。';
-        } else status.textContent = place ? `いま：${place.pref}${place.muni}` : '郵便番号は7けたで入れてください。';
+        } else status.textContent = place && !quiet ? `いま：${place.pref}${place.muni}` : '郵便番号は7けたで入れてください。';
         paint();
         return;
       }

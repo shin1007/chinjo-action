@@ -92,13 +92,19 @@ const primaryNav = (info) => {
 // 4本柱（陳情・請願／意見書／議員への手紙／パブコメ）。名前・目的・「誰に届くか・何が起きるか・お金と手間」は templates/pillars.json の1か所に書く。
 // ヘッダーのメニュー・トップの「どれを選ぶ？」・各入口ページの3つの説明・「ほかの届け方」は、すべてここから作る
 const PILLARS = JSON.parse(read(path.join(ROOT, 'templates', 'pillars.json')));
+const HERE = new Set(['chinjo', 'iken']); // 地域を入れると、扱いを1〜2行で出すカード（site/js/top-region.js）
 const pillarChoose = () => [
   '<!-- part:pillar-choose（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->',
   '    <nav class="pillar-choose" aria-labelledby="pillar-choose-h">',
   '      <h2 id="pillar-choose-h">4つの方法から、目的に合うものを選ぶ</h2>',
   '      <p class="pillar-choose-lead">伝えたい相手と目的で、方法が変わります。4つは並んだ選択肢で、どれが上ということはありません。</p>',
+  '      <div class="top-region" id="topRegion" hidden>',
+  '        <label class="top-region-label" for="topRegionBox-q">住んでいる地域（任意）：入れると、下のカードにその地域の扱いが出ます</label>',
+  '        <div class="top-region-box" id="topRegionBox"></div>',
+  '        <p class="top-region-note">入力はこのブラウザの中だけで使い、サーバーには送りません。</p>',
+  '      </div>',
   '      <ul class="pillar-grid">',
-  ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-desc">${p.lead}</span><span class="pillar-eg">たとえば：「${p.example}」</span><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span><span class="pillar-cost">お金と手間：${p.cost}</span><span class="pillar-go">この方法を見る →</span></a></li>`),
+  ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-desc">${p.lead}</span><span class="pillar-eg">たとえば：「${p.example}」</span><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span><span class="pillar-cost">お金と手間：${p.cost}</span>${HERE.has(p.key) ? `<span class="pillar-here" data-here="${p.key}" hidden></span>` : ''}<span class="pillar-go">この方法を見る →</span></a></li>`),
   '      </ul>',
   '      <p class="pillar-compare-link small">迷ったときは、<a href="#compare">7つの手段の違いをまとめた表</a>を見てください。</p>',
   '      <div class="pillar-other small">',
