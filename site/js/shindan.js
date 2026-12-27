@@ -26,18 +26,18 @@
   const qEl = $('shindanQ'), optsEl = $('shindanOpts'), resEl = $('shindanResult'), backBtn = $('shindanBack'), resetBtn = $('shindanReset');
   // 質問の木。next は次の質問、end は結果（4つの方法のどれか＝カードの href）。why は、その結果になった理由の一文
   const TREE = {
-    q1: { q: '言いたいのは、役所が「案」を出して意見を募集している、計画や条例のことですか？', opts: [
-      { t: 'はい、募集中の案について言いたい', end: '/public-comment', why: '募集中の案には、「パブコメ」で意見を出せます。募集期間内だけ出せます。' },
+    q1: { q: '言いたいのは、国や自治体が「案」を出して意見を募集している、計画や条例のことですか？', opts: [
+      { t: 'はい、募集中の案について言いたい', end: '/public-comment', why: '募集中の案には、「パブコメ（意見募集。正式にはパブリックコメント）」で意見を出せます。募集期間内だけ出せます。' },
       { t: 'いいえ、ほかのことです', next: 'q2' },
       { t: 'わかりません', next: 'q2' }] },
     q2: { q: '変えたいこと・伝えたいことは、どれがいちばん近いですか？', opts: [
-      { t: '地域のルール（条例）や予算、国への意見書など、議会に決めてほしい', next: 'q3' },
+      { t: '地域のルール（条例）や予算を変えてほしい／国に意見を送るよう議会に求めたい（意見書）', next: 'q3' },
       { t: '窓口の対応や案内の書き方など、役所の担当課が自分で直せること', end: '/iken', why: '担当課の判断で直せることは、議会を通さず、役所に直接「要望書」で伝えられます。' },
-      { t: '自分や家族の事情を、議員に直接知ってもらいたい', end: '/letter', why: '個人の事情は、公開されない「議員への手紙」で、議員ひとりに伝えられます。' },
+      { t: '自分や家族の事情を、議員に直接知ってもらいたい（請願の紹介議員をお願いしたい場合も）', end: '/letter', why: '個人の事情は、「議員への手紙」で議員ひとりに伝えられます（返事や対応は議員しだいです）。制度や運用の課題として書くと伝わりやすく、被害やトラブルそのものの相談は、相談窓口へ。' },
       { t: 'どれも違う・わからない', end: 'none' }] },
-    q3: { q: '議会に出す方法は2つあります。議員に名前を貸してもらう「請願」（紹介議員が必要）と、誰でも出せる「陳情」です。名前を貸してくれそうな議員はいますか？', opts: [
-      { t: 'はい、頼めそうな議員がいる', end: '/chinjo', why: '紹介議員がいれば「請願」にできます。請願は法律にもとづいて審査されます。' },
-      { t: 'いいえ・わからない', end: '/chinjo', why: '紹介議員がいなくても、「陳情」なら誰でも出せます。紹介議員を探したいときは、「議員への手紙」も使えます。' }] },
+    q3: { q: '議会に出す方法は2つあります。「請願」は、議会に取り次いでくれる議員（紹介議員）が必要です。「陳情」は、紹介議員なしで誰でも出せます。取り次いでくれそうな議員はいますか？', opts: [
+      { t: 'はい、頼めそうな議員がいる', end: '/chinjo', why: '紹介議員がいれば「請願」にできます。請願は法律にもとづいて審査されます。', extra: true },
+      { t: 'いいえ・わからない', end: '/chinjo', why: '紹介議員がいなくても、「陳情」なら誰でも出せます。紹介議員を探したいときは、「議員への手紙」も使えます。', extra: true }] },
   };
   const path = [];  // 選んだ道すじ（[{node, i}]）。「1つ前にもどる」に使う
   const card = (href) => document.querySelector(`.pillar-card a[href="${href}"]`);
@@ -58,7 +58,7 @@
       li.append(b); optsEl.append(li);
     });
     backBtn.hidden = !path.length; resetBtn.hidden = !path.length;
-    if (focus) qEl.focus({ preventScroll: true });
+    if (focus) qEl.focus();
   };
 
   const showResult = (o) => {
@@ -72,13 +72,17 @@
       resEl.append(el('p', 'あなたに合うのは、これです', 'shindan-lead'), el('p', txt(c, '.pillar-name'), 'shindan-name'), el('p', o.why, 'shindan-why'),
         el('p', txt(c, '.pillar-who'), 'small'), el('p', txt(c, '.pillar-cost'), 'small'));
       const a = el('a', `${txt(c, '.pillar-name')}を見る →`, 'btn btn-primary'); a.href = o.end; resEl.append(a);
+      if (o.extra) {  // 紹介議員のお願いは、議員への手紙で
+        const lp = el('p', '', 'small'), la = el('a', '紹介議員をお願いする「議員への手紙」をつくる'); la.href = '/letter';
+        lp.append(la); resEl.append(lp);
+      }
       const r = el('p', '', 'small');
-      const ra = el('a', '住んでいる地域を入れる'); ra.href = '#topRegionBox-q';
+      const ra = el('a', '住んでいる地域を入れる'); ra.href = '#topRegion';
       r.append(ra, '（上の入力欄）と、その地域での扱いが、4つのカードに出ます。');
       resEl.append(r, el('p', '方法は1つとは限りません。内容によっては、ほかの方法と合わせて使えます。', 'small'));
     }
     resEl.hidden = false; backBtn.hidden = false; resetBtn.hidden = false;
-    resEl.setAttribute('tabindex', '-1'); resEl.focus({ preventScroll: true });
+    resEl.setAttribute('tabindex', '-1'); resEl.focus();
   };
 
   backBtn.addEventListener('click', () => {
