@@ -149,3 +149,18 @@ test('広域連合：機関名・表から都道府県を割り当て、「そ�
   assert.strictEqual(out.find((i) => i.org === '関西広域連合').prefs.length, 8);
   assert.strictEqual(out.find((i) => i.org === '茨城県後期高齢者医療広域連合').prefs, undefined);
 });
+
+test('buildCounts：トップの地域入力用の軽い一覧が、open.json の件数と合う（国・県・市区町村）', () => {
+  const list = [
+    { level: '国', pref: '', org: '金融庁', deadline: '2026-12-20' },
+    { level: 'その他', pref: '', org: '機構', deadline: '2026-12-19' },
+    { level: '都道府県', pref: '高知県', org: '高知県', deadline: '2026-12-25' },
+    { level: '都道府県', pref: '三重県', prefs: ['三重県', '愛知県'], org: '広域', deadline: '2026-12-22' },
+    { level: '市区町村', pref: '三重県', org: '三重県 熊野市', deadline: '2026-12-21' },
+  ];
+  const c = db.buildCounts(list, NOW);
+  assert.deepStrictEqual(c, { checked: NOW, nat: ['2026-12-19', '2026-12-20'], pref: { 高知県: ['2026-12-25'], 三重県: ['2026-12-22'], 愛知県: ['2026-12-22'] }, muni: { 三重県: { 熊野市: ['2026-12-21'] } } });
+  const open = JSON.parse(fs.readFileSync(db.OPEN, 'utf8'));
+  const disk = JSON.parse(fs.readFileSync(db.COUNTS, 'utf8'));
+  assert.deepStrictEqual(disk, db.buildCounts(open.items, open.checked), 'site/data/pubcom/counts.json が open.json と合っていない（node scripts/intake/pubcom-db.js export）');
+});
