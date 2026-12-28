@@ -352,7 +352,7 @@ body > *:not(#printArea):not(#printRoot) { display: none !important; }
 .stationery { margin: var(--space-2) 0 0; padding: 0; list-style: none; }
 .stationery li { padding: var(--space-2) 0; border-top: 1px solid var(--line); }
 .stationery-name { font-weight: 700; }
-.stationery-cart { margin: var(--space-2) 0; padding: var(--space-3) var(--space-3); background: var(--bg-alt, #f6f6f3); border-radius: var(--radius-m); }
+.stationery-cart { margin: var(--space-2) 0; padding: var(--space-3) var(--space-3); background: var(--bg-alt); border-radius: var(--radius-m); }
 .stationery-presets { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0; }
 .stationery-pick { display: inline-block; margin-right: var(--space-2); font-size: var(--font-size-s); }
 .stationery-cart .is-disabled { opacity: 0.5; pointer-events: none; }
@@ -448,7 +448,7 @@ body > *:not(#printArea):not(#printRoot) { display: none !important; }
 .wz-routenote .btn { margin-left: var(--space-2); }
 .wz-recommend p.hint-sm { margin: var(--space-2) 0 0; }
 .support-stages { padding-left: 1.4em; }
-.cost-short { flex: 1; display: flex; align-items: center; justify-content: center; color: #555; font-size: var(--font-size-s); }
+.cost-short { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: var(--font-size-s); }
 /* ステップを切り替えたときなどに、上に固定したヘッダーの下に隠れないようにする */
 .wizard, .wz-council-box, #wzPrefs { scroll-margin-top: 8px; }
 /* 上の帯の分は html の scroll-padding-top で空けている（二重にすると段階の見出しより上で止まる） */
@@ -487,7 +487,7 @@ body > *:not(#printArea):not(#printRoot) { display: none !important; }
 .img-480 { max-width: min(100%, 480px); height: auto; }
 .hero-themes .theme-list small { display: block; font-weight: 400; font-size: var(--font-size-xs); color: var(--muted); }
 .wz-how td.none { color: var(--muted); text-align: center; }
-.wz-how-n.on { border-color: var(--accent, #a0522d); box-shadow: 0 0 0 2px var(--accent, #a0522d) inset; }
+.wz-how-n.on { border-color: var(--main); box-shadow: 0 0 0 2px var(--main) inset; }
 .wz-how-res td.ok { color: var(--ok); font-weight: 700; }
 .wz-how-res td.unknown, .wz-how-res td.none { color: var(--muted); }
 .wz-legend b.ok { color: var(--ok); }
@@ -714,7 +714,6 @@ html { scroll-padding-top: 16px; }
 }
 /* よくある質問：Q・A の丸い印と専用の矢印をやめ、ほかの折りたたみ（details）と同じ型にする（2026-12-22） */
 .faq-qa { padding: var(--space-1) var(--space-4); }
-.faq-qa[open] { border-color: var(--accent-line); }
 .faq-qa[open] > summary { color: var(--main-dark); }
 .faq-qa > :not(summary) { margin: 0 0 var(--space-3); }
 /* ===== 点検のあとの整え（2026-12-22） ===== */
