@@ -17,11 +17,16 @@
 .out-toolbar { position: sticky; top: 56px; background: var(--surface); padding: var(--space-2) 0; z-index: 1; }
 .wz-progress { height: 6px; background: var(--bg-alt); border-radius: var(--radius-s); overflow: hidden; }
 .wz-bar { height: 100%; background: var(--main); transition: width 0.3s; }
-.wz-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-1); list-style: none; padding: 0; margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--font-size-xs); text-align: center; }
-.wz-steps li { position: relative; }
-.wz-steps li::before { content: "○"; display: block; font-size: var(--font-size-l); line-height: 1; }
+/* 作成画面の進み具合：番号入りの丸を線でつなぐ（1か所にまとめた。2026-12-28）。済み=✓、いま=塗りつぶし。上の細い棒は画面に出さず、読み上げに残す */
+.wz-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-1); list-style: none; padding: 0; margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--font-size-xs); line-height: 1.35; text-align: center; counter-reset: wzstep; }
+.wz-steps li { position: relative; padding: 0; white-space: nowrap; letter-spacing: -0.02em; counter-increment: wzstep; }
+.wz-steps li::before { display: block; content: counter(wzstep); width: 1.9em; height: 1.9em; margin: 0 auto var(--space-1); border: 2px solid var(--field-line); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: var(--font-size-s); font-weight: 700; line-height: calc(1.9em - 4px); position: relative; z-index: 1; }
+.wz-steps li + li::after { content: ""; position: absolute; top: calc(0.95em * 0.9 / 0.8); right: calc(50% + 1em); width: calc(100% - 2em + 4px); height: 2px; background: var(--line); }
 .wz-steps li.is-current { color: var(--main-dark); font-weight: 700; }
-.wz-steps li.is-current::before, .wz-steps li.is-done::before { content: "●"; color: var(--main); }
+.wz-steps li.is-done::before { content: "✓"; content: "✓" / ""; border-color: var(--main); background: var(--accent-soft); color: var(--main-dark); }
+.wz-steps li.is-current::before { content: counter(wzstep); border-color: var(--main); background: var(--main); color: var(--on-main); }
+.wz-steps li.is-done + li::after, .wz-steps li.is-done + li.is-current::after { background: var(--main); }
+.wz-progress:has(+ .wz-steps) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .wz-stepno { text-align: right; color: var(--muted); font-size: var(--font-size-s); margin: var(--space-1) 0 0; }
 .wz-step h2 { font-size: var(--font-size-l); margin: var(--space-1) 0 var(--space-3); }
 /* 画面の中の小見出し（h3）は、もとの h4 と同じ大きさにする。:where で、個別の指定（.wz-sub など）より弱くする */
@@ -67,7 +72,6 @@
 .wz-nav [hidden] { display: none; }
 @media (max-width: 800px) {
 .wz-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
-.wz-steps { font-size: var(--font-size-xs); }
 .out-toolbar { top: 76px; }
 }
 .wz-step h2:focus { outline: none; }
@@ -400,16 +404,6 @@
 .wz-how-res td.wz-how-todo a { margin-left: var(--space-2); }
 .wz-how-res .wz-only { display: block; font-size: var(--font-size-xs); font-weight: 400; color: var(--muted); }
 .wz-how-res td { white-space: normal; word-break: keep-all; }
-/* 作成画面の進み具合（2026-12-03）：○●の文字をやめ、番号入りの丸を線でつなぐ。スマホでも読める文字の大きさにする */
-.wz-steps { counter-reset: wzstep; font-size: var(--font-size-xs); line-height: 1.35; }
-.wz-steps li { counter-increment: wzstep; padding: 0 var(--space-1); }
-.wz-steps li::before { content: counter(wzstep); width: 1.9em; height: 1.9em; margin: 0 auto var(--space-1); border: 2px solid var(--field-line); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: var(--font-size-s); font-weight: 700; line-height: calc(1.9em - 4px); position: relative; z-index: 1; }
-.wz-steps li + li::after { content: ""; position: absolute; top: calc(0.95em * 0.9 / 0.8); right: calc(50% + 1em); width: calc(100% - 2em + 4px); height: 2px; background: var(--line); }
-.wz-steps li.is-done::before { content: "✓"; content: "✓" / ""; border-color: var(--main); background: var(--accent-soft); color: var(--main-dark); }
-.wz-steps li.is-current::before { content: counter(wzstep); border-color: var(--main); background: var(--main); color: var(--on-main); }
-.wz-steps li.is-done + li::after, .wz-steps li.is-done + li.is-current::after { background: var(--main); }
-/* 丸と線で進み具合が分かるので、上の細い棒は画面には出さない（読み上げには残す） */
-.wz-progress:has(+ .wz-steps) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* 作成画面の「求める内容」（2026-12-03）：箱の中の箱をやめ、分野の見出しに開け閉めの矢印を付ける */
 .wz-step[data-step="items"] > .wz-kindbox, .wz-step[data-step="items"] > .wz-fold { border: 0; background: none; padding: 0; margin: 0 0 var(--space-2); max-width: none; }
 .wz-kindbox > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); padding: var(--space-3) var(--space-3); }
@@ -479,7 +473,6 @@ body.wz-noscroll { overflow: hidden; }
 /* /omakase のテーマの選択。小さくて押しにくかったので、ほかのページの入力欄と同じ大きさにする */
 #omTheme { display: block; margin: var(--space-1) 0 var(--space-2); min-width: 16em; max-width: 100%; }
 .wz-card-item > .wz-bg { display: inline-flex; align-items: center; min-height: var(--tap-s); }
-.wz-steps li { padding: 0; white-space: nowrap; letter-spacing: -0.02em; }
 h2 > small, .wz-step h2 small { font-weight: 400; }
 .wz-card { border-width: 1px; }
 .wz-kindbox > summary { border: 0; border-radius: 0; background: none; padding: var(--space-3) 0; }
@@ -491,8 +484,7 @@ h2 > small, .wz-step h2 small { font-weight: 400; }
 /* 作成画面（スマホ）：前置きを詰めて、手順（ウィザード）を1画面目に寄せる。手順の文字は大きく、押せない理由は目立たせる */
 .wz-why:not(:empty) { font-size: var(--font-size-s); font-weight: 700; color: var(--main-dark); }
 @media (max-width: 560px) {
-.wz-steps { font-size: var(--font-size-s); margin-top: var(--space-2); }
-.wz-steps li.is-current { font-size: var(--font-size-s); }
+.wz-steps, .wz-steps li.is-current { font-size: var(--font-size-s); }
 .wz-stepno { text-align: left; color: var(--ink); font-size: var(--font-size-s); font-weight: 700; }
 /* 段階の丸だけでは「あと何段階か」が読み取りにくいので、文字でも出す（第3弾） */
 .wz-step > h2 { margin: var(--space-3) 0 var(--space-2); font-size: var(--font-size-l); }
