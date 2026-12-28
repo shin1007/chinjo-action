@@ -820,3 +820,7 @@ a[target="_blank"]::after { content: none; }
 .hero-consult { margin: 0 0 var(--space-2); font-size: var(--font-size-m); }
 .consult-more > summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; }
 .consult-more > summary h3 { margin: 0; }
+/* 長いページの先頭の結論1行と主要ボタン（templates/pillars.json の verdict・ctaLabel から作る）。行動に関わる補足は小さくしない（.hint-do） */
+.pillar-verdict { margin: var(--space-3) 0 var(--space-2); font-size: var(--font-size-l); line-height: var(--lh-normal); }
+.pillar-cta { margin: 0 0 var(--space-3); }
+.hint-do { margin: 0; font-size: var(--font-size-m); color: var(--ink); line-height: var(--lh-normal); }
