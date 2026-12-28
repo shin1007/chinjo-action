@@ -21,7 +21,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=522d9213">
+<link rel="stylesheet" href="/css/style.css?v=aa828509">
 <link rel="stylesheet" href="/css/top.css?v=56981519">
 </head>
 <body>
@@ -58,22 +58,23 @@
   <div class="wrap">
     <h1>議会・役所・議員に、声を届けよう</h1>
     <p class="hero-lead">気になる問題を、目的に合う方法で、地元の議会・役所・議員に正式に届けます。</p>
+    <p class="hero-consult">いま困っていて相談したい人は、<a href="#consult">相談窓口（電話）</a>へ。</p>
     <p class="small">運営は個人です（団体・政党とは関係ありません。<a href="/about" class="nw">しくみと運営者</a>）。</p>
 <!-- part:pillar-choose（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
     <nav class="pillar-choose" aria-labelledby="pillar-choose-h">
       <h2 id="pillar-choose-h">4つの方法から、目的に合うものを選ぶ</h2>
       <p class="pillar-choose-lead">伝えたい相手と目的で、方法が変わります。4つは並んだ選択肢で、どれが上ということはありません。</p>
       <div class="top-region" id="topRegion">
-        <p class="top-region-label" id="topRegionLabel">住んでいる地域（任意）：入れると、下のカードにその地域の扱いが出ます</p>
+        <p class="top-region-label" id="topRegionLabel">住んでいる地域（任意）：入れると、カードにその地域の扱いが出ます</p>
         <div class="top-region-box" id="topRegionBox"><input type="search" id="topRegionBox-q" placeholder="例：新宿区、横浜市、100-0001" aria-label="郵便番号、または自治体の名前" aria-describedby="topRegionLabel" disabled></div>
         <p class="sr-only" id="topRegionStatus" role="status"></p>
-        <p class="top-region-note">入力した地域は、このブラウザにだけ保存します。表示のために、その地域のデータ（都道府県ごと、郵便番号は上3けた）をこのサイトから読み込みます（<a href="/privacy">くわしく</a>）。</p>
+        <details class="top-region-note"><summary>入力した地域の扱い</summary><p>入力した地域は、このブラウザにだけ保存します。表示のために、その地域のデータ（都道府県ごと、郵便番号は上3けた）をこのサイトから読み込みます（<a href="/privacy">くわしく</a>）。</p></details>
       </div>
       <ul class="pillar-grid">
-        <li class="pillar-card"><a href="/chinjo"><span class="pillar-no">1</span><span class="pillar-goal">ルールや予算を変えてほしい</span><b class="pillar-name">陳情・請願</b><span class="pillar-desc">条例（地域のルール）・予算・国への意見書など、議会が決めることを求めます。</span><span class="pillar-eg">たとえば：「保育料を下げてほしい」</span><span class="pillar-who">届く先：議会（議長あて）</span><span class="pillar-cost">お金と手間：1件を郵送して約270円（切手180円ほか）。持参なら印刷代と交通費だけです。内容は選ぶだけで文書ができます。</span><span class="pillar-here" data-here="chinjo" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
-        <li class="pillar-card"><a href="/iken"><span class="pillar-no">2</span><span class="pillar-goal">役所のやり方を、担当部署の判断で直せる範囲で直してほしい</span><b class="pillar-name">要望書（役所あて）</b><span class="pillar-desc">窓口での対応、案内の書き方、知らせ方、運用の改善など、担当部署が自分で決められることを求めます。</span><span class="pillar-eg">たとえば：「窓口の説明が分かりにくい」</span><span class="pillar-who">届く先：市区町村長・知事と、担当の部署</span><span class="pillar-cost">お金と手間：持参・郵送のほか、自治体によってはフォームやメールでも出せます。郵送なら切手代です。内容は選ぶだけで文書ができます。</span><span class="pillar-here" data-here="iken" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
-        <li class="pillar-card"><a href="/letter"><span class="pillar-no">3</span><span class="pillar-goal">議員に知ってほしい・請願の紹介議員になってほしい</span><b class="pillar-name">議員への手紙</b><span class="pillar-desc">議員ひとりに、事情や考えを伝えます。請願を出すときに必要な「紹介議員」のお願いにも使えます。</span><span class="pillar-eg">たとえば：「議員に実情を知ってほしい」</span><span class="pillar-who">届く先：議員ひとり</span><span class="pillar-cost">お金と手間：手紙を作るのは無料です。メールなら無料、郵送なら切手代がかかります。</span><span class="pillar-here" data-here="letter" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
-        <li class="pillar-card"><a href="/public-comment"><span class="pillar-no">4</span><span class="pillar-goal">募集中の計画や条例案に、言いたいことがある</span><b class="pillar-name">パブコメ（意見募集）</b><span class="pillar-desc">パブコメ（パブリックコメント）は、役所が計画や条例の案を決める前に、広く意見を聞く手続です。</span><span class="pillar-eg">たとえば：「いま案が出ている計画に意見したい」</span><span class="pillar-who">届く先：案を出した国の省庁・自治体</span><span class="pillar-cost">お金と手間：意見を出すのは無料です（郵送の場合は切手代）。募集期間内に、その案についてだけ出せます。</span><span class="pillar-here" data-here="pubcom" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
+        <li class="pillar-card"><a href="/chinjo"><span class="pillar-no">1</span><span class="pillar-goal">ルールや予算を変えてほしい</span><b class="pillar-name">陳情・請願</b><span class="pillar-eg">たとえば：「保育料を下げてほしい」</span><span class="pillar-who">届く先：議会（議長あて）</span><span class="pillar-cost">お金と手間：郵送で約270円。持参なら交通費だけ</span><span class="pillar-here" data-here="chinjo" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
+        <li class="pillar-card"><a href="/iken"><span class="pillar-no">2</span><span class="pillar-goal">役所の窓口や案内を良くしてほしい</span><b class="pillar-name">要望書（役所あて）</b><span class="pillar-eg">たとえば：「窓口の説明が分かりにくい」</span><span class="pillar-who">届く先：市区町村長・知事と、担当の部署</span><span class="pillar-cost">お金と手間：持参・郵送（切手代）。フォームやメールの自治体も</span><span class="pillar-here" data-here="iken" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
+        <li class="pillar-card"><a href="/letter"><span class="pillar-no">3</span><span class="pillar-goal">議員に知ってほしい・請願の紹介議員になってほしい</span><b class="pillar-name">議員への手紙</b><span class="pillar-eg">たとえば：「議員に実情を知ってほしい」</span><span class="pillar-who">届く先：議員ひとり</span><span class="pillar-cost">お金と手間：作成は無料。郵送なら切手代</span><span class="pillar-here" data-here="letter" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
+        <li class="pillar-card"><a href="/public-comment"><span class="pillar-no">4</span><span class="pillar-goal">募集中の計画や条例案に、言いたいことがある</span><b class="pillar-name">パブコメ（意見募集）</b><span class="pillar-eg">たとえば：「いま案が出ている計画に意見したい」</span><span class="pillar-who">届く先：案を出した国の省庁・自治体</span><span class="pillar-cost">お金と手間：無料（郵送は切手代）。募集期間内だけ</span><span class="pillar-here" data-here="pubcom" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
       </ul>
       <p class="pillar-compare-link"><a class="btn" href="#lost">迷ったら、2〜3問の質問に答える</a></p>
       <div class="pillar-other small">
@@ -113,11 +114,11 @@
   <div class="table-scroll">
     <table class="compare">
     <tr><th scope="col">手段</th><th scope="col">届け先</th><th scope="col">向いていること</th><th scope="col">注意点</th></tr>
-    <tr><td>請願</td><td>議長</td><td>紹介議員を通じて、議会で確実に審査してほしい</td><td>紹介議員が必要。法律（請願法・地方自治法）に基づいて審査される。住所・氏名が公開されることがある</td></tr>
+    <tr><td>請願</td><td>議長</td><td>紹介議員を通じて、議会で確実に審査してほしい</td><td>紹介議員が必要。法律（請願法・地方自治法）に基づいて審査される（請願法は請願の扱いを決めた法律）。住所・氏名が公開されることがある</td></tr>
     <tr><td>陳情</td><td>議長</td><td>紹介議員なしで、誰でも議会に制度改善を求めたい</td><td>扱いは議会ごとに異なる（審査する・配るだけなど）。郵送は審査されない場合がある</td></tr>
     <tr><td>要望書</td><td>知事・市区町村長、担当課</td><td>行政の施策や窓口の改善について、検討や対応状況の説明を求めたい（<a href="/kodomo/guide#youbou">要望書の書き方</a>）</td><td>回答や公的な記録が保証される手続ではない</td></tr>
     <tr><td>議員への手紙</td><td>議員個人</td><td>陳情書には書きにくい個人的な事情を、公開されない手紙で伝え、相談したい（<a href="/letter">議員への手紙をつくる</a>）</td><td>正式な手続ではなく、返事や対応は議員による</td></tr>
-    <tr><td>国への提案</td><td>内閣府（<a href="https://form.cao.go.jp/kokumin_koe/opinion-0016.html" target="_blank" rel="noopener">規制改革・行政改革ホットライン</a>）</td><td>国の法律・省令などの規制や制度を見直してほしい</td><td>規制改革・行政改革以外の苦情や要望は総務省の行政相談へ。内容があいまいな提案などは検討されないことがある。所管の省庁の回答は<a href="https://www8.cao.go.jp/kisei-kaikaku/kisei/hotline/h_index.html" target="_blank" rel="noopener">内閣府のサイト</a>で公開され、個人の氏名は公表されない</td></tr>
+    <tr><td>国への提案</td><td>内閣府（<a href="https://form.cao.go.jp/kokumin_koe/opinion-0016.html" target="_blank" rel="noopener">規制改革・行政改革ホットライン</a>：国の決まりや役所の仕組みを見直す提案の窓口）</td><td>国の法律・省令（大臣が決める細かな決まり）などの規制や制度を見直してほしい</td><td>それ以外の苦情や要望は、総務省の行政相談（国の役所への苦情の窓口）へ。内容があいまいな提案などは検討されないことがある。担当の省庁（所管の省庁）の回答は<a href="https://www8.cao.go.jp/kisei-kaikaku/kisei/hotline/h_index.html" target="_blank" rel="noopener">内閣府のサイト</a>で公開され、個人の氏名は公表されない</td></tr>
     <tr><td>パブリックコメント</td><td>案を出した国の省庁・自治体</td><td>国や自治体が示した制度の案に意見を出したい（<a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">国の募集中の案件</a>、<a href="/public-comment">いま募集中の一覧</a>）</td><td>募集期間内に、募集中の案についてだけ出せる</td></tr>
     <tr><td>開示請求</td><td>情報公開窓口・担当課など</td><td>予算や件数など、行政が持つ文書を確認したい（<a href="/kodomo/guide#kaiji">開示請求の説明</a>）</td><td>意見を伝える手段ではない。手数料や期間は自治体ごとに異なる</td></tr>
   </table>
@@ -126,6 +127,29 @@
     <p class="hint-sm">郵送や住民以外の陳情書を「配るだけ」にする議会もあります（作成画面で議会を選ぶと表示します。未確認の議会は<a href="/kakunin">電話で確かめて知らせる</a>こともできます）。</p>
     </div>
     </details>
+  </div>
+</section>
+<section id="faq" class="section">
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <p class="faq-lead">4つの方法（<a href="/chinjo">陳情・請願</a>、<a href="/iken">要望書</a>、<a href="/letter">議員への手紙</a>、<a href="/public-comment">パブコメ</a>）それぞれの、迷いやすいことをまとめました。見出しの色のついた札で、どの方法の質問か分かります。</p>
+    <h3 class="faq-group" id="faq-all"><span class="faq-tag">どの方法にも</span>入力した内容</h3>
+    <details class="faq-qa"><summary>入力した個人情報は保存されますか？</summary><p>サーバーには送信・保存されません。陳情書・要望書・手紙の作成はすべてお使いのブラウザ内で行います。サーバーに送るのは、「提出を報告」（議会名だけ）と「分かったことを共有する」（議会の扱いだけ）の2つだけで、どちらも自分でボタンを押したときに送ります。生成AIで文面を直すときは、趣旨（求めたいこと）と理由の本文だけが、選んだAIのサービスに渡ります。お使いの端末のブラウザには、続きから使えるように、選んだ内容と直した文面が残ります。住所・氏名は「覚えておく」にチェックしたときだけ残ります。「最初からやり直す」で選んだ内容と文面が、「この端末から消す」で住所・氏名が消えます。</p></details>
+    <h3 class="faq-group" id="faq-chinjo"><span class="faq-tag">陳情・請願</span>議会に出す</h3>
+    <details class="faq-qa" open><summary>陳情と請願は、どちらで出せばいいですか？</summary><p>違いは、紹介議員が要るかどうかです。紹介議員とは、請願を議会に取り次いでくれる議員のことです。陳情は、紹介議員なしで、誰でも自分で出せます。請願は、紹介議員がいないと出せませんが、法律にもとづいて審査されます。陳情は、議員に配るだけの議会もあります。まず出してみたい人や、紹介議員が見つからない人は陳情、確実に審査してほしい人は請願が向いています。詳しくは<a href="/chinjo">陳情・請願のページ</a>へ。</p></details>
+    <details class="faq-qa"><summary>住んでいない自治体の議会にも出せますか？</summary><p>多くの議会で可能ですが、運用は議会ごとに異なります（例：「市内在住者に限る」「郵送は配布のみ」）。作成画面で議会を選ぶと、このサイトで分かっている扱いを表示します。分かっていない議会には、議会事務局の電話番号と、電話で聞く内容を示します。</p></details>
+    <details class="faq-qa"><summary>特定の個人・団体を裁いてほしいです</summary><p>お気持ちはもっともですが、陳情や請願は制度や運用の見直しを求める手続で、特定の個人・団体の処分や、個別の事件の白黒をつける場ではありません。陳情書は役所の記録として公開されることがあるため、個人名・事件を特定できる記載・ひどい悪口（誹謗中傷）は避け、「同じことが起きないように、制度のここを変えてほしい」という形で書いてください。個別の事件は、弁護士や<a href="#consult">相談窓口</a>に相談してください。</p></details>
+    <h3 class="faq-group" id="faq-iken"><span class="faq-tag">要望書</span>市区町村長・知事に出す</h3>
+    <details class="faq-qa"><summary>要望書では、どこまで求められますか？</summary><p>目安は、担当部署が自分の判断で直せることかどうかです。窓口での対応、案内文や申請書の分かりにくさ、知らせ方、通知・研修・公表などの運用の改善は、要望書に向いています。条例を変える、予算をつける、新しい制度を作るといったことは議会が決めるので、陳情・請願で出します。詳しくは<a href="/iken#line">要望書のページ</a>へ。</p></details>
+    <details class="faq-qa"><summary>要望書はどこに送ればいいですか？ 返事はもらえますか？</summary><p>宛名は「○○市長　氏名　様」のように、首長（市区町村長のこと。都道府県なら知事）の氏名まで書きます。届け先は、内容を担当する課です。分からなければ、秘書課や広聴課（「市長への手紙」「市民の声」などの窓口）に送れば、担当課に回されます。議会のような審査や採択（議会が認めると決めること）はありません。回答を希望する欄は付けられますが、回答や公的な記録がもらえるとは決まっていません。</p></details>
+    <h3 class="faq-group" id="faq-letter"><span class="faq-tag">議員への手紙</span>議員ひとりに伝える</h3>
+    <details class="faq-qa"><summary>請願の紹介議員は、どう頼めばいいですか？</summary><p>地元の議会の議員を探し、<a href="/letter">議員への手紙</a>の「お願いしたいこと」で紹介議員のお願いを選んで、手紙を送ります。引き受けてくれたら、議員が請願書に名前を書き、それを議会に出します。引き受けるかどうかは議員が決めます。断られることもあるので、複数の議員に頼んでかまいません。</p></details>
+    <details class="faq-qa"><summary>手紙は公開されますか？ 返事はもらえますか？</summary><p>手紙は公開されません。議員ひとりに届きます。ただし、正式な手続ではないので、返事や対応は議員しだいです。個別の事案ではなく、制度や運用の課題として書くのがおすすめです。メールなら無料、郵送なら切手代がかかります。</p></details>
+    <h3 class="faq-group" id="faq-pubcom"><span class="faq-tag">パブコメ</span>募集中の案に意見を出す</h3>
+    <details class="faq-qa"><summary>パブコメは、いつまでに出せばいいですか？</summary><p>役所が案について意見を聞いている、募集期間のあいだだけ出せます。期間が終わった案には出せません。このサイトの<a href="/public-comment">募集中の一覧</a>は、締切が近い順に並べ替えられます。締切の時刻は、読み取れたものだけ表示しています。出す前に、元のページで期間・出し方を確かめてください。</p></details>
+    <details class="faq-qa"><summary>パブコメには返事がありますか？ 住んでいなくても出せますか？</summary><p>集まった意見は、案を最終的に決めるときの材料になります。ただし、案が必ず変わるわけではありません。個別の返事がもらえるかどうかは、このサイトでは確かめられていないので、案件ごとの元のページで確かめてください。応募できる人も案件ごとに違うので、住民以外も出せるかは元のページで確かめてください。</p></details>
+    <details class="faq-qa"><summary>気になる案が、一覧に載っていません</summary><p>自治体の分は、載っていない案が実際にあります（意見募集のページが見つかっていない自治体が約550あります）。国の分は、<a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov のパブリック・コメント</a>で探せます。自治体の分は、その自治体のホームページで探してください。</p></details>
+    <p class="faq-more">ここにない疑問は、<a href="/feedback">運営へのご意見・質問</a>から送ってください。よく届く質問は、ここに足していきます。</p>
   </div>
 </section>
 <section id="consult" class="section alt">
@@ -137,49 +161,26 @@
       <div class="consult-group">
         <h3>今すぐ困っているときの電話</h3>
         <ul>
-        <li><b><a href="https://www.moj.go.jp/JINKEN/jinken20.html" target="_blank" rel="noopener">みんなの人権110番</a>（法務省）</b> <a href="tel:0570003110">0570-003-110</a>：差別・虐待・ハラスメントなど、さまざまな人権問題。最寄りの法務局につながります。女性の人権の相談は、ここで1番を選びます（以前の「女性の人権ホットライン」は統合されました）。ネットからは<a href="https://www.moj.go.jp/JINKEN/jinken113.html" target="_blank" rel="noopener">インターネット人権相談</a>も使えます。</li>
+        <li><b><a href="https://www.moj.go.jp/JINKEN/jinken20.html" target="_blank" rel="noopener">みんなの人権110番</a>（法務省）</b> <a href="tel:0570003110">0570-003-110</a>：差別・虐待・ハラスメントなど、さまざまな人権問題。最寄りの法務局（法務省の地方の役所）につながります。女性の人権の相談は、ここで1番を選びます（以前の「女性の人権ホットライン」は統合されました）。ネットからは<a href="https://www.moj.go.jp/JINKEN/jinken113.html" target="_blank" rel="noopener">インターネット人権相談</a>も使えます。</li>
         <li><b><a href="https://www.moj.go.jp/JINKEN/jinken112.html" target="_blank" rel="noopener">こどもの人権110番</a>（法務省）</b> <a href="tel:0120007110">0120-007-110</a>（無料）：いじめ・家庭で嫌なことをされるなど、子どもの悩み。子ども本人のほか、子どものことで悩む大人も相談できます。</li>
         <li><b>児童相談所 虐待対応ダイヤル</b> <a href="tel:189">189</a>：子どもへの虐待の通告・相談。近くの児童相談所につながります（<a href="https://www.cfa.go.jp/policies/jidougyakutai/gyakutai-taiou-dial" target="_blank" rel="noopener">こども家庭庁</a>）。</li>
         <li><b><a href="https://www.toben.or.jp/bengoshi/center/tel/children.html" target="_blank" rel="noopener">子どもの人権110番</a>（東京弁護士会）</b> <a href="tel:0335030110">03-3503-0110</a>：いじめ・不登校・体罰・虐待など、子どもの人権に関わることすべて。弁護士が無料で相談に乗ります。</li>
-        <li><b><a href="https://www.gender.go.jp/policy/no_violence/dv_navi/" target="_blank" rel="noopener">DV相談ナビ</a></b> <a href="tel:%238008">#8008</a>：配偶者からの暴力。お近くの配偶者暴力相談支援センターにつながります。24時間の電話やチャットは同じページの「DV相談＋」から。</li>
+        <li><b><a href="https://www.gender.go.jp/policy/no_violence/dv_navi/" target="_blank" rel="noopener">DV相談ナビ</a></b> <a href="tel:%238008">#8008</a>：配偶者からの暴力。お近くの配偶者暴力相談支援センター（DVの相談を受ける公的な窓口）につながります。24時間の電話やチャットは同じページの「DV相談＋」から。</li>
         <li><b><a href="https://www.houterasu.or.jp/" target="_blank" rel="noopener">法テラス</a></b> <a href="tel:0570078374">0570-078374</a>：法的なトラブル全般で、どこに相談すればよいかの案内。犯罪被害者支援ダイヤル <a href="tel:0120079714">0120-079714</a> もあります。</li>
         </ul>
       </div>
-      <div class="consult-group">
-        <h3>制度や個別の被害で申し立てるとき</h3>
-        <p class="hint-sm">「申し立て」は、調べて対応してほしいと、窓口に訴え出ることです。</p>
+      <details class="consult-group consult-more">
+        <summary><h3>制度や個別の被害で申し立てるとき（ひらく）</h3></summary>
+        <p>「申し立て」は、調べて対応してほしいと、窓口に訴え出ることです。</p>
         <ul>
-        <li><b><a href="https://www.soumu.go.jp/main_sosiki/hyouka/soudan_n/" target="_blank" rel="noopener">行政相談</a>（総務省）</b> <a href="tel:0570090110">0570-090110</a>：国の行政への苦情・意見・要望。規制の見直しの提案は、内閣府の<a href="https://form.cao.go.jp/kokumin_koe/opinion-0016.html" target="_blank" rel="noopener">規制改革・行政改革ホットライン</a>へ。</li>
-        <li><b><a href="https://www.sotsui.go.jp/claim/index.html" target="_blank" rel="noopener">裁判官の罷免の訴追請求</a>（裁判官訴追委員会・国会）</b>：裁判官に、職務上の義務への著しい違反や、裁判官の威信を著しく失わせる非行があったとき、日本国民ならだれでも、罷免の訴追を求められます。書面を郵送し、手数料はいりません。判決が間違っている・主張を採用してくれないといった不満は、原則として対象にならず、控訴などの裁判の手続で争います。</li>
-        <li><b><a href="https://www.nichibenren.or.jp/activity/human.html" target="_blank" rel="noopener">人権救済申立て</a>（日本弁護士連合会・各地の弁護士会）</b>：人権侵害を受けた人からの申立てを受けて調査します。子ども・高齢者・障がい者・外国人・女性・性的少数者などの人権問題。</li>
-        <li><b><a href="https://www.bpo.gr.jp/?page_id=1126" target="_blank" rel="noopener">放送人権委員会</a>（BPO）</b>：あなたや家族が、個別の番組で名誉やプライバシーなどの人権を侵害されたときの申立て。</li>
+        <li><b><a href="https://www.soumu.go.jp/main_sosiki/hyouka/soudan_n/" target="_blank" rel="noopener">行政相談</a>（総務省）</b> <a href="tel:0570090110">0570-090110</a>：国の役所の仕事への苦情・意見・要望。規制の見直しの提案は、内閣府の<a href="https://form.cao.go.jp/kokumin_koe/opinion-0016.html" target="_blank" rel="noopener">規制改革・行政改革ホットライン</a>へ。</li>
+        <li><b><a href="https://www.sotsui.go.jp/claim/index.html" target="_blank" rel="noopener">裁判官の罷免の訴追請求</a>（裁判官訴追委員会・国会）</b>：罷免は裁判官をやめさせること、訴追はそのための手続を求めることです。裁判官に、職務上の義務への著しい違反や、裁判官としての信頼を大きく失わせる行い（非行）があったとき、日本国民ならだれでも、罷免の訴追を求められます。書面を郵送し、手数料はいりません。判決が間違っている・主張を採用してくれないといった不満は、原則として対象にならず、控訴（上の裁判所にもう一度判断を求めること）などの裁判の手続で争います。</li>
+        <li><b><a href="https://www.nichibenren.or.jp/activity/human.html" target="_blank" rel="noopener">人権救済申立て</a>（日本弁護士連合会・各地の弁護士会）</b>：人権を傷つけられた人からの申立てを受けて、弁護士会が調べます。子ども・高齢者・障がい者・外国人・女性・性的少数者などの人権問題。</li>
+        <li><b><a href="https://www.bpo.gr.jp/?page_id=1126" target="_blank" rel="noopener">放送人権委員会</a>（BPO）</b>：あなたや家族が、個別の番組で名誉（世間からの評価）やプライバシーなどの人権を傷つけられたときの申立て。</li>
         </ul>
-      </div>
+      </details>
     </div>
 <!-- /part:consult -->
-  </div>
-</section>
-<section id="faq" class="section">
-  <div class="wrap">
-    <h2>よくある質問</h2>
-    <p class="faq-lead">4つの方法（<a href="/chinjo">陳情・請願</a>、<a href="/iken">要望書</a>、<a href="/letter">議員への手紙</a>、<a href="/public-comment">パブコメ</a>）それぞれの、迷いやすいことをまとめました。見出しの色のついた札で、どの方法の質問か分かります。</p>
-    <h3 class="faq-group" id="faq-all"><span class="faq-tag">どの方法にも</span>入力した内容</h3>
-    <details class="faq-qa"><summary>入力した個人情報は保存されますか？</summary><p>サーバーには送信・保存されません。陳情書・要望書・手紙の作成はすべてお使いのブラウザ内で行います。サーバーに送るのは、「提出を報告」（議会名だけ）と「分かったことを共有する」（議会の扱いだけ）の2つだけで、どちらも自分でボタンを押したときに送ります。生成AIで文面を直すときは、趣旨と理由の本文だけが、選んだAIのサービスに渡ります。お使いの端末のブラウザには、続きから使えるように、選んだ内容と直した文面が残ります。住所・氏名は「覚えておく」にチェックしたときだけ残ります。「最初からやり直す」で選んだ内容と文面が、「この端末から消す」で住所・氏名が消えます。</p></details>
-    <h3 class="faq-group" id="faq-chinjo"><span class="faq-tag">陳情・請願</span>議会に出す</h3>
-    <details class="faq-qa" open><summary>陳情と請願は、どちらで出せばいいですか？</summary><p>違いは、紹介議員が要るかどうかです。紹介議員とは、請願を議会に取り次いでくれる議員のことです。陳情は、紹介議員なしで、誰でも自分で出せます。請願は、紹介議員がいないと出せませんが、法律にもとづいて審査されます。陳情は、議員に配るだけの議会もあります。まず出してみたい人や、紹介議員が見つからない人は陳情、確実に審査してほしい人は請願が向いています。詳しくは<a href="/chinjo">陳情・請願のページ</a>へ。</p></details>
-    <details class="faq-qa"><summary>住んでいない自治体の議会にも出せますか？</summary><p>多くの議会で可能ですが、運用は議会ごとに異なります（例：「市内在住者に限る」「郵送は配布のみ」）。作成画面で議会を選ぶと、このサイトで分かっている扱いを表示します。分かっていない議会には、議会事務局の電話番号と、電話で聞く内容を示します。</p></details>
-    <details class="faq-qa"><summary>特定の個人・団体を裁いてほしいです</summary><p>お気持ちはもっともですが、陳情や請願は制度や運用の見直しを求める手続で、特定の個人・団体の処分や、個別の事件の白黒をつける場ではありません。陳情書は役所の記録として公開されることがあるため、個人名・事件を特定できる記載・誹謗中傷は避け、「同じことが起きないように、制度のここを変えてほしい」という形で書いてください。個別の事件は、弁護士や<a href="#consult">相談窓口</a>に相談してください。</p></details>
-    <h3 class="faq-group" id="faq-iken"><span class="faq-tag">要望書</span>市区町村長・知事に出す</h3>
-    <details class="faq-qa"><summary>要望書では、どこまで求められますか？</summary><p>目安は、担当部署が自分の判断で直せることかどうかです。窓口での対応、案内文や申請書の分かりにくさ、知らせ方、通知・研修・公表などの運用の改善は、要望書に向いています。条例を変える、予算をつける、新しい制度を作るといったことは議会が決めるので、陳情・請願で出します。詳しくは<a href="/iken#line">要望書のページ</a>へ。</p></details>
-    <details class="faq-qa"><summary>要望書はどこに送ればいいですか？ 返事はもらえますか？</summary><p>宛名は「○○市長　氏名　様」のように、首長の氏名まで書きます（都道府県なら知事）。届け先は、内容を担当する課です。分からなければ、秘書課や広聴課（「市長への手紙」「市民の声」などの窓口）に送れば、担当課に回されます。議会のような審査や採択はありません。回答を希望する欄は付けられますが、回答や公的な記録がもらえるとは決まっていません。</p></details>
-    <h3 class="faq-group" id="faq-letter"><span class="faq-tag">議員への手紙</span>議員ひとりに伝える</h3>
-    <details class="faq-qa"><summary>請願の紹介議員は、どう頼めばいいですか？</summary><p>地元の議会の議員を探し、<a href="/letter">議員への手紙</a>の「お願いしたいこと」で紹介議員のお願いを選んで、手紙を送ります。引き受けてくれたら、議員が請願書に名前を書き、それを議会に出します。引き受けるかどうかは議員が決めます。断られることもあるので、複数の議員に頼んでかまいません。</p></details>
-    <details class="faq-qa"><summary>手紙は公開されますか？ 返事はもらえますか？</summary><p>手紙は公開されません。議員ひとりに届きます。ただし、正式な手続ではないので、返事や対応は議員しだいです。個別の事案ではなく、制度や運用の課題として書くのがおすすめです。メールなら無料、郵送なら切手代がかかります。</p></details>
-    <h3 class="faq-group" id="faq-pubcom"><span class="faq-tag">パブコメ</span>募集中の案に意見を出す</h3>
-    <details class="faq-qa"><summary>パブコメは、いつまでに出せばいいですか？</summary><p>役所が案について意見を聞いている、募集期間のあいだだけ出せます。期間が終わった案には出せません。このサイトの<a href="/public-comment">募集中の一覧</a>は、締切が近い順に並べ替えられます。締切の時刻は、読み取れたものだけ表示しています。出す前に、元のページで期間・出し方を確かめてください。</p></details>
-    <details class="faq-qa"><summary>パブコメには返事がありますか？ 住んでいなくても出せますか？</summary><p>集まった意見は、案を最終的に決めるときの材料になります。ただし、案が必ず変わるわけではありません。個別の返事がもらえるかどうかは、このサイトでは確かめられていないので、案件ごとの元のページで確かめてください。応募できる人も案件ごとに違うので、住民以外も出せるかは元のページで確かめてください。</p></details>
-    <details class="faq-qa"><summary>気になる案が、一覧に載っていません</summary><p>自治体の分は、載っていない案が実際にあります（意見募集のページが見つかっていない自治体が約550あります）。国の分は、<a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov のパブリック・コメント</a>で探せます。自治体の分は、その自治体のホームページで探してください。</p></details>
-    <p class="faq-more">ここにない疑問は、<a href="/feedback">運営へのご意見・質問</a>から送ってください。よく届く質問は、ここに足していきます。</p>
   </div>
 </section>
 </main>

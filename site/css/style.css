@@ -783,7 +783,7 @@ a[target="_blank"]::after { content: none; }
 .pillar-choose-lead { margin: 0 0 var(--space-3); color: var(--muted); word-break: auto-phrase; text-wrap: balance; }
 .hero-lead { word-break: auto-phrase; text-wrap: balance; }
 .pillar-card a { text-align: left; align-content: start; }
-.pillar-desc, .pillar-cost { font-size: var(--font-size-s); line-height: var(--lh-normal); }
+.pillar-cost { font-size: var(--font-size-s); line-height: var(--lh-normal); }
 .pillar-cost { color: var(--muted); }
 .pillar-go { margin-top: var(--space-1); color: var(--main-dark); font-weight: 700; }
 .pillar-compare-link { text-align: center; }
@@ -809,8 +809,14 @@ a[target="_blank"]::after { content: none; }
 .top-region-box input[type="search"] { display: block; width: 100%; box-sizing: border-box; min-height: var(--tap); }
 .top-region-now { margin: 0; line-height: var(--lh-normal); overflow-wrap: anywhere; }
 .top-region-btn { margin-left: var(--space-3); padding: var(--space-1) var(--space-2); min-height: var(--tap); background: none; border: 0; color: var(--main-dark); font: inherit; text-decoration: underline; cursor: pointer; }
-.top-region-note { margin: var(--space-2) 0 0; font-size: var(--font-size-xs); color: var(--muted); line-height: var(--lh-normal); }
+.top-region-note { margin: var(--space-2) 0 0; font-size: var(--font-size-s); color: var(--muted); line-height: var(--lh-normal); }
+.top-region-note summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; color: var(--main-dark); }
+.top-region-note p { margin: var(--space-1) 0 0; }
 .top-region .my-place [role="status"] { margin: var(--space-1) 0 0; }
 .pillar-here:not([hidden]) { display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-3); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--radius-s); font-size: var(--font-size-s); line-height: var(--lh-normal); overflow-wrap: anywhere; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .pillar-here b { color: var(--main-dark); }
+/* 第3弾（2026-12-28）：ヒーローの相談窓口リンク（行動に関わるので通常の大きさ）と、折りたたんだ相談窓口の後半 */
+.hero-consult { margin: 0 0 var(--space-2); font-size: var(--font-size-m); }
+.consult-more > summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; }
+.consult-more > summary h3 { margin: 0; }
