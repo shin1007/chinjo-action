@@ -782,7 +782,8 @@
     const progress = state.step / (STEPS.length - 1);
     $('wzBar').style.width = `${progress * 100}%`;
     $('wzProgress').setAttribute('aria-valuenow', String(state.step + 1));
-    $('wzStepNo').textContent = `${state.step + 1} / ${STEPS.length}　${STEP_NAMES[s]}`;
+    const left = STEPS.length - state.step - 1;
+    $('wzStepNo').textContent = `いま ${state.step + 1} / ${STEPS.length} 段階目：${STEP_NAMES[s]}${left ? `（あと${left}段階）` : '（最後です）'}`;
     document.querySelectorAll('[data-progress-step]').forEach((el, i) => {
       el.classList.toggle('is-current', i === state.step);
       el.classList.toggle('is-done', i < state.step);
@@ -797,7 +798,7 @@
     $('wzCouncilFirst').parentElement.hidden = state.step !== 0 || STEPS !== ITEMS_FIRST;
     $('wzItemsFirst').parentElement.hidden = PICK_THEME || state.step !== 0 || STEPS !== COUNCIL_FIRST;
     $('wzNext').hidden = s === 'send';
-    // 最後の段階では、下の帯の主なボタンを「印刷用のPDFを開く」にする（本文の同じボタンまで遠いので）
+    // 最後の段階では、下の帯の主なボタンを「PDFを保存する」（本文の主ボタンと同じ動き。主ボタンはこの1つだけ）にする（本文の同じボタンまで遠いので）
     $('wzNavPdf').hidden = s !== 'send';
     $('wzNext').textContent = s === 'done' ? '印刷・提出へ →' : '次へ →';
     updateNav();
@@ -1704,7 +1705,7 @@
         <label>情報のもと（案内ページのURL）<input type="url" name="source_url" maxlength="300" placeholder="https://"></label>
         <label>そのほか気をつけること<textarea name="note" rows="2" maxlength="300" placeholder="個人のことや陳情の中身は書かないでください"></textarea></label>
         <label class="wz-hp" aria-hidden="true">空けておく<input name="website" tabindex="-1" autocomplete="off"></label>
-        <p><button type="submit" class="btn btn-small btn-primary">運営に送る</button> <span class="wz-tip-msg" role="status"></span></p>
+        <p><button type="submit" class="btn btn-small">運営に送る</button> <span class="wz-tip-msg" role="status"></span></p>
       </form></details>`;
   }
   $('wzCheckMail').addEventListener('submit', async (e) => {
@@ -1791,7 +1792,7 @@
     $('wzNowCount').classList.toggle('bump', !!bump);
     $('wzNowPdf').textContent = n > 1 ? `${n}通を印刷用のPDFで開く` : '印刷用のPDFを開く';
     // 下の帯はスマホで1行に収まるよう短くする
-    $('wzNavPdf').textContent = n > 1 ? `${n}通のPDFを開く` : 'PDFを開く';
+    $('wzNavPdf').textContent = n > 1 ? `${n}通のPDFを保存` : 'PDFを保存する';
     renderNowRefCopies();
     renderNowAsk();
   }
@@ -2142,7 +2143,7 @@
     writeLater(list);
   }
   ['wzNowPdf', 'wzNowPdfSave', 'wzNowCopy'].forEach((id) => $(id).addEventListener('click', () => { markPrinted(); rememberPrinted(); }));
-  $('wzNavPdf').addEventListener('click', () => $('wzNowPdf').click());
+  $('wzNavPdf').addEventListener('click', () => $('wzNowPdfSave').click());
   $('wzNowPdf').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     if (!PICKS.some(pick)) { flash('PDFに入れるものを選んでください'); return; }

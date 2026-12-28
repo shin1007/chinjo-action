@@ -57,7 +57,7 @@
         <button type="button" class="btn btn-small" data-preset="all">ぜんぶ選ぶ</button>
         <button type="button" class="btn btn-small" data-preset="none">選びなおす</button>
       </p>
-      <a class="btn btn-primary" data-cart-go href="#" target="_blank" rel="noopener sponsored">選んだ0点を Amazon のカートに入れる</a>
+      <a class="btn" data-cart-go href="#" target="_blank" rel="noopener sponsored">選んだ0点を Amazon のカートに入れる</a>
     </div>
     <ul class="stationery">${COMMON.map((it) => `
       <li>${it.asin ? `<label class="stationery-pick"><input type="checkbox" name="cart-item" value="${esc(it.asin)}"${BASIC.includes(it.asin) ? ' checked' : ''}> カートに入れる</label> ` : ''}<a class="stationery-name" href="${it.asin ? dp(it.asin) : link(it.q)}" target="_blank" rel="noopener sponsored">${esc(it.title)}</a><span class="stationery-by">${esc(it.by)}</span>
