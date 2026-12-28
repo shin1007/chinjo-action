@@ -62,7 +62,7 @@
 /* 「対象」はバッジにせず、ただの文字列（枠・背景・角丸なし。区別は文字色と太さだけ） */
 .pc-badge { display: inline; margin-top: var(--space-1); padding: 0; border: 0; border-radius: 0; background: none; font-size: var(--font-size-xs); }
 .pc-badge-open { color: var(--muted, inherit); font-weight: 400; }
-.pc-badge-limit { color: #92400e; font-weight: 700; }
+.pc-badge-limit { color: var(--warn-strong); font-weight: 700; }
 /* 全体の details の枠・背景・余白を、この「対象」には付けない（PC・スマホとも外枠なし） */
 .pc-table details.pc-who { border: 0; border-radius: 0; background: none; padding: 0; margin: 0; max-width: none; box-shadow: none; }
 .pc-who > summary { outline: 0; }
@@ -88,10 +88,11 @@
 .pc-dl { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); align-items: baseline; }
 .pc-dl > span { display: inline; }
 .pc-table .pc-day { display: block; }
-.pc-grouped .pc-dl-cell .pc-dl, .pc-grouped .pc-dl-cell .pc-notime { display: none; }
+.pc-grouped .pc-dl-cell .pc-dl { display: none; }
 .pc-grouped .pc-dl-cell { padding: 0 var(--space-3); }
-.pc-grouped .pc-dl-cell:not(:has(.pc-tags:not(.pc-notime))) { display: none; }
-.pc-notime { display: none; }
+/* 時刻が不明・未確認の注記は、PC では締切の列に出さない（スマホのカードでは出す） */
+@media (min-width: 641px) { .pc-notime { display: none; } }
+.pc-notime { font-weight: 400; color: var(--muted); }
 /* 時刻の右に機関名を出す（時刻があるカードは、下の機関名の行を隠す。「対象」は残す） */
 /* 時刻と機関名は1行だけ使う。入り切らない機関名は「…」で省く（全文は title と詳細に出る） */
 .pc-tags:has(.pc-org-sp) { display: flex; flex-wrap: wrap; align-items: baseline; white-space: nowrap; }

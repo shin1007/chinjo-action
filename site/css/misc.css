@@ -61,12 +61,12 @@
 .cost-key { display: inline-block; width: 1em; height: 1em; vertical-align: -.15em; margin-right: .3em; border: 1px solid #888; }
 .cost-key-self { background: #2a5d9f; }
 .cost-key-kanpa { background: #e8a33d; }
-.cost-key-short, .cost-short { background: repeating-linear-gradient(45deg, #fff, #fff 4px, #eee 4px, #eee 8px); }
+.cost-key-short, .cost-short { background: repeating-linear-gradient(45deg, var(--surface), var(--surface) 4px, var(--neutral-bg) 4px, var(--neutral-bg) 8px); }
 .cost-scale { position: relative; display: flex; justify-content: space-between; height: 1.4em; }
 .cost-svg { display: block; width: 100%; height: 2em; border: 1px solid #888; border-radius: var(--radius-s); margin: .4em 0; }
 .cost-svg .cost-kanpa { fill: #e8a33d; }
 .cost-svg .cost-self-rect { fill: #2a5d9f; }
-.cost-svg .cost-short-rect { fill: #eee; }
+.cost-svg .cost-short-rect { fill: var(--neutral-bg); }
 /* /trouble の項目：見出しだけ見せ、押すとくわしい説明が開く */
 details.tr-more { background: none; border: 0; padding: 0; margin: 0 0 .3em; max-width: none; }
 details.tr-more > summary { cursor: pointer; }
