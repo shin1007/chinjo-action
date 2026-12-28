@@ -493,8 +493,8 @@ h2 > small, .wz-step h2 small { font-weight: 400; }
 @media (max-width: 560px) {
 .wz-steps { font-size: var(--font-size-s); margin-top: var(--space-2); }
 .wz-steps li.is-current { font-size: var(--font-size-s); }
-.wz-stepno { display: none; }
-/* 上の段階の表示と同じ内容なので、スマホでは出さない */
+.wz-stepno { text-align: left; color: var(--ink); font-size: var(--font-size-s); font-weight: 700; }
+/* 段階の丸だけでは「あと何段階か」が読み取りにくいので、文字でも出す（第3弾） */
 .wz-step > h2 { margin: var(--space-3) 0 var(--space-2); font-size: var(--font-size-l); }
 }
 @media (max-width: 640px) {
