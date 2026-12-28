@@ -20,7 +20,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=aa828509">
+<link rel="stylesheet" href="/css/style.css?v=310c8116">
 <link rel="stylesheet" href="/css/app.css?v=d6e48172">
 <script type="application/ld+json" data-auto>{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"議員への手紙｜紹介議員のお願いにも｜陳情アクション","description":"地方議員へ制度や運用の課題を伝える手紙を、入力内容をサイトのサーバーに送らずに作成できます。陳情書に書けない事情や、紹介議員のお願いにも使えます。","url":"https://chinjo-action.vercel.app/letter","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"議員への手紙","item":"https://chinjo-action.vercel.app/letter"}]}]}</script>
 </head>
@@ -59,6 +59,8 @@
     <h1>議員への手紙をつくる</h1>
     <noscript><p class="notice"><strong>JavaScript が使えない設定になっています。</strong>手紙の作成は JavaScript で動きます。ブラウザの設定で JavaScript を有効にして、開き直してください。</p></noscript>
 <!-- part:pillar-facts（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
+<p class="pillar-verdict"><b>議員ひとりに、公開されない手紙で伝えられます。請願の紹介議員のお願いにも使えます。</b></p>
+<p class="pillar-cta"><a class="btn btn-primary" href="#letterForm">議員を探して手紙をつくる</a></p>
 <p class="pillar-lead">議員ひとりに、事情や考えを伝えます。請願を出すときに必要な「紹介議員」のお願いにも使えます。</p>
 <dl class="pillar-facts">
   <div><dt>誰に届くか</dt><dd>議員ひとり。手紙は公開されません。</dd></div>
@@ -118,12 +120,12 @@
           <button type="button" class="btn btn-small" id="letterMail">メールで自分に送る</button>
           <button type="button" class="btn btn-small" id="letterX">Xで投稿</button>
         </div>
-        <p class="hint-sm">文面は自由に編集できます。個別の事案ではなく、制度や運用の課題としてお伝えください。</p>
+        <p class="hint-do">文面は自由に編集できます。個別の事案ではなく、制度や運用の課題としてお伝えください。</p>
       </section>
     </div>
 
     <section class="letter-find" aria-labelledby="letterFindTitle">
-      <h2 id="letterFindTitle">国会議員を名前や会派で探す</h2>
+      <h2 id="letterFindTitle">国会議員を名前や会派（同じ政党などの議員のグループ）で探す</h2>
       <p class="lead-sm">手紙の内容はサーバーに送信されません。公開されている公式情報だけを使って、届け先を探せます。</p>
       <div class="find-grid">
         <section class="find-card" aria-labelledby="dietFindTitle">
@@ -140,7 +142,7 @@
       </div>
       <div class="find-guide">
         <h3>共通の届け方</h3>
-        <p>この一覧に出るのは、名前・選挙区・会派・公式ページ・Xです。<b>住所・メール・FAXは出ません。</b>郵送先やメールは、「議員情報」（公式ページ）か、国会・議会の公式サイトで確かめてください。郵送は、事務所の住所か、議会の事務を担当する窓口（議会事務局）あてに、「○○議員 様」と書きます。メールとFAXは、公式ページに載っている場合だけ使えます。X は、公開アカウントがある議員だけです。長文は貼らず、趣旨と「詳細は手紙で」程度にします。</p>
+        <p>この一覧に出るのは、名前・選挙区・会派（同じ政党などの議員のグループ）・公式ページ・Xです。<b>住所・メール・FAXは出ません。</b>郵送先やメールは、「議員情報」（公式ページ）か、国会・議会の公式サイトで確かめてください。郵送は、事務所の住所か、議会の事務を担当する窓口（議会事務局）あてに、「○○議員 様」と書きます。メールとFAXは、公式ページに載っている場合だけ使えます。X は、公開アカウントがある議員だけです。長文は貼らず、趣旨と「詳細は手紙で」程度にします。</p>
       </div>
     </section>
 <!-- part:pillar-others（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->

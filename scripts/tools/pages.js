@@ -119,6 +119,8 @@ const pillarChoose = () => [
 ].join('\n');
 const pillarFacts = (p) => [
   '<!-- part:pillar-facts（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->',
+  `<p class="pillar-verdict"><b>${p.verdict}</b></p>`,
+  `<p class="pillar-cta"><a class="btn btn-primary" href="${p.ctaHref}">${p.ctaLabel}</a></p>`,
   `<p class="pillar-lead">${p.lead}</p>`,
   '<dl class="pillar-facts">',
   `  <div><dt>誰に届くか</dt><dd>${p.who}</dd></div>`,
