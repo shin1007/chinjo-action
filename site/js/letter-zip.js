@@ -54,10 +54,10 @@
     const off = site(pref, muni);
     const meibo = (ros[`${pref}/${muni}`] || {}).url;
     return `<li><b>${esc(name)}</b>
-      <a class="btn btn-small btn-primary" href="${ai(askLocal(name))}" target="_blank" rel="noopener noreferrer">GoogleのAIに議員の一覧を聞く ↗</a>
-      ${meibo ? `<a class="btn btn-small" href="${esc(meibo)}" target="_blank" rel="noopener noreferrer">議員名簿（公式）↗</a>` : `<span class="hint-sm">議員名簿（公式）のボタン：調査中（${counts(ros)}。公式のページを探しています）。ご存じの方は<a href="${fb(name, '議員名簿の公式ページ')}" target="_blank" rel="noopener noreferrer">ご意見で URL を教えてください</a></span>`}
+      ${meibo ? `<a class="btn btn-small btn-primary" href="${esc(meibo)}" target="_blank" rel="noopener noreferrer">議員名簿（公式）↗</a>` : `<span class="hint-sm">議員名簿（公式）のボタン：調査中（${counts(ros)}。公式のページを探しています）。ご存じの方は<a href="${fb(name, '議員名簿の公式ページ')}" target="_blank" rel="noopener noreferrer">ご意見で URL を教えてください</a></span>`}
+      ${off ? `<a class="btn btn-small${meibo ? '' : ' btn-primary'}" href="${esc(off)}" target="_blank" rel="noopener noreferrer">公式サイト ↗</a>` : ''}
+      <a class="btn btn-small" href="${ai(askLocal(name))}" target="_blank" rel="noopener noreferrer">GoogleのAIに聞く（間違うことあり）↗</a>
       <a class="btn btn-small" href="${g(`${name} 議員名簿`)}" target="_blank" rel="noopener noreferrer">ふつうに検索 ↗</a>
-      ${off ? `<a class="btn btn-small" href="${esc(off)}" target="_blank" rel="noopener noreferrer">公式サイト ↗</a>` : ''}
       <button type="button" class="btn btn-small" data-council="${esc(name)}">宛先の議会名に入れる</button>
       ${list(name, (nm[pref] || {})[`${pref}/${muni}`]) || (meibo ? `<p class="hint-sm">議員の名前を押して宛先に入れる機能：調査中（名簿の書き方が読み取れていません。公式の名簿を見て、議員名は手で入れてください）。<a href="${fb(name, '議員名簿のページ（名前を取り込めていません）')}" target="_blank" rel="noopener noreferrer">名簿の見方が分かるときは、ご意見で教えてください</a></p>` : '')}</li>`;
   };
@@ -76,8 +76,10 @@
     const prefs = [...new Set(keys.map((k) => k.split('/')[0]))];
     out.innerHTML = `<ul class="zip-councils">${keys.map((k) => card(...k.split('/'), ros, nm)).join('')}${prefs.map((p) => card(p, '@', ros, nm)).join('')}
       <li><b>国会議員（あなたの地域の衆議院・参議院）</b>
-      <a class="btn btn-small btn-primary" href="${ai(askDiet(zip))}" target="_blank" rel="noopener noreferrer">GoogleのAIに議員の一覧を聞く ↗</a></li></ul>
-      <p class="hint-sm">「GoogleのAIに聞く」を押すと、Google の AI モードが、議員の一覧・所属政党・連絡先・力を入れている政策・SNS を表にまとめて答えます（Google にログインしていないと AI モードが使えないことがあります。そのときは「ふつうに検索」を）。手紙の送り先は、多くの議員が議会事務局あて（「○○議員 様」と書く）です。AI の答えは間違うことがあるので、送る前に「議員名簿（公式）」（見つかっている議会だけ出ます）か、議会の公式サイトで確かめてください。</p>`;
+      <a class="btn btn-small btn-primary" href="https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/1giin.htm" target="_blank" rel="noopener noreferrer">衆議院議員情報（公式）↗</a>
+      <a class="btn btn-small btn-primary" href="https://www.sangiin.go.jp/jpn/gikai/giin_index.html" target="_blank" rel="noopener noreferrer">参議院議員情報（公式）↗</a>
+      <a class="btn btn-small" href="${ai(askDiet(zip))}" target="_blank" rel="noopener noreferrer">GoogleのAIに聞く（間違うことあり）↗</a></li></ul>
+      <p class="hint-sm">まず「議員名簿（公式）」などの公式のボタンで確かめてください。「GoogleのAIに聞く」を押すと、Google の AI モードが、議員の一覧・所属政党・連絡先・力を入れている政策・SNS を表にまとめて答えます（Google にログインしていないと AI モードが使えないことがあります。そのときは「ふつうに検索」を）。手紙の送り先は、多くの議員が議会事務局あて（「○○議員 様」と書く）です。AI の答えは間違うことがあるので、送る前に公式の名簿（「議員名簿（公式）」は見つかっている議会だけ出ます）か、議会の公式サイトで確かめてください。</p>`;
   }
   input.addEventListener('input', run);
   out.addEventListener('click', (e) => {

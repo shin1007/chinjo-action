@@ -99,11 +99,6 @@
     '',
     '### 注意事項',
     r.note || '(なし)',
-    '',
-    '### 詳細データ',
-    '```json',
-    JSON.stringify(r, null, 2),
-    '```',
   ].join('\n');
 
   $('contributionForm').addEventListener('submit', (event) => {
@@ -120,6 +115,8 @@
       verified_at: $('verifiedAt').value,
     };
     $('output').value = reportText(result);
+    const fb = new URLSearchParams({ kind: 'council_procedure', target: `${pref} ${council}`.slice(0, 100) });
+    $('toFeedback').href = `/feedback?${fb}`;
     $('result').hidden = false;
     $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('copyReport').onclick = () => copy($('output').value);

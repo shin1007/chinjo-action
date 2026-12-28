@@ -90,8 +90,7 @@
 .pc-table .pc-day { display: block; }
 .pc-grouped .pc-dl-cell .pc-dl { display: none; }
 .pc-grouped .pc-dl-cell { padding: 0 var(--space-3); }
-/* 時刻が不明・未確認の注記は、PC では締切の列に出さない（スマホのカードでは出す） */
-@media (min-width: 641px) { .pc-notime { display: none; } }
+/* 時刻が不明・未確認の注記は、スマホのカードでだけ出す（PC では締切の列に出さない。PC 側の指定は下の @media 外に置く） */
 .pc-notime { font-weight: 400; color: var(--muted); }
 /* 時刻の右に機関名を出す（時刻があるカードは、下の機関名の行を隠す。「対象」は残す） */
 /* 時刻と機関名は1行だけ使う。入り切らない機関名は「…」で省く（全文は title と詳細に出る） */
@@ -161,3 +160,4 @@
 .pc-must ul { margin: 0; padding-left: 1.4em; }
 .pc-must li { margin: 0 0 var(--space-2); overflow-wrap: anywhere; }
 .pc-must li:last-child { margin-bottom: 0; }
+@media (min-width: 641px) { .pc-notime { display: none; } }

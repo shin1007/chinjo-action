@@ -512,7 +512,8 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .theme-menu > summary { padding: var(--space-2) var(--space-3); }
 .theme-menu .theme-nav { left: auto; right: 0; }
 .primary-nav { order: 1; flex: 1 0 100%; margin: var(--space-1) -12px 0; display: flex; gap: 0; border-top: 1px solid var(--line); }
-.primary-nav a { flex: 1 1 0; padding: var(--space-2) 0; text-align: center; font-size: var(--font-size-s); }
+/* 6項目が1行に入りきらない幅（約390px）では、文字を少し小さくし、入りきらない語は2行に折り返す */
+.primary-nav a { flex: 1 1 auto; min-width: 0; padding: var(--space-2) 2px; text-align: center; font-size: var(--font-size-xs); line-height: var(--lh-tight); word-break: auto-phrase; justify-content: center; }
 .primary-nav a[aria-current] { box-shadow: var(--bar-bottom); }
 }
 .faq-qa[open] { border-color: var(--accent-line); }
