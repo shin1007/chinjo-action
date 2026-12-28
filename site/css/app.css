@@ -91,7 +91,7 @@
 .letter-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-2); }
 .letter-find { max-width: var(--w-wide); margin: var(--space-8) auto 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
 .letter-find > h2 { text-align: left; margin-bottom: var(--space-2); }
-.find-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
+.find-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-5); }
 .find-filters { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 .find-results { margin-top: var(--space-3); }
 .find-result { padding: var(--space-3) 0; border-top: 1px solid var(--line); }
@@ -298,10 +298,10 @@
 /* 「今やること」は手順ごとに分けた札にし、番号と「できた」の印を付ける */
 .wz-now .wz-now-steps { list-style: none; padding: 0; counter-reset: wzs; }
 .wz-now .wz-now-steps > li { counter-increment: wzs; position: relative; margin: 0 0 var(--space-2); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-8); border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); }
-.wz-now .wz-now-steps > li::before { content: counter(wzs); position: absolute; left: var(--space-3); top: var(--space-3); width: 26px; height: 26px; border-radius: 50%; background: var(--main); color: #fff; font-weight: 700; text-align: center; line-height: 26px; }
+.wz-now .wz-now-steps > li::before { content: counter(wzs); position: absolute; left: var(--space-3); top: var(--space-3); width: 26px; height: 26px; border-radius: 50%; background: var(--main); color: var(--on-main); font-weight: 700; text-align: center; line-height: 26px; }
 .wz-now .wz-now-steps > li > b:first-child, .wz-now .wz-now-steps > li > span > b:first-child { display: block; font-size: var(--font-size-m); margin-bottom: var(--space-1); }
 .wz-now .wz-now-steps > li.is-done { opacity: 0.55; }
-.wz-now .wz-now-steps > li.is-done::before { content: "✓"; content: "✓" / ""; background: var(--muted); }
+.wz-now .wz-now-steps > li.is-done::before { content: "✓"; content: "✓" / ""; background: var(--muted); color: var(--on-main); }
 .wz-step-done { width: max-content; display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: var(--font-size-s); cursor: pointer; }
 .wz-print-picks { border: 1px solid var(--line); border-radius: var(--radius-m); padding: var(--space-2) var(--space-3); margin: var(--space-2) 0; }
 .wz-print-picks legend { font-weight: 700; padding: 0 var(--space-1); }

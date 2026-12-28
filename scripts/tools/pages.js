@@ -29,7 +29,7 @@ const PAGES = ['labels', 'make'];
 const SAME_PAGE = new Set(['make', 'guide', 'refs', 'labels']);
 const themeNav = (current, page) => [
   '    <details class="theme-menu">',
-  `      <summary>${(THEMES.find((t) => t.id === current) || { label: '陳情のテーマ' }).label}</summary>`,
+  `      <summary>${(THEMES.find((t) => t.id === current) || { label: '陳情書をつくる' }).label}</summary>`,
   '      <nav class="theme-nav" aria-label="陳情のテーマ">',
   `        <span class="theme-nav-cap">${current ? 'ほかのテーマへ（同じ種類のページを開きます）' : '陳情書づくりのテーマを選びます（選ぶと、陳情・請願の作成画面へ進みます）'}</span>`,
   ...THEMES.map((t) => `        <a href="/${t.id}/${SAME_PAGE.has(page) ? page : page === 'easy' ? 'easy' : 'make'}"${t.id === current ? ' aria-current="true"' : ''}>${t.label}</a>`),
@@ -56,7 +56,7 @@ function render(page, theme) {
 // フッター（全ページ共通・1種類）：注記・出典（ページごとに違えばそのまま残す）・リンクの並び・確かめた日
 const DISCLAIMER = '本サイトは、運営者個人が運営する（団体ではありません）、市民による政策提言のための情報提供サイトです。「全国陳情アクション」など、名前の近い団体・アカウントとは関係ありません。法的助言を行うものではありません。';
 const FOOTER_LINKS = [
-  ['/about', 'しくみと運営者'], ['/trouble', '困っていること'], ['/trouble#support', '支える'], ['/feedback', 'ご意見・質問'],
+  ['/about', 'しくみと運営者'], ['/trouble', '困っていること'], ['/trouble#support', '応援する'], ['/feedback', 'ご意見・質問'],
   ['/public-comment', '募集中のパブコメ'], ['/search', 'さがす'], ['/kaito', '通った要望'], ['/privacy', '情報の扱い・Cookie'],
   ['https://x.com/chinjoaction', 'X（更新情報）', true], ['https://github.com/shin1007/chinjo-action', 'GitHub（改善の提案も）', true],
 ];
@@ -76,8 +76,8 @@ const NAV_OF_TOP = { chinjo: 'chinjo', iken: 'iken', letter: 'letter', omakase: 
 const primaryNav = (info) => {
   const items = [
     ...PILLARS.map((p) => [p.key, p.href, p.nav, ` title="${p.name}"`]),
-    ['about', '/about', 'しくみ'],
-    ['support', '/trouble#support', '支える'],
+    ['about', '/about', '運営について'],
+    ['support', '/trouble#support', '応援する'],
   ];
   return [
     '    <nav class="primary-nav" aria-label="主要メニュー">',
@@ -106,7 +106,7 @@ const pillarChoose = () => [
   '      <ul class="pillar-grid">',
   ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-desc">${p.lead}</span><span class="pillar-eg">たとえば：「${p.example}」</span><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span><span class="pillar-cost">お金と手間：${p.cost}</span><span class="pillar-here" data-here="${p.key}" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>`),
   '      </ul>',
-  '      <p class="pillar-compare-link small">迷ったときは、<a href="#lost">2〜3問の質問</a>に答えると、合う方法が分かります。</p>',
+  '      <p class="pillar-compare-link"><a class="btn" href="#lost">迷ったら、2〜3問の質問に答える</a></p>',
   '      <div class="pillar-other small">',
   '        <p class="pillar-other-h">ほかの方法</p>',
   '        <ul>',

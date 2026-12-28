@@ -91,6 +91,8 @@
   });
   resetBtn.addEventListener('click', () => { path.length = 0; showQuestion('q1'); });
 
+  // カード直下の「質問に答える」ボタン：質問の位置まで移り、質問に焦点を移す
+  document.querySelectorAll('a[href="#lost"]').forEach((a) => a.addEventListener('click', () => setTimeout(() => { if (!qEl.hidden) qEl.focus({ preventScroll: true }); }, 0)));
   root.hidden = false;  // JavaScript が使えるときだけ出す。使えないときは、下の表で比べられる
   showQuestion('q1', false);
 })();

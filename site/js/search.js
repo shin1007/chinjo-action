@@ -5,6 +5,9 @@
   const count = document.getElementById('itemSearchCount');
   if (!input) return;
   const MAX = 20;
+  // 要望書のページ（data-kind="request"）では、作成画面を要望書で開き、陳情向けだけの内容は出さない
+  const KIND = input.dataset.kind || '';
+  const kq = KIND ? `&kind=${encodeURIComponent(KIND)}` : '';
   const ROUTE = { chinjo: '陳情向け', yobo: '要望向け', both: '陳情でも要望でも' };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   // 全角・半角と、カタカナ・ひらがなの違いを無視して比べる
@@ -19,7 +22,7 @@
     s.onload = s.onerror = () => resolve();
     document.head.append(s);
   }).then(() => {
-    rows = (window.SEARCH_INDEX || []).map((a) => ({ ...a, head: norm(`${a.label} ${a.category || ''} ${a.words || ''}`), body: norm(a.text) }));
+    rows = (window.SEARCH_INDEX || []).filter((a) => !(KIND === 'request' && a.route === 'chinjo')).map((a) => ({ ...a, head: norm(`${a.label} ${a.category || ''} ${a.words || ''}`), body: norm(a.text) }));
   }));
   ['focus', 'pointerenter', 'touchstart'].forEach((ev) => input.addEventListener(ev, load, { once: true, passive: true }));
 
@@ -67,8 +70,8 @@
         : `<span class="item-theme-jump" aria-hidden="true"></span>`);
       return `<li class="item-theme-nav" id="theme-${esc(g.theme)}">${btn(t - 1, '◀', '前')}<b>${esc(g.themeName)}</b>${btn(t + 1, '▶', '次')}</li>`;
     };
-    list.innerHTML = gs.map((g, i) => `${nav(g, i)}<li class="item-search-group"><p class="item-search-head"><b>${esc(g.themeName)}／${esc(g.category)}</b>${g.list.length > 1 ? `<a class="btn btn-small" href="/${g.theme}/make?item=${encodeURIComponent(g.list.map((a) => a.id).join(','))}">この${g.list.length}件をすべて選んでつくる</a>` : ''}</p>
-      <ul>${g.list.map((a) => `<li><a href="/${a.theme}/make?item=${encodeURIComponent(a.id)}"><b>${esc(a.label)}</b><small>${a.scope === 'local' ? '自治体の取り組み' : '国へ意見書'}</small><small>${ROUTE[a.route] || ''}</small></a></li>`).join('')}</ul></li>`).join('');
+    list.innerHTML = gs.map((g, i) => `${nav(g, i)}<li class="item-search-group"><p class="item-search-head"><b>${esc(g.themeName)}／${esc(g.category)}</b>${g.list.length > 1 ? `<a class="btn btn-small" href="/${g.theme}/make?item=${encodeURIComponent(g.list.map((a) => a.id).join(','))}${kq}">この${g.list.length}件をすべて選んでつくる</a>` : ''}</p>
+      <ul>${g.list.map((a) => `<li><a href="/${a.theme}/make?item=${encodeURIComponent(a.id)}${kq}"><b>${esc(a.label)}</b><small>${a.scope === 'local' ? '自治体の取り組み' : '国へ意見書'}</small><small>${ROUTE[a.route] || ''}</small></a></li>`).join('')}</ul></li>`).join('');
   }
   list.addEventListener('click', (e) => {
     const b = e.target.closest('[data-theme-to]');
