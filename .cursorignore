@@ -16,3 +16,11 @@
 
 # 作業用worktree（本体の複製なので読まない）
 /.claude/worktrees/
+
+# 生成・状態データ（通常の改修では読む必要がない。必要な場合は明示して読む）
+/site/data/intake/
+/site/data/state/
+/site/data/kaito/
+/site/data/roster/
+/ai/petitions.json
+/site/fonts/
