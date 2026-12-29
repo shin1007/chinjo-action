@@ -131,7 +131,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
   const whoNode = (i) => {
     const w = i.level === '市区町村' ? who[i.org.replace(' ', '/')] : null;
     const known = w && isWebUrl(w.u) && (w.k === 'open' || (w.c || []).some((k) => WHO[k]));
-    if (!known) return null; // 確かめていないものは、何も出さない
+    // 確かめていない自治体は「対象：未確認」と出し、元の案件ページの欄で確かめてもらう（推し量らない。国・その他は対象外）
+    if (!known && (i.level === '市区町村' || i.level === '都道府県')) {
+      const u = el('details', 'pc-who');
+      u.appendChild(el('summary', 'pc-badge pc-badge-open', '対象：未確認'));
+      u.appendChild(el('div', 'pc-tags hint-sm', 'この自治体は、意見を出せる人の範囲を、まだこのサイトで確かめていません。案件のページの「意見を出せる方」「対象」の欄で確かめてください（住んでいない人が出せるかは、案件によって違います）。'));
+      return u;
+    }
+    if (!known) return null;
     const open = w.k === 'open';
     const det = el('details', 'pc-who');
     det.appendChild(el('summary', `pc-badge ${open ? 'pc-badge-open' : 'pc-badge-limit'}`, open ? '対象：どなたでも' : '対象：制限あり'));
@@ -261,11 +268,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
       rowsEl.appendChild(tr);
     }
     $('pcTable').hidden = !list.length;
-    $('pcStatus').textContent = all.length
+    $('pcStatus').textContent = (all.length
       ? (list.length
         ? `${list.length}件${shown.length < list.length ? `のうち、${shown.length}件` : ''}を出しています（全${all.length}件。${{ deadline: '締切が近い順', new: '新しく載った順', org: '自治体順' }[sel.sort]}）`
         : `条件に合う案件がありません（全${all.length}件）。条件を減らしてみてください。`)
-      : '募集中の案件を読み取れませんでした。しばらくしてからもう一度開くか、元のページ（e-Gov・各自治体）で探してください。';
+      : '募集中の案件を読み取れませんでした。しばらくしてからもう一度開くか、元のページ（e-Gov・各自治体）で探してください。') + (all.length && meta.checked ? `　一覧のデータ確認日：${jpDate(meta.checked)}` : '');
+    renderPlaceNote();
     const rest = list.length - shown.length;
     $('pcMore').hidden = rest <= 0;
     $('pcMore').textContent = `もっと見る（残り${rest}件。${Math.min(PAGE, rest)}件ずつ）`;
@@ -295,11 +303,25 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
     return romaLoading;
   };
 
+  // 選んだ市区町村の「意見募集のページ」を、このサイトが把握しているか。把握していなければ、0件でも「募集がない」とは限らない
+  let unlisted = null; // site/data/pubcom/unlisted.json（意見募集のページが見つかっていない市区町村。「都道府県/市区町村」）
+  const renderPlaceNote = () => {
+    const box = $('pcPlaceNote');
+    if (!box) return;
+    if (!place || !place.muni || !unlisted) { box.hidden = true; return; }
+    const miss = unlisted.some((k) => { const [p, m] = k.split('/'); return p === place.pref && MyPlace.same(place, p, m); });
+    box.hidden = false;
+    box.textContent = miss
+      ? `${place.pref}${place.muni}：意見募集のページを、このサイトはまだ確認できていません（未確認）。件数が0でも、募集がないとは限りません。市区町村のホームページで「パブリックコメント」「意見募集」を探してください。`
+      : `${place.pref}${place.muni}：意見募集のページを確認済みです。ただし、読み取れない案件もあるので、気になるときは市区町村のホームページでも確かめてください。`;
+  };
+
   // 条件を変えたら、また先頭から
   const change = () => { limit = PAGE; writeUrl(); render(); };
   $('pcMore').addEventListener('click', () => { limit += PAGE; render(); });
 
   const load = async () => {
+    try { const u = await fetch('/data/pubcom/unlisted.json'); if (u.ok) unlisted = (await u.json()).unlisted || []; } catch (e) { unlisted = null; }
     try { const w = await fetch('/data/pubcom-eligibility.json'); if (w.ok) who = await w.json(); } catch (e) { who = {}; }
     try {
       const r = await fetch('/data/pubcom/open.json');

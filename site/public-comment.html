@@ -72,6 +72,7 @@
   <section class="box" id="pcMineBox" aria-labelledby="pcMineTitle">
     <h2 id="pcMineTitle" class="pc-h">地域で絞る</h2>
     <div id="pcPlace"></div>
+    <p id="pcPlaceNote" class="hint-sm" role="status" hidden></p>
   </section>
 
   <form id="pcFilter" aria-labelledby="pcWordTitle">
@@ -110,7 +111,7 @@
     <summary><b>くわしい説明（データの出どころ・締切の時刻・広域連合・探し方）</b></summary>
     <ul>
       <li>国の分は e-Gov の新着の一覧を毎日（2026年12月17日に、募集中の一覧ページからも一度取り込みました）、自治体の分は各自治体の意見募集のページを週1回、機械で調べてためた結果です。</li>
-      <li>締切が読み取れないものは載せていません。機関名の下の「対象」の印は、自治体の公式ページの文言を確かめたものだけに付いています（一部の自治体のみ。印がないものは未確認です）。</li>
+      <li>締切が読み取れないものは載せていません。機関名の下の「対象」の印は、自治体の公式ページの文言を確かめたものは「どなたでも」「制限あり」、確かめていないものは「未確認」と出しています（未確認の自治体は、案件のページの「意見を出せる方」の欄で確かめてください）。「地域」を選ぶと、その市区町村の意見募集のページを把握できているか（確認済み・未確認）も出ます。件数表示の「一覧のデータ確認日」は、この一覧を機械で読み直した日です。</li>
       <li>締切の時刻は、読み取れたものだけ「23:59まで」のように出しています。「時刻は未確認」は元のページをまだ調べていないもの、「時刻は不明」は調べたが記載がなかった・「0時0分」など使えなかった・ページが読めなかったものです。どちらも元のページで確かめてください。</li>
       <li>区分・分野は、題名の語から機械で付けた分類で、間違っていることがあります。付いていないものは、分野の「分類なし」で探せます。誤りに気づいたら、<a href="/feedback?kind=fact_error&amp;target=%E3%83%91%E3%83%96%E3%82%B3%E3%83%A1%E3%81%AE%E5%88%86%E9%A1%9E">ご意見・質問のページ</a>から、案件名とあわせて知らせてください。</li>
       <li>広域連合（後期高齢者医療広域連合・関西広域連合など）は、構成する自治体のある都道府県の案件として「都道府県」に入れています（複数の都道府県にまたがるものは、そのすべてに出ます）。「その他」（独立行政法人・特殊法人など、e-Gov に載らない機関）は、約150機関のサイトを機械で調べ、募集中が見つかったものだけです。国会・裁判所・審議会などは載せていません。</li>
@@ -141,7 +142,7 @@
 </footer>
 <script defer src="/data/municipalities.js?v=a0ad0ae7"></script>
 <script defer src="/js/my-place.js?v=85de421c"></script>
-<script defer src="/js/public-comment-list.js?v=4a7bfb99"></script>
+<script defer src="/js/public-comment-list.js?v=f1649a8c"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

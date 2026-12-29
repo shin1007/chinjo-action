@@ -327,8 +327,11 @@
         const q = encodeURIComponent(`${search(c)} 陳情 提出 締切`);
         const how = i && (i.auto || []).includes('deadline') ? '<small class="wz-checked">（公式ページから自動で読み取り）</small>' : '';
         const ss = sessionsOf(c);
-        const sess = ss ? `<br><small>定例会：${esc(ss.months)}月${ss.auto ? '（公式ページから自動で読み取り）' : '（公式の案内による）'}。${esc(nextSessionText(ss.months))}。</small>` : '';
         const o = officialOf(c);
+        const host = (() => { try { return new URL(o.council || o.site).hostname; } catch { return ''; } })();
+        const sched = [o.council && `<a href="${esc(o.council)}" target="_blank" rel="noopener">議会のページ</a>`, host && `<a href="https://www.google.com/search?q=${encodeURIComponent(`site:${host} 定例会 日程`)}" target="_blank" rel="noopener">公式サイトで「定例会 日程」を検索</a>`].filter(Boolean).join('／');
+        const sess = ss ? `<br><small>定例会：${esc(ss.months)}月${ss.auto ? '（公式ページから自動で読み取り）' : '（公式の案内による）'}。${esc(nextSessionText(ss.months))}。</small>`
+          : `<br><small>定例会の月：このサイトでは確かめていません。多くの議会は年4回（3・6・9・12月ごろ）開き、締切は開会の1〜2週間前が多いです（一般的な目安で、議会によって違います）。${sched ? `日程は${sched}で確かめます。` : '日程は議会事務局に電話で聞きます。'}</small>`;
         const look = o.page ? `<a href="${esc(o.page)}" target="_blank" rel="noopener">陳情の案内ページで締切を確かめる</a>`
           : o.council ? `<a href="${esc(o.council)}" target="_blank" rel="noopener">議会のページで締切を確かめる</a>`
           : `<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">締切を検索する</a>`;
@@ -448,7 +451,7 @@
     if (mailRule(info)) n.push(mailBadge(info));
     else if (im) n.push(im);
     // 扱いが分からない議会も多いので、分からないことを控えめに伝える（出すのをためらわせないよう、警告の形にはしない）
-    else n.push('<span class="wz-mail unknown">郵送や、住民以外が出した陳情の扱いは、まだこのサイトで確かめられていません。審査されず議員に配付される議会もあるので、気になるときは議会事務局に聞いてみてください。</span>');
+    else n.push(`<span class="wz-mail unknown">郵送や、住民以外（市外に住む人）が出した陳情の扱い：${id ? stateTag(id, 'c') : '分かっていません'}。一般には、審査されず議員に配付されるだけの議会もあります（この議会がそうとは限りません）。気になるときは議会事務局に聞いてみてください。</span>`);
     if (info.handling) n.push(handlingNote(info.handling));
     if (info.denshi) n.push('電子申請でも出せるようです（紙・封筒・切手は要りません）。');
     if (info.policy) {
@@ -533,6 +536,15 @@
   function kaitoNotes(id) {
     const [pref, key] = officeKeys[id] || [];
     const k = ((window.KAITO || {})[`${pref}/${key}`]);
+    // 確かめた事例（人が確かめたもの）がない自治体では、事例を出さず、このサイトが読み取った案内から回答の有無の目安だけを出す
+    if (state.kind === 'request' && (!k || !k.i.length)) {
+      const v = Object.values((window.INTAKE || {}).yobo || {});
+      const y = v.filter((x) => x.reply === 'yes').length;
+      const n = v.filter((x) => x.reply === 'no').length;
+      const g = y + n >= 50 ? `この自治体の回答の事例は、このサイトではまだ確かめられていません。目安として、公式の案内から回答の有無が分かった${y + n}の自治体のうち、約${Math.round((100 * y) / (y + n))}%（${y}自治体）が「回答をもらえる（希望したとき・内容によるときも）」、${n}自治体が「個別の回答はしない」と案内しています。` : '';
+      if (!k) return g ? [g] : [];
+      if (g) return [g, ...kaitoLink(k)];
+    }
     if (!k) return [];
     const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
     const mine = new Set(state.items.map((i) => `${window.THEME.id}/${i}`));
@@ -541,8 +553,12 @@
     if (hits.length) {
       out.push(`選んだ内容に近い、過去に寄せられた意見と${esc(headOf(municipalityName(id)))}の回答：<ul>${hits.slice(0, 5).map((x) => `<li>${link(x[1], x[0])}${x[2] ? `（${esc(ymd(x[2]) || x[2].replace(/^(\d{4})-0?(\d+)$/, '$1年$2月'))}${esc(x[3] || '')}）` : '（日付は読み取れませんでした）'}</li>`).join('')}</ul><small class="wz-checked">（機械で選び、題名を見て確かめたものです。回答の中身は開いて確かめてください）</small>`);
     }
-    out.push(`${link(k.l[0], hits.length ? '過去の意見と回答の一覧を開く' : '過去に寄せられた意見と回答の一覧を開く')}<small class="wz-checked">（${esc(k.l[1])}。${esc(ymd(k.l[2]))}に${k.l[3] ? '確認' : '自動で見つけたページ'}）</small>`);
+    out.push(...kaitoLink(k, hits.length));
     return out;
+  }
+  function kaitoLink(k, hasHits) {
+    const u = k.l[0];
+    return [`<a href="${esc(u)}" target="_blank" rel="noopener">${hasHits ? '過去の意見と回答の一覧を開く' : '過去に寄せられた意見と回答の一覧を開く'}</a><small class="wz-checked">（${esc(k.l[1])}。${esc(ymd(k.l[2]))}に${k.l[3] ? '確認' : '自動で見つけたページ'}。回答の中身は、このサイトでは確かめていません）</small>`];
   }
 
   // 項目は見出しごとに折りたたむ。選んだ項目がある見出しと、最初の見出しは開いておく
@@ -1397,6 +1413,30 @@
     }, { timeout: 10000, maximumAge: 600000 });
   });
 
+  // 「分からない」の2つの状態。不明＝調べたが公式の案内に記載がなかった／未確認＝まだ調べていない。
+  // data/intake.js の unk（c＝陳情・y＝要望で「調べたが載っていなかった」）で言い分ける
+  const unkOf = (id, mark) => ((((window.INTAKE || {}).unk) || {})[((officeKeys[id] || [])).join('/')] || '').includes(mark);
+  const stateTag = (id, mark) => `<b class="wz-state">${unkOf(id, mark) ? '公式案内に記載なし' : 'まだ調べていません（運営が調査中）'}</b>`;
+  // 開庁時間はこのサイトでは調べていない。一般的な目安として、そう断って出す
+  const HOURS = '開庁時間：このサイトでは確かめていません。多くの役所は平日の朝8時台〜夕方5時台で、土日祝日と年末年始は閉まっています（一般的な目安です。公式サイトで確かめてください）';
+  // 陳情の出し方が分からない議会に、事務局の住所・開庁時間と、確かめる手順の型を出す（電話番号は telHtml）
+  function chinjoUnknownSteps(c) {
+    const [pref, key] = officeKeys[c] || [];
+    const o = pref ? window.Places.office(pref, key) : {};
+    const addr = o.address ? `<li>住所：〒${esc(o.zip)}　${esc(o.address)}${o.main ? '<small class="wz-checked">（役所の本庁舎。議会事務局が別の建物のこともあります）</small>' : ''}</li>` : '';
+    return `${addr}<li>${HOURS}</li>
+      <li>確かめる手順：<ol class="wz-notes"><li>平日の昼間に議会事務局へ電話し、「陳情を出したい。郵送でも審査されるか、住所が市外でも出せるか、次の締切はいつか」を聞きます。</li><li>持参するなら、開庁時間内に事務局へ持っていきます（受付で「陳情書です」と伝えれば足ります）。</li><li>郵送するなら、陳情書と添え状を封筒に入れて事務局あてに送り、送る前に電話で「送ります」と一言伝えておくと確実です。</li></ol></li>`;
+  }
+  // 要望の出し方のページが見つからない自治体に、探し方・公式サイトのトップ・郵送の宛名を出す
+  function requestFindGuide(id) {
+    const [pref, key] = officeKeys[id] || [];
+    const [site] = ((window.SITES || {})[pref] || {})[key] || [];
+    const name = municipalityName(id);
+    const o = pref ? window.Places.office(pref, key) : {};
+    const head = window.Petition.requestTo(name);
+    return `<ol class="wz-notes"><li>${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">${esc(name)}の公式サイトのトップ</a>を開き` : `${esc(name)}の公式サイトのトップを開き`}、「${esc(headOf(name))}への手紙」「市民の声」「ご意見・ご要望」「広聴」のどれかの名前のリンクを探します（ページ内の検索窓でも探せます）。</li><li>見つからなければ、代表電話に「要望書を出したいので、受付の窓口を教えてください」と聞きます。</li><li>郵送するときの宛名の例：${o.address ? `〒${esc(o.zip)}　${esc(o.address)}　<b>${esc(head)}　様</b>` : `<b>${esc(head)}　様</b>（住所は公式サイトで確かめます）`}${o.main ? '<small class="wz-checked">（役所の本庁舎の住所。担当課が別の建物のこともあります）</small>' : ''}</li></ol>`;
+  }
+
   // 電話：data/tel.js → [gikai：議会事務局の番号／main：公式サイトのトップにあった役所の番号, 番号, 載っていたページ]
   // 案内ページがない議会では、出し方・締切・郵送の扱いを電話で聞いてもらう
   function telHtml(pref, key, ask) {
@@ -1490,9 +1530,9 @@
       ].filter(Boolean).map((x) => `<li>${x}</li>`).join('');
       // 所在地は宛名の用紙・ラベルに入るので、ここには出さない
       return `<li><b>${esc(label(c))}事務局</b>
-        <span class="wz-row"><b>郵送</b>（<a href="guide#send">送り方</a>）${badge || '<span class="wz-mail none">郵送で審査してもらえるかは載っていませんでした（事務局に確認を）</span>'}</span>
+        <span class="wz-row"><b>郵送</b>（<a href="guide#send">送り方</a>）${badge || `<span class="wz-mail none">郵送で審査してもらえるか：${stateTag(c, 'c')}。事務局に確認してください</span>`}</span>
         ${info.handling ? `<span class="hint-sm">${handlingNote(info.handling)}</span>` : ''}
-        ${badge ? '' : `<span class="wz-check-how">確認方法</span><ul class="wz-check-list">${check}</ul>`}
+        ${badge ? '' : `<span class="wz-check-how">確認方法</span><ul class="wz-check-list">${check}${chinjoUnknownSteps(c)}</ul>`}
         ${accessHtml(pref, key) && `<span class="wz-row"><b>持参</b></span>${accessHtml(pref, key)}`}
         ${notes(info)}
         ${sameHtml(c)}
@@ -1922,6 +1962,22 @@
       return `<li><b>${esc(label(id))}</b>${tel || '<span class="hint-sm">電話番号は、このサイトではまだ見つけられていません。公式サイトで確かめてください。</span>'}${links ? `<span class="hint-sm">${links}</span>` : ''}</li>`;
     }).join('');
   }
+  // 提出前に1か所：氏名・住所が会議録などに載るか。分かっている議会はその扱い、分かっていない議会は一般の目安と事務局への聞き方を出す
+  function renderNameNote() {
+    const box = $('wzNowName');
+    const item = $('wzNowNameItem');
+    if (!box || !item) return;
+    const list = state.kind === 'request' ? [] : real();
+    item.hidden = !list.length;
+    if (!list.length) return;
+    const yes = []; const no = []; const unknown = [];
+    for (const id of list) { const v = (intakeOf(id, 'chinjo') || {}).name_published; (v === 'yes' ? yes : v === 'no' ? no : unknown).push(label(id)); }
+    const parts = [];
+    if (yes.length) parts.push(`<b>公開される（公式の案内で確認）</b>：${esc(yes.join('、'))}。氏名が会議録や文書表に載ります。`);
+    if (no.length) parts.push(`<b>公開されないと案内されています</b>：${esc(no.join('、'))}。`);
+    if (unknown.length) parts.push(`<b>分かっていません（${unknown.length === list.length ? '' : '残りの議会：'}${esc(unknown.join('、'))}）</b>：このサイトでは確かめられていません。陳情書の氏名・住所が会議録や議会の資料に載る議会は多いので、載る前提で考えてください（一般的な目安で、議会によって違います）。載せたくないときは、出す前に議会事務局へ「陳情者の氏名・住所は、会議録や議会のホームページに載りますか。載せない扱いにできますか」と聞きます。`);
+    box.innerHTML = parts.join('<br>');
+  }
   function renderNowAsk() {
     const list = real();
     let html;
@@ -1933,7 +1989,7 @@
           const { page, title, results } = requestLinks(id);
           return page
             ? `<li><b>${esc(municipalityName(id))}</b>：<a href="${esc(page)}" target="_blank" rel="noopener" class="btn btn-small">要望・意見の出し方のページを開く</a><span class="hint-sm">（${esc(title)}。公式サイトで確かめたページです）</span>${reqNotes(id)}</li>`
-            : `<li><b>${esc(municipalityName(id))}</b>：<span class="wz-notfound">注意：このサイトでは、${esc(municipalityName(id))}の要望書の出し方のページを見つけられていません。</span>下のボタンで公式サイトの中を検索して、ご自身で探してください。<br><a href="${esc(results)}" target="_blank" rel="noopener" class="btn btn-small">公式サイトで出し方のページを探す</a><span class="hint-sm">（「${esc(headOf(municipalityName(id)))}への手紙」「市民の声」「ご意見・ご提案」などの名前のページです。見つからなければ、代表電話で要望書の受付窓口を聞きます）</span>${reqNotes(id)}</li>`;
+            : `<li><b>${esc(municipalityName(id))}</b>：<span class="wz-notfound">注意：このサイトでは、${esc(municipalityName(id))}の要望書の出し方のページを見つけられていません。</span>次の手順で探してください。${requestFindGuide(id)}<a href="${esc(results)}" target="_blank" rel="noopener" class="btn btn-small">公式サイトで出し方のページを探す</a><span class="hint-sm">（「${esc(headOf(municipalityName(id)))}への手紙」「市民の声」「ご意見・ご提案」などの名前のページです。見つからなければ、代表電話で要望書の受付窓口を聞きます）</span>${reqNotes(id)}</li>`;
         }).join('')
         : '<li>出す先を決めたら、その自治体の公式サイトで、要望・意見の受け付け方（窓口・郵送・メール・フォーム）を確かめます。</li>';
     } else if (!list.length) {
@@ -1967,6 +2023,7 @@
     if (state.kind === 'request') html += list.map((id) => { const [pf, ky] = officeKeys[id] || []; const t = telMainHtml(id) + (pf ? faxHtml(pf, ky, 'y') : ''); return t ? `<li>${esc(municipalityName(id))}：${t}</li>` : ''; }).join('');
     $('wzNowAsk').innerHTML = html;
     renderCallInfo();
+    renderNameNote();
     renderKindParts();
   }
   // ---------- 印刷用のPDF（陳情書・送付状・宛名・出し方メモ） ----------

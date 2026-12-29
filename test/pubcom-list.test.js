@@ -59,7 +59,8 @@ test('一覧の表示：チェックボックス・未確認バッジ・日付�
   const js = fs.readFileSync(`${__dirname}/../site/js/public-comment-list.js`, 'utf8');
   const css = fs.readFileSync(`${__dirname}/../site/css/style.css`, 'utf8') + fs.readFileSync(`${__dirname}/../site/css/pubcom.css`, 'utf8');
   for (const id of ['pcMine', 'pcOther']) assert.ok(!html.includes(`id="${id}"`) && !js.includes(`$('${id}')`), id);
-  assert.ok(!js.includes('対象：未確認') && !js.includes('NONE}`'), '未確認・区分/分野の小文字');
+  // 「対象：未確認」は、対象（意見を出せる人）を確かめていない自治体の案件に出す（2026-12-29：出せる人の範囲の確認済み/未確認を案件ごとに区別するため）
+  assert.ok(js.includes('対象：未確認') && !js.includes('NONE}`'), '対象の確認済み/未確認・区分/分野の小文字');
   assert.ok(!/\.pc-table td::before/.test(css), 'スマホのカードに「締切」「案件」のラベル行を出さない');
   assert.ok(!html.includes('国や自治体が、計画や条例などの「案」について、いま意見を募集しているものの一覧です'), 'ページ冒頭の説明文は置かない');
   assert.ok(/<h2 id="pcWordTitle" class="pc-h">題名・機関名のことばで探す<\/h2>/.test(html) && /<h2 id="pcMineTitle" class="pc-h">地域で絞る<\/h2>/.test(html), 'ことばと地域は同じ見出しの形（枠なし）。入力の役割が分かる見出しにする（地域は市区町村・郵便番号、ことばは題名・機関名）');
