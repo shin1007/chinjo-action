@@ -403,12 +403,13 @@ function coverageData() {
   // 出し方の項目ごとの件数（「出し方までわかる」はどれか1つでも確かめた数なので、郵送・フォーム・回答は別に数える）。
   // 公式サイトか事務局の回答（SURE）で確かめた値だけ数える
   const yoMap = yo;
-  const sureOf = (r) => r && r.sources.some((s) => SURE.has(s.route));
-  const mk = (m) => (r) => sureOf(r) && (r.methods[m].resident !== 'unknown' || r.methods[m].nonresident !== 'unknown');
-  const ans = (f) => (r) => sureOf(r) && ['yes', 'no'].includes(f(r));
+  // 出典は、数える項目そのものを確かめたものだけを見る（別の項目だけを確かめた出典では数えない）
+  const sureOf = (r, field) => !!r && r.sources.some((s) => SURE.has(s.route) && s.fields.some((f) => f === field || f.startsWith(field + '.')));
+  const mk = (m) => (r) => sureOf(r, `methods.${m}`) && (r.methods[m].resident !== 'unknown' || r.methods[m].nonresident !== 'unknown');
+  const ans = (field) => (r) => sureOf(r, field) && ['yes', 'no'].includes(r[field]);
   const DETAIL = {
-    chinjo: { mail: mk('mail'), form: mk('form'), reply: ans((r) => r.result_notice) },
-    yobo: { mail: mk('mail'), form: mk('form'), reply: ans((r) => r.reply) },
+    chinjo: { mail: mk('mail'), form: mk('form'), reply: ans('result_notice') },
+    yobo: { mail: mk('mail'), form: mk('form'), reply: ans('reply') },
   };
   const detail = {};
   for (const lv of ['pref', 'municipality']) {
