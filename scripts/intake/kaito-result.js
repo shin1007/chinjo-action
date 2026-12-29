@@ -17,7 +17,7 @@ const IF = path.join(DIR, 'items.jsonl');
 const RF = path.join(DIR, 'result.jsonl');
 // 人（または Claude）が引いた文を読んで見直した結果。1行：{url, title?, result, by, at, why}。機械の判定より優先する
 const VF = path.join(DIR, 'result-review.jsonl');
-const readJsonl = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(JSON.parse) : []);
+const { readJsonl } = require('./jsonl');
 const writeJsonl = (f, rows) => fs.writeFileSync(f, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
 
 // 結果の種類
