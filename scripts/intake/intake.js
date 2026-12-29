@@ -400,6 +400,29 @@ function coverageData() {
     return { n: hit.length, of: list.length, pop: hit.reduce((a, r) => a + r.pop, 0), total };
   };
   const by = (lv) => rows.filter((r) => r.level === lv);
+  // 出し方の項目ごとの件数（「出し方までわかる」はどれか1つでも確かめた数なので、郵送・フォーム・回答は別に数える）。
+  // 公式サイトか事務局の回答（SURE）で確かめた値だけ数える
+  const yoMap = yo;
+  const sureOf = (r) => r && r.sources.some((s) => SURE.has(s.route));
+  const mk = (m) => (r) => sureOf(r) && (r.methods[m].resident !== 'unknown' || r.methods[m].nonresident !== 'unknown');
+  const ans = (f) => (r) => sureOf(r) && ['yes', 'no'].includes(f(r));
+  const DETAIL = {
+    chinjo: { mail: mk('mail'), form: mk('form'), reply: ans((r) => r.result_notice) },
+    yobo: { mail: mk('mail'), form: mk('form'), reply: ans((r) => r.reply) },
+  };
+  const detail = {};
+  for (const lv of ['pref', 'municipality']) {
+    detail[lv] = {};
+    for (const kind of ['chinjo', 'yobo']) {
+      detail[lv][kind] = {};
+      const list = ch.filter((r) => (lv === 'pref' ? r.level === 'pref' : r.level === 'municipality'));
+      const total = list.reduce((a, r) => a + (r.population || 0), 0);
+      for (const [k, fn] of Object.entries(DETAIL[kind])) {
+        const hit = list.filter((r) => fn(kind === 'chinjo' ? r : yoMap.get(r.id)));
+        detail[lv][kind][k] = { n: hit.length, of: list.length, pop: hit.reduce((a, r) => a + (r.population || 0), 0), total };
+      }
+    }
+  }
   const kinds = {};
   for (const lv of ['pref', 'municipality']) {
     kinds[lv] = {
@@ -409,15 +432,21 @@ function coverageData() {
     };
   }
   const dates = [...ch, ...yo.values()].flatMap((r) => r.sources.map((s) => s.checked_at || '')).sort();
-  return { asOf: dates[dates.length - 1], population_as_of: ch[0].population_as_of, kinds,
+  return { asOf: dates[dates.length - 1], population_as_of: ch[0].population_as_of, kinds, detail,
     prefs: ch.filter((r) => r.level === 'pref').map((r) => r.pref),
     // 人口の多い順。c・y は 0 なし／1 案内だけ／2 出し方まで、p は 0/1。
     // 末尾は「調べたが記載がなかった（不明）」の印（c・y）。c・y・p が足りないのに印がなければ、まだ調べていない（未確認）
     rows: rows.sort((a, b) => b.pop - a.pop).map(({ id, pop, c, y, p, n }) => [id, pop, c, y, p, n]) };
 }
 const coverageText = () => JSON.stringify(coverageData()) + '\n';
+// /public-comment が、地域ごとに「意見募集のページを把握しているか」を出すための、把握できていない市区町村の一覧
+const PUBCOM_PAGES_FILE = path.join(DATA, 'pubcom', 'unlisted.json');
+function unlistedText() {
+  const c = coverageData();
+  return JSON.stringify({ checked: c.asOf, unlisted: c.rows.filter((r) => !r[4] && !r[0].endsWith('/@')).map((r) => r[0]) }) + '\n';
+}
 
-module.exports = { checkKind, METHODS, FILES, exportText, EXPORT_FILE, omakaseText, OMAKASE_FILE, coverageText, COVERAGE_FILE };
+module.exports = { checkKind, METHODS, FILES, exportText, EXPORT_FILE, omakaseText, OMAKASE_FILE, coverageText, COVERAGE_FILE, unlistedText, PUBCOM_PAGES_FILE };
 
 if (require.main === module) {
   const [cmd, opt] = process.argv.slice(2);
