@@ -33,7 +33,7 @@
     "costShort": "作成は無料。郵送なら切手代",
     "verdict": "議員ひとりに、公開されない手紙で伝えられます。請願の紹介議員のお願いにも使えます。",
     "ctaLabel": "議員を探して手紙をつくる",
-    "ctaHref": "#letterForm"
+    "ctaHref": "#letterFind"
   },
   {
     "key": "pubcom", "example": "いま案が出ている計画に意見したい", "href": "/public-comment", "name": "パブコメ（意見募集）", "nav": "パブコメ", "title": "パブコメ（募集中の案に意見を出す）",

@@ -21,7 +21,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=310c8116">
+<link rel="stylesheet" href="/css/style.css?v=8d504321">
 <link rel="stylesheet" href="/css/top.css?v=56981519">
 </head>
 <body>
@@ -58,15 +58,16 @@
   <div class="wrap">
     <h1>議会・役所・議員に、声を届けよう</h1>
     <p class="hero-lead">気になる問題を、目的に合う方法で、地元の議会・役所・議員に正式に届けます。</p>
-    <p class="hero-consult">いま困っていて相談したい人は、<a href="#consult">相談窓口（電話）</a>へ。</p>
+    <p class="hero-consult"><b>いま困っていて、すぐ相談したい人は</b><br><a class="nw" href="#consult">相談窓口（電話）へ</a></p>
     <p class="small">運営は個人です（団体・政党とは関係ありません。<a href="/about" class="nw">しくみと運営者</a>）。</p>
 <!-- part:pillar-choose（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
     <nav class="pillar-choose" aria-labelledby="pillar-choose-h">
       <h2 id="pillar-choose-h">4つの方法から、目的に合うものを選ぶ</h2>
       <p class="pillar-choose-lead">伝えたい相手と目的で、方法が変わります。4つは並んだ選択肢で、どれが上ということはありません。</p>
-      <div class="top-region" id="topRegion">
-        <p class="top-region-label" id="topRegionLabel">住んでいる地域（任意）：入れると、カードにその地域の扱いが出ます</p>
-        <div class="top-region-box" id="topRegionBox"><input type="search" id="topRegionBox-q" placeholder="例：新宿区、横浜市、100-0001" aria-label="郵便番号、または自治体の名前" aria-describedby="topRegionLabel" disabled></div>
+      <p class="pillar-compare-link"><a class="btn" href="#lost">迷ったら、2〜3問の質問に答える</a></p>
+      <div class="top-region" id="topRegion" hidden>
+        <p class="top-region-label" id="topRegionLabel">住んでいる地域（任意）：入れると、下の4枚のカードに、その地域での扱い（郵送できるか、住民以外も出せるか など）が出ます</p>
+        <div class="top-region-box" id="topRegionBox"></div>
         <p class="sr-only" id="topRegionStatus" role="status"></p>
         <details class="top-region-note"><summary>入力した地域の扱い</summary><p>入力した地域は、このブラウザにだけ保存します。表示のために、その地域のデータ（都道府県ごと、郵便番号は上3けた）をこのサイトから読み込みます（<a href="/privacy">くわしく</a>）。</p></details>
       </div>
@@ -76,7 +77,6 @@
         <li class="pillar-card"><a href="/letter"><span class="pillar-no">3</span><span class="pillar-goal">議員に知ってほしい・請願の紹介議員になってほしい</span><b class="pillar-name">議員への手紙</b><span class="pillar-eg">たとえば：「議員に実情を知ってほしい」</span><span class="pillar-who">届く先：議員ひとり</span><span class="pillar-cost">お金と手間：作成は無料。郵送なら切手代</span><span class="pillar-here" data-here="letter" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
         <li class="pillar-card"><a href="/public-comment"><span class="pillar-no">4</span><span class="pillar-goal">募集中の計画や条例案に、言いたいことがある</span><b class="pillar-name">パブコメ（意見募集）</b><span class="pillar-eg">たとえば：「いま案が出ている計画に意見したい」</span><span class="pillar-who">届く先：案を出した国の省庁・自治体</span><span class="pillar-cost">お金と手間：無料（郵送は切手代）。募集期間内だけ</span><span class="pillar-here" data-here="pubcom" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
       </ul>
-      <p class="pillar-compare-link"><a class="btn" href="#lost">迷ったら、2〜3問の質問に答える</a></p>
       <div class="pillar-other small">
         <p class="pillar-other-h">ほかの方法</p>
         <ul>
@@ -110,6 +110,7 @@
       <span class="faq-compare-btn" aria-hidden="true"></span>
     </summary>
     <div class="faq-compare-body">
+  <p class="hint-sm">上の「4つの方法」は、このサイトで文面を作れる方法です。この表は、陳情と請願を分け、国への提案と開示請求も加えた7項目で比べています。</p>
   <p>相手と目的に合わせて手段を選びます。要望書・国への提案・パブリックコメント・開示請求は議会の手続ではありません。書式・窓口・提出方法は自治体ごとに違うので、提出前に公式サイトで確認してください。困ったときの相談窓口は、<a href="#consult">このページの下の「相談窓口」</a>にあります。</p>
   <div class="table-scroll">
     <table class="compare">
@@ -134,7 +135,7 @@
     <h2>よくある質問</h2>
     <p class="faq-lead">4つの方法（<a href="/chinjo">陳情・請願</a>、<a href="/iken">要望書</a>、<a href="/letter">議員への手紙</a>、<a href="/public-comment">パブコメ</a>）それぞれの、迷いやすいことをまとめました。見出しの色のついた札で、どの方法の質問か分かります。</p>
     <h3 class="faq-group" id="faq-all"><span class="faq-tag">どの方法にも</span>入力した内容</h3>
-    <details class="faq-qa"><summary>入力した個人情報は保存されますか？</summary><p>サーバーには送信・保存されません。陳情書・要望書・手紙の作成はすべてお使いのブラウザ内で行います。サーバーに送るのは、「提出を報告」（議会名だけ）と「分かったことを共有する」（議会の扱いだけ）の2つだけで、どちらも自分でボタンを押したときに送ります。生成AIで文面を直すときは、趣旨（求めたいこと）と理由の本文だけが、選んだAIのサービスに渡ります。お使いの端末のブラウザには、続きから使えるように、選んだ内容と直した文面が残ります。住所・氏名は「覚えておく」にチェックしたときだけ残ります。「最初からやり直す」で選んだ内容と文面が、「この端末から消す」で住所・氏名が消えます。</p></details>
+    <details class="faq-qa"><summary>入力した個人情報は保存されますか？</summary><p>このサイトのサーバーには送られず、保存もされません。陳情書・要望書・手紙の作成は、すべてお使いのブラウザの中で行います。続きから使えるように、選んだ内容と直した文面はお使いの端末のブラウザにだけ残り、住所・氏名は「覚えておく」にチェックしたときだけ残ります。「最初からやり直す」で選んだ内容と文面が、「この端末から消す」で住所・氏名が消えます。サーバーに送るのは、自分でボタンを押したときの「提出を報告」（議会名だけ）と「分かったことを共有する」（議会の扱いだけ）の2つだけです。生成AIで文面を直すときは、趣旨（求めたいこと）と理由の本文だけが、選んだAIのサービスに渡ります。くわしくは<a href="/privacy">情報の扱い</a>へ。</p></details>
     <h3 class="faq-group" id="faq-chinjo"><span class="faq-tag">陳情・請願</span>議会に出す</h3>
     <details class="faq-qa" open><summary>陳情と請願は、どちらで出せばいいですか？</summary><p>違いは、紹介議員が要るかどうかです。紹介議員とは、請願を議会に取り次いでくれる議員のことです。陳情は、紹介議員なしで、誰でも自分で出せます。請願は、紹介議員がいないと出せませんが、法律にもとづいて審査されます。陳情は、議員に配るだけの議会もあります。まず出してみたい人や、紹介議員が見つからない人は陳情、確実に審査してほしい人は請願が向いています。詳しくは<a href="/chinjo">陳情・請願のページ</a>へ。</p></details>
     <details class="faq-qa"><summary>住んでいない自治体の議会にも出せますか？</summary><p>多くの議会で可能ですが、運用は議会ごとに異なります（例：「市内在住者に限る」「郵送は配布のみ」）。作成画面で議会を選ぶと、このサイトで分かっている扱いを表示します。分かっていない議会には、議会事務局の電話番号と、電話で聞く内容を示します。</p></details>
@@ -148,7 +149,7 @@
     <h3 class="faq-group" id="faq-pubcom"><span class="faq-tag">パブコメ</span>募集中の案に意見を出す</h3>
     <details class="faq-qa"><summary>パブコメは、いつまでに出せばいいですか？</summary><p>役所が案について意見を聞いている、募集期間のあいだだけ出せます。期間が終わった案には出せません。このサイトの<a href="/public-comment">募集中の一覧</a>は、締切が近い順に並べ替えられます。締切の時刻は、読み取れたものだけ表示しています。出す前に、元のページで期間・出し方を確かめてください。</p></details>
     <details class="faq-qa"><summary>パブコメには返事がありますか？ 住んでいなくても出せますか？</summary><p>集まった意見は、案を最終的に決めるときの材料になります。ただし、案が必ず変わるわけではありません。個別の返事がもらえるかどうかは、このサイトでは確かめられていないので、案件ごとの元のページで確かめてください。応募できる人も案件ごとに違うので、住民以外も出せるかは元のページで確かめてください。</p></details>
-    <details class="faq-qa"><summary>気になる案が、一覧に載っていません</summary><p>自治体の分は、載っていない案が実際にあります（意見募集のページが見つかっていない自治体が約550あります）。国の分は、<a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov のパブリック・コメント</a>で探せます。自治体の分は、その自治体のホームページで探してください。</p></details>
+    <details class="faq-qa"><summary>気になる案が、一覧に載っていません</summary><p>載っていない案が実際にあります（くわしくは<a href="/public-comment">募集中の一覧</a>の冒頭）。国の分は、<a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov のパブリック・コメント</a>で探せます。自治体の分は、その自治体のホームページで探してください。</p></details>
     <p class="faq-more">ここにない疑問は、<a href="/feedback">運営へのご意見・質問</a>から送ってください。よく届く質問は、ここに足していきます。</p>
   </div>
 </section>
