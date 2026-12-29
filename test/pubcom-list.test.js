@@ -62,7 +62,7 @@ test('一覧の表示：チェックボックス・未確認バッジ・日付�
   assert.ok(!js.includes('対象：未確認') && !js.includes('NONE}`'), '未確認・区分/分野の小文字');
   assert.ok(!/\.pc-table td::before/.test(css), 'スマホのカードに「締切」「案件」のラベル行を出さない');
   assert.ok(!html.includes('国や自治体が、計画や条例などの「案」について、いま意見を募集しているものの一覧です'), 'ページ冒頭の説明文は置かない');
-  assert.ok(/<h2 id="pcWordTitle" class="pc-h">ことば<\/h2>/.test(html) && /<h2 id="pcMineTitle" class="pc-h">地域<\/h2>/.test(html), 'ことばは「地域」と同じ見出し（枠なし）。地域の見出しは「地域」だけ');
+  assert.ok(/<h2 id="pcWordTitle" class="pc-h">題名・機関名のことばで探す<\/h2>/.test(html) && /<h2 id="pcMineTitle" class="pc-h">地域で絞る<\/h2>/.test(html), 'ことばと地域は同じ見出しの形（枠なし）。入力の役割が分かる見出しにする（地域は市区町村・郵便番号、ことばは題名・機関名）');
   assert.ok(/\.pc-tags \.pc-who \{ display: block; flex: 0 1 auto;/.test(css) && !/\.pc-who \{ display: contents/.test(css), 'スマホは機関名の右に「対象」を出す（details に display: contents は使わない）');
   assert.ok(/\.pc-orgline \.pc-who \{ flex: 1 1 9em;/.test(css) && /min-width: 641px\) \{\s*\.pc-orgline \{ flex-direction: column;/.test(css), 'スマホは機関名の右、PC は機関名の下に「対象」を出す');
   assert.ok(!js.includes("createElement('br')") && /pcBreakOrg\(org\)\.join\(' '\)/.test(js), '機関名の区切りは強制改行（br）でなく半角スペース');

@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=310c8116">
+<link rel="stylesheet" href="/css/style.css?v=8d504321">
 <link rel="stylesheet" href="/css/pubcom.css?v=6f12fa77">
 <script type="application/ld+json" data-auto>{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"いま募集中のパブリックコメント｜陳情アクション","description":"国（e-Gov）と自治体が、いま意見を募集しているパブリックコメントを、締切が近い順に並べた一覧です。案件の元のページへ移って、意見を出せます。","url":"https://chinjo-action.vercel.app/public-comment","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"いま募集中のパブリックコメント","item":"https://chinjo-action.vercel.app/public-comment"}]}]}</script>
 </head>
@@ -61,37 +61,22 @@
   <p class="pillar-line">陳情や請願のように議会に出すものではありません。役所が計画や条例の案を決める前に意見を聞いている、その<b>募集期間中</b>だけ出せます。下の一覧から、気になる案を探してください。</p>
   <noscript><p class="notice"><strong>JavaScript が使えない設定になっています。</strong>この一覧は JavaScript で表示します。国の分は e-Gov のパブリック・コメント（https://public-comment.e-gov.go.jp/）で探せます。ブラウザの設定で JavaScript を有効にして、開き直してください。</p></noscript>
   <div class="box pc-must">
-    <p class="pc-must-h"><b>出す前に、この3つだけ確かめてください</b></p>
+    <p class="pc-must-h"><b>出す前に、この2つだけ確かめてください</b></p>
     <ul>
-      <li><b>期間と出し方：</b>出す前に、元のページで、募集期間と出し方を確かめてください。</li>
-      <li><b>住民以外：</b>住んでいない人も出せるかは、案件ごとに違います。元のページで確かめてください。</li>
+      <li><b>期間・出し方・対象：</b>元のページで、募集期間と出し方、住んでいない人も出せるかを確かめてください。案件ごとに違います。</li>
       <li><b>載っていない募集：</b>この一覧に載っていない募集もあります（自治体の分は、意見募集のページが見つかっていない自治体が約550あります）。国の分は<a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov</a>、自治体の分はその自治体のホームページでも探してください。</li>
     </ul>
   </div>
-  <details class="box pc-notes">
-    <summary><b>くわしい説明（データの出どころ・締切の時刻・広域連合・探し方）</b></summary>
-    <ul>
-      <li>国の分は e-Gov の新着の一覧を毎日（2026年12月17日に、募集中の一覧ページからも一度取り込みました）、自治体の分は各自治体の意見募集のページを週1回、機械で調べてためた結果です。自治体の分は、募集中でも載っていないことがあります（見つかっていない自治体が約550あります）。</li>
-      <li>締切が読み取れないものは載せていません。応募できる人は案件ごとに違うので、出す前に必ず元のページで、募集期間・出し方・対象（住民以外も出せるか）を確かめてください。機関名の下の「対象」の印は、自治体の公式ページの文言を確かめたものだけに付いています（一部の自治体のみ。印がないものは未確認です）。</li>
-      <li>締切の時刻は、読み取れたものだけ「23:59まで」のように出しています。「時刻は未確認」は元のページをまだ調べていないもの、「時刻は不明」は調べたが記載がなかった・「0時0分」など使えなかった・ページが読めなかったものです。どちらも元のページで確かめてください。</li>
-      <li>区分・分野は、題名の語から機械で付けた分類で、間違っていることがあります。付いていないものは、分野の「分類なし」で探せます。誤りに気づいたら、<a href="/feedback?kind=fact_error&amp;target=%E3%83%91%E3%83%96%E3%82%B3%E3%83%A1%E3%81%AE%E5%88%86%E9%A1%9E">ご意見・質問のページ</a>から、案件名とあわせて知らせてください。</li>
-      <li>広域連合（後期高齢者医療広域連合・関西広域連合など）は、構成する自治体のある都道府県の案件として「都道府県」に入れています（複数の都道府県にまたがるものは、そのすべてに出ます）。「その他」（独立行政法人・特殊法人など、e-Gov に載らない機関）は、約150機関のサイトを機械で調べ、募集中が見つかったものだけです。国会・裁判所・審議会などは載せていません。載っていない募集が多いので、各機関のサイトでも探してください。</li>
-      <li>絞り込み：同じ項目の中ではどれかに、項目が違えばすべてに当てはまるものを出します。何も選ばなければ全部出します。括弧の数字は、いまの条件で出る件数です。外すには、「いまの条件」の印か「条件をすべて解除」を押します。</li>
-      <li>ことば：題名・機関名・市区町村名を探します。空白か読点（、）で区切ると「すべてを含む」ものを出します。ローマ字（ヘボン式・訓令式どちらでも。例：kodomo、tokyo／toukyou）でも入れられ、かな書きの語と、市区町村・都道府県の読みに当たります（漢字の題名は、読みの付いていない語には当たりません）。</li>
-      <li>地域の絞り込みで選んだ地域は、この端末のブラウザにだけ残し、サーバーには送りません。郵便番号・自治体名（漢字・ひらがな・カタカナ）で選べます。</li>
-      <li>ページの下の「このページの内容を最後に確かめた日」は、文面を確かめ直した日で、一覧のデータの更新日ではありません。</li>
-    </ul>
-  </details>
 
   <div class="pc-find">
   <section class="box" id="pcMineBox" aria-labelledby="pcMineTitle">
-    <h2 id="pcMineTitle" class="pc-h">地域</h2>
+    <h2 id="pcMineTitle" class="pc-h">地域で絞る</h2>
     <div id="pcPlace"></div>
   </section>
 
   <form id="pcFilter" aria-labelledby="pcWordTitle">
-    <h2 id="pcWordTitle" class="pc-h">ことば</h2>
-    <input id="pcWord" type="search" class="pc-word" aria-label="ことば（題名・機関名・市区町村名）" placeholder="例：子ども 総合計画、札幌市">
+    <h2 id="pcWordTitle" class="pc-h">題名・機関名のことばで探す</h2>
+    <input id="pcWord" type="search" class="pc-word" aria-label="ことば（題名・機関名）" placeholder="例：子ども 総合計画、教育委員会">
   </form>
   </div>
 
@@ -121,7 +106,21 @@
     </table>
   </div>
   <p><button type="button" id="pcMore" class="btn btn-small" hidden></button></p>
-  <p class="hint-sm">国の分は <a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov のパブリック・コメント</a>が元です（このページより前の分も、国の案件のすべても、e-Gov で探せます）。自治体の案内ページがある自治体では、<a href="/kodomo/make">「陳情書をつくる」の画面</a>（各テーマの作成画面）で議会・自治体を選ぶと、その自治体の意見募集のページへのリンクが出ます。</p>
+  <details class="box pc-notes">
+    <summary><b>くわしい説明（データの出どころ・締切の時刻・広域連合・探し方）</b></summary>
+    <ul>
+      <li>国の分は e-Gov の新着の一覧を毎日（2026年12月17日に、募集中の一覧ページからも一度取り込みました）、自治体の分は各自治体の意見募集のページを週1回、機械で調べてためた結果です。</li>
+      <li>締切が読み取れないものは載せていません。機関名の下の「対象」の印は、自治体の公式ページの文言を確かめたものだけに付いています（一部の自治体のみ。印がないものは未確認です）。</li>
+      <li>締切の時刻は、読み取れたものだけ「23:59まで」のように出しています。「時刻は未確認」は元のページをまだ調べていないもの、「時刻は不明」は調べたが記載がなかった・「0時0分」など使えなかった・ページが読めなかったものです。どちらも元のページで確かめてください。</li>
+      <li>区分・分野は、題名の語から機械で付けた分類で、間違っていることがあります。付いていないものは、分野の「分類なし」で探せます。誤りに気づいたら、<a href="/feedback?kind=fact_error&amp;target=%E3%83%91%E3%83%96%E3%82%B3%E3%83%A1%E3%81%AE%E5%88%86%E9%A1%9E">ご意見・質問のページ</a>から、案件名とあわせて知らせてください。</li>
+      <li>広域連合（後期高齢者医療広域連合・関西広域連合など）は、構成する自治体のある都道府県の案件として「都道府県」に入れています（複数の都道府県にまたがるものは、そのすべてに出ます）。「その他」（独立行政法人・特殊法人など、e-Gov に載らない機関）は、約150機関のサイトを機械で調べ、募集中が見つかったものだけです。国会・裁判所・審議会などは載せていません。</li>
+      <li>絞り込み：同じ項目の中ではどれかに、項目が違えばすべてに当てはまるものを出します。何も選ばなければ全部出します。括弧の数字は、いまの条件で出る件数です。外すには、「いまの条件」の印か「条件をすべて解除」を押します。</li>
+      <li>ことば：題名と機関名の語を探します（市区町村名も当たりますが、市区町村で絞るなら、上の「地域」を使うほうが確実です）。空白か読点（、）で区切ると「すべてを含む」ものを出します。ローマ字（ヘボン式・訓令式どちらでも。例：kodomo、tokyo／toukyou）でも入れられ、かな書きの語と、市区町村・都道府県の読みに当たります（漢字の題名は、読みの付いていない語には当たりません）。</li>
+      <li>「地域」で選んだ地域は、この端末のブラウザにだけ残し、サーバーには送りません。郵便番号・自治体名（漢字・ひらがな・カタカナ）で選べます。</li>
+      <li>ページの下の「このページの内容を最後に確かめた日」は、文面を確かめ直した日で、一覧のデータの更新日ではありません。</li>
+    </ul>
+  </details>
+  <p class="hint-sm">国の分は、このページより前のものも含め、すべて <a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov のパブリック・コメント</a>で探せます。自治体の案内ページがある自治体では、<a href="/kodomo/make">「陳情書をつくる」の画面</a>（各テーマの作成画面）で議会・自治体を選ぶと、その自治体の意見募集のページへのリンクが出ます。</p>
   <button type="button" id="pcTop" class="pc-top" hidden aria-label="ページの先頭へ戻る">↑ 先頭へ</button>
 <!-- part:pillar-others（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
 <nav class="pillar-others" aria-labelledby="pillar-others-h">
