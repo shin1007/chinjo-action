@@ -16,8 +16,7 @@ const DATA = path.join(ROOT, 'site', 'data');
 const CACHE = path.join(__dirname, '..', '.intake-cache', 'top');
 const today = new Date().toISOString().slice(0, 10);
 
-const readJsonl = (f) => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
-const writeJsonl = (f, rows) => fs.writeFileSync(f, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+const { readJsonl, writeJsonl } = require('./jsonl');
 const keyOf = (r) => (r.level === 'pref' ? '@' : r.name);
 const slug = (id) => id.replace(/[\\/:*?"<>|]/g, '_');
 

@@ -40,7 +40,7 @@
 
 - 実装した担当（AI）以外が、PR をレビューする。レビューで出た「直すべきもの」は、マージの前に直す。
 - リポジトリの構成は、良い実装ができ、かつトークンを減らせるものにする。作業しやすいように構成を変えてよいが、既存の URL は壊さない（`site/` からの相対パスが URL なので、移すときは [vercel.json](./vercel.json) のリダイレクトなどで残す。`npm test` の redirects が確かめる）。
-- PR の番号が5の倍数のとき、その PR でリファクタを行う（中身を変えずに、重複・巨大ファイル・読みにくい構成を整える）。担当は毎回変え、Muse → Claude → Gemini → Copilot → OpenCode の順に回す（CopilotとOpenCodeは2026-12-29に追加。OpenCodeは無料枠のみで使う）。レビューや意見聞きでも、実装担当以外としてCopilot・OpenCodeを使ってよい。担当が利用上限などで使えないときは次の担当が代行し、回す順はその次の担当に進める。次回は PR #1365（担当：Gemini）。#1360 は Claude がリファクタした（kaito-build.js と kaito-result.js に別々にあった readJsonl を scripts/intake/jsonl.js に1つにまとめた）。#1355 は Muse がリファクタした（巨大な生成・状態データを .claudeignore / .cursorignore に追加）。#1350 は担当の Gemini が利用上限に達していたため Claude が代行した。行ったら、ここの「次回」を次の5の倍数と次の担当に書き換える。
+- PR の番号が5の倍数のとき、その PR でリファクタを行う（中身を変えずに、重複・巨大ファイル・読みにくい構成を整える）。担当は毎回変え、Muse → Claude → Gemini → Copilot → OpenCode の順に回す（CopilotとOpenCodeは2026-12-29に追加。OpenCodeは無料枠のみで使う）。レビューや意見聞きでも、実装担当以外としてCopilot・OpenCodeを使ってよい。担当が利用上限などで使えないときは次の担当が代行し、回す順はその次の担当に進める。次回は PR #1370（担当：Copilot）。#1365 は担当の Gemini が利用上限で使えなかったため Claude が代行した（#1360 で作った scripts/intake/jsonl.js に、intake-fill・intake-nonresident・intake-reach・intake-top・phone に別々にあった JSONL の読み書きを集約し、writeJsonl を足した）。#1360 は Claude がリファクタした（kaito-build.js と kaito-result.js に別々にあった readJsonl を scripts/intake/jsonl.js に1つにまとめた）。#1355 は Muse がリファクタした（巨大な生成・状態データを .claudeignore / .cursorignore に追加）。#1350 は担当の Gemini が利用上限に達していたため Claude が代行した。行ったら、ここの「次回」を次の5の倍数と次の担当に書き換える。
 
 ## データファイルを変更するとき
 

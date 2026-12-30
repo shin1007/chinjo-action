@@ -9,8 +9,9 @@
 const fs = require('fs');
 const path = require('path');
 const FILE = path.join(__dirname, '..', '..', 'site/data/intake/chinjo.jsonl');
+const { readJsonl, writeJsonl } = require('./jsonl');
 const dry = process.argv.includes('--dry');
-const rows = fs.readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const rows = readJsonl(FILE);
 const byId = new Map(rows.map((r) => [r.id, r]));
 const specs = fs.readFileSync(process.argv[2], 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('//')).map((l) => JSON.parse(l));
 const EMPTY = (v) => v === undefined || v === null || v === '' || v === 'unknown';
@@ -45,5 +46,5 @@ for (const s of specs) {
   if (s.unresolved) { r.unresolved = s.unresolved; touched = true; }
   if (touched) rowsTouched++;
 }
-if (!dry) fs.writeFileSync(FILE, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+if (!dry) writeJsonl(FILE, rows);
 console.log(`${rowsTouched} 議会・${filled} 項目を書いた・食い違い ${conflicts} 件（note に要確認）${dry ? '（--dry：書いていない）' : ''}`);

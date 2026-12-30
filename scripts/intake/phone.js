@@ -7,6 +7,7 @@
 'use strict';
 const http = require('http');
 const fs = require('fs');
+const { readJsonl, writeJsonl } = require('./jsonl');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
@@ -23,8 +24,8 @@ function asked() {
 const LOG = path.join(ROOT, 'docs/非公開/自治体と議会/電話の記録.jsonl');
 const PORT = Number(process.env.PORT || 8787);
 
-const read = () => fs.readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
-const write = (rows) => fs.writeFileSync(FILE, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+const read = () => readJsonl(FILE);
+const write = (rows) => writeJsonl(FILE, rows);
 
 // 一覧の表から 宛先→電話・出典 を引く
 function phones() {
