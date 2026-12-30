@@ -3,11 +3,10 @@
 // 数え方：住民の陳情について、持参・郵送・メール・フォーム・FAX のどれかが
 //   review（審査する）なら「審査」、そうでなくどれかが distribute（配付・閲覧だけ）なら「配付だけ」に数える（1議会は1つにだけ数える）。
 //   さらに、その値の根拠（fields が methods.*）に、公式サイトの引用で confidence が confirmed のものがあるかも数える。
-const fs = require('fs');
 const path = require('path');
+const { readJsonl } = require('./jsonl');
 
-const rows = fs.readFileSync(path.join(__dirname, '..', '..', 'site', 'data', 'intake', 'chinjo.jsonl'), 'utf8')
-  .split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const rows = readJsonl(path.join(__dirname, '..', '..', 'site', 'data', 'intake', 'chinjo.jsonl'));
 
 function classify(r) {
   const vals = Object.values(r.methods).map((m) => m.resident);

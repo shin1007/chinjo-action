@@ -6,8 +6,9 @@
 const fs = require('fs');
 const path = require('path');
 const { WORD, anyoneSentence } = require('./anyone');
+const { readJsonl, writeJsonl } = require('./jsonl');
 const FILE = path.join(__dirname, '..', '..', 'site/data/intake/chinjo.jsonl');
-const rows = fs.readFileSync(FILE, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
+const rows = readJsonl(FILE);
 const byId = new Map(rows.map((r) => [r.id, r]));
 const specs = fs.readFileSync(process.argv[2], 'utf8').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('//')).map((l) => JSON.parse(l));
 let n = 0;
@@ -23,7 +24,7 @@ for (const s of specs) {
   if (s.note) r.note = !r.note ? s.note : r.note.includes(s.note) ? r.note : `${r.note} ${s.note}`;
   n++;
 }
-fs.writeFileSync(FILE, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+writeJsonl(FILE, rows);
 console.log(`${n} 件を書き込んだ`);
 
 // --anyone：案内ページ（scripts/.intake-cache/chinjo）に「どなたでも提出できます」などとある議会に anyone_can_submit: "yes" を付ける。
@@ -44,6 +45,6 @@ if (process.argv.includes('--anyone')) {
     r.sources.push({ fields: ['anyone_can_submit'], quote: q, url: j.finalUrl || j.url, checked_at: j.fetched_at, route: 'official_site', confidence: 'likely', from: 'intake-nonresident --anyone' });
     m++;
   }
-  fs.writeFileSync(FILE, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+  writeJsonl(FILE, rows);
   console.log(`anyone_can_submit を ${m} 件に付けた`);
 }
