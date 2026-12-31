@@ -26,10 +26,13 @@ function load(theme) {
 }
 
 // 検索結果に「トップ › テーマ › あらまし › 項目」の道すじを出すための構造化データ（schema.org の BreadcrumbList）
-function breadcrumbs(theme, list) {
+function breadcrumbs(theme, list, page) {
   const items = [['陳情アクション', '/'], [LABEL[theme], `/${theme}/make`], ...list]
     .map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${ORIGIN}${url}` }));
-  const json = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items }).replace(/</g, '\\u003c');
+  const crumb = { '@type': 'BreadcrumbList', itemListElement: items };
+  // 項目ページ・あらましは、ページ自身（WebPage）も一緒に書く。検索エンジンに、題名・説明・サイト名をはっきり伝えるため
+  const graph = page ? [{ '@type': 'WebPage', name: page.title, description: page.desc, url: `${ORIGIN}${page.url}`, inLanguage: 'ja', isPartOf: { '@type': 'WebSite', name: '陳情アクション', url: `${ORIGIN}/` } }, crumb] : [crumb];
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   return `<script type="application/ld+json">${json}</script>\n`;
 }
 
@@ -43,7 +46,7 @@ function shell(theme, { title, desc, url, main, crumbs = [] }) {
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(title.split('｜')[0])}`)
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(desc)}`)
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${ORIGIN}${url}`)
-    .replace('</head>', `${breadcrumbs(theme, crumbs)}</head>`);
+    .replace('</head>', `${breadcrumbs(theme, crumbs, { title, desc, url })}</head>`);
   const tail = src.slice(src.indexOf('</main>'));
   return `${head}<main id="main" class="wrap guide easy">\n${main}\n${tail}`;
 }
@@ -51,26 +54,40 @@ function shell(theme, { title, desc, url, main, crumbs = [] }) {
 const siteName = (theme) => (read(path.join(SITE, theme, 'refs.html')).match(/<title>[^｜]*｜([^<]*)<\/title>/) || [])[1] || '陳情アクション';
 // 長い見出しの項目の、<title> 用の短い言い方（意味は同じ。ページ本文の見出しは元の label のまま）
 const TITLE_SHORT = {
-  'kenko/n_aed_women': 'AEDの使用の免責の明示と、政府広報での周知',
+  'dansei/l_bias_men': '男性への思い込みも研修で扱い、男性の困難も聴く',
+  'dansei/l_dv_bias': 'DV相談で「加害者は男性」という思い込みを点検',
+  'dansei/l_dv_intake': 'DV相談で安全を最優先に、調停やADRも案内する',
+  'dansei/l_dv_men_forms': '男性が受けるDVの形の周知と、合わせた相談',
+  'dansei/l_wakamono': '男女共同参画の審議会に30歳以下の若い世代を',
+  'dansei/n_kaishun': '買う側だけを罰する売買春規制の拙速な導入をしない',
+  'dansei/n_kyogi': '虚偽の告訴・被害申告の実態公表と名誉回復の支援',
+  'dansei/n_men_bureau': '男女共同参画局に男性の権利擁護と困難への取組を',
+  'dansei/n_wakamono': '男女共同参画の施策を検討する場に若い世代を',
   'kenko/l_aed_women': '女性へのAEDの使用をためらわせない取組',
+  'kenko/n_aed_women': 'AEDの使用の免責の明示と、政府広報での周知',
+  'kenko/n_pachinko': 'パチンコ店の依存症対策の強化と入店制限の義務付け',
+  'kenko/n_sugar': '砂糖税の導入と、食品の減糖の後押し',
   'kodomo/l_dvcrime': 'DV相談での避難と無断の転居についての案内',
   'kodomo/l_morahara': 'モラハラの訴えを具体的な言動に分けて記録する',
-  'dansei/l_dv_intake': 'DV相談で安全を最優先に、調停やADRも案内する',
-  'dansei/l_bias_men': '男性への思い込みも研修で扱い、男性の困難も聴く',
+  'kodomo/n_reform': '無断の子の居所の変更を法律で禁じる（家族法の再改正）',
+  'nihonjin/l_hate_ordinance': '差別的言動に段階的な措置を定める条例',
+  'nihonjin/n_hate_equal': '差別的言動を、だれが行っても同じ基準で扱う',
   'shiho/n_bar_statement': '強制加入団体が団体の名で意見を出すときの手続',
+  'sonota/l_book_display': '性的な描写のある本を児童書と分けて置かせる',
+  'sonota/l_cleanup': '住民の除草・ごみ拾いの支援と高齢者への案内',
+  'sonota/l_light_campaign': '交通安全の呼びかけにライトの向きの点検を入れる',
+  'sonota/n_teacher_info': '教師不足の内訳と臨時的任用教員の実態を公表する',
 };
-const TITLE_MAX = 60;
-// 項目の説明ページの <title>。長いときは、まず団体名を「陳情アクション」に縮め、それでも長ければ短い言い方（TITLE_SHORT）にする
+const TITLE_LABEL_MAX = 33; // 検索結果に出る長さの目安（全体で約40字）。これより長い項目名は TITLE_SHORT の言い方にする
+// 項目の説明ページの <title>：「項目名｜陳情アクション」。長い項目名は TITLE_SHORT（無ければ npm test が落ちる）
 const easyTitle = (theme, a) => {
-  const mk = (label, name) => `${label}（陳情の説明）｜${name}`;
-  let t = mk(a.label, siteName(theme));
-  if ([...t].length > TITLE_MAX) t = mk(a.label, '陳情アクション');
-  if ([...t].length > TITLE_MAX && TITLE_SHORT[`${theme}/${a.id}`]) t = mk(TITLE_SHORT[`${theme}/${a.id}`], '陳情アクション');
-  return t;
+  const label = [...a.label].length > TITLE_LABEL_MAX ? TITLE_SHORT[`${theme}/${a.id}`] : a.label;
+  if (!label) throw new Error(`${theme}/${a.id}: 項目名が長いので easy.js の TITLE_SHORT に短い言い方を足す`);
+  return `${label}｜陳情アクション`;
 };
 const scopeText = (a) => (a.scope === 'national' ? '議会から国に意見書を出してもらう陳情' : '市区町村・都道府県に取り組んでもらう陳情');
 
-function itemPage(theme, a, e) {
+function itemPage(theme, a, e, asks = []) {
   const url = `/${theme}/easy/${a.id}`;
   const L = [`  <p class="hint-sm"><a href="/${theme}/easy">← 陳情の内容のあらまし</a></p>`, `  <h1>${esc(a.label)}</h1>`, `  <p class="hint-sm">${scopeText(a)}</p>`];
   if (e) {
@@ -99,6 +116,12 @@ function itemPage(theme, a, e) {
       ...(long ? [`  <details>`, `    <summary>資料${a.refs.length}件を開く</summary>`, '  <ul>', ...items, '  </ul>', '  </details>'] : ['  <ul>', ...items, '  </ul>']));
   }
   L.push('  <p class="hint-sm">この説明と陳情の文面は生成AIの助けを借りて作り、事実・数字・条文は運営者が公式資料で確かめて載せています（<a href="/about#unei">しくみ</a>・確かめられていないものは<a href="/trouble-sources">一覧</a>）。</p>');
+  // 内部リンク：同じテーマの近い項目（同じ範囲＝国か自治体か、一覧の中で次の4件）と、出し方の案内
+  const same = asks.filter((x) => x.scope === a.scope);
+  const at = same.findIndex((x) => x.id === a.id);
+  const near = same.length > 1 ? Array.from({ length: Math.min(4, same.length - 1) }, (_, i) => same[(at + 1 + i) % same.length]) : [];
+  if (near.length) L.push('  <h2>同じテーマの、ほかの陳情</h2>', '  <ul>', ...near.map((x) => `    <li><a href="/${theme}/easy/${x.id}">${esc(x.label)}</a></li>`), '  </ul>');
+  L.push('  <h2>出し方を知る</h2>', '  <ul>', '    <li><a href="/dashikata">陳情・請願の出し方（郵送・切手代・提出の流れ）</a></li>', '    <li><a href="/area">都道府県ごとの、議会の出し方の一覧</a></li>', '  </ul>');
   L.push(`  <p><a class="btn btn-primary" href="/${theme}/make">この陳情書をつくる</a></p>`);
   const desc = e ? e.what : `${a.label}を求める陳情の説明`;
   return { file: path.join(SITE, theme, 'easy', `${a.id}.html`), html: withParts(shell(theme, { title: easyTitle(theme, a), desc, url, main: L.join('\n'), crumbs: [['陳情の内容のあらまし', `/${theme}/easy`], [a.label, url]] })) };
@@ -151,7 +174,7 @@ function all() {
   return THEMES.flatMap((theme) => {
     const { asks, easy } = load(theme);
     for (const id of Object.keys(easy)) if (!asks.some((a) => a.id === id)) throw new Error(`${theme}/easy.js の ${id} は asks にありません`);
-    return [indexPage(theme, asks, easy), ...asks.map((a) => itemPage(theme, a, easy[a.id]))];
+    return [indexPage(theme, asks, easy), ...asks.map((a) => itemPage(theme, a, easy[a.id], asks))];
   }).map(({ file, html }) => ({ file, html: withVersions(html) })); // CSS・JS の ?v=（scripts/tools/asset-version.js）を付ける
 }
 

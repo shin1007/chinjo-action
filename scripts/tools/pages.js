@@ -57,7 +57,7 @@ function render(page, theme) {
 const DISCLAIMER = '本サイトは、運営者個人が運営する（団体ではありません）、市民による政策提言のための情報提供サイトです。「全国陳情アクション」など、名前の近い団体・アカウントとは関係ありません。法的助言を行うものではありません。';
 const FOOTER_LINKS = [
   ['/about', 'しくみと運営者'], ['/trouble', '困っていること'], ['/trouble#support', '応援する'], ['/feedback', 'ご意見・質問'],
-  ['/public-comment', '募集中のパブコメ'], ['/search', 'さがす'], ['/kaito', '通った要望'], ['/privacy', '情報の扱い・Cookie'],
+  ['/dashikata', '陳情の出し方'], ['/area', '都道府県別の出し方'], ['/public-comment', '募集中のパブコメ'], ['/search', 'さがす'], ['/kaito', '通った要望'], ['/privacy', '情報の扱い・Cookie'],
   ['https://x.com/chinjoaction', 'X（更新情報）', true], ['https://github.com/shin1007/chinjo-action', 'GitHub（改善の提案も）', true],
 ];
 const footer = (credit, reviewed) => [
@@ -253,7 +253,7 @@ function withJsonLd(html, info) {
   const page = info.theme && info.name === 'make'
     ? { '@type': 'WebApplication', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'JPY' } }
     : { '@type': LD_TYPE[info.name] || 'WebPage' };
-  const graph = [{ ...page, name: unesc(title), description: unesc(desc), url, inLanguage: 'ja', isPartOf: site }];
+  const graph = [{ ...page, name: unesc(title), description: unesc(desc), url, inLanguage: 'ja', ...(REVIEWED[info.path] ? { dateModified: REVIEWED[info.path] } : {}), isPartOf: site }]; // dateModified は「中身を確かめた日」
   const names = info.theme ? [info.theme.label, THEME_TITLES[info.name]] : [TOP_TITLES[info.name]];
   const trail = [['陳情アクション', '/'], ...(info.theme ? [[names[0], `/${info.theme.id}/make`]] : []), ...(hasCrumb(info) ? [[unesc(title).split('｜')[0], info.path]] : [])];
   if (trail.length > 1) graph.push({ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + u })) });
