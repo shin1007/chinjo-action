@@ -3,8 +3,9 @@
 // 「公式ではない」名簿のページ（議員個人のサイト・政党の支部・選挙情報サイト・議会だよりの PDF・Wikipedia など）を探す。
 //   node scripts/roster/roster-unofficial.js --next 20     … まだ探していない議会を20件
 //   node scripts/roster/roster-unofficial.js --only 北海道/磯谷郡蘭越町  … 1件だけやり直す
-// 探し方：Bing の検索結果の上位のページを実際に取得し、その議会の名前が書いてあり、議員の氏名が5人以上読み取れたものだけを採る。
-//   検索の抜粋だけで採ることはしない。ボット拒否・メンテナンスで開けないページ（go2senkyo・seijiyama など）は採らない。
+// 探し方：Yahoo! JAPAN の検索結果から「地方議員マップ（chihogiin.jp）」「地方議会ドットコム（chihougikai.com）」のページを開き、
+//   その議会の名前（市町村名・都道府県名）が合っていて、議員の氏名が5人以上読み取れたものだけを採る。検索の抜粋だけで採ることはしない。
+//   個人サイト・新聞・政党・選挙情報サイトは、別の自治体の名簿を拾う誤りが多かったので採らない（2026-12-31）。
 // 結果：site/data/roster-unofficial.json（{ "<id>": {url, title, kind, count, sample, checked_at} }）。公式の roster.json には入れない。
 //   公式サイトらしいドメインの当たり（公式の名簿の見落とし）は、探した記録の official_hit に残す（人が確かめて roster.json へ）。
 // 探した記録：scripts/roster/roster-unofficial-log.json（探して見つからなかったものも残す）
@@ -19,7 +20,7 @@ const LOG = path.join(__dirname, 'roster-unofficial-log.json');
 const today = () => new Date().toISOString().slice(0, 10);
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/120 Safari/537.36';
 
-const BLOCK = /go2senkyo|seijiyama|google\.|youtube|facebook|twitter|x\.com|instagram|amazon|rakuten|minkabu|yahoo\.co\.jp\/search|bing\.com|baidu|weblio|goo\.ne\.jp\/search/;
+const BLOCK = /go2senkyo|seijiyama|google\.|youtube|facebook|twitter|x\.com|instagram|amazon|rakuten|minkabu|yahoo\.co\.jp\/search|baidu|weblio|goo\.ne\.jp\/search/;
 const OFFICIAL = /(^|\.)lg\.jp$|^www\.(city|town|vill|pref)\.|^(city|town|vill|pref)\./;
 const KIND = [
   [/wikipedia/, 'Wikipedia'],
@@ -48,7 +49,7 @@ async function chihogiin(pref, town, stem, urls) {
     if (p.error || !p.html) continue;
     const title = ((p.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').trim();
     const text = p.html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ');
-    if (!new RegExp(`^${town.replace(/^.+?郡/, '')}の`).test(title) || !text.includes(pref)) continue;
+    if (!new RegExp(`^${town.replace(/^.+?郡/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}の`).test(title) || !text.includes(pref)) continue;
     const names = [...p.html.matchAll(/<a[^>]+href="\/giin\/[^"]+"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, '|').split('|').map((x) => x.trim()).filter(Boolean)[0]).filter((x) => x && /^[\p{Script=Han}ぁ-んァ-ヶー々 　]{2,12}$/u.test(x));
     const uniq = [...new Set(names)];
     if (uniq.length >= 5 && uniq.length <= 110) return { url: `https://chihogiin.jp/${slug}`, title, kind: '地方議員マップ（民間の非公式サイト）', count: uniq.length, names: uniq, sample: uniq.slice(0, 3), checked_at: today() };
