@@ -21,7 +21,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=54b0b4da">
+<link rel="stylesheet" href="/css/style.css?v=97259af7">
 <link rel="stylesheet" href="/css/top.css?v=56981519">
 </head>
 <body>
@@ -56,7 +56,10 @@
       <p class="pillar-choose-lead">伝えたい相手と目的で、方法が変わります。4つは並んだ選択肢で、どれが上ということはありません。</p>
       <div class="top-region" id="topRegion" hidden>
         <p class="top-region-label" id="topRegionLabel">住んでいる地域（任意）：入れると、下の4枚のカードに、その地域での扱い（郵送できるか、住民以外も出せるか など）が出ます</p>
+        <p class="top-region-priv"><b>住所は要りません。</b>入れた地域は、このブラウザにだけ残し、サイトの運営者には送りません（郵便番号で入れたときは、上3けたの地域データだけを読み込みます）。</p>
+        <div class="top-region-sample" id="topRegionSample"><b>表示の見本</b>（「○○市」と入れた場合の一例です）<span>○○市議会に、住んでいる人が陳情を出す場合：郵送・持参で出せます。議会で話し合われます（審査）。</span></div>
         <div class="top-region-box" id="topRegionBox"></div>
+        <p class="top-region-summary" id="topRegionSummary" hidden></p>
         <p class="sr-only" id="topRegionStatus" role="status"></p>
         <details class="top-region-note"><summary>入力した地域の扱い</summary><p>入力した地域は、このブラウザにだけ保存します。表示のために、その地域のデータ（都道府県ごと、郵便番号は上3けた）をこのサイトから読み込みます（<a href="/privacy">くわしく</a>）。</p></details>
       </div>
@@ -181,10 +184,11 @@
     <p class="small">本サイトは、運営者個人が運営する（団体ではありません）、市民による政策提言のための情報提供サイトです。「全国陳情アクション」など、名前の近い団体・アカウントとは関係ありません。法的助言を行うものではありません。</p></div>
   <div class="wrap"><p class="small page-reviewed">このページの内容を最後に確かめた日：<time datetime="2026-12-17">2026年12月17日</time></p></div>
 </footer>
-<script defer src="/js/top-region.js?v=97e6ff29"></script>
+<script defer src="/js/top-region.js?v=4ebd0943"></script>
 <script defer src="/js/followup.js?v=3160f0ce"></script>
 <script defer src="/js/report-later.js?v=096b7f18"></script>
 <script defer src="/js/shindan.js?v=28d5d735"></script>
+<script defer src="/js/glossary.js?v=5d1a714c"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -98,3 +98,14 @@ test('wizard.js の「テーマを選ぶ」画面の一覧が、テーマの一�
   const inPages = [...pages.matchAll(/^  \{ id: '([a-z]+)', label:/gm)].map((x) => x[1]);
   assert.deepStrictEqual(inJs, inPages);
 });
+
+test('作成画面のステップ名：templates/make.html と wizard.js の STEP_NAMES が同じ', () => {
+  const src = fs.readFileSync(path.join(SITE, 'js', 'wizard.js'), 'utf8');
+  const m = src.match(/const STEP_NAMES = (\{[^}]*\})/);
+  assert.ok(m, 'STEP_NAMES が見つかりません');
+  const names = vm.runInNewContext(`(${m[1]})`);
+  const html = fs.readFileSync(path.join(ROOT, 'templates', 'make.html'), 'utf8');
+  for (const [key, label] of Object.entries(names)) {
+    assert.ok(html.includes(`data-progress-step="${key}">${label}</li>`), `${key}：${label}`);
+  }
+});

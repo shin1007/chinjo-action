@@ -834,3 +834,22 @@ a[target="_blank"]::after { content: none; }
 .more-menu > summary { min-height: var(--tap); padding: 0; }
 .more-nav { right: 0; }
 }
+/* 不安の解消（2026-12-31）：「断られても大丈夫」と、氏名・住所の欄の上の「公開される範囲」。文言は scripts/tools/pages.js の REFUSE・PUBLIC に1か所 */
+.reassure { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); border-left: 4px solid var(--info); border-radius: var(--radius-s); background: var(--accent-soft); line-height: var(--lh-normal); }
+.reassure b { display: block; color: var(--ink); }
+.reassure small { display: block; margin-top: var(--space-1); color: var(--muted); font-size: var(--font-size-s); }
+.reassure[hidden] { display: none; }
+.top-region-priv { margin: 0 0 var(--space-2); font-size: var(--font-size-s); color: var(--muted); line-height: var(--lh-normal); }
+.top-region-priv b { color: var(--ink); }
+.top-region-sample { margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); border: 1px dashed var(--accent-line); border-radius: var(--radius-s); background: var(--accent-soft); font-size: var(--font-size-s); line-height: var(--lh-normal); }
+.top-region-sample b { margin-right: var(--space-1); color: var(--main-dark); }
+.top-region-sample span { display: block; margin-top: var(--space-1); color: var(--muted); }
+.top-region-sample[hidden], .top-region-summary[hidden] { display: none; }
+.top-region-summary { margin: var(--space-3) 0 0; padding: var(--space-2) var(--space-3); border-left: 4px solid var(--main); background: var(--accent-soft); font-weight: 700; line-height: var(--lh-normal); }
+/* 用語の「？」ボタン（site/js/glossary.js）：押すと、その段落の下に短い説明が開く。押せる範囲は見た目より広くとる */
+.gl-q { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; margin: 0 0.15em; padding: 0; border: 1px solid var(--main); border-radius: 50%; background: var(--surface); color: var(--main-dark); font: inherit; font-size: var(--font-size-s); font-weight: 700; line-height: 1; vertical-align: 0.1em; cursor: pointer; }
+.gl-q::after { content: ""; position: absolute; inset: -9px; }
+.gl-q[aria-expanded="true"] { background: var(--main); color: var(--on-main); }
+.gl-pop { display: block; margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); border-left: 4px solid var(--main); border-radius: var(--radius-s); background: var(--accent-soft); color: var(--ink); font-size: var(--font-size-s); font-weight: 400; line-height: var(--lh-normal); }
+.gl-pop[hidden] { display: none; }
+.gl-pop b { color: var(--main-dark); }

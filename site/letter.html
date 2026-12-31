@@ -20,7 +20,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=54b0b4da">
+<link rel="stylesheet" href="/css/style.css?v=97259af7">
 <link rel="stylesheet" href="/css/app.css?v=b1aae2b6">
 <script type="application/ld+json" data-auto>{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"議員への手紙の書き方｜紹介議員のお願いにも｜陳情アクション","description":"地方議員へ制度や運用の課題を伝える手紙を、入力内容をサイトのサーバーに送らずに作成できます。陳情書に書けない事情や、紹介議員のお願いにも使えます。","url":"https://chinjo-action.vercel.app/letter","inLanguage":"ja","dateModified":"2026-12-03","isPartOf":{"@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"議員への手紙の書き方","item":"https://chinjo-action.vercel.app/letter"}]}]}</script>
 </head>
@@ -54,6 +54,7 @@
   <div><dt>何が起きるか</dt><dd>議員が読みます。返事や対応は議員しだいで、正式な手続ではありません。</dd></div>
   <div><dt>お金と手間</dt><dd>手紙を作るのは無料です。メールなら無料、郵送なら切手代がかかります。</dd></div>
 </dl>
+<p class="reassure reassure-refuse"><b>断られても大丈夫です。</b>採択・採用されなくても、出したことであなたが不利益を受けることはありません。</p>
 <!-- /part:pillar-facts -->
     <section class="pillar-line" aria-labelledby="shokai-h">
       <h2 id="shokai-h">請願には紹介議員が要ります。手紙で頼めます</h2>
@@ -88,6 +89,9 @@
         </div>
         <div class="gen-step">
           <h2><span class="step-badge">4</span>宛先・差出人 <small>（すべて任意）</small></h2>
+<!-- part:reassure-public letter（scripts/tools/pages.js の PUBLIC から書き込む。ここを直接直さない） -->
+<p class="reassure reassure-public"><b>ここに入れたことの公開範囲</b>手紙は公開されません。入れた氏名・連絡先は、この画面の手紙の中だけに入り、サーバーには送られません（下書きにも残しません）。</p>
+<!-- /part:reassure-public -->
           <div class="letter-fields">
             <label>議会名<input name="council" placeholder="例：○○市議会" autocomplete="organization"></label>
             <label>議員名<input name="member" placeholder="空欄なら下線になります" autocomplete="name"></label>
@@ -185,6 +189,7 @@
 <script defer src="/js/letter.js?v=138ac1dc"></script>
 <script defer src="/js/letter-find.js?v=f7b70568"></script>
 <script defer src="/js/letter-zip.js?v=fb5762de"></script>
+<script defer src="/js/glossary.js?v=5d1a714c"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
