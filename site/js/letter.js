@@ -184,9 +184,94 @@
     return lines.join('\n');
   }
 
+  // ---- 下書きの自動保存（この端末のブラウザだけ。氏名・連絡先は残さない）----
+  const DRAFT_KEY = 'chinjo-letter-draft-v1';
+  const draftBox = document.getElementById('letterDraft');
+  const toBox = document.getElementById('letterTo');
+  const memberField = form.querySelector('input[name="member"]');
+  const readDraft = () => { try { return JSON.parse(localStorage.getItem(DRAFT_KEY)) || null; } catch { return null; } };
+  const clearDraft = () => { try { localStorage.removeItem(DRAFT_KEY); } catch { /* 保存できない端末では何もしない */ } };
+  let saving = true; // 前回の続きを選ぶ前は、保存で前回の分を上書きしない
+  function saveDraft() {
+    if (!saving) return;
+    const issues = form.querySelectorAll('input[name="issue"]:checked');
+    const purposes = form.querySelectorAll('input[name="purpose"]:checked');
+    const draft = {
+      t: Date.now(), theme: themeSelect.value,
+      issues: [...issues].map((i) => i.value), purposes: [...purposes].map((i) => i.value),
+      council: value('council'), member: value('member'),
+      memberUrl: memberField.dataset.url || '', memberX: memberField.dataset.x || '', memberLabel: memberField.dataset.label || '',
+    };
+    try {
+      if (draft.issues.length || draft.purposes.length || draft.council || draft.member) localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      else localStorage.removeItem(DRAFT_KEY);
+    } catch { /* 保存できない端末では何もしない */ }
+  }
+
+  // ---- 選んだ宛先を、完成画面の「② 宛先を決める」に出す ----
+  function renderTo() {
+    if (!toBox) return;
+    const council = value('council');
+    const member = value('member');
+    toBox.replaceChildren();
+    if (!council && !member) { toBox.textContent = 'まだ決めていません。'; return; }
+    const line = document.createElement('p');
+    const b = document.createElement('b');
+    b.textContent = `宛先：${council ? `${council.replace(/議会$/, '')}議会　` : ''}${member ? `${member} 先生` : '（議員は未定）'}`;
+    line.append(b);
+    if (memberField.dataset.label) line.append(` （${memberField.dataset.label}）`);
+    toBox.append(line);
+    const links = document.createElement('p');
+    const add = (href, text) => {
+      const a = document.createElement('a');
+      a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = text;
+      links.append(links.childNodes.length ? ' ・ ' : '', a);
+    };
+    if (memberField.dataset.url) add(memberField.dataset.url, '議員の公式ページ（連絡先を確かめる）');
+    if (memberField.dataset.x) add(`https://x.com/${encodeURIComponent(memberField.dataset.x)}`, 'Xを開く');
+    if (links.childNodes.length) toBox.append(links);
+  }
+
   function update() {
     output.value = buildLetter();
+    renderTo();
+    saveDraft();
   }
+
+  // 前回の続き：選ぶまでは保存しない。何か入力し始めたら「最初から」とみなす
+  function applyDraft(d) {
+    if (THEMES.some((t) => t.id === d.theme)) themeSelect.value = d.theme;
+    renderIssues();
+    issueBox.querySelectorAll('input').forEach((i) => { i.checked = d.issues.includes(i.value); });
+    purposeBox.querySelectorAll('input').forEach((i) => { i.checked = d.purposes.includes(i.value); });
+    form.elements.council.value = d.council || '';
+    memberField.value = d.member || '';
+    memberField.dataset.url = d.memberUrl || '';
+    memberField.dataset.x = d.memberX || '';
+    memberField.dataset.label = d.memberLabel || '';
+    update();
+  }
+  const draft = !requestedTheme && !requestedAsks.size ? readDraft() : null;
+  if (draft && draftBox && Array.isArray(draft.issues) && Array.isArray(draft.purposes)) {
+    saving = false;
+    const when = new Date(draft.t);
+    document.getElementById('letterDraftMsg').innerHTML = '';
+    document.getElementById('letterDraftMsg').append(Object.assign(document.createElement('b'), { textContent: `前回の続きがあります（${when.getMonth() + 1}月${when.getDate()}日に保存）。` }), ' 氏名・連絡先は保存していないので、入れ直してください。');
+    draftBox.hidden = false;
+    const done = () => { saving = true; draftBox.hidden = true; };
+    document.getElementById('letterDraftResume').addEventListener('click', () => { done(); applyDraft(draft); themeSelect.focus(); });
+    document.getElementById('letterDraftReset').addEventListener('click', () => {
+      done(); clearDraft();
+      form.reset(); memberField.dataset.url = ''; memberField.dataset.x = ''; memberField.dataset.label = '';
+      themeSelect.value = THEMES[0].id; renderIssues(); themeSelect.focus();
+    });
+    form.addEventListener('input', (e) => { if (e.isTrusted && !saving) { done(); update(); } });
+    form.addEventListener('change', (e) => { if (e.isTrusted && !saving) { done(); update(); } });
+  }
+  // 手で書き換えたら、選んだ議員のリンクは外す（別の人の名前にリンクが残らないように）
+  memberField.addEventListener('input', (e) => {
+    if (e.isTrusted) { memberField.dataset.url = ''; memberField.dataset.x = ''; memberField.dataset.label = ''; update(); }
+  });
 
   document.getElementById('letterCopy').addEventListener('click', () => copy(output.value));
   document.getElementById('letterPrint').addEventListener('click', () => printTexts([output.value]));

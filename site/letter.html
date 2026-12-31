@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css?v=54b0b4da">
-<link rel="stylesheet" href="/css/app.css?v=9d469562">
+<link rel="stylesheet" href="/css/app.css?v=b1aae2b6">
 <script type="application/ld+json" data-auto>{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"議員への手紙の書き方｜紹介議員のお願いにも｜陳情アクション","description":"地方議員へ制度や運用の課題を伝える手紙を、入力内容をサイトのサーバーに送らずに作成できます。陳情書に書けない事情や、紹介議員のお願いにも使えます。","url":"https://chinjo-action.vercel.app/letter","inLanguage":"ja","dateModified":"2026-12-03","isPartOf":{"@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"議員への手紙の書き方","item":"https://chinjo-action.vercel.app/letter"}]}]}</script>
 </head>
 <body data-skip-data-check="true">
@@ -47,7 +47,7 @@
     <noscript><p class="notice"><strong>JavaScript が使えない設定になっています。</strong>手紙の作成は JavaScript で動きます。ブラウザの設定で JavaScript を有効にして、開き直してください。</p></noscript>
 <!-- part:pillar-facts（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
 <p class="pillar-verdict"><b>議員ひとりに、公開されない手紙で伝えられます。請願の紹介議員のお願いにも使えます。</b></p>
-<p class="pillar-cta"><a class="btn btn-primary" href="#letterFind">議員を探して手紙をつくる</a></p>
+<p class="pillar-cta"><a class="btn btn-primary" href="#letterForm">手紙をつくる</a></p>
 <p class="pillar-lead">議員ひとりに、事情や考えを伝えます。請願を出すときに必要な「紹介議員」のお願いにも使えます。</p>
 <dl class="pillar-facts">
   <div><dt>誰に届くか</dt><dd>議員ひとり。手紙は公開されません。</dd></div>
@@ -65,29 +65,12 @@
       </ul>
     </section>
     <p class="lead-sm">制度や運用の課題を、地域の議員へ丁寧に伝える手紙です。陳情書とは別に、かんたんに作成できます。</p>
-    <p class="privacy">入力内容はこのサイトのサーバーに送信・保存されません。</p>
+    <p class="privacy">入力内容はこのサイトのサーバーに送信・保存されません。途中で閉じても続きから作れるように、テーマ・選んだ項目・議会名・議員名だけを、この端末のブラウザに自動で残します（<b>氏名・連絡先は残しません</b>）。</p>
 
-    <section class="letter-find" id="letterFind" aria-labelledby="letterFindTitle">
-      <h2 id="letterFindTitle">宛先の議員を探す <small>（任意）</small></h2>
-      <p class="lead-sm">手紙だけ作るなら、ここは飛ばして、下の「1 テーマ」へ進めます。</p>
-      <div class="letter-zip">
-        <label>地元の議会から探す：あなたの郵便番号<input id="letterZip" inputmode="numeric" autocomplete="postal-code" placeholder="例：100-0001"></label>
-        <p class="hint-sm">入力しなくても進めます。入れると、住んでいる市区町村・都道府県の議会と、その地域の国会議員を調べるボタンが出ます。郵便番号はこのサイトのサーバーに送りません。</p>
-        <div id="letterZipHits" aria-live="polite"></div>
-      </div>
-      <div class="find-grid">
-        <section class="find-card" aria-labelledby="dietFindTitle">
-          <h3 id="dietFindTitle">国会議員を、名前や会派（同じ政党などの議員のグループ）から探す</h3>
-          <div class="find-filters">
-            <label>氏名・よみ<input id="dietMemberFilter" type="search" placeholder="例：石破" autocomplete="off"></label>
-            <label>選挙区・会派<input id="dietDistrictFilter" type="search" placeholder="例：鳥取 / 自民" autocomplete="off"></label>
-          </div>
-          <p id="dietAsOf" class="hint-sm">衆議院・参議院の公式サイトの議員一覧から作った名簿です。改選・補欠選挙のあとと毎月、取り直します。</p>
-          <div id="dietMemberList" class="find-results" aria-live="polite"></div>
-          <p class="find-links"><a href="https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/1giin.htm" target="_blank" rel="noopener noreferrer">衆議院議員情報</a>・<a href="https://www.sangiin.go.jp/jpn/gikai/giin_index.html" target="_blank" rel="noopener noreferrer">参議院議員情報</a>・<a href="https://kokkaimap.jp/" target="_blank" rel="noopener noreferrer">国会議員マップ</a></p>
-        </section>
-      </div>
-    </section>
+    <div id="letterDraft" class="letter-draft" role="region" aria-label="前回の下書き" hidden>
+      <p id="letterDraftMsg"><b>前回の続きがあります。</b></p>
+      <p class="letter-draft-btns"><button type="button" class="btn btn-primary btn-small" id="letterDraftResume">前回の続きから</button> <button type="button" class="btn btn-small" id="letterDraftReset">最初から</button></p>
+    </div>
 
     <div class="letter-layout">
       <form id="letterForm" class="gen-form letter-form">
@@ -121,19 +104,59 @@
           <button type="button" class="btn btn-primary btn-small" id="letterCopy">コピー</button>
           <button type="button" class="btn btn-small" id="letterPrint">印刷</button>
           <button type="button" class="btn btn-small" id="letterMail">自分にメールで送る（控え）</button>
-          <button type="button" class="btn btn-small" id="letterX">Xで投稿</button>
         </div>
         <p class="hint-do">文面は自由に編集できます。個別の事案ではなく、制度や運用の課題としてお伝えください。</p>
-        <div class="find-guide" id="letterDeliver">
-          <h3>できた手紙の届け方</h3>
-          <ol>
-            <li>議員の連絡先は、手紙には入っていません。上の「宛先の議員を探す」の公式ページか、国会・議会の公式サイトで確かめます。</li>
-            <li>郵送は、事務所の住所か、議会事務局あてに「○○議員 様」と書きます。メールとFAXは、公式ページに載っている場合だけ使えます。</li>
-            <li>Xは、公開アカウントがある議員だけです。長文は貼らず、趣旨と「詳細は手紙で」程度にします。</li>
-          </ol>
-        </div>
       </section>
     </div>
+
+    <section class="letter-next" id="letterNext" aria-labelledby="letterNextTitle">
+      <h2 id="letterNextTitle">できあがったら：届けるまでの3ステップ</h2>
+      <p class="hint-sm">できたらチェックを付けて進めます（この画面を閉じると消えます）。</p>
+      <ol class="next-steps">
+        <li>
+          <label class="next-step-h"><input type="checkbox"><b>① 文面を確認する</b></label>
+          <p>上の「完成文面」を読み直し、必要なら直します。氏名・連絡先の空欄は、手で書き足すか、上の「4 宛先・差出人」に入れます。</p>
+        </li>
+        <li>
+          <label class="next-step-h"><input type="checkbox"><b>② 宛先を決める</b></label>
+          <div id="letterTo" class="letter-to" aria-live="polite"></div>
+          <p class="hint-sm">議員の住所・メールは手紙には入っていません。下で議員を選ぶと、その議員の公式ページへのリンクがここに出ます。</p>
+      <details class="letter-find" id="letterFind">
+        <summary>宛先の議員を探す（国会議員・地元の議会）</summary>
+        <div class="letter-zip">
+          <label>地元の議会から探す：あなたの郵便番号<input id="letterZip" inputmode="numeric" autocomplete="postal-code" placeholder="例：100-0001"></label>
+          <p class="hint-sm">入力しなくても進めます。入れると、住んでいる市区町村・都道府県の議会と、その地域の国会議員を調べるボタンが出ます。郵便番号はこのサイトのサーバーに送りません。</p>
+          <div id="letterZipHits" aria-live="polite"></div>
+        </div>
+        <div class="find-grid">
+          <section class="find-card" aria-labelledby="dietFindTitle">
+            <h3 id="dietFindTitle">国会議員を、名前や会派（同じ政党などの議員のグループ）から探す</h3>
+            <div class="find-filters">
+              <label>氏名・よみ<input id="dietMemberFilter" type="search" placeholder="例：石破" autocomplete="off"></label>
+              <label>選挙区・会派<input id="dietDistrictFilter" type="search" placeholder="例：鳥取 / 自民" autocomplete="off"></label>
+            </div>
+            <p id="dietAsOf" class="hint-sm">衆議院・参議院の公式サイトの議員一覧から作った名簿です。改選・補欠選挙のあとと毎月、取り直します。</p>
+            <div id="dietMemberList" class="find-results" aria-live="polite"></div>
+            <p class="find-links"><a href="https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/1giin.htm" target="_blank" rel="noopener noreferrer">衆議院議員情報</a>・<a href="https://www.sangiin.go.jp/jpn/gikai/giin_index.html" target="_blank" rel="noopener noreferrer">参議院議員情報</a>・<a href="https://kokkaimap.jp/" target="_blank" rel="noopener noreferrer">国会議員マップ</a></p>
+          </section>
+        </div>
+      </details>
+        </li>
+        <li>
+          <label class="next-step-h"><input type="checkbox"><b>③ 送る</b></label>
+          <ul>
+            <li><b>郵送</b>：事務所の住所か、議会事務局あてに「○○議員 様」と書きます。</li>
+            <li><b>メール・FAX</b>：公式ページに載っている場合だけ使えます。</li>
+            <li><b>自分の控え</b>：「自分にメールで送る」で、送った内容を残せます。</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="letter-share">
+        <h3>この手紙づくりを知らせたいとき（任意）</h3>
+        <p class="hint-sm"><b>X に投稿すると、投稿は誰でも見られる公開になります。</b>手紙の全文は入りません。テーマと選んだ項目名、このサイトのリンクだけが投稿の下書きに入ります。投稿する前に、X の画面で内容を直せます。</p>
+        <p><button type="button" class="btn btn-small" id="letterX">Xの投稿画面を開く（公開されます）</button></p>
+      </div>
+    </section>
 
 <!-- part:pillar-others（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
 <nav class="pillar-others" aria-labelledby="pillar-others-h">
@@ -158,8 +181,8 @@
 <script defer src="/js/common.js?v=0f4b7b2f"></script>
 <script defer src="/data/prefs.js?v=d95039c6"></script>
 <script defer src="/data/municipalities.js?v=a0ad0ae7"></script>
-<script defer src="/js/letter.js?v=0cadcdd1"></script>
-<script defer src="/js/letter-find.js?v=3c84ae2b"></script>
+<script defer src="/js/letter.js?v=d5dbca03"></script>
+<script defer src="/js/letter-find.js?v=f7b70568"></script>
 <script defer src="/js/letter-zip.js?v=fb5762de"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

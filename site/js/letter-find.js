@@ -52,6 +52,9 @@
       useButton.textContent = '議員名に入れる';
       useButton.addEventListener('click', () => {
         memberInput.value = member.name;
+        memberInput.dataset.url = member.officialUrl || '';
+        memberInput.dataset.x = member.xHandle || '';
+        memberInput.dataset.label = `${member.house}・${member.district}`;
         memberInput.dispatchEvent(new Event('input', { bubbles: true }));
       });
       actions.append(useButton, ' ');
