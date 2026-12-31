@@ -802,6 +802,7 @@
 
   function show() {
     const s = STEPS[state.step];
+    if (window.Reach) window.Reach.step('wizard', s);
     fixKind();
     // 自治体ごとのデータ（data/pref/*.js）は、選んだ都道府県の分だけ読み込む。届いたら描き直す
     const need = [state.pref, ...state.councils.map(prefOf)];
