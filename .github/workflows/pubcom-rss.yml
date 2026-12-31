@@ -26,7 +26,7 @@ jobs:
           git diff --quiet site/data/pubcom site/data/state/pubcom-open.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add site/data/pubcom site/data/state/pubcom-open.json
+          git add site/data/pubcom site/public-comment.html site/data/state/pubcom-open.json
           git commit -m "意見募集の RSS を読む（$(date +%Y-%m-%d)、pubcom-rss）：$(tail -1 out.txt)"
           git pull --rebase origin main
           git push origin HEAD:main

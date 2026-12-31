@@ -268,6 +268,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
       rowsEl.appendChild(tr);
     }
     $('pcTable').hidden = !list.length;
+    if ($('pcStatic')) $('pcStatic').remove(); // JS なしの読み手向けの上位10件（HTML に書いてある）は、本物の一覧が出たら消す
     $('pcStatus').textContent = (all.length
       ? (list.length
         ? `${list.length}件${shown.length < list.length ? `のうち、${shown.length}件` : ''}を出しています（全${all.length}件。${{ deadline: '締切が近い順', new: '新しく載った順', org: '自治体順' }[sel.sort]}）`

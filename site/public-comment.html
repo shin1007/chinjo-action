@@ -59,7 +59,7 @@
 </dl>
 <!-- /part:pillar-facts -->
   <p class="pillar-line">陳情や請願のように議会に出すものではありません。役所が計画や条例の案を決める前に意見を聞いている、その<b>募集期間中</b>だけ出せます。下の一覧から、気になる案を探してください。</p>
-  <noscript><p class="notice"><strong>JavaScript が使えない設定になっています。</strong>この一覧は JavaScript で表示します。国の分は e-Gov のパブリック・コメント（https://public-comment.e-gov.go.jp/）で探せます。ブラウザの設定で JavaScript を有効にして、開き直してください。</p></noscript>
+  <noscript><p class="notice"><strong>JavaScript が使えない設定になっています。</strong>この一覧は JavaScript で表示します（下に、締切が近い10件だけ載せています）。国の分は e-Gov のパブリック・コメント（https://public-comment.e-gov.go.jp/）で探せます。ブラウザの設定で JavaScript を有効にして、開き直してください。</p></noscript>
   <div class="box pc-must">
     <p class="pc-must-h"><b>出す前に、この2つだけ確かめてください</b></p>
     <ul>
@@ -83,6 +83,24 @@
 
   <div id="pcActive" class="pc-active" aria-live="polite" hidden></div>
   <p id="pcStatus" class="hint-sm pc-status" role="status">読み込んでいます…</p>
+<!-- part:pubcom-static（scripts/intake/pubcom-static.js が書き込む。ここを直接直さない） -->
+  <section id="pcStatic" class="box" aria-labelledby="pcStaticH">
+    <h2 id="pcStaticH" class="pc-h">締切が近い募集（2026年12月31日時点の上位10件）</h2>
+    <ul>
+      <li><b>1月3日まで</b>　観光庁：<a href="https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&amp;id=665261201&amp;Mode=0" target="_blank" rel="noopener">通訳案内士法施行規則の一部を改正する省令案に関する意見募集について</a></li>
+      <li><b>1月3日まで</b>　宮城県 遠田郡美里町：<a href="https://www.town.misato.miyagi.jp/13jyoho/comment/2026-1204-1535-32.html" target="_blank" rel="noopener">美里町高齢者福祉計画及び第10期介護保険事業計画（案）</a></li>
+      <li><b>1月3日まで</b>　金融庁：<a href="https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&amp;id=225026073&amp;Mode=0" target="_blank" rel="noopener">「スタートアップ企業向け融資の持続的・安定的な発展に向けた考え方」（案）の公表について</a></li>
+      <li><b>1月3日まで</b>　熊本県 熊本市：<a href="https://www.city.kumamoto.jp/kiji00373530/index.html" target="_blank" rel="noopener">「史跡西南戦争遺跡保存活用計画（熊本市編）」パブリックコメントの募集について</a></li>
+      <li><b>1月3日まで</b>　個人情報保護委員会：<a href="https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&amp;id=240000135&amp;Mode=0" target="_blank" rel="noopener">「個人情報の保護に関する法律に係る英国域内から英国十分性認定により移転を受けた個人データの取扱いに関する補完的ルール（案）」に関する意見募集について</a></li>
+      <li><b>1月3日まで</b>　国土交通省：<a href="https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&amp;id=155261038&amp;Mode=0" target="_blank" rel="noopener">「船員法関係手数料令及び地方公共団体の手数料の標準に関する政令の一部を改正する政令案」に関する意見募集について</a></li>
+      <li><b>1月3日まで</b>　国土交通省：<a href="https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&amp;id=155261039&amp;Mode=0" target="_blank" rel="noopener">「船員法第百四条第一項の規定により市町村が処理する事務に関する政令の一部を改正する政令案」に関する意見募集について</a></li>
+      <li><b>1月3日まで</b>　鹿児島県 肝属郡肝付町：<a href="https://kimotsuki-town.jp/soshiki/kikakuchoseika/1/koukyoukoutuu/6895.html" target="_blank" rel="noopener">肝付町地域公共交通事業（おでかけタクシー、事前予約型乗合タクシー）の運賃変更に関するパブリックコメントの募集について</a></li>
+      <li><b>1月3日まで</b>　島根県 松江市：<a href="https://www.city.matsue.lg.jp/gyoseijoho/koho_kocho/public_comment/public_comment_boshu/27038.html" target="_blank" rel="noopener">松江市地域防災計画（案）に対するパブリックコメント（意見募集）</a></li>
+      <li><b>1月3日まで</b>　和歌山県 有田郡広川町：<a href="https://www.town.hirogawa.wakayama.jp/soumu/2022-0307-1358-18.html" target="_blank" rel="noopener">広川町地域公共交通計画（案）へのパブリックコメントを実施します。</a></li>
+    </ul>
+    <p class="hint-sm">JavaScript が使えると、この下に全件の一覧と絞り込みが出ます。</p>
+  </section>
+<!-- /part:pubcom-static -->
 
   <details id="pcBox" class="pc-box">
     <summary id="pcSummary">区分・分野・並び替え</summary>
@@ -142,7 +160,7 @@
 </footer>
 <script defer src="/data/municipalities.js?v=a0ad0ae7"></script>
 <script defer src="/js/my-place.js?v=85de421c"></script>
-<script defer src="/js/public-comment-list.js?v=f1649a8c"></script>
+<script defer src="/js/public-comment-list.js?v=de0151ea"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
