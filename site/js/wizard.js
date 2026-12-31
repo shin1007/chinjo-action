@@ -8,6 +8,8 @@
   const ITEMS_FIRST = ['items', 'council', 'you', 'done', 'send'];
   const COUNCIL_FIRST = ['council', 'items', 'you', 'done', 'send'];
   let STEPS = ITEMS_FIRST;
+  // 「テーマを選ぶ」画面（?pick=theme）の一覧。ヘッダーのテーマ表をやめたので、ここに持つ（scripts/tools/pages.js の THEMES と同じ順）
+  const PICK_THEMES = [['kodomo', '子どもを守る'], ['dansei', '男女平等'], ['nihonjin', '日本人を守る'], ['shiho', '司法への参加'], ['kenko', '国民の健康'], ['sonota', 'その他（税・教育）']].map(([id, label]) => ({ id, label }));
   const PICK_THEME = new URLSearchParams(location.search).get('pick') === 'theme';
   const ASK_STEPS = 3;
   const STEP_NAMES = {
@@ -1048,10 +1050,10 @@
     box.hidden = !pls.length;
     if (box.hidden) return;
     const codes = pls.map((pl) => pl.code).join('.');
-    const themes = [...document.querySelectorAll('.theme-nav a')].filter((a) => /^\/[a-z]+\/make$/.test(a.getAttribute('href')));
+    const themes = PICK_THEMES;
     box.innerHTML = `<h3>テーマを選んでください</h3>
       <p>${esc(real().map(label).join('、'))}に出します。テーマを押すと、この自治体を選んだまま、求める内容を選ぶ画面に進みます。</p>
-      <ul class="theme-list">${themes.map((a) => `<li><a href="${esc(a.getAttribute('href'))}?c=${esc(codes)}">${esc(a.textContent)}</a></li>`).join('')}</ul>`;
+      <ul class="theme-list">${themes.map((a) => `<li><a href="/${a.id}/make?c=${esc(codes)}">${esc(a.label)}</a></li>`).join('')}</ul>`;
   }
   if (PICK_THEME) setupPickTheme();
   $('wzFilter').addEventListener('input', renderCouncils);

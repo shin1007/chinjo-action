@@ -1,7 +1,7 @@
 // 1. templates/ のページから、テーマごとのページ（kodomo/labels.html など）を作る。
 //    テーマの間で名前と URL しか違わないページだけをここで作る。index.html・guide.html・refs.html は中身がテーマごとに違うので、直接直す。
 // 2. 全ページに共通の部品（ヘッダーのテーマ切り替えと6項目のメニュー、現在地のパンくず、フッター）を、ここに書いた1つの形にそろえる。
-//    部品を直すときは、このファイルの themeNav・primaryNav・crumb・footer を直して実行する（HTML を1ページずつ直さない）。
+//    部品を直すときは、このファイルの primaryNav・crumb・footer を直して実行する（HTML を1ページずつ直さない）。
 // 3. フッターのいちばん下に「このページの内容を最後に確かめた日」を出す。日付は templates/reviewed.json に、ページの URL ごとに書く。
 //    ページの文面・事実・数字・リンクを一次資料で確かめ直したら、その日付に直して実行する（ファイルを変えただけでは直さない）。
 //   node scripts/tools/pages.js         … 作り直して書き出す
@@ -23,27 +23,12 @@ const THEMES = [
 ];
 const PAGES = ['labels', 'make'];
 
-// ヘッダーの左上に出す、テーマを切り替えるドロップダウン
-// テーマのページの中では、そのテーマに印を付ける。テーマの外のページ（/about など）では「テーマを選ぶ」と出す
-// テーマを選ぶと、テーマのページの中では「いま見ているページと同じ種類のページ」（出し方・関連資料・宛名ラベル・あらまし）へ移る。ほかは作成の画面へ
-const SAME_PAGE = new Set(['make', 'guide', 'refs', 'labels']);
-const themeNav = (current, page) => [
-  '    <details class="theme-menu">',
-  `      <summary>${(THEMES.find((t) => t.id === current) || { label: '陳情書をつくる' }).label}</summary>`,
-  '      <nav class="theme-nav" aria-label="陳情のテーマ">',
-  `        <span class="theme-nav-cap">${current ? 'ほかのテーマへ（同じ種類のページを開きます）' : '陳情書づくりのテーマを選びます（選ぶと、陳情・請願の作成画面へ進みます）'}</span>`,
-  ...THEMES.map((t) => `        <a href="/${t.id}/${SAME_PAGE.has(page) ? page : page === 'easy' ? 'easy' : 'make'}"${t.id === current ? ' aria-current="true"' : ''}>${t.label}</a>`),
-  '      </nav>',
-  '    </details>',
-].join('\n');
-
 // Windows で取り出すと改行が CRLF になるので、LF にそろえてから比べる
 const read = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 
 function render(page, theme) {
   const src = read(path.join(ROOT, 'templates', `${page}.html`));
-  return src.replace('{{themeNav}}', themeNav(theme.id, page))
-    .replaceAll('{{id}}', theme.id)
+  return src.replaceAll('{{id}}', theme.id)
     .replaceAll('{{site}}', theme.site ?? `${theme.label}を守る陳情アクション`)
     .replaceAll('{{label}}', theme.label)
     .replaceAll('{{ogAlt}}', theme.ogAlt)
@@ -68,23 +53,22 @@ const footer = (credit, reviewed) => [
   '</footer>',
 ].filter(Boolean).join('\n');
 
-// ヘッダーの右側のメニュー（4本柱：陳情・請願／手紙／意見書／パブコメ、と しくみ・支える）。全ページ6項目で、移動しても増減しない
+// ヘッダーのメニュー：4本柱（陳情・請願／要望書／手紙／パブコメ）と、「その他」（運営について・応援する）。全ページ同じで、移動しても増減しない。テーマの選択は /chinjo の中だけに置く
 // 4本柱の入口は /chinjo・/letter・/iken・/public-comment。テーマのページ・出し方・おまかせ・受け付け方は「陳情・請願」、通った要望は「意見書」に属する
 // いま開いているページが属する項目に aria-current を付ける（そのページ自体なら "page"、同じ分類の別ページなら "true"）
 const NAV_OF = { make: 'chinjo', labels: 'chinjo', easy: 'chinjo', refs: 'chinjo', world: 'chinjo', guide: 'chinjo' };
 const NAV_OF_TOP = { chinjo: 'chinjo', iken: 'iken', letter: 'letter', omakase: 'chinjo', kakunin: 'chinjo', dashikata: 'chinjo', area: 'chinjo', 'public-comment': 'pubcom', kaito: 'iken', about: 'about', privacy: 'about', horitsu: 'about', unei: 'about', feedback: 'about', search: 'search', trouble: 'support', coverage: 'support', 'trouble-sources': 'support', ouen: 'support' };
+const MORE_NAV = [['about', '/about', '運営について'], ['support', '/trouble#support', '応援する']];
 const primaryNav = (info) => {
-  const items = [
-    ...PILLARS.map((p) => [p.key, p.href, p.nav, ` title="${p.name}"`]),
-    ['about', '/about', '運営について'],
-    ['support', '/trouble#support', '応援する'],
-  ];
+  const link = ([key, href, text, attr = '']) => {
+    const cur = info.nav === key ? (href.replace(/#.*/, '') === info.path || (key === 'support' && info.path === '/trouble') ? ' aria-current="page"' : ' aria-current="true"') : '';
+    return `<a href="${href}"${attr}${cur}>${text}</a>`;
+  };
+  const here = MORE_NAV.some(([key]) => info.nav === key);
   return [
     '    <nav class="primary-nav" aria-label="主要メニュー">',
-    ...items.map(([key, href, text, attr = '']) => {
-      const cur = info.nav === key ? (href.replace(/#.*/, '') === info.path || (key === 'support' && info.path === '/trouble') ? ' aria-current="page"' : ' aria-current="true"') : '';
-      return `      <a href="${href}"${attr}${cur}>${text}</a>`;
-    }),
+    ...PILLARS.map((p) => `      ${link([p.key, p.href, p.nav, ` title="${p.name}"`])}`),
+    `      <details class="more-menu"><summary${here ? ' aria-current="true"' : ''}>その他</summary><div class="more-nav">${MORE_NAV.map((x) => link(x)).join('')}</div></details>`,
     '    </nav>',
   ].join('\n');
 };
@@ -97,7 +81,6 @@ const pillarChoose = () => [
   '    <nav class="pillar-choose" aria-labelledby="pillar-choose-h">',
   '      <h2 id="pillar-choose-h">4つの方法から、目的に合うものを選ぶ</h2>',
   '      <p class="pillar-choose-lead">伝えたい相手と目的で、方法が変わります。4つは並んだ選択肢で、どれが上ということはありません。</p>',
-  '      <p class="pillar-compare-link"><a class="btn" href="#lost">迷ったら、2〜3問の質問に答える</a></p>',
   '      <div class="top-region" id="topRegion" hidden>',
   '        <p class="top-region-label" id="topRegionLabel">住んでいる地域（任意）：入れると、下の4枚のカードに、その地域での扱い（郵送できるか、住民以外も出せるか など）が出ます</p>',
   '        <div class="top-region-box" id="topRegionBox"></div>',
@@ -105,7 +88,7 @@ const pillarChoose = () => [
   '        <details class="top-region-note"><summary>入力した地域の扱い</summary><p>入力した地域は、このブラウザにだけ保存します。表示のために、その地域のデータ（都道府県ごと、郵便番号は上3けた）をこのサイトから読み込みます（<a href="/privacy">くわしく</a>）。</p></details>',
   '      </div>',
   '      <ul class="pillar-grid">',
-  ...PILLARS.map((p, i) => `        <li class="pillar-card"><a href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-eg">たとえば：「${p.example}」</span><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span><span class="pillar-cost">お金と手間：${p.costShort}</span><span class="pillar-here" data-here="${p.key}" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>`),
+  ...PILLARS.map((p, i) => `        <li class="pillar-card"><a class="pillar-main" href="${p.href}"><span class="pillar-no">${i + 1}</span><span class="pillar-goal">${p.goal}</span><b class="pillar-name">${p.name}</b><span class="pillar-sub">${p.sub}</span><span class="pillar-eg">たとえば：「${p.example}」</span><span class="pillar-who">届く先：${p.who.replace(/。.*$/, '')}</span><span class="pillar-cost">お金と手間：${p.costShort}</span><span class="pillar-here" data-here="${p.key}" hidden></span><span class="pillar-go">この方法を見る →</span></a><a class="pillar-act btn" href="${p.href}${p.ctaHref}">${p.cardCta} →</a></li>`),
   '      </ul>',
   '      <div class="pillar-other small">',
   '        <p class="pillar-other-h">ほかの方法</p>',
@@ -291,7 +274,7 @@ function withParts(html0) {
       const keep = old.match(new RegExp(`<link rel="stylesheet" href="/css/${b}\\.css[^>]*>\\n`)); // 指紋（?v=）は asset-version.js が付けるので、あれば残す
       return `${base}\n${keep ? keep[0] : `<link rel="stylesheet" href="/css/${b}.css">\n`}`;
     })
-    .replace(/ {4}<details class="theme-menu">[\s\S]*?<\/details>/, () => themeNav(info.theme ? info.theme.id : undefined, info.item ? 'make' : info.name))
+    .replace(/ {4}<details class="theme-menu">[\s\S]*?<\/details>\n/, '')
     .replace(/ *<nav class="primary-nav" aria-label="主要メニュー">[\s\S]*?<\/nav>/, () => primaryNav(info))
     // 現在地（パンくず）：古い形（パンくず・「← …へ戻る」）を消して、見出しの前に1つの形で置く
     .replace(/^ *<p class="hero-crumb">.*<\/p>\n/m, '')
