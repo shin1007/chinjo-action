@@ -167,6 +167,7 @@ function exportAll(now = today()) {
   save(items);
   const { open, byOrg } = buildOpen(items, now);
   fs.writeFileSync(OPEN, JSON.stringify(open) + '\n');
+  require('./pubcom-static.js').apply(open); // JS を使わない読み手のために、締切が近い上位10件を /public-comment の HTML にも書く
   fs.writeFileSync(OPEN_BY_ORG, JSON.stringify(byOrg, null, 1) + '\n');
   fs.writeFileSync(COUNTS, JSON.stringify(buildCounts(open.items, now)) + '\n');
   return { items, open, byOrg };

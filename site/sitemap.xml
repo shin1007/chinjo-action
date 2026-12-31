@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://chinjo-action.vercel.app/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chinjo-action.vercel.app/about</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://chinjo-action.vercel.app/chinjo</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://chinjo-action.vercel.app/coverage</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chinjo-action.vercel.app/dashikata</loc><lastmod>2026-12-21</lastmod></url>
@@ -19,6 +20,53 @@
   <url><loc>https://chinjo-action.vercel.app/trouble</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chinjo-action.vercel.app/trouble-sources</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://chinjo-action.vercel.app/unei</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/aichi</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/akita</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/aomori</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/chiba</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/ehime</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/fukui</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/fukuoka</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/fukushima</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/gifu</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/gunma</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/hiroshima</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/hokkaido</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/hyogo</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/ibaraki</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/ishikawa</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/iwate</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/kagawa</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/kagoshima</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/kanagawa</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/kochi</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/kumamoto</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/kyoto</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/mie</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/miyagi</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/miyazaki</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/nagano</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/nagasaki</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/nara</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/niigata</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/oita</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/okayama</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/okinawa</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/osaka</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/saga</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/saitama</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/shiga</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/shimane</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/shizuoka</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/tochigi</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/tokushima</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/tokyo</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/tottori</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/toyama</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/wakayama</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/yamagata</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/yamaguchi</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://chinjo-action.vercel.app/area/yamanashi</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://chinjo-action.vercel.app/dansei/easy</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://chinjo-action.vercel.app/dansei/guide</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://chinjo-action.vercel.app/dansei/labels</loc><lastmod>2026-12-03</lastmod></url>
