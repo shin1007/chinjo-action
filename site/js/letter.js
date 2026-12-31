@@ -149,7 +149,7 @@
       a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = text;
       links.append(links.childNodes.length ? ' ・ ' : '', a);
     };
-    if (memberField.dataset.url) add(memberField.dataset.url, '議員の公式ページ（連絡先を確かめる）');
+    if (/^https:\/\//.test(memberField.dataset.url || '')) add(memberField.dataset.url, '議員の公式ページ（連絡先を確かめる）');
     if (memberField.dataset.x) add(`https://x.com/${encodeURIComponent(memberField.dataset.x)}`, 'Xを開く');
     if (links.childNodes.length) toBox.append(links);
   }
@@ -173,23 +173,26 @@
     memberField.dataset.label = d.memberLabel || '';
     update();
   }
-  const draft = !requestedTheme && !requestedAsks.size ? readDraft() : null;
-  if (draft && draftBox && Array.isArray(draft.issues) && Array.isArray(draft.purposes)) {
-    saving = false;
+  // 前回の続き：選ぶまでは保存しない。何か入力し始めたら「最初から」とみなす。
+  // /letter?theme=… のように選んだ状態で開いたときは、前回の下書きを消さず、何か入力するまで保存もしない
+  const deep = Boolean(requestedTheme || requestedAsks.size);
+  const draft = readDraft();
+  const usable = draft && Array.isArray(draft.issues) && Array.isArray(draft.purposes);
+  if (draft) saving = false;
+  const startSaving = () => { saving = true; if (draftBox) draftBox.hidden = true; };
+  if (usable && !deep && draftBox) {
     const when = new Date(draft.t);
-    document.getElementById('letterDraftMsg').innerHTML = '';
-    document.getElementById('letterDraftMsg').append(Object.assign(document.createElement('b'), { textContent: `前回の続きがあります（${when.getMonth() + 1}月${when.getDate()}日に保存）。` }), ' 氏名・連絡先は保存していないので、入れ直してください。');
+    const msg = document.getElementById('letterDraftMsg');
+    msg.replaceChildren(Object.assign(document.createElement('b'), { textContent: `前回の続きがあります（${when.getMonth() + 1}月${when.getDate()}日に保存）。` }), ' 氏名・連絡先は保存していないので、入れ直してください。');
     draftBox.hidden = false;
-    const done = () => { saving = true; draftBox.hidden = true; };
-    document.getElementById('letterDraftResume').addEventListener('click', () => { done(); applyDraft(draft); themeSelect.focus(); });
+    document.getElementById('letterDraftResume').addEventListener('click', () => { startSaving(); applyDraft(draft); themeSelect.focus(); });
     document.getElementById('letterDraftReset').addEventListener('click', () => {
-      done(); clearDraft();
+      startSaving(); clearDraft();
       form.reset(); memberField.dataset.url = ''; memberField.dataset.x = ''; memberField.dataset.label = '';
       themeSelect.value = THEMES[0].id; renderIssues(); themeSelect.focus();
     });
-    form.addEventListener('input', (e) => { if (e.isTrusted && !saving) { done(); update(); } });
-    form.addEventListener('change', (e) => { if (e.isTrusted && !saving) { done(); update(); } });
   }
+  ['input', 'change'].forEach((type) => form.addEventListener(type, (e) => { if (e.isTrusted && !saving) { startSaving(); update(); } }));
   // 手で書き換えたら、選んだ議員のリンクは外す（別の人の名前にリンクが残らないように）
   memberField.addEventListener('input', (e) => {
     if (e.isTrusted) { memberField.dataset.url = ''; memberField.dataset.x = ''; memberField.dataset.label = ''; update(); }
