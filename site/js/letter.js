@@ -192,18 +192,20 @@
       themeSelect.value = THEMES[0].id; renderIssues(); themeSelect.focus();
     });
   }
-  ['input', 'change'].forEach((type) => form.addEventListener(type, (e) => { if (e.isTrusted && !saving) { startSaving(); update(); } }));
+  ['input', 'change'].forEach((type) => form.addEventListener(type, (e) => { if (e.isTrusted) { if (window.Reach) window.Reach.step('letter', 'input'); if (!saving) { startSaving(); update(); } } }));
   // 手で書き換えたら、選んだ議員のリンクは外す（別の人の名前にリンクが残らないように）
   memberField.addEventListener('input', (e) => {
     if (e.isTrusted) { memberField.dataset.url = ''; memberField.dataset.x = ''; memberField.dataset.label = ''; update(); }
   });
 
-  document.getElementById('letterCopy').addEventListener('click', () => copy(output.value));
-  document.getElementById('letterPrint').addEventListener('click', () => printTexts([output.value]));
+  document.getElementById('letterCopy').addEventListener('click', () => { if (window.Reach) window.Reach.step('letter', 'copy'); copy(output.value); });
+  document.getElementById('letterPrint').addEventListener('click', () => { if (window.Reach) window.Reach.step('letter', 'print'); printTexts([output.value]); });
   document.getElementById('letterMail').addEventListener('click', () => {
+    if (window.Reach) window.Reach.step('letter', 'mail');
     location.href = `mailto:?subject=${encodeURIComponent('議員への手紙')}&body=${encodeURIComponent(output.value)}`;
   });
   document.getElementById('letterX').addEventListener('click', () => {
+    if (window.Reach) window.Reach.step('letter', 'x');
     const theme = currentTheme();
     const labels = [...form.querySelectorAll('input[name="issue"]:checked')].map((input) => input.dataset.label).slice(0, 3);
     const short = labels.length ? labels.join('、') : '制度や運用の課題';
