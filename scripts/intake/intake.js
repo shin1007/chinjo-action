@@ -19,10 +19,10 @@ const DIR = path.join(DATA, 'intake');
 const FILES = { chinjo: path.join(DIR, 'chinjo.jsonl'), yobo: path.join(DIR, 'yobo.jsonl') };
 
 const METHODS = ['hand', 'mail', 'email', 'form', 'fax'];
-// 陳情：review 審査する／distribute 配付・閲覧だけ／as_request 審査せず要望書として扱う／chair_hold 審査せず「議長預かり」／accept 受け付けるが扱いは書いていない／no 受け付けない（受け取っても陳情として扱わず配付もしないものを含む）／unknown
+// 陳情：review 審査する／distribute 配付・閲覧だけ／as_request 審査せず要望書として扱う／chair_hold 審査せず「議長預かり」／chair_decides 審査するかどうかを議長が決める（住民以外の欄だけ）／accept 受け付けるが扱いは書いていない／no 受け付けない（受け取っても陳情として扱わず配付もしないものを含む）／unknown
 // 要望：accept 受け付ける／no 受け付けない／unknown
 const VALUES = {
-  chinjo: new Set(['review', 'distribute', 'as_request', 'chair_hold', 'accept', 'no', 'unknown']),
+  chinjo: new Set(['review', 'distribute', 'as_request', 'chair_hold', 'chair_decides', 'accept', 'no', 'unknown']),
   yobo: new Set(['accept', 'no', 'unknown']),
 };
 const ROUTES = new Set(['official_site', 'office_reply', 'user_tip', 'auto_extract']);
@@ -166,6 +166,9 @@ function checkKind(kind) {
       const v = r.methods && r.methods[m];
       if (!v) { errs.push(`${at} methods.${m} がない`); continue; }
       for (const who of ['resident', 'nonresident']) if (!VALUES[kind].has(v[who])) errs.push(`${at} methods.${m}.${who} が「${v[who]}」`);
+      // chair_decides（議長が決める）は住民以外の欄だけ。出典の原文に「議長」がなければ入れない（推測で入れない）
+      if (v.resident === 'chair_decides') errs.push(`${at} methods.${m}.resident に chair_decides は使えない（住民の決め方は handling）`);
+      if (v.nonresident === 'chair_decides' && !(r.sources || []).some((s) => (s.fields || []).includes(`methods.${m}.nonresident`) && /議長/.test(s.quote || ''))) errs.push(`${at} methods.${m}.nonresident が chair_decides なのに、「議長」と書いた出典（fields に methods.${m}.nonresident）がない`);
     }
     for (const f of ['anonymous_ok', 'name_published', 'statement', 'result_notice', 'reply']) {
       if (r[f] !== undefined && !TRI.has(r[f])) errs.push(`${at} ${f} が「${r[f]}」`);

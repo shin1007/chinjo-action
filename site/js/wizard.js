@@ -207,7 +207,7 @@
   // 住んでいなくても出せる議会を、出し方（持参・郵送・メール・フォーム・FAX）ごとの扱いの表で、都道府県を選ぶ前に全国分見せる
   // 一覧は長いので、都道府県のボタンの上に折りたたんで置く。扱いは住んでいない人が出した場合のもの
   const HOW_ROWS = [['hand', '持参'], ['mail', '郵送'], ['email', 'メール'], ['form', 'フォーム'], ['fax', 'FAX']];
-  const HOW_COLS = [['review', '審査'], ['distribute', '議員配布']];
+  const HOW_COLS = [['review', '審査'], ['distribute', '議員配布'], ['chair_decides', '議長が<br>決める']];
   // 郵送は、mail.js の判定（住民以外も審査）もここで「審査」に数える
   const howNr = (id, m) => (m === 'mail' && (mailRule(infoOf(id)) || {}).c === 'ok' ? 'review' : (howOf(id, m) || [])[1]);
   const howIds = (pref, m, v) => councilsOf(pref).map((c) => idOf(pref, c)).filter((id) => howNr(id, m) === v);
@@ -242,7 +242,7 @@
       if (!ids.length) return '<td class="none">－</td>';
       const key = `${m}:${v}`;
       const on = openCell === key;
-      if (on) panel = `<div class="wz-how-panel"><p><b>${name}で出せて、${vname === '審査' ? '審査される' : '議員に配布される'}議会（${ids.length}）</b>
+      if (on) panel = `<div class="wz-how-panel"><p><b>${name}で出せて、${{ review: '審査される', distribute: '議員に配布される', chair_decides: '審査するかどうかを議長が決める' }[v]}議会（${ids.length}）</b>
         <button type="button" class="btn btn-small" data-mail-box="${esc(ids.join(','))}">${allOn(ids) ? 'すべて外す' : 'すべて選ぶ'}</button></p>
         ${groups.map(([p, gids]) => `<div class="wz-region"><span>${esc(p)}</span><div class="wz-grid">${gids.map((id) => { const sel = state.councils.includes(id); return `<button type="button" class="wz-chip ${sel ? 'on' : ''}" data-mail-pick="${esc(id)}" aria-pressed="${sel}">${esc(nameOf(id))}</button>`; }).join('')}</div></div>`).join('')}</div>`;
       return `<td><button type="button" class="wz-how-n ${on ? 'on' : ''}" data-how-open="${key}" aria-expanded="${on}"><b>${ids.length}</b>議会</button></td>`;
@@ -251,7 +251,7 @@
     HOW_BOX.hidden = !!zipPrefs && !all.size;
     const open = HOW_BOX.open;
     HOW_BOX.innerHTML = `<summary><b>住んでいなくても出せる議会（${esc(area)}${all.size}）</b></summary>
-      <p class="hint-sm">${zipPrefs ? `郵便番号から${esc(area)}に絞っています（欄を空にすると全国に戻ります）。` : ''}その自治体に住んでいない人が出したときの扱いです。<b>審査</b>は委員会で審査される議会、<b>議員配布</b>は審査はされず議員全員に配られる議会です。数を押すと議会が並び、押すと選ばれます。まだ調べきれていない議会も多いので、ここにない議会のほうが多くあります。</p>
+      <p class="hint-sm">${zipPrefs ? `郵便番号から${esc(area)}に絞っています（欄を空にすると全国に戻ります）。` : ''}その自治体に住んでいない人が出したときの扱いです。<b>審査</b>は委員会で審査される議会、<b>議員配布</b>は審査はされず議員全員に配られる議会、<b>議長が決める</b>は審査するかどうかを議長が決める議会です。数を押すと議会が並び、押すと選ばれます。まだ調べきれていない議会も多いので、ここにない議会のほうが多くあります。</p>
       <table class="wz-how"><thead><tr><th scope="col"></th>${HOW_COLS.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>${panel}`;
     HOW_BOX.open = open;
   }
@@ -352,6 +352,8 @@
   // other は決める人が議会ごとに違う（提出者に確かめる議会もある）ので、人を書かない
   const handlingRule = (h) => `審査するかどうかは、${HANDLING_WHO[h.by] ? `${HANDLING_WHO[h.by]}案件ごとに決めます` : '案件ごとに決まります'}`;
   const handlingNote = (h) => `扱いの決め方（${h.official ? '公式案内' : '議会事務局の回答'}の要点。${esc(ymd(h.at))}に確認${isStale(h.at) ? '。3か月以上前なので、出す前に確かめてください' : ''}）：${esc(h.note)}`;
+  // 住民以外の陳情を、審査するかどうかを議長が決める議会（data/intake.js の値 chair_decides）。言い切るのは「議長が決める」まで（審査されるとも、されないとも言わない）
+  const CHAIR = '審査するかどうかを議長が決めます';
   function mailFromIntake(im, handling) {
     const [r, o] = im;
     const NOT_YET = 'まだ確かめられていません';
@@ -361,10 +363,17 @@
         distribute: '。住民以外の郵送は議員に配付だけです',
         no: '。住民以外は郵送では出せません',
         unknown: `。住民以外の郵送の扱いは${NOT_YET}`,
+        chair_decides: `。住民以外の郵送は、${CHAIR}`,
         ...Object.fromEntries(Object.entries(HELD).map(([k, t]) => [k, `。住民以外の郵送は${t}`])),
       }[o];
       const who = o === 'accept' ? '' : '住民の陳情を';
       return { c: 'accept', handled: true, label: `郵送で受け付けます（${who}${handlingRule(handling)}${rest}）` };
+    }
+    if (o === 'chair_decides') {
+      if (r === 'review') return { c: 'accept', label: `住民の郵送は審査されます（住民以外の郵送は、${CHAIR}）` };
+      if (r === 'distribute') return { c: 'accept', label: `住民の郵送は議員に配付されます（住民以外の郵送は、${CHAIR}）` };
+      if (r === 'accept') return { c: 'accept', label: `郵送で受け付けます（住民以外の郵送は、${CHAIR}。住民の郵送が審査されるかは${NOT_YET}）` };
+      return { c: 'accept', label: `住民以外の郵送は、${CHAIR}（住民の郵送の扱いは${NOT_YET}）` };
     }
     const held = HELD[r] && (HELD[o] || o === 'unknown') ? HELD[r] : '';
     if (held) return { c: 'jisan', label: `郵送した陳情は${held}（審査はされません。審査してもらうには持参します）` };
@@ -437,6 +446,7 @@
     else if (r === 'review' && o === 'distribute') t = '住民の郵送は審査されます（住民以外の郵送は議員に配付されます）';
     else if (r === 'distribute' && o === 'distribute') t = '郵送した陳情は議員に配付されます（審査してもらうには持参します）';
     else if (r === 'no' && o === 'no') t = '郵送では受け付けていないか、郵送しても扱われません（持参で出します）';
+    else if (o === 'chair_decides') t = r === 'review' ? `住民の郵送は審査されます（住民以外の郵送は、${CHAIR}）` : r === 'accept' ? `郵送で出せます（住民以外の郵送は、${CHAIR}。住民の郵送が審査されるかは${NOT_YET}）` : `住民以外の郵送は、${CHAIR}（住民の郵送の扱いは${NOT_YET}）`;
     else if (r === 'review') t = `住民の郵送は審査されます（住民以外の郵送の扱いは${NOT_YET}）`;
     else if (r === 'accept') t = `郵送で出せます（審査されるか、議員への配付になるかは${NOT_YET}）`;
     else if (o === 'distribute') t = `住民以外の郵送は議員に配付されます（住民の郵送の扱いは${NOT_YET}）`;

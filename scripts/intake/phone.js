@@ -78,7 +78,7 @@ function page() {
 <script>
 const L=${JSON.stringify(list)},C=${JSON.stringify(CONDITIONS)};
 const M=[['hand','持参'],['mail','郵送'],['email','メール'],['form','電子申請・フォーム'],['fax','FAX']];
-const V=[['unknown','聞いていない'],['review','受け付けて審査'],['distribute','受け付けるが配付・回覧だけ'],['as_request','要望書として扱う（審査しない）'],['chair_hold','議長預かり（審査しない）'],['accept','受け付ける（扱いは未確認）'],['no','受け付けない（届いても扱わない）']];
+const V=[['unknown','聞いていない'],['review','受け付けて審査'],['distribute','受け付けるが配付・回覧だけ'],['as_request','要望書として扱う（審査しない）'],['chair_hold','議長預かり（審査しない）'],['chair_decides','議長が決める（審査するかは議長の判断。住民以外だけ）'],['accept','受け付ける（扱いは未確認）'],['no','受け付けない（届いても扱わない）']];
 const T=[['unknown','聞いていない'],['yes','はい'],['no','いいえ']];
 const E=[['','—'],['same','住民と同じ'],['distribute','配付・回覧だけ'],['may_distribute','議長などの判断で審査しないことがある'],['as_request','要望書として扱う'],['not_reviewed','審査しない（配付するかは書いていない）'],['no','出せない']];
 const sel=(n,o,v)=>'<select name="'+n+'">'+o.map(([k,t])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+t+'</option>').join('')+'</select>';
@@ -90,7 +90,7 @@ document.getElementById('items').onclick=async e=>{const d=e.target.closest('[da
 function form(x,r){const nr=r.nonresident_rule||{};
  document.getElementById('f').innerHTML='<h2>'+x.pref+' '+x.to+'</h2><p>'+(x.url?'<a target="_blank" href="'+x.url+'">案内ページ</a>':'案内ページなし')+(r.page_url&&r.page_url!==x.url?' / <a target="_blank" href="'+r.page_url+'">page_url</a>':'')+'</p>'
  +'<input type="hidden" name="id" value="'+x.id+'"><label>聞いた日 <input type="date" name="date" value="'+new Date().toISOString().slice(0,10)+'"></label>'
- +'<fieldset><legend>1・3 出し方</legend><table><tr><th></th><th>住民</th><th>住民以外</th></tr>'+M.map(([m,t])=>'<tr><td>'+t+'</td><td>'+sel(m+'.resident',V,r.methods[m].resident)+'</td><td>'+sel(m+'.nonresident',V,r.methods[m].nonresident)+'</td></tr>').join('')+'</table>'
+ +'<fieldset><legend>1・3 出し方</legend><table><tr><th></th><th>住民</th><th>住民以外</th></tr>'+M.map(([m,t])=>'<tr><td>'+t+'</td><td>'+sel(m+'.resident',V.filter(([k])=>k!=='chair_decides'),r.methods[m].resident)+'</td><td>'+sel(m+'.nonresident',V,r.methods[m].nonresident)+'</td></tr>').join('')+'</table>'
  +'<label>メールの宛先 <input type="text" name="email_addr" value="'+(r.email_addr||'')+'"></label><label>陳情を出せるフォームのURL（質問用のフォームは入れない） <input type="text" name="form_url" value="'+(((r.forms||[]).find(f=>f.kind==='submit')||{}).url||'')+'"></label></fieldset>'
  +'<fieldset><legend>2 住民以外の決まり</legend><label>対象（例：市外に住所がある人）<input type="text" name="nr_who" value="'+(nr.who||'')+'"></label><label>扱い '+sel('nr_effect',E,nr.effect||'')+'</label><label>例外（例：在勤・在学は住民と同じ）<input type="text" name="nr_unless" value="'+(nr.unless||'')+'"></label></fieldset>'
  +'<fieldset><legend>4 締切</legend><input type="text" name="deadline" placeholder="例：定例会の告示日の前日の正午まで" value="'+(r.deadline||'')+'"></fieldset>'
