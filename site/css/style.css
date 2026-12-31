@@ -34,7 +34,7 @@
   --paper: #fff;
   /* デザイントークン（2026-12-23）。余白・文字・角丸・行高・幅・影の値はここだけで決め、各 CSS では var() で使う（生の px を書かない）。
      文字の大きさは6段階だけ。中間の値や em の入れ子（13.12px のような端数）は作らない。
-     注記 12.8px／補足 14.4px／本文 16px／小見出し 18.4px／大見出し 24px／特大 28.8px */
+     注記・補足 14.4px（xs と s は同じ）／本文 16px／小見出し 18.4px／大見出し 24px／特大 28.8px */
   --font-size-xs: 0.9rem;
   --font-size-s: 0.9rem;
   --font-size-m: 1rem;
@@ -774,7 +774,6 @@ a[target="_blank"]::after { content: none; }
 .pillar-cost { font-size: var(--font-size-s); line-height: var(--lh-normal); }
 .pillar-cost { color: var(--muted); }
 .pillar-go { margin-top: var(--space-1); color: var(--main-dark); font-weight: 700; }
-.pillar-compare-link { text-align: center; }
 .pillar-other { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--line); color: var(--muted); overflow-wrap: anywhere; }
 .pillar-other-h { margin: 0 0 var(--space-1); font-weight: 700; }
 .pillar-other ul { margin: 0; padding-left: 1.2em; }
