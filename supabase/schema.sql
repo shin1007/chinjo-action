@@ -393,3 +393,24 @@ update public.reports set council = '龍ケ崎市議会' where pref = '茨城県
 update public.reports set council = '鎌ケ谷市議会' where pref = '千葉県' and council = '鎌ヶ谷市議会';
 update public.reports set council = '袖ケ浦市議会' where pref = '千葉県' and council = '袖ヶ浦市議会';
 update public.reports set council = '須惠町議会' where pref = '福岡県' and council = '須恵町議会';
+
+-- 離脱の計測（2026-12-31）。「どの画面まで進んだか」を1行ずつ数えるだけ。Vercel は Hobby プランでカスタムイベントを記録できないため、こちらで数える。
+-- 列は id・created_at・event・step だけ。IP・端末・Cookie・入力内容・自治体名・氏名は残さない（site/js/reach.js が送るのも event と step だけ）。
+-- anon は書き込めるだけで読めない。集計は reach_daily（日×イベント×ステップ別の件数）を管理画面の SQL エディタから開く。
+create table if not exists public.reach_events (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  event text not null check (event in ('reach_wizard', 'reach_letter')),
+  step text not null check (step ~ '^[a-z0-9_-]{1,32}$')
+);
+alter table public.reach_events enable row level security;
+drop policy if exists "anyone can count reach" on public.reach_events;
+create policy "anyone can count reach" on public.reach_events for insert to anon with check (event in ('reach_wizard', 'reach_letter'));
+revoke all on public.reach_events from anon, authenticated;
+grant insert (event, step) on public.reach_events to anon;
+
+create or replace view public.reach_daily as
+  select (created_at at time zone 'Asia/Tokyo')::date as day, event, step, count(*) as n
+  from public.reach_events group by 1, 2, 3 order by 1 desc, 2, 3;
+revoke all on public.reach_daily from anon, authenticated;
+alter view public.reach_daily set (security_invoker = true);

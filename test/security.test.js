@@ -137,6 +137,7 @@ test('Supabase：テーブルは RLS を有効にし、anon に渡すのは決�
     'grant select on public.outcome_totals to anon;',
     'grant select on private.support_month_totals to anon;',
     'grant select on public.support_month_totals to anon;',
+    'grant insert (event, step) on public.reach_events to anon;',
   ]);
   // public のビューは security_invoker にする（集計の本体は API に出さない private スキーマに置く）
   for (const [, v, inv] of sql.matchAll(/create (?:or replace )?view public\.(\w+)( with \(security_invoker = true\))?/g)) {
