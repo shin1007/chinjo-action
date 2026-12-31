@@ -86,3 +86,19 @@ test('パブコメ：国とその他（独立行政法人など）は分けて�
   const C = { checked: '2026-12-20', nat: ['2027-01-10'], oth: ['2027-01-10', '2027-01-11'], pref: {}, muni: {} };
   assert.match(pubcomLines(C, { pref: '東京都', muni: '', today: '2026-12-28', name: '東京都' })[0], /国の募集1件、独立行政法人などの募集2件/);
 });
+
+test('要約の1行：確かめた値だけで、陳情・要望書・パブコメを言う', () => {
+  const { summaryLine } = require('../site/js/top-region.js');
+  const cnt = { nat: ['2026-12-31', '2020-01-01'], muni: { 東京都: { 新宿区: ['2027-01-10'] } } };
+  const t = summaryLine({ name: '新宿区', chinjo: { mail: ['review'], hand: ['review'] }, yobo: { form: ['accept'] }, cnt, pref: '東京都', muni: '新宿区', today: '2026-12-31' });
+  assert.strictEqual(t, '新宿区の場合：陳情は郵送・持参で出せます。要望書はフォームから出せます。パブコメは、新宿区1件・国1件が募集中。');
+});
+
+test('要約の1行：auto だけの値は「まだ確かめられていません」、配付だけは話し合われないと断る', () => {
+  const { summaryLine } = require('../site/js/top-region.js');
+  const a = summaryLine({ name: 'A市', chinjo: { mail: ['review'], hand: ['review'], auto: ['mail', 'hand'] }, yobo: null, pref: '東京都', muni: 'A市' });
+  assert.match(a, /陳情の扱いは、まだ確かめられていません/);
+  assert.match(a, /要望書のフォームの有無は、まだ確かめられていません/);
+  assert.doesNotMatch(a, /パブコメ/);
+  assert.match(summaryLine({ name: 'B市', chinjo: { mail: ['distribute'], hand: ['distribute'] }, pref: '東京都', muni: 'B市' }), /陳情は郵送・持参で出せます（原則として議会では話し合われません）/);
+});

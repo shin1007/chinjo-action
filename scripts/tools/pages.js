@@ -83,7 +83,10 @@ const pillarChoose = () => [
   '      <p class="pillar-choose-lead">伝えたい相手と目的で、方法が変わります。4つは並んだ選択肢で、どれが上ということはありません。</p>',
   '      <div class="top-region" id="topRegion" hidden>',
   '        <p class="top-region-label" id="topRegionLabel">住んでいる地域（任意）：入れると、下の4枚のカードに、その地域での扱い（郵送できるか、住民以外も出せるか など）が出ます</p>',
+  '        <p class="top-region-priv"><b>住所は要りません。</b>入れた地域は、このブラウザにだけ残し、サイトの運営者には送りません（郵便番号で入れたときは、上3けたの地域データだけを読み込みます）。</p>',
+  '        <div class="top-region-sample" id="topRegionSample"><b>表示の見本</b>（「○○市」と入れた場合の一例です）<span>○○市議会に、住んでいる人が陳情を出す場合：郵送・持参で出せます。議会で話し合われます（審査）。</span></div>',
   '        <div class="top-region-box" id="topRegionBox"></div>',
+  '        <p class="top-region-summary" id="topRegionSummary" hidden></p>',
   '        <p class="sr-only" id="topRegionStatus" role="status"></p>',
   '        <details class="top-region-note"><summary>入力した地域の扱い</summary><p>入力した地域は、このブラウザにだけ保存します。表示のために、その地域のデータ（都道府県ごと、郵便番号は上3けた）をこのサイトから読み込みます（<a href="/privacy">くわしく</a>）。</p></details>',
   '      </div>',
@@ -100,6 +103,18 @@ const pillarChoose = () => [
   '    </nav>',
   '<!-- /part:pillar-choose -->',
 ].join('\n');
+// 不安の解消（4本柱で同じ文言を使う）。「断られたら？」は各柱のページに同じ1行、「公開される範囲」は氏名・住所を入れる欄のすぐ上に出す。文言はここだけに書く
+// 根拠：憲法第16条・請願法第6条は、請願をしたことで差別待遇を受けないと定める（e-Gov 法令検索の原文で確認、2026-12-31）。
+//   要望書・手紙・パブコメについて同じ趣旨の定めを確かめた一次資料はまだない（一次資料に当たれていない資料.md の U-071）
+const REFUSE = '採択・採用されなくても、出したことであなたが不利益を受けることはありません。';
+const REFUSE_BASIS = '請願については、憲法第16条と請願法第6条が「請願をしたためにいかなる差別待遇も受けない」と定めています。';
+const reassureRefuse = (p) => `<p class="reassure reassure-refuse"><b>断られても大丈夫です。</b>${REFUSE}${['chinjo', 'iken'].includes(p.key) ? `<small>${REFUSE_BASIS}</small>` : ''}</p>`;
+const PUBLIC = {
+  petition: '入れた住所・氏名は、陳情書に載ります。議会によっては、会議録・議会のホームページ・議会だよりに載ることがあり、誰でも見られます。この画面に入れた内容は、サーバーには送られません。',
+  request: '入れた住所・氏名は、要望書に載ります。公開のされ方は自治体ごとに違うので、出す先の案内で確かめてください。この画面に入れた内容は、サーバーには送られません。',
+  letter: '手紙は公開されません。入れた氏名・連絡先は、この画面の手紙の中だけに入り、サーバーには送られません（下書きにも残しません）。',
+};
+const publicNotice = (kind) => `<p class="reassure reassure-public"${kind === 'letter' ? '' : ` data-kind="${kind}"${kind === 'request' ? ' hidden' : ''}`}><b>ここに入れたことの公開範囲</b>${PUBLIC[kind]}</p>`;
 const pillarFacts = (p) => [
   '<!-- part:pillar-facts（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->',
   `<p class="pillar-verdict"><b>${p.verdict}</b></p>`,
@@ -110,6 +125,7 @@ const pillarFacts = (p) => [
   `  <div><dt>何が起きるか</dt><dd>${p.what}</dd></div>`,
   `  <div><dt>お金と手間</dt><dd>${p.cost}</dd></div>`,
   '</dl>',
+  reassureRefuse(p),
   '<!-- /part:pillar-facts -->',
 ].join('\n');
 const pillarOthers = (self) => [
@@ -265,6 +281,7 @@ function withParts(html0) {
     .replace(/<!-- part:pillar-choose[\s\S]*?<!-- \/part:pillar-choose -->/, () => pillarChoose())
     .replace(/<!-- part:pillar-facts[\s\S]*?<!-- \/part:pillar-facts -->/, (m) => { const p = PILLARS.find((x) => x.href === `/${info.name}`); return p ? pillarFacts(p) : m; })
     .replace(/<!-- part:pillar-others[\s\S]*?<!-- \/part:pillar-others -->/, (m) => { const p = PILLARS.find((x) => x.href === `/${info.name}`); return p ? pillarOthers(p.key) : m; })
+    .replace(/<!-- part:reassure-public (\w+)[^>]*?-->[\s\S]*?<!-- \/part:reassure-public -->/g, (_, kind) => `<!-- part:reassure-public ${kind}（scripts/tools/pages.js の PUBLIC から書き込む。ここを直接直さない） -->\n${publicNotice(kind)}\n<!-- /part:reassure-public -->`)
     .replace(/<!-- part:before（[\s\S]*?<!-- \/part:before -->/, () => BEFORE())
     .replace(/<!-- part:short-before[\s\S]*?<!-- \/part:short-before -->/, () => BEFORE_SHORT())
     .replace(/<!-- part:consult（[\s\S]*?<!-- \/part:consult -->/, () => CONSULT())
@@ -287,10 +304,12 @@ function withParts(html0) {
     .replace(/(<body[^>]*>)\n(?:<a class="skip-link"[^\n]*\n)?/, (_, body) => `${body}\n${SKIP}\n`)
     .replace(/<main(?! id="main")([^>]*)>/, '<main id="main"$1>')
     // 閲覧数（Vercel Web Analytics。Cookie を使わず、同じドメインから読む。/privacy に書いている）
-    .replace(/(?:<script defer src="\/_vercel\/insights\/script\.js"><\/script>\n)?<\/body>/, () => `${ANALYTICS}\n</body>`)
+    // 専門用語の「？」ボタン（site/js/glossary.js）は、本文を読む入口のページにだけ付ける。指紋（?v=）は asset-version.js が付けるので、あれば残す
+    .replace(/(<script defer src="\/js\/glossary\.js[^>]*><\/script>\n)?(?:<script defer src="\/_vercel\/insights\/script\.js"><\/script>\n)?<\/body>/, (_, old) => `${GLOSSARY_PAGES.has(info.path) ? (old || '<script defer src="/js/glossary.js"></script>\n') : ''}${ANALYTICS}\n</body>`)
     // スマホのブラウザの上の帯の色を、ヘッダーと同じ色にする（明るい表示・暗い表示）
     .replace(/(<meta name="viewport"[^>]*>)\n(?:<meta name="theme-color"[^\n]*\n)*/, (_, vp) => `${vp}\n${THEME_COLOR}\n`);
 }
+const GLOSSARY_PAGES = new Set(['/', '/chinjo', '/iken', '/letter', '/public-comment', '/dashikata']);
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 const SKIP = '<a class="skip-link" href="#main">本文へ移動</a>';
 const THEME_COLOR = [

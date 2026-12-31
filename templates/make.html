@@ -18,7 +18,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=54b0b4da">
+<link rel="stylesheet" href="/css/style.css?v=97259af7">
 <link rel="stylesheet" href="/css/app.css?v=b1aae2b6">
 </head>
 <body>
@@ -45,11 +45,11 @@
         <div class="wz-bar" id="wzBar"></div>
       </div>
       <ol class="wz-steps" aria-label="作成ステップ">
-        <li data-progress-step="items">求める内容</li>
-        <li data-progress-step="council">自治体</li>
-        <li data-progress-step="you">あなた</li>
-        <li data-progress-step="done">文面確認</li>
-        <li data-progress-step="send">印刷・提出</li>
+        <li data-progress-step="items">やりたいこと</li>
+        <li data-progress-step="council">出す先</li>
+        <li data-progress-step="you">差出人</li>
+        <li data-progress-step="done">文面を見る</li>
+        <li data-progress-step="send">印刷して出す</li>
       </ol>
       <p class="wz-stepno" id="wzStepNo"></p>
       <div id="wzResume" class="wz-resume" hidden>
@@ -138,6 +138,8 @@
         </fieldset>
         <fieldset class="wz-part">
         <legend>② 差出人の住所・氏名（入れておくのがおすすめ）</legend>
+<!-- part:reassure-public petition --><!-- /part:reassure-public -->
+<!-- part:reassure-public request --><!-- /part:reassure-public -->
         <p class="hint-do">住所は<span data-doc-name>陳情書</span>に、氏名は送付状と封筒の差出人に入ります。<b><span data-doc-name>陳情書</span>の氏名は、印刷してから手書きで署名</b>します。空欄のままなら下線になり、手書きで記入できます。住所・氏名は、下の「覚えておく」にチェックしたときだけ、次に開いたときのために、<b>この端末のブラウザの中にだけ</b>残ります（初めはチェックなし）。</p>
         <div id="wzSender" class="sender-form">
           <label>郵便番号<input name="sender-zip" data-sender="zip" inputmode="numeric" autocomplete="postal-code" placeholder="例：123-4567"></label>
@@ -401,7 +403,7 @@
 <script defer src="/js/report.js?v=f637e81f"></script>
 <script defer src="/js/public-comment.js?v=f950c128"></script>
 <script defer src="/js/my-place.js?v=85de421c"></script>
-<script defer src="/js/wizard.js?v=dcd12b2b"></script>
+<script defer src="/js/wizard.js?v=38c680f7"></script>
 <script defer src="/js/ai-launch.js?v=1297ee9e"></script>
 <script defer src="/js/send-figs.js?v=195909c4"></script>
 <script defer src="/themes/{{id}}/shop.js"></script>

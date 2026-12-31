@@ -78,14 +78,37 @@ const TopRegionText = (() => {
     if (v === 0) return [`${what}、探しましたが、まだ見つけられていません（調査中）。`];
     return [`${what}、まだ探していません。`];
   };
-  return { chinjoLines, yoboLines, pubcomLines, letterLines };
+  // 地域を入れたあと、4枚のカードの上に出す1行の要約（市区町村まで選んだとき）。確かめた値だけ。細かい言い分けはカードのほうに出す
+  const summaryLine = ({ name, chinjo, yobo, unk = '', cnt, pref, muni, today, norm = (x) => x }) => {
+    const m = (sure(chinjo, 'mail') || [])[0];
+    const h = (sure(chinjo, 'hand') || [])[0];
+    const ways = [m && m !== 'no' && council[m] ? '郵送' : '', h && h !== 'no' && council[h] ? '持参' : ''].filter(Boolean);
+    const odd = [m, h].some((v) => ['distribute', 'chair_hold', 'as_request'].includes(v));
+    let c;
+    if (ways.length) c = `陳情は${ways.join('・')}で出せます${odd ? '（原則として議会では話し合われません）' : ''}`;
+    else if (m === 'no' || h === 'no') c = '陳情は受け付けていません';
+    else c = unk.includes('c') ? '陳情の扱いは、公式の案内に載っていません' : '陳情の扱いは、まだ確かめられていません';
+    const f = (sure(yobo, 'form') || [])[0];
+    const y = ok(f) ? '要望書はフォームから出せます' : f === 'no' ? '要望書はフォームでは受け付けていません' : '要望書のフォームの有無は、まだ確かめられていません';
+    const parts = [c, y];
+    if (cnt) {
+      const rows = (cnt.muni && cnt.muni[pref]) || {};
+      const k = Object.keys(rows).find((x) => x === muni || norm(x) === norm(muni));
+      const n = (a) => (a || []).filter((d) => d >= today).length;
+      parts.push(`パブコメは、${name}${k ? n(rows[k]) : 0}件・国${n(cnt.nat)}件が募集中`);
+    }
+    return `${name}の場合：${parts.join('。')}。`;
+  };
+  return { chinjoLines, yoboLines, pubcomLines, letterLines, summaryLine };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = TopRegionText;
 
 if (typeof document !== 'undefined') (() => {
-  const { chinjoLines, yoboLines, pubcomLines, letterLines } = TopRegionText;
+  const { chinjoLines, yoboLines, pubcomLines, letterLines, summaryLine } = TopRegionText;
   const box = document.getElementById('topRegionBox');
   const bar = document.getElementById('topRegion');
+  const summary = document.getElementById('topRegionSummary');
+  const sample = document.getElementById('topRegionSample');
   const status = document.getElementById('topRegionStatus'); // 読み上げ用（カードは<a>の中なので、そこには aria-live を置かない）
   if (!box || !bar) return;
   const KEY = 'chinjo.myplace';
@@ -111,6 +134,8 @@ if (typeof document !== 'undefined') (() => {
       c.append(el('b', who), ...lines.map((t) => el('span', t, { className: 'pillar-here-line' })));
       c.hidden = false;
     };
+    if (summary) { summary.hidden = true; summary.textContent = ''; }
+    if (sample) sample.hidden = Boolean(place); // 入れたあとは、見本のかわりに実際の結果を出す
     if (!place) { cards.forEach((c) => { c.hidden = true; c.textContent = ''; }); say(''); return; }
     const M = (window.MUNICIPALITIES || {})[place.pref] || [];
     const key = place.muni ? M.find((m) => window.MyPlace.norm(place.pref, m) === window.MyPlace.norm(place.pref, place.muni)) : '';
@@ -132,6 +157,10 @@ if (typeof document !== 'undefined') (() => {
         else if (k === 'iken') put(c, `${name}の役所に、住んでいる人が出す場合`, yoboLines((I.yobo || {})[id], unk.includes('y')));
         else if (k === 'letter') put(c, `${name}議会の議員に手紙を出す場合`, letterLines((window.ROSTER || {})[id], name));
       });
+      if (summary && place.muni) {
+        summary.textContent = summaryLine({ name, chinjo: (I.chinjo || {})[id], yobo: (I.yobo || {})[id], unk, cnt, pref: place.pref, muni: key, today: todayStr(), norm });
+        summary.hidden = false;
+      }
       say(`「${place.pref}${place.muni}」の場合の扱いを、下の4つの方法の中に表示しました。`);
     });
   };

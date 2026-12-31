@@ -13,11 +13,11 @@
   const PICK_THEME = new URLSearchParams(location.search).get('pick') === 'theme';
   const ASK_STEPS = 3;
   const STEP_NAMES = {
-    items: '求める内容',
-    council: '自治体',
-    you: 'あなた',
-    done: '文面確認',
-    send: '印刷・提出',
+    items: 'やりたいこと',
+    council: '出す先',
+    you: '差出人',
+    done: '文面を見る',
+    send: '印刷して出す',
   };
 
   const REGIONS = [
@@ -777,6 +777,7 @@
   function renderKindText() {
     const request = state.kind === 'request';
     document.querySelectorAll('[data-doc-name]').forEach((el) => { el.textContent = request ? '要望書' : '陳情書'; });
+    document.querySelectorAll('.reassure-public[data-kind]').forEach((el) => { el.hidden = el.dataset.kind !== (request ? 'request' : 'petition'); });
     document.querySelectorAll('[data-request-html]').forEach((el) => {
       if (el.dataset.petitionHtml === undefined) el.dataset.petitionHtml = el.innerHTML;
       el.innerHTML = request ? esc(el.dataset.requestHtml) : el.dataset.petitionHtml;
