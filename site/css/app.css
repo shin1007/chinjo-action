@@ -93,8 +93,7 @@
 .letter-paper { display: block; width: 100%; min-height: 660px; resize: vertical; padding: var(--space-5); border: 1px solid var(--field-line); border-radius: var(--radius-s); background: var(--paper); color: #222; font-family: "BIZ UDMincho", "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: var(--font-size-m); line-height: var(--lh-loose); box-shadow: var(--shadow-s); }
 .letter-paper:focus { outline: 2px solid var(--main); outline-offset: 1px; }
 .letter-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-2); }
-.letter-find { max-width: var(--w-wide); margin: var(--space-8) auto 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
-.letter-find > h2 { text-align: left; margin-bottom: var(--space-2); }
+.letter-find { max-width: none; margin: var(--space-3) 0 0; }
 .find-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-5); }
 .find-filters { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 .find-results { margin-top: var(--space-3); }
@@ -102,9 +101,6 @@
 .find-result h4 { margin: 0; font-size: var(--font-size-m); }
 .find-result p { margin: var(--space-1) 0; font-size: var(--font-size-s); }
 .find-links { margin: var(--space-3) 0 0; font-size: var(--font-size-s); }
-.find-guide { margin-top: var(--space-4); padding: var(--space-4) var(--space-4); border-left: 4px solid var(--main); background: var(--accent-soft); }
-.find-guide h3 { margin: 0; font-size: var(--font-size-m); }
-.find-guide p { margin: var(--space-1) 0 0; }
 @media (max-width: 800px) {
 .letter-layout { grid-template-columns: 1fr; }
 .letter-preview { position: static; }
@@ -504,3 +500,19 @@ h2 > small, .wz-step h2 small { font-weight: 400; }
 .wz-card .ask-tags { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
 .wz-card .ask-tag { margin: 0; }
 }
+/* 手紙：前回の下書きの案内／できあがったあとの3ステップ（2026-12-31） */
+.letter-draft { max-width: var(--w-wide); margin: var(--space-4) auto 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--accent-line); border-left: 4px solid var(--main); border-radius: var(--radius-m); background: var(--accent-soft); }
+.letter-draft p { margin: 0 0 var(--space-2); }
+.letter-draft .letter-draft-btns { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.letter-next { max-width: var(--w-wide); margin: var(--space-6) auto 0; padding-top: var(--space-5); border-top: 1px solid var(--line); }
+.letter-next h2 { text-align: left; margin: 0 0 var(--space-1); }
+.next-steps { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.next-steps > li { padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); }
+.next-step-h { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap); font-size: var(--font-size-m); cursor: pointer; }
+.next-step-h input { width: 1.4em; height: 1.4em; flex: none; }
+.next-steps p, .next-steps ul { margin: var(--space-1) 0 0; }
+.next-steps ul { padding-left: 1.2em; }
+.letter-to { margin: var(--space-1) 0 0; overflow-wrap: anywhere; }
+.letter-to p { margin: var(--space-1) 0; }
+.letter-share { margin-top: var(--space-6); padding: var(--space-3) var(--space-4); border: 1px dashed var(--line); border-radius: var(--radius-m); }
+.letter-share h3 { margin: 0 0 var(--space-1); font-size: var(--font-size-m); }
