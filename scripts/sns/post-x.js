@@ -27,12 +27,7 @@ const ENDPOINT = 'https://api.x.com/2/tweets';
 const MAX_WEIGHT = 280;
 const URL_WEIGHT = 23;
 
-function readJsonl(file) {
-  if (!fs.existsSync(file)) return [];
-  return fs.readFileSync(file, 'utf8').split('\n').map((l, i) => ({ l: l.trim(), i: i + 1 })).filter((x) => x.l).map((x) => {
-    try { return JSON.parse(x.l); } catch (e) { throw new Error(`${path.basename(file)} の${x.i}行目が JSON ではありません`); }
-  });
-}
+const { readJsonl } = require('../intake/jsonl.js');
 
 // X の文字数の数え方（twitter-text の設定を元にした近似）：URL は1つ23、
 // 半角の英数字などは1、日本語などは2。上限は280。
