@@ -37,16 +37,7 @@ function loadWindow(files) {
   return global.window;
 }
 
-function readJsonl(file) {
-  if (!fs.existsSync(file)) return [];
-  return fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l, i) => {
-    try { return JSON.parse(l); } catch (e) { throw new Error(`${path.basename(file)}:${i + 1} JSONとして読めない: ${e.message}`); }
-  });
-}
-
-function writeJsonl(file, rows) {
-  fs.writeFileSync(file, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
-}
+const { readJsonl, writeJsonl } = require('./jsonl.js');
 
 function populations() {
   const p = require(path.join(DATA, 'municipality-populations.json'));
