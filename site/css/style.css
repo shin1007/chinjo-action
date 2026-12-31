@@ -853,3 +853,17 @@ a[target="_blank"]::after { content: none; }
 .gl-pop { display: block; margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); border-left: 4px solid var(--main); border-radius: var(--radius-s); background: var(--accent-soft); color: var(--ink); font-size: var(--font-size-s); font-weight: 400; line-height: var(--lh-normal); }
 .gl-pop[hidden] { display: none; }
 .gl-pop b { color: var(--main-dark); }
+
+/* 7つの手段の表（トップ）：スマホでは1行を1枚のカードにして、横に詰めずに上から読めるようにする */
+@media (max-width: 600px) {
+  .compare-cards, .compare-cards tbody { display: block; }
+  .compare-cards tr:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .compare-cards tr { display: block; margin: 0 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-m); padding: var(--space-2) var(--space-3); background: var(--bg); }
+  .compare-cards td { display: block; border: 0; padding: var(--space-1) 0; }
+  .compare-cards td:first-child { font-size: var(--font-size-m); font-weight: 700; }
+  .compare-cards td[data-label]::before { content: attr(data-label); display: block; font-size: var(--font-size-xs); font-weight: 600; color: var(--muted); }
+}
+
+/* 長い選択肢（「東京都議会（人口 約14,077,553人）」など）を持つ select が、スマホの画面幅を超えて横にはみ出さないようにする */
+select, textarea, input:not([type=checkbox]):not([type=radio]) { max-width: 100%; }
+form > label, form > fieldset { min-width: 0; } /* grid の form の中で、長い select に引っぱられて枠が広がらないように */
