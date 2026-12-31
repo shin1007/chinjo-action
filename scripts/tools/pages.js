@@ -72,7 +72,7 @@ const footer = (credit, reviewed) => [
 // 4本柱の入口は /chinjo・/letter・/iken・/public-comment。テーマのページ・出し方・おまかせ・受け付け方は「陳情・請願」、通った要望は「意見書」に属する
 // いま開いているページが属する項目に aria-current を付ける（そのページ自体なら "page"、同じ分類の別ページなら "true"）
 const NAV_OF = { make: 'chinjo', labels: 'chinjo', easy: 'chinjo', refs: 'chinjo', world: 'chinjo', guide: 'chinjo' };
-const NAV_OF_TOP = { chinjo: 'chinjo', iken: 'iken', letter: 'letter', omakase: 'chinjo', kakunin: 'chinjo', 'public-comment': 'pubcom', kaito: 'iken', about: 'about', privacy: 'about', horitsu: 'about', unei: 'about', feedback: 'about', search: 'search', trouble: 'support', coverage: 'support', 'trouble-sources': 'support', ouen: 'support' };
+const NAV_OF_TOP = { chinjo: 'chinjo', iken: 'iken', letter: 'letter', omakase: 'chinjo', kakunin: 'chinjo', dashikata: 'chinjo', 'public-comment': 'pubcom', kaito: 'iken', about: 'about', privacy: 'about', horitsu: 'about', unei: 'about', feedback: 'about', search: 'search', trouble: 'support', coverage: 'support', 'trouble-sources': 'support', ouen: 'support' };
 const primaryNav = (info) => {
   const items = [
     ...PILLARS.map((p) => [p.key, p.href, p.nav, ` title="${p.name}"`]),
@@ -146,10 +146,10 @@ const TOP_TITLES = {
   about: 'しくみと運営者', coverage: '人口カバー率', kaito: '通った要望を探す', kakunin: '議会への出し方を確かめる', letter: '議員への手紙',
   'public-comment': 'いま募集中のパブリックコメント', feedback: 'ご意見・質問', horitsu: '法律相談・代筆をしない理由', omakase: 'おまかせ郵送',
   ouen: '応援について', privacy: 'サイトの情報の扱い', trouble: '困っていること', 'trouble-sources': '一次資料が見つからないこと', unei: '運営が出したもの・出す予定',
-  chinjo: '陳情・請願', iken: '要望書（役所あて）',
+  chinjo: '陳情・請願', dashikata: '陳情・請願の出し方ガイド', iken: '要望書（役所あて）',
   404: 'ページが見つかりません', search: 'サイト内をさがす',
 };
-const THEME_TITLES = { make: '陳情書をつくる', labels: '郵送用の宛名ラベル', guide: '出し方ガイド', refs: '関連資料', easy: '陳情の内容のあらまし', world: '国際比較のデータ' };
+const THEME_TITLES = { make: '陳情書をつくる', labels: '郵送用の宛名ラベル', guide: 'このテーマの書き方のコツ', refs: '関連資料', easy: '陳情の内容のあらまし', world: '国際比較のデータ' };
 function pageInfo(html) {
   const m = html.match(/<link rel="canonical" href="https:\/\/chinjo-action\.vercel\.app(\/[^"]*)">/);
   const path_ = m ? m[1] : (html.includes('page-404') ? '/404' : '');
@@ -170,7 +170,7 @@ function crumb(info) {
     if (info.item) trail.push(a(`/${info.theme.id}/easy`, '陳情の内容のあらまし'));
     else trail.push(`<b aria-current="page">${THEME_TITLES[info.name]}</b>`);
   } else {
-    if (['omakase', 'kakunin'].includes(info.name)) trail.push(a('/chinjo', '陳情・請願'));
+    if (['omakase', 'kakunin', 'dashikata'].includes(info.name)) trail.push(a('/chinjo', '陳情・請願'));
     if (info.name === 'kaito') trail.push(a('/iken', '要望書（役所あて）'));
     if (info.name === 'coverage' || info.name === 'trouble-sources') trail.push(a('/trouble', info.name === 'coverage' ? '運営が困っていること' : '困っていること'));
     trail.push(`<b aria-current="page">${TOP_TITLES[info.name]}</b>`);
@@ -269,7 +269,7 @@ const cssBundle = (info) => {
   if (info.path === '/') return 'top';
   if (['letter', 'omakase'].includes(info.name)) return 'app';
   if (info.name === 'chinjo') return 'top';
-  if (info.name === 'iken') return null;
+  if (['iken', 'dashikata'].includes(info.name)) return null;
   if (['public-comment', 'kaito'].includes(info.name)) return 'pubcom';
   return info.name ? 'misc' : null;
 };

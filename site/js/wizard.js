@@ -1540,7 +1540,7 @@
       ].filter(Boolean).map((x) => `<li>${x}</li>`).join('');
       // 所在地は宛名の用紙・ラベルに入るので、ここには出さない
       return `<li><b>${esc(label(c))}事務局</b>
-        <span class="wz-row"><b>郵送</b>（<a href="guide#send">送り方</a>）${badge || `<span class="wz-mail none">郵送で審査してもらえるか：${stateTag(c, 'c')}。事務局に確認してください</span>`}</span>
+        <span class="wz-row"><b>郵送</b>（<a href="/dashikata#send">送り方</a>）${badge || `<span class="wz-mail none">郵送で審査してもらえるか：${stateTag(c, 'c')}。事務局に確認してください</span>`}</span>
         ${info.handling ? `<span class="hint-sm">${handlingNote(info.handling)}</span>` : ''}
         ${badge ? '' : `<span class="wz-check-how">確認方法</span><ul class="wz-check-list">${check}${chinjoUnknownSteps(c)}</ul>`}
         ${accessHtml(pref, key) && `<span class="wz-row"><b>持参</b></span>${accessHtml(pref, key)}`}
