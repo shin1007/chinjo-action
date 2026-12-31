@@ -2400,14 +2400,6 @@
     "first_seen": "2026-12-13"
    }
   ],
-  "東京都/品川区": [
-   {
-    "title": "2026-006「第8期品川区障害福祉計画・第4期品川区障害児福祉計画」に対する意見募集",
-    "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/1006651/1006652/1012508.html",
-    "deadline": "2026-12-30",
-    "first_seen": "2026-12-13"
-   }
-  ],
   "東京都/国立市": [
    {
     "title": "第8期国立市しょうがい福祉計画・第4期国立市しょうがい児福祉計画(素案)に対する意見募集について",
@@ -3134,20 +3126,6 @@
     "url": "https://www.town.uchinada.lg.jp/soshiki/fukushi/14913.html",
     "deadline": "2027-01-07",
     "first_seen": "2026-12-13"
-   }
-  ],
-  "石川県/金沢市": [
-   {
-    "title": "金沢市食育推進計画（第5次）骨子（案）について",
-    "url": "https://www4.city.kanazawa.lg.jp/soshikikarasagasu/shiminkyodosuishinka/gyomuannai/1/1/pubcom8/32293.html",
-    "deadline": "2026-12-30",
-    "first_seen": "2026-12-01"
-   },
-   {
-    "title": "金沢市火災予防条例の一部改正（案）について",
-    "url": "https://www4.city.kanazawa.lg.jp/soshikikarasagasu/shiminkyodosuishinka/gyomuannai/1/1/pubcom8/32294.html",
-    "deadline": "2026-12-30",
-    "first_seen": "2026-12-01"
    }
   ],
   "神奈川県/@": [
@@ -4185,5 +4163,5 @@
    }
   ]
  },
- "checked": "2026-12-30"
+ "checked": "2026-12-31"
 }
