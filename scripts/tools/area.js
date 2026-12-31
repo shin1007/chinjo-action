@@ -91,7 +91,6 @@ const HEAD = (title, desc, canon) => `<!DOCTYPE html>
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-    <details class="theme-menu"></details>
     <a href="/" class="logo">陳情アクション</a>
     <nav class="primary-nav" aria-label="主要メニュー"></nav>
   </div>

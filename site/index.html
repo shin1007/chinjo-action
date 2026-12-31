@@ -21,25 +21,13 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=8d504321">
+<link rel="stylesheet" href="/css/style.css?v=54b0b4da">
 <link rel="stylesheet" href="/css/top.css?v=56981519">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <details class="theme-menu">
-      <summary>陳情書をつくる</summary>
-      <nav class="theme-nav" aria-label="陳情のテーマ">
-        <span class="theme-nav-cap">陳情書づくりのテーマを選びます（選ぶと、陳情・請願の作成画面へ進みます）</span>
-        <a href="/kodomo/make">子どもを守る</a>
-        <a href="/dansei/make">男女平等</a>
-        <a href="/nihonjin/make">日本人を守る</a>
-        <a href="/shiho/make">司法への参加</a>
-        <a href="/kenko/make">国民の健康</a>
-        <a href="/sonota/make">その他（税・教育）</a>
-      </nav>
-    </details>
     <a href="/" class="logo">陳情アクション</a>
 
     <nav class="primary-nav" aria-label="主要メニュー">
@@ -47,8 +35,7 @@
       <a href="/iken" title="要望書（役所あて）">要望書</a>
       <a href="/letter" title="議員への手紙">議員への手紙</a>
       <a href="/public-comment" title="パブコメ（意見募集）">パブコメ</a>
-      <a href="/about">運営について</a>
-      <a href="/trouble#support">応援する</a>
+      <details class="more-menu"><summary>その他</summary><div class="more-nav"><a href="/about">運営について</a><a href="/trouble#support">応援する</a></div></details>
     </nav>
   </div>
 </header>
@@ -58,13 +45,15 @@
   <div class="wrap">
     <h1>議会・役所・議員に、声を届けよう</h1>
     <p class="hero-lead">気になる問題を、目的に合う方法で、地元の議会・役所・議員に正式に届けます。</p>
+    <p class="hero-start">
+      <a class="btn btn-primary btn-big" href="#pillar-choose-h"><small>やりたいことが決まっている</small>4つの方法から選ぶ</a>
+      <a class="btn btn-big" href="#lost"><small>まだ決まっていない</small>2〜3問に答えて決める</a>
+    </p>
     <p class="hero-consult"><b>いま困っていて、すぐ相談したい人は</b><br><a class="nw" href="#consult">相談窓口（電話）へ</a></p>
-    <p class="small">運営は個人です（団体・政党とは関係ありません。<a href="/about" class="nw">しくみと運営者</a>）。</p>
 <!-- part:pillar-choose（templates/pillars.json から scripts/tools/pages.js で書き込む。ここを直接直さない） -->
     <nav class="pillar-choose" aria-labelledby="pillar-choose-h">
       <h2 id="pillar-choose-h">4つの方法から、目的に合うものを選ぶ</h2>
       <p class="pillar-choose-lead">伝えたい相手と目的で、方法が変わります。4つは並んだ選択肢で、どれが上ということはありません。</p>
-      <p class="pillar-compare-link"><a class="btn" href="#lost">迷ったら、2〜3問の質問に答える</a></p>
       <div class="top-region" id="topRegion" hidden>
         <p class="top-region-label" id="topRegionLabel">住んでいる地域（任意）：入れると、下の4枚のカードに、その地域での扱い（郵送できるか、住民以外も出せるか など）が出ます</p>
         <div class="top-region-box" id="topRegionBox"></div>
@@ -72,10 +61,10 @@
         <details class="top-region-note"><summary>入力した地域の扱い</summary><p>入力した地域は、このブラウザにだけ保存します。表示のために、その地域のデータ（都道府県ごと、郵便番号は上3けた）をこのサイトから読み込みます（<a href="/privacy">くわしく</a>）。</p></details>
       </div>
       <ul class="pillar-grid">
-        <li class="pillar-card"><a href="/chinjo"><span class="pillar-no">1</span><span class="pillar-goal">ルールや予算を変えてほしい</span><b class="pillar-name">陳情・請願</b><span class="pillar-eg">たとえば：「保育料を下げてほしい」</span><span class="pillar-who">届く先：議会（議長あて）</span><span class="pillar-cost">お金と手間：郵送で約270円。持参なら交通費だけ</span><span class="pillar-here" data-here="chinjo" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
-        <li class="pillar-card"><a href="/iken"><span class="pillar-no">2</span><span class="pillar-goal">役所の窓口や案内を良くしてほしい</span><b class="pillar-name">要望書（役所あて）</b><span class="pillar-eg">たとえば：「窓口の説明が分かりにくい」</span><span class="pillar-who">届く先：市区町村長・知事と、担当の部署</span><span class="pillar-cost">お金と手間：持参・郵送（切手代）。フォームやメールの自治体も</span><span class="pillar-here" data-here="iken" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
-        <li class="pillar-card"><a href="/letter"><span class="pillar-no">3</span><span class="pillar-goal">議員に知ってほしい・請願の紹介議員になってほしい</span><b class="pillar-name">議員への手紙</b><span class="pillar-eg">たとえば：「議員に実情を知ってほしい」</span><span class="pillar-who">届く先：議員ひとり</span><span class="pillar-cost">お金と手間：作成は無料。郵送なら切手代</span><span class="pillar-here" data-here="letter" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
-        <li class="pillar-card"><a href="/public-comment"><span class="pillar-no">4</span><span class="pillar-goal">募集中の計画や条例案に、言いたいことがある</span><b class="pillar-name">パブコメ（意見募集）</b><span class="pillar-eg">たとえば：「いま案が出ている計画に意見したい」</span><span class="pillar-who">届く先：案を出した国の省庁・自治体</span><span class="pillar-cost">お金と手間：無料（郵送は切手代）。募集期間内だけ</span><span class="pillar-here" data-here="pubcom" hidden></span><span class="pillar-go">この方法を見る →</span></a></li>
+        <li class="pillar-card"><a class="pillar-main" href="/chinjo"><span class="pillar-no">1</span><span class="pillar-goal">ルールや予算を変えてほしい</span><b class="pillar-name">陳情・請願</b><span class="pillar-sub">議会への正式な願い出</span><span class="pillar-eg">たとえば：「保育料を下げてほしい」</span><span class="pillar-who">届く先：議会（議長あて）</span><span class="pillar-cost">お金と手間：郵送で約270円。持参なら交通費だけ</span><span class="pillar-here" data-here="chinjo" hidden></span><span class="pillar-go">この方法を見る →</span></a><a class="pillar-act btn" href="/chinjo#themes">文書を作る →</a></li>
+        <li class="pillar-card"><a class="pillar-main" href="/iken"><span class="pillar-no">2</span><span class="pillar-goal">役所の窓口や案内を良くしてほしい</span><b class="pillar-name">要望書（役所あて）</b><span class="pillar-sub">役所あての書面のお願い</span><span class="pillar-eg">たとえば：「窓口の説明が分かりにくい」</span><span class="pillar-who">届く先：市区町村長・知事と、担当の部署</span><span class="pillar-cost">お金と手間：持参・郵送（切手代）。フォームやメールの自治体も</span><span class="pillar-here" data-here="iken" hidden></span><span class="pillar-go">この方法を見る →</span></a><a class="pillar-act btn" href="/iken#make">文書を作る →</a></li>
+        <li class="pillar-card"><a class="pillar-main" href="/letter"><span class="pillar-no">3</span><span class="pillar-goal">議員に知ってほしい・請願の紹介議員になってほしい</span><b class="pillar-name">議員への手紙</b><span class="pillar-sub">議員ひとりあての手紙</span><span class="pillar-eg">たとえば：「議員に実情を知ってほしい」</span><span class="pillar-who">届く先：議員ひとり</span><span class="pillar-cost">お金と手間：作成は無料。郵送なら切手代</span><span class="pillar-here" data-here="letter" hidden></span><span class="pillar-go">この方法を見る →</span></a><a class="pillar-act btn" href="/letter#letterFind">手紙を作る →</a></li>
+        <li class="pillar-card"><a class="pillar-main" href="/public-comment"><span class="pillar-no">4</span><span class="pillar-goal">募集中の計画や条例案に、言いたいことがある</span><b class="pillar-name">パブコメ（意見募集）</b><span class="pillar-sub">役所が開く意見の募集</span><span class="pillar-eg">たとえば：「いま案が出ている計画に意見したい」</span><span class="pillar-who">届く先：案を出した国の省庁・自治体</span><span class="pillar-cost">お金と手間：無料（郵送は切手代）。募集期間内だけ</span><span class="pillar-here" data-here="pubcom" hidden></span><span class="pillar-go">この方法を見る →</span></a><a class="pillar-act btn" href="/public-comment#pcMineBox">募集中の案を探す →</a></li>
       </ul>
       <div class="pillar-other small">
         <p class="pillar-other-h">ほかの方法</p>
@@ -86,6 +75,7 @@
       </div>
     </nav>
 <!-- /part:pillar-choose -->
+    <p class="small hero-operator">運営は個人です（団体・政党とは関係ありません。<a href="/about" class="nw">しくみと運営者</a>）。</p>
   </div>
 </section>
 <section id="reportLaterBox" class="report-later-section" aria-label="印刷したあとの記録">

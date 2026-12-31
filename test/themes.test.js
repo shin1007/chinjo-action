@@ -88,3 +88,13 @@ for (const theme of THEMES) {
     }
   });
 }
+
+test('wizard.js の「テーマを選ぶ」画面の一覧が、テーマの一覧（scripts/tools/pages.js）と同じ', () => {
+  const src = fs.readFileSync(path.join(SITE, 'js', 'wizard.js'), 'utf8');
+  const m = src.match(/const PICK_THEMES = (\[\[.*?\]\])\.map/);
+  assert.ok(m, 'PICK_THEMES が見つかりません');
+  const inJs = Array.from(vm.runInNewContext(m[1]), (x) => x[0]);
+  const pages = fs.readFileSync(path.join(ROOT, 'scripts', 'tools', 'pages.js'), 'utf8');
+  const inPages = [...pages.matchAll(/^  \{ id: '([a-z]+)', label:/gm)].map((x) => x[1]);
+  assert.deepStrictEqual(inJs, inPages);
+});
