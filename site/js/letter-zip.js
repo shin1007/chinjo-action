@@ -35,6 +35,9 @@
   // 議員名簿の公式のページ（scripts/roster/roster-find.js で探したもの）
   let roster;
   const loadRoster = () => (roster ||= fetch('/data/roster.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+  // 公式ではない名簿（scripts/roster/roster-unofficial.js で探した民間のサイトなど）。公式の名簿が見つからない議会だけに使う
+  let unofficial;
+  const loadUnofficial = () => (unofficial ||= fetch('/data/roster-unofficial.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
   // 議員の名前（scripts/roster/roster-names.js で公式の名簿から抜き出したもの）。都道府県ごとのファイル
   const namesCache = {};
   const loadNames = (pref) => (namesCache[pref] ||= fetch(`/data/roster/${encodeURIComponent(pref)}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
@@ -45,16 +48,25 @@
       <p class="hint-sm">押すと、宛先の議会名と議員名に入ります。名前は名簿のページから機械で抜き出したもので、抜けや誤りがあることもあります。送る前に<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">名簿のページ</a>で確かめてください。</p>
       <p>${n.names.map((x) => `<button type="button" class="btn btn-small" data-council="${esc(name)}" data-member="${esc(x)}">${esc(x)}</button>`).join(' ')}</p></details>`;
   };
-  const card = (pref, muni, ros, nm) => {
+  const unofficialNote = (name, uo) => {
+    const [y, m, d] = uo.checked_at.split('-').map(Number);
+    return `<details class="zip-names"><summary>【公式ではありません】民間のサイトに載っている議員の名前（${uo.count}人・${y}年${m}月${d}日に確認）</summary>
+      <p class="hint-sm"><b>これは議会の公式の名簿ではなく、${esc(uo.kind)}（<a href="${esc(uo.url)}" target="_blank" rel="noopener noreferrer">${esc(uo.url)}</a>）に載っていたものです。</b>辞めた人・新しく入った人が反映されていないことがあります。送る前に、必ず議会の公式サイトか議会事務局で確かめてください。押すと、宛先の議会名と議員名に入ります。</p>
+      ${uo.names ? `<p>${uo.names.map((x) => `<button type="button" class="btn btn-small" data-council="${esc(name)}" data-member="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>` : ''}</details>`;
+  };
+  const card = (pref, muni, ros, nm, un) => {
     const name = council(pref, muni);
     const off = site(pref, muni);
     const meibo = (ros[`${pref}/${muni}`] || {}).url;
+    const uo = meibo ? null : un[`${pref}/${muni}`];
     return `<li><b>${esc(name)}</b>
       ${meibo ? `<a class="btn btn-small btn-primary" href="${esc(meibo)}" target="_blank" rel="noopener noreferrer">議員名簿（公式）↗</a>` : ''}
       ${off ? `<a class="btn btn-small${meibo ? '' : ' btn-primary'}" href="${esc(off)}" target="_blank" rel="noopener noreferrer">公式サイト ↗</a>` : ''}
+      ${uo ? `<a class="btn btn-small" href="${esc(uo.url)}" target="_blank" rel="noopener noreferrer">議員名簿（公式ではない・民間のサイト）↗</a>` : ''}
       <a class="btn btn-small" href="${ai(askLocal(name))}" target="_blank" rel="noopener noreferrer">GoogleのAIに聞く（間違うことあり）↗</a>
       <a class="btn btn-small" href="${g(`${name} 議員名簿`)}" target="_blank" rel="noopener noreferrer">ふつうに検索 ↗</a>
       <button type="button" class="btn btn-small" data-council="${esc(name)}">宛先の議会名に入れる</button>
+      ${uo ? unofficialNote(name, uo) : ''}
       ${meibo ? '' : `<p class="hint-sm"><b>公式の議員名簿のページは、このサイトでは確認できていません（未確認）。</b>代わりに、次の順で議員を探してください。<br>①${off ? '上の「公式サイト」を開き' : '「ふつうに検索」で公式サイトを開き'}、「議会」→「議員紹介」「議員名簿」のどれかの名前のリンクを探します。<br>②見つからなければ、議会事務局に電話して「議員名簿はどこに載っていますか」と聞きます。<br>③手紙の宛先は、特に読んでほしい議員がいればその議員あて（議会事務局あてに「○○議員 様」と書く）、決められなければ、事務局に議員あての手紙の受け付け方を聞いてから選びます。</p>`}
       ${list(name, (nm[pref] || {})[`${pref}/${muni}`]) || (meibo ? '<p class="hint-sm">議員の名前の取り込み：この名簿は書き方が読み取れていません。公式の名簿を開いて、議員名は手で入れてください。</p>' : '')}</li>`;
   };
@@ -67,11 +79,12 @@
     if (!v) { out.innerHTML = '<p class="hint-sm">この郵便番号に当てはまる自治体が見つかりません。郵便番号をお確かめください。</p>'; return; }
     const keys = v.split('|');
     const ros = await loadRoster();
+    const un = await loadUnofficial();
     await loadSites();
     const nm = {};
     await Promise.all([...new Set(keys.map((k) => k.split('/')[0]))].map(async (p) => { nm[p] = await loadNames(p); }));
     const prefs = [...new Set(keys.map((k) => k.split('/')[0]))];
-    out.innerHTML = `<ul class="zip-councils">${keys.map((k) => card(...k.split('/'), ros, nm)).join('')}${prefs.map((p) => card(p, '@', ros, nm)).join('')}
+    out.innerHTML = `<ul class="zip-councils">${keys.map((k) => card(...k.split('/'), ros, nm, un)).join('')}${prefs.map((p) => card(p, '@', ros, nm, un)).join('')}
       <li><b>国会議員（あなたの地域の衆議院・参議院）</b>
       <a class="btn btn-small btn-primary" href="https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/1giin.htm" target="_blank" rel="noopener noreferrer">衆議院議員情報（公式）↗</a>
       <a class="btn btn-small btn-primary" href="https://www.sangiin.go.jp/jpn/gikai/giin_index.html" target="_blank" rel="noopener noreferrer">参議院議員情報（公式）↗</a>
