@@ -155,6 +155,7 @@
 @media (max-width: 600px) { .guide th, .guide td { padding: var(--space-2) var(--space-1); } }
 
 /* 出す前に確かめる3点（2026-12-27）：くわしい説明は下の折りたたみへ移した */
+.pc-diff { margin: 0 0 var(--space-2); }
 .pc-must { margin: 0 0 var(--space-3); }
 .pc-must-h { margin: 0 0 var(--space-1); }
 .pc-must ul { margin: 0; padding-left: 1.4em; }
