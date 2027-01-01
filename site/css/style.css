@@ -711,10 +711,9 @@ html { scroll-padding-top: 16px; }
 /* スマホのタップ領域：小さいボタンは44px、目次の札は40px以上 */
 @media (max-width: 640px) {
 .btn-small, .wz-order-link, .pc-x { min-height: var(--tap); }
-/* 目次：スマホでは1行にして、横にスクロールする（何行にも折り返して場所を取らない） */
-.page-toc { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 6px; padding: 6px var(--space-2); margin: var(--space-3) 0 var(--space-2); }
-.page-toc b, .page-toc a { flex: 0 0 auto; white-space: nowrap; }
-.page-toc a { min-height: var(--tap-s); padding: var(--space-2) var(--space-3); }
+/* 目次：スマホでは、札（背景）をやめて下線つきの文字にし、折り返して全部見せる（横に隠れて文字が切れるのをなくす） */
+.page-toc { gap: 0 var(--space-3); padding: var(--space-1) var(--space-3); margin: var(--space-2) 0; }
+.page-toc a { background: none; padding: var(--space-1) 0; min-height: var(--tap-s); text-decoration: underline; text-underline-offset: 3px; }
 }
 /* スマホのヘッダー：2段（ロゴとテーマ／メニュー）のまま、すき間を詰めて約85pxにする（メニューの高さは40px、押す幅は画面の5分の1以上） */
 @media (max-width: 560px) {
@@ -757,15 +756,14 @@ a[target="_blank"]::after { content: none; }
 .pillar-eg { color: var(--ink); font-size: var(--font-size-s); font-weight: 600; }
 .pillar-who { color: var(--muted); font-size: var(--font-size-s); }
 .pillar-lead { font-size: var(--font-size-l); line-height: var(--lh-normal); }
-.pillar-facts { display: grid; gap: var(--space-2); margin: var(--space-3) 0; }
-.pillar-facts > div { padding: var(--space-3) var(--space-4); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--radius-m); }
-.pillar-facts dt { margin: 0 0 var(--space-1); color: var(--main-dark); font-weight: 700; }
-.pillar-facts dd { margin: 0; line-height: var(--lh-normal); }
+.pillar-facts { display: grid; gap: var(--space-1); margin: var(--space-3) 0; }
+.pillar-facts > div { padding: 0; line-height: var(--lh-normal); }
+.pillar-facts dt { display: inline; margin: 0 var(--space-2) 0 0; color: var(--main-dark); font-weight: 700; }
+.pillar-facts dd { display: inline; margin: 0; }
 .pillar-others { display: block; white-space: normal; margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--line); }
 .pillar-others ul { padding-left: 1.2em; }
 .pillar-others li { margin: var(--space-2) 0; }
 .pillar-line { margin: var(--space-3) 0; padding: var(--space-3) var(--space-4); border-left: 4px solid var(--main); background: var(--surface); }
-@media (min-width: 720px) { .pillar-facts { grid-template-columns: repeat(3, 1fr); } }
 /* トップの4本柱（2026-12-27）：4枚を同じ大きさ・同じ中身の並びにする。色・余白は変数で共通化 */
 .pillar-choose h2 { margin: var(--space-5) 0 var(--space-2); font-size: var(--font-size-xl); }
 .pillar-choose-lead { margin: 0 0 var(--space-3); color: var(--muted); word-break: auto-phrase; text-wrap: balance; }
