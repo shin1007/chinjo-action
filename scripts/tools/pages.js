@@ -201,7 +201,7 @@ const BEFORE_SHORT = () => {
   const leads = [...warn.matchAll(/<li><b>([^<]*)<\/b>/g)].map((m) => m[1]);
   return [
     '<!-- part:short-before（templates/parts/before.html から scripts/tools/pages.js で書き込む。ここを直接直さない。陳情・請願のページは全文、ここは要点だけ） -->',
-    '    <h2 id="before-h">出す前に知っておいてほしいこと</h2>',
+    '    <h2 id="before-h" data-toc="出す前に">出す前に知っておいてほしいこと</h2>',
     '    <p>気をつけることの要点です。くわしい説明と、採択されたとき・不採択や「継続審査」になったときのことは、<a href="/chinjo#before-h">陳情・請願のページの「出す前に知っておいてほしいこと」</a>にあります。</p>',
     '    <ul>',
     ...leads.map((t) => `      <li>${t}</li>`),
@@ -212,8 +212,8 @@ const BEFORE_SHORT = () => {
 
 // 長いページの目次（見出しジャンプ）。全ページ共通の1つの形（<nav class="page-toc">）で、見出し（h2）と data-toc を付けた部品から作る
 // 目次を付けるページ：テーマ配下は関連資料・国際比較のデータ、トップ階層は下の TOC_TOP。出し方ガイドは、上部の「ガイド内メニュー」（guide-menu）が目次を兼ねる
-// h2 に data-toc="短い名前" を付けると、目次ではその名前で出す。h2 以外の部品（検索欄など）にも data-toc と id を付ければ目次に入る。id のない h2 には id（toc-番号）を付ける
-const TOC_TOP = new Set(['about', 'privacy', 'coverage', 'kaito', 'trouble', 'trouble-sources', 'unei']);
+// h2 に data-toc="短い名前" を付けると、目次ではその名前で出す（data-toc="" なら目次に出さない）。h2 以外の部品（検索欄など）にも data-toc と id を付ければ目次に入る。id のない h2 には id（toc-番号）を付ける
+const TOC_TOP = new Set(['about', 'privacy', 'coverage', 'trouble', 'trouble-sources', 'unei']);
 const TOC_THEME = new Set(['refs', 'world']);
 function withToc(html, info) {
   if (!(info.theme ? TOC_THEME.has(info.name) : TOC_TOP.has(info.name))) return html;
