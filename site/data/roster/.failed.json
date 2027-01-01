@@ -1803,5 +1803,60 @@
   "url": "https://www.vill.otoineppu.hokkaido.jp/kakuka/gikaijimu",
   "reason": "5人しか取れない（人数が書いてない）",
   "checked_at": "2026-11-24"
+ },
+ "島根県/隠岐郡海士町": {
+  "url": "https://www.town.ama.shimane.jp/chousei/gikai",
+  "reason": "名前でないものを拾っている",
+  "checked_at": "2027-01-01"
+ },
+ "福島県/南会津郡南会津町": {
+  "url": "https://www.town.minamiaizu.lg.jp/official/soshikikarasagasu/gikaijimukyoku/minamiaizumachigikai/4/776.html",
+  "reason": "一文字ずつの言葉を拾っている",
+  "checked_at": "2027-01-01"
+ },
+ "福島県/大沼郡金山町": {
+  "url": "https://www.town.kaneyama.fukushima.jp/site/gikai/gikai-soshiki-kousei2.html",
+  "reason": "7人しか取れない（人数が書いてない）",
+  "checked_at": "2027-01-01"
+ },
+ "群馬県/吾妻郡高山村": {
+  "url": "http://www.vill.takayama.gunma.jp/administration/?content=322",
+  "reason": "0人しか取れない（人数が書いてない）",
+  "checked_at": "2027-01-01"
+ },
+ "青森県/下北郡風間浦村": {
+  "url": "https://www.kazamaura.jp/administration/%E8%AD%B0%E4%BC%9A%E6%83%85%E5%A0%B1/%E8%AD%B0%E5%93%A1%E5%90%8D%E7%B0%BF/",
+  "reason": "7人しか取れない（人数が書いてない）",
+  "checked_at": "2027-01-01"
+ },
+ "長野県/木曽郡王滝村": {
+  "url": "https://www.vill.otaki.nagano.jp/aboutus/gikai/21gikai_genkyou_2.html",
+  "reason": "6人しか取れない（人数が書いてない）",
+  "checked_at": "2027-01-01"
+ },
+ "高知県/土佐郡土佐町": {
+  "url": "https://www.town.tosa.kochi.jp/life/detail.php?hdnKey=116",
+  "reason": "10人のうち6人しか取れない",
+  "checked_at": "2027-01-01"
+ },
+ "高知県/安芸郡芸西村": {
+  "url": "https://www.vill.geisei.kochi.jp/gikai/pages/page0008.php",
+  "reason": "0人しか取れない（人数が書いてない）",
+  "checked_at": "2027-01-01"
+ },
+ "高知県/幡多郡大月町": {
+  "url": "https://www.town.otsuki.kochi.jp/life/dtl.php?hdnKey=1076",
+  "reason": "5人のはずが9人取れた（名前でないものが混じっている）",
+  "checked_at": "2027-01-01"
+ },
+ "高知県/高岡郡佐川町": {
+  "url": "https://www.town.sakawa.lg.jp/life/dtl.php?hdnKey=1094",
+  "reason": "13人のうち9人しか取れない",
+  "checked_at": "2027-01-01"
+ },
+ "高知県/高岡郡津野町": {
+  "url": "https://town.kochi-tsuno.lg.jp/section/post_190",
+  "reason": "10人のうち0人しか取れない",
+  "checked_at": "2027-01-01"
  }
 }
