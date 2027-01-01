@@ -27,7 +27,7 @@ const NOT = /パブリックコメント|パブコメ|議会|陳情|請願|ア�
 
 const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, 'utf8')) : {};
 let unsaved = 0;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { sleep } = require("../lib/sleep");
 
 // Shift_JIS や EUC-JP のサイトがまだあるので、ヘッダーか meta の文字コードで読む
 async function get(url) {

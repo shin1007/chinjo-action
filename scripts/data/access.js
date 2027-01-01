@@ -40,7 +40,7 @@ function dist(a, b) {
 
 // ---------- 住所 → 位置 ----------
 const cache = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, 'utf8')) : {};
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { sleep } = require("../lib/sleep");
 async function geocode(address) {
   if (address in cache) return cache[address];
   const r = await fetch(`https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(address)}`);
