@@ -9,7 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const { page: pageSlow, host } = require('../roster/roster-find-deep.js');
-// 404・403 など「ない」と返ったものは curl で取り直さず即あきらめる（推測パスの大半は 404 なので、取り直すと遅い）
+// 404・410 で「ない」と返ったものは curl で取り直さず即あきらめる（推測パスの大半は 404 なので、取り直すと遅い）
 async function page(url) {
   try {
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
