@@ -2,12 +2,6 @@
  "items": {
   "三重県/南牟婁郡紀宝町": [
    {
-    "title": "第８次紀宝町高齢者福祉計画素案に対するパブリックコメントについて",
-    "url": "https://www.town.kiho.lg.jp/news/54668/",
-    "deadline": "2026-12-31",
-    "first_seen": "2026-12-17"
-   },
-   {
     "title": "第３次紀宝町総合計画・第３期紀宝町総合戦略（案）に対するパブリックコメントについて",
     "url": "https://www.town.kiho.lg.jp/news/54896/",
     "deadline": "2027-01-14",
@@ -321,12 +315,6 @@
    }
   ],
   "北海道/@": [
-   {
-    "title": "北海道医療計画（中間見直し）素案に係る道民意見（パブリックコメント）の募集について 保健福祉部地域医療課",
-    "url": "https://www.pref.hokkaido.lg.jp/hf/cis/iryokeikaku/iryokeikakupubcomme.html",
-    "deadline": "2026-12-31",
-    "first_seen": "2026-12-01"
-   },
    {
     "title": "第10期高齢者保健福祉計画・介護保険事業支援計画（素案）に対する道民意見の募集について 保健福祉部高齢者保健福祉課",
     "url": "https://www.pref.hokkaido.lg.jp/hf/khf/275215.html",
@@ -1854,14 +1842,6 @@
     "url": "https://www.town.yahaba.iwate.jp/parts_cate/parts_cate/common/1797299479225998/",
     "deadline": "2027-01-27",
     "first_seen": "2026-12-28"
-   }
-  ],
-  "岩手県/胆沢郡金ケ崎町": [
-   {
-    "title": "金ケ崎町成年後見制度利用促進基本計画（案）に係るパブリックコメントの募集について",
-    "url": "https://www.town.kanegasaki.iwate.jp/articles/2026112700032/",
-    "deadline": "2026-12-31",
-    "first_seen": "2026-12-14"
    }
   ],
   "島根県/@": [
@@ -3548,14 +3528,6 @@
     "first_seen": "2026-12-28"
    }
   ],
-  "群馬県/太田市": [
-   {
-    "title": "太田市高齢者福祉計画・第10期介護保険事業計画・認知症施策推進計画案についての意見を募集します",
-    "url": "https://www.city.ota.gunma.jp/page/1066654.html",
-    "deadline": "2026-12-31",
-    "first_seen": "2026-12-01"
-   }
-  ],
   "群馬県/富岡市": [
    {
     "title": "第10期富岡市高齢者保健福祉計画及び介護保険事業計画（案）に関するパブリックコメント",
@@ -3814,12 +3786,6 @@
   ],
   "長崎県/五島市": [
    {
-    "title": "「五島市障がい者（児）福祉計画」（素案）へのご意見を募集します",
-    "url": "https://www.city.goto.nagasaki.jp/s030/020/010/030/20210121161808.html",
-    "deadline": "2026-12-31",
-    "first_seen": "2026-12-01"
-   },
-   {
     "title": "「第4期五島市地域福祉計画」（素案）へのご意見を募集します",
     "url": "https://www.city.goto.nagasaki.jp/s028/20211216154126.html",
     "deadline": "2027-01-08",
@@ -3948,12 +3914,6 @@
   ],
   "青森県/八戸市": [
    {
-    "title": "第5期八戸市地域福祉計画（原案）に対するパブリックコメント（意見募集）の実施について",
-    "url": "https://www.city.hachinohe.aomori.jp/gyoseijoho/koho_kocho/publiccomment/27028.html",
-    "deadline": "2026-12-31",
-    "first_seen": "2026-12-13"
-   },
-   {
     "title": "八戸市一般廃棄物処理基本計画（素案）",
     "url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/kankyoseisakuka/keikaku_plan/1/1/2/27094.html",
     "deadline": "2027-01-05",
@@ -3980,20 +3940,6 @@
     "url": "http://www.town.owani.lg.jp/gyousei/teiujujirituken/2026-1218-1746-24.html",
     "deadline": "2027-01-20",
     "first_seen": "2026-12-28"
-   }
-  ],
-  "青森県/青森市": [
-   {
-    "title": "「（仮称）第12次青森市交通安全計画（素案）」へのご意見を募集します",
-    "url": "https://www.city.aomori.aomori.jp/shisei/kouchou/1006880/1006882/1011753.html",
-    "deadline": "2026-12-31",
-    "first_seen": "2026-12-13"
-   },
-   {
-    "title": "「（仮称）青森市環境基本計画（素案）」へのご意見を募集します",
-    "url": "https://www.city.aomori.aomori.jp/shisei/kouchou/1006880/1006882/1011596.html",
-    "deadline": "2026-12-31",
-    "first_seen": "2026-12-13"
    }
   ],
   "静岡県/榛原郡川根本町": [
@@ -4163,5 +4109,5 @@
    }
   ]
  },
- "checked": "2026-12-31"
+ "checked": "2027-01-01"
 }
