@@ -15,7 +15,9 @@ const vm = require('vm');
 const { html } = require('../roster/roster-names.js');
 
 const FILE = path.join(__dirname, '..', '..', 'site', 'data', 'intake', 'chinjo.jsonl');
-const LOG = path.join(process.env.HOME, 'workspace', 'chinjo-action-work', 'sessions-0101', 'schedule-log.json');
+const argv0 = process.argv.slice(2);
+const LOGNAME = argv0.includes('--log') ? argv0[argv0.indexOf('--log') + 1] : 'schedule-log.json';
+const LOG = path.join(process.env.HOME, 'workspace', 'chinjo-action-work', 'sessions-0101', LOGNAME);
 const today = () => new Date().toISOString().slice(0, 10);
 const SITES = (() => { const ctx = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', '..', 'site', 'data', 'sites.js'), 'utf8'), ctx); } catch { /* なし */ } return ctx.window.SITES || {}; })();
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
@@ -37,7 +39,7 @@ const linksOf = (p, base) => {
   }
   return out;
 };
-const WANT = /日程|会期|定例会|開催|会議録|議会だより|議会報|議会広報|議会のしくみ|議会の概要|本会議|会議結果|議案|一般質問/;
+const WANT = /日程|会期|定例会|開催|会議録|議会だより|議会報|議会広報|議会のしくみ|議会の概要|本会議|会議結果|議案|一般質問|年間|カレンダー|傍聴|インターネット中継|録画/;
 const AVOID = /\.(jpg|png|gif|zip|docx?|xlsx?)$|facebook|twitter|youtube|instagram|mailto:/i;
 
 // 1ページの文字から、月を決められる年を探す
@@ -75,23 +77,23 @@ async function probe(r) {
   const tried = [];
   let queue = startUrls(r).map((u) => ({ u, d: 0 }));
   let pdfs = 0;
-  while (queue.length && tried.length < 14) {
+  while (queue.length && tried.length < 30) {
     const { u, d } = queue.shift();
     if (seen.has(u)) continue;
     seen.add(u);
     const isPdf = /\.pdf($|\?)/i.test(u);
-    if (isPdf && pdfs >= 4) continue;
+    if (isPdf && pdfs >= 8) continue;
     if (isPdf) pdfs++;
     tried.push(u);
     const p = await html(u);
     if (p.error) continue;
     const hit = scan(textOf(p), town);
     if (hit) return { ...hit, url: u, tried };
-    if (d >= 2 || isPdf) continue;
+    if (d >= 3 || isPdf) continue;
     const next = linksOf(p, u).filter((l) => hosts.has(hostOf(l.u)) && !AVOID.test(l.u) && (WANT.test(l.t) || /nittei|kaiki|teirei|gikai.*dayori|kaigiroku/i.test(l.u)) && !seen.has(l.u));
     // 日程・定例会の語が入ったリンクを先に
     next.sort((a, b) => (/日程|会期|定例会/.test(b.t) ? 1 : 0) - (/日程|会期|定例会/.test(a.t) ? 1 : 0));
-    queue.push(...next.slice(0, 8).map((l) => ({ u: l.u, d: d + 1 })));
+    queue.push(...next.slice(0, 12).map((l) => ({ u: l.u, d: d + 1 })));
   }
   return { tried };
 }
@@ -105,7 +107,9 @@ async function probe(r) {
   fs.mkdirSync(path.dirname(LOG), { recursive: true });
   const log = fs.existsSync(LOG) ? JSON.parse(fs.readFileSync(LOG, 'utf8')) : {};
   const only = opt('--only');
-  const todo = rows.filter((r) => r && !r.sessions && (only.length ? only.includes(r.id) : !(r.id in log))).slice(0, Number(opt('--next')[0] || 30));
+  const todo = rows.filter((r) => r && !r.sessions && (only.length ? only.includes(r.id) : !(r.id in log)))
+    .sort((a, b) => (args.includes('--pop') ? (b.population || 0) - (a.population || 0) : 0))
+    .slice(0, Number(opt('--next')[0] || 30));
   const queue = [...todo];
   const found = {};
   await Promise.all(Array.from({ length: Number(opt('--workers')[0] || 4) }, async () => {
