@@ -5,7 +5,7 @@ const api = require('../../api/local-public-comments.js');
 const db = require('./pubcom-db.js');
 
 const UA = { 'User-Agent': 'chinjo-action (public comment list)' };
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { sleep } = require("../lib/sleep");
 
 // 1自治体の RSS から、台帳に足す案件を返す
 async function readFeed(id, url, now) {

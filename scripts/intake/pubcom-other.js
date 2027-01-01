@@ -17,7 +17,7 @@ const NEWS = /お知らせ|新着|ニュース|トピックス|information|news|
 const SKIP = /意見招請|調達|入札|企画競争|プロポーザル|業務委託|仕様書|結果|採用|公示|English|サイトマップ|ご意見・お問い合わせ|ご意見・ご感想/;
 const LISTLINK = /案|計画|指針|ガイドライン|基準|規程|規則|方針|意見|パブリック|について/;
 const MAX_DETAIL = 25;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { sleep } = require("../lib/sleep");
 
 // curl で読む（Node の fetch だと、一部のサイトが中身のない 202 を返すため。名乗り（User-Agent）は同じ。ボット拒否は避けず、読めなければ飛ばす）
 const { execFile } = require('child_process');

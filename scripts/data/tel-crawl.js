@@ -37,7 +37,7 @@ const MAINMODE = args.includes('--main'); // 役所の代表番号を拾う（�
 const onlyPref = args.includes('--pref') ? args[args.indexOf('--pref') + 1] : '';
 
 const slug = (u) => u.replace(/[^\w.-]/g, '_').slice(0, 150);
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { sleep } = require("../lib/sleep");
 const lastAt = {};
 async function open(url) {
   const f = path.join(CACHE, slug(url) + '.json');

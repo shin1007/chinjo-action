@@ -171,3 +171,6 @@
 {"url":"https://www.city.tomakomai.hokkaido.jp/shisei/koho/kocho/ikembako/r1/r01819.html","result":"not_reflected","by":"claude","at":"2026-12-13","why":"回答の文で確かめた"}
 {"url":"https://www.city.hakodate.hokkaido.jp/citizensvoice/docs/2025062600010/","result":"not_reflected","by":"claude","at":"2026-12-13","why":"回答の文で確かめた"}
 {"url":"https://www.city.hakodate.hokkaido.jp/citizensvoice/docs/2025070200066/","result":"considering","by":"claude","at":"2026-12-13","why":"改善に向けて検討すると書いてある"}
+{"url":"https://www.pref.gifu.lg.jp/uploaded/attachment/472091.pdf","result":"not_reflected","by":"claude","at":"2027-01-01","why":"現時点では男性DV被害者向けの講座は予定していないと県の考え方に書いてある（PDF本文）"}
+{"url":"https://www.pref.gifu.lg.jp/uploaded/attachment/478509.pdf","result":"considering","by":"claude","at":"2027-01-01","why":"県立高校の在り方について検討を進めると県の考え方に書いてある（PDF本文）"}
+{"url":"https://www.city.sakai.lg.jp/shisei/koho/kocho/shiminnokoe/R08/r080831/8.html","result":"reflected","by":"claude","at":"2027-01-01","why":"受注業者に事実関係を確認し、作業期間内の完了と刈草の速やかな処分を指導したと市の考え方に書いてある"}

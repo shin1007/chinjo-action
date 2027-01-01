@@ -57,7 +57,7 @@ function fromSources(r, kind) {
 }
 
 // 2. ページを開いて
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { sleep } = require("../lib/sleep");
 const lastAt = {};
 async function pageText(url) {
   const host = new URL(url).host;
