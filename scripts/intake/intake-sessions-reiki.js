@@ -12,11 +12,10 @@ const path = require('path');
 const { monthsOf } = require('./intake-sessions.js');
 const { html } = require('../roster/roster-names.js');
 
-const FILE = path.join(__dirname, '..', '..', 'site', 'data', 'intake', 'chinjo.jsonl');
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/120 Safari/537.36';
 const OFFICIAL = /(^|\.)lg\.jp$|^(www\.)?(city|town|vill|pref)\.|(^|\.)(d1-law\.com|legal-square\.com|g-reiki\.net|reiki-sys\.com|houreikt\.jp)$|reiki|jourei|gikai\.[a-z.]+$/;
 // その議会の公式サイトのドメイン（sites.js と、すでに集めた出典の URL）。隣の町の資料や、県・市の資料を拾わないために、ここにあるドメインのページだけを使う
-const { today, SITES, hostOf } = require('./sessions-common.js');
+const { today, SITES, hostOf, FILE, optOf } = require('./sessions-common.js');
 const allowedHosts = (r) => {
   const hs = new Set([r.top_url, r.page_url, ...(r.sources || []).map((s) => s.url)].filter(Boolean).map(hostOf));
   const m = (SITES[r.pref] || {})[r.id.split('/')[1]] || [];
@@ -59,7 +58,7 @@ async function probe(r) {
 
 (async () => {
   const args = process.argv.slice(2);
-  const opt = (k) => args.flatMap((a, i) => (args[i - 1] === k ? [a] : []));
+  const opt = (k) => optOf(args, k);
   const apply = args.includes('--apply');
   const lines = fs.readFileSync(FILE, 'utf8').split('\n');
   const rows = lines.map((l) => (l.trim() ? JSON.parse(l) : null));

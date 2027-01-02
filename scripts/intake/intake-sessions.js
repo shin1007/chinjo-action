@@ -9,11 +9,9 @@
 // 使い方：node scripts/intake/intake-sessions.js [--apply]（付けなければ一覧を出すだけ）
 'use strict';
 const fs = require('fs');
-const path = require('path');
 
-const FILE = path.join(__dirname, '..', '..', 'site', 'data', 'intake', 'chinjo.jsonl');
 const FROM = 'intake-sessions';
-const { half, KAN } = require('./sessions-common.js');
+const { half, KAN, FILE } = require('./sessions-common.js');
 
 // 月の並び（区切りは「、」「・」「，」「,」「及び」「と」）。末尾は必ず「月」
 const LIST = /(?:\d{1,2}月?\s*(?:、|・|，|,|及び|と)\s*){2,5}\d{1,2}月/g;

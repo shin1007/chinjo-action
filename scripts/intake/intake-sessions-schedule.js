@@ -13,11 +13,10 @@ const fs = require('fs');
 const path = require('path');
 const { html } = require('../roster/roster-names.js');
 
-const FILE = path.join(__dirname, '..', '..', 'site', 'data', 'intake', 'chinjo.jsonl');
 const argv0 = process.argv.slice(2);
 const LOGNAME = argv0.includes('--log') ? argv0[argv0.indexOf('--log') + 1] : 'schedule-log.json';
 const LOG = path.join(process.env.HOME, 'workspace', 'chinjo-action-work', 'sessions-0101', LOGNAME);
-const { today, SITES, hostOf, half, KAN } = require('./sessions-common.js');
+const { today, SITES, hostOf, half, KAN, FILE, optOf } = require('./sessions-common.js');
 
 const startUrls = (r) => {
   const us = [r.page_url, r.top_url, ...(r.sources || []).map((s) => s.url)];
@@ -95,7 +94,7 @@ async function probe(r) {
 
 (async () => {
   const args = process.argv.slice(2);
-  const opt = (k) => args.flatMap((a, i) => (args[i - 1] === k ? [a] : []));
+  const opt = (k) => optOf(args, k);
   const apply = args.includes('--apply');
   const lines = fs.readFileSync(FILE, 'utf8').split('\n');
   const rows = lines.map((l) => (l.trim() ? JSON.parse(l) : null));
