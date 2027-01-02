@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "buildCommand": "node scripts/tools/vercel-prune.js --apply",
   "outputDirectory": "site",
   "git": {
     "deploymentEnabled": {
