@@ -866,12 +866,12 @@ a[target="_blank"]::after { content: none; }
 select, textarea, input:not([type=checkbox]):not([type=radio]) { max-width: 100%; }
 form > label, form > fieldset { min-width: 0; } /* grid の form の中で、長い select に引っぱられて枠が広がらないように */
 
-/* スマホ：パンくずの「＞」が行末にぶら下がらないよう間を詰める／目次をタップしたとき、端末の灰色の背景が一瞬出ないようにする */
+/* スマホ：パンくずは1行に（「＞」が行末にぶら下がらないよう間を詰め、いまのページ名は出さない）／目次をタップしたとき、端末の灰色の背景が一瞬出ないようにする */
 @media (max-width: 640px) {
   .hero-crumb { column-gap: 2px; }
   .hero-crumb .sep { margin: 0; }
   .hero-crumb:has(> a + .sep + a) > .sep:nth-last-child(2) { display: none; }
-  .hero-crumb:has(> a + .sep + a) > b { flex-basis: 100%; }
+  .hero-crumb:has(> a + .sep + a) > b { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* 3段のとき、いまのページ名は直下の見出しが示すので目には出さず（読み上げには残す）、パンくずを1行に */
 }
 .page-toc a { -webkit-tap-highlight-color: transparent; }
 .page-toc a:active { background: var(--accent-soft); }
