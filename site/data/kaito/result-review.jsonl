@@ -174,3 +174,22 @@
 {"url":"https://www.pref.gifu.lg.jp/uploaded/attachment/472091.pdf","result":"not_reflected","by":"claude","at":"2027-01-01","why":"現時点では男性DV被害者向けの講座は予定していないと県の考え方に書いてある（PDF本文）"}
 {"url":"https://www.pref.gifu.lg.jp/uploaded/attachment/478509.pdf","result":"considering","by":"claude","at":"2027-01-01","why":"県立高校の在り方について検討を進めると県の考え方に書いてある（PDF本文）"}
 {"url":"https://www.city.sakai.lg.jp/shisei/koho/kocho/shiminnokoe/R08/r080831/8.html","result":"reflected","by":"claude","at":"2027-01-01","why":"受注業者に事実関係を確認し、作業期間内の完了と刈草の速やかな処分を指導したと市の考え方に書いてある"}
+{"url": "https://www.pref.gifu.lg.jp/uploaded/attachment/513495.pdf", "result": "reflected", "by": "claude", "at": "2027-01-02", "why": "学校敷地内の特定屋外喫煙場所が本年7月末をもって撤去されたことを確認していると県の考え方に書いてある（PDF本文）"}
+{"url": "https://www.city.karatsu.lg.jp/site/ikenbako/53540.html", "result": "noted", "by": "claude", "at": "2027-01-02", "why": "物忘れ検診は現在取り組んでいないが、いただいた意見は今後の認知症の早期相談・早期支援の参考にするとある"}
+{"url": "https://www.city.karatsu.lg.jp/site/ikenbako/47421.html", "result": "reflected", "by": "claude", "at": "2027-01-02", "why": "呼子市民センター庁舎裏の喫煙場所は撤去し、職員には庁舎屋上で喫煙するよう指導したとある"}
+{"url": "https://www.city.narashino.lg.jp/joho/mayor/faq/9_8/R8-8/31711.html", "result": "considering", "by": "claude", "at": "2027-01-02", "why": "監視カメラ・AI解析の導入は慎重に検討すべきで調査・研究が必要とある。巡回は時間帯変更・滞在時間の延長で強化するとある"}
+{"url": "https://www.city.sakai.lg.jp/shisei/koho/kocho/shiminnokoe/R07/r070815/2.html", "result": "not_reflected", "by": "claude", "at": "2027-01-02", "why": "ふりかけ等は学校給食の意義や目的の観点から持参できないとある"}
+{"url": "https://www.city.shijonawate.lg.jp/site/ikenbako/128118.html", "result": "reflected", "by": "claude", "at": "2027-01-02", "why": "「路上喫煙禁止」の看板を指摘の箇所に設置したとある"}
+{"url": "https://www.city.shijonawate.lg.jp/site/ikenbako/123890.html", "result": "reflected", "by": "claude", "at": "2027-01-02", "why": "現地を確認し喫煙者に厳重に指導、周辺に「路上喫煙禁止」の看板を設置したとある（ベンチの撤去は行わず管理を強化）"}
+{"url": "https://www.city.shijonawate.lg.jp/site/ikenbako/101770.html", "result": "not_reflected", "by": "claude", "at": "2027-01-02", "why": "受動喫煙防止を目的とした防犯カメラの設置は現時点で計画していないとある（パトロールは継続）"}
+{"url": "https://www.city.osaka.lg.jp/kankyo/page/0000664293.html", "result": "reflected", "by": "claude", "at": "2027-01-02", "why": "路上喫煙を禁止する区域を大阪市内全域に拡大したと、市民の声の施策反映事例のページに載っている"}
+{"url": "https://www.city.nagasaki.lg.jp/teian/86994.html", "result": "considering", "by": "claude", "at": "2027-01-02", "why": "喫煙所の利用制限などの提案は、懸念点があるためしっかり検討のうえ実施の可否を判断するとある"}
+{"url": "https://www.city.minamishimabara.lg.jp/kiji0031466/3_1466_13868_up_TCUS35S7H23.4.23%20%E3%81%AA%E3%81%9C%E5%81%A5%E5%BA%B7%E8%A8%BA%E6%96%AD%E3%82%92%E5%8F%97%E8%A8%BA%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%AE%E3%81%8B%EF%BC%9F.pdf", "result": "not_reflected", "by": "claude", "at": "2027-01-02", "why": "国保以外の加入者を担当者の裁量で受診できるようにすることは出来ないとある（平成23年の回答）"}
+{"url": "https://www.city.iida.lg.jp/soshiki/160/teigen-24-152.html", "result": "considering", "by": "claude", "at": "2027-01-02", "why": "がん検診の申し込みは、文書による方法とネットを併用した方法で研究を進めているとある"}
+{"url": "https://www.city.kurume.fukuoka.jp/1050kurashi/2170civic_voice/3020syoukai/4040kosodate/2026-1027-1147-244.html", "result": "reflected", "by": "claude", "at": "2027-01-02", "why": "中学校と協議し、対応を講じるよう指導したとある"}
+{"url": "https://shiminnnokoe.city.fukuoka.lg.jp/kenkou-fukushi/2610019239000.html", "result": "considering", "by": "claude", "at": "2027-01-02", "why": "条例改正により公園（警固公園を含む）も路上禁煙地区内で禁煙となる。施行日は未定で、喫煙所の整備やサインの表示などを行っていくとある"}
+{"url": "https://www.city.tomakomai.hokkaido.jp/shisei/koho/kocho/ikembako/reiwa7/r70169.html", "result": "reflected", "by": "claude", "at": "2027-01-02", "why": "書類を開く際は本人の同意を得るなど、極力個人情報が目に入らないよう対応するとある"}
+{"url": "https://www.city.tomakomai.hokkaido.jp/shisei/koho/kocho/ikembako/reiwa6/r60161.html", "result": "not_reflected", "by": "claude", "at": "2027-01-02", "why": "図書館は条例に基づき敷地内禁煙のため、喫煙所は設けないとある"}
+{"url": "https://www.city.tomakomai.hokkaido.jp/shisei/koho/kocho/ikembako/reiwa4/40001.html", "result": "reflected", "by": "claude", "at": "2027-01-02", "why": "喫煙場所を指定するなど喫煙マナーを徹底するよう注意・指導を行ったとある"}
+{"url": "https://www.city.hakodate.hokkaido.jp/citizensvoice/docs/2025042200025/", "result": "reflected", "by": "claude", "at": "2027-01-02", "why": "委託先が誤った説明をしていたことを確認し、受診時に個別に撮影が可能か確認するよう対応を見直すとあり、回答区分は「対応済み」"}
+{"url": "https://www.city.hakodate.hokkaido.jp/citizensvoice/docs/2025032100045/", "result": "reflected", "by": "claude", "at": "2027-01-02", "why": "バス事業者と情報共有し、車内での呼びかけを市内バス事業者に周知徹底したとある"}
