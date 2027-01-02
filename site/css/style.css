@@ -870,7 +870,8 @@ form > label, form > fieldset { min-width: 0; } /* grid の form の中で、長
 @media (max-width: 640px) {
   .hero-crumb { column-gap: 2px; }
   .hero-crumb .sep { margin: 0; }
-  .hero-crumb:has(> a + .sep + a) > .sep:nth-last-child(2), .hero-crumb:has(> a + .sep + a) > b { display: none; } /* 3段のとき、いまのページ名は直下の見出しと同じなので出さず、パンくずを1行に */
+  .hero-crumb:has(> a + .sep + a) > .sep:nth-last-child(2) { display: none; }
+  .hero-crumb:has(> a + .sep + a) > b { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* 3段のとき、いまのページ名は直下の見出しが示すので目には出さず（読み上げには残す）、パンくずを1行に */
 }
 .page-toc a { -webkit-tap-highlight-color: transparent; }
 .page-toc a:active { background: var(--accent-soft); }
