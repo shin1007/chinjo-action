@@ -71,8 +71,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { pcBreakO
   let levels = [];
   const sel = { level: new Set(), field: new Set(), q: '', mine: false, sort: 'deadline' };
   let place = null; // 自分の自治体（この端末に保存したもの）
-  // 全件（900件を超える）を一度に描くとスマホで重いので、50件ずつ出す（「もっと見る」で足す）
-  const PAGE = 50;
+  // 全件（900件を超える）を一度に描くとスマホで重いので、20件ずつ出す（「もっと見る」で足す。1件が約190pxあり、50件だと約1万pxになるので20件）
+  const PAGE = 20;
   let limit = PAGE;
 
   // その案件に関係する都道府県（広域連合は、複数の都道府県にまたがることがある）
