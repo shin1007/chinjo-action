@@ -14,12 +14,9 @@ const { html } = require('../roster/roster-names.js');
 
 const FILE = path.join(__dirname, '..', '..', 'site', 'data', 'intake', 'chinjo.jsonl');
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/120 Safari/537.36';
-const today = () => new Date().toISOString().slice(0, 10);
 const OFFICIAL = /(^|\.)lg\.jp$|^(www\.)?(city|town|vill|pref)\.|(^|\.)(d1-law\.com|legal-square\.com|g-reiki\.net|reiki-sys\.com|houreikt\.jp)$|reiki|jourei|gikai\.[a-z.]+$/;
 // その議会の公式サイトのドメイン（sites.js と、すでに集めた出典の URL）。隣の町の資料や、県・市の資料を拾わないために、ここにあるドメインのページだけを使う
-const vm = require('vm');
-const SITES = (() => { const ctx = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', '..', 'site', 'data', 'sites.js'), 'utf8'), ctx); } catch { /* なし */ } return ctx.window.SITES || ctx.SITES || {}; })();
-const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const { today, SITES, hostOf } = require('./sessions-common.js');
 const allowedHosts = (r) => {
   const hs = new Set([r.top_url, r.page_url, ...(r.sources || []).map((s) => s.url)].filter(Boolean).map(hostOf));
   const m = (SITES[r.pref] || {})[r.id.split('/')[1]] || [];
