@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=aa0a8f5e">
+<link rel="stylesheet" href="/css/style.css?v=85a5a4d4">
 <link rel="stylesheet" href="/css/misc.css?v=2322a2ff">
 <script type="application/ld+json" data-auto>{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"サイトの情報の扱い（外部送信・Cookie）｜陳情アクション","description":"陳情アクションが、見に来た人の端末から外部へ送っている情報（閲覧数の計測など）と、端末に残しているもの（Cookie・保存データ）の一覧と、その理由です。","url":"https://chinjo-action.vercel.app/privacy","inLanguage":"ja","dateModified":"2026-12-31","isPartOf":{"@type":"WebSite","name":"陳情アクション","url":"https://chinjo-action.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"陳情アクション","item":"https://chinjo-action.vercel.app/"},{"@type":"ListItem","position":2,"name":"サイトの情報の扱い（外部送信・Cookie）","item":"https://chinjo-action.vercel.app/privacy"}]}]}</script>
 </head>
@@ -55,16 +55,16 @@
 
   <h2 id="toc-2">外の会社のサーバーへ通信するところ</h2>
   <p>ページを開く、または画面で操作すると、次の通信が起きます。どれも、通信の相手には、通信のしくみ上かならず届く情報（あなたの IP アドレス、ブラウザの種類、見ているサイトの名前）が届きます。</p>
-  <table>
+  <table class="compare-cards compare-flat">
     <tr><th scope="row">どこで</th><th scope="row">送る先</th><th scope="row">送る情報と、使いみち</th></tr>
-    <tr><td>どのページでも、開いたとき</td><td>このサイトのサーバー（Vercel）の閲覧数の解析（Vercel Web Analytics）</td><td>開いたページの URL などを送り、ページごとの閲覧数を数えます（送る項目の細かい一覧は、Vercel の説明で確かめきれていません）。Cookie は使いません。Vercel の説明では、訪問者の区別にはリクエストから作った値を使い、24時間で捨てるとされています（<a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener">Vercel の説明</a>）。数字を見られるのは運営者だけで、個人を特定するためには使いません。</td></tr>
-    <tr><td>各テーマの作成画面と、議員への手紙（<a href="/letter">/letter</a>）で、次の段階へ進んだとき・コピーや印刷を押したとき</td><td>Supabase</td><td>「どの段階まで進んだか」を、イベント名（作成画面か手紙か）と段階の名前（例：「出す先の画面を開いた」「コピーを押した」）だけ、1回につき1行送って数えます。送信日時は Supabase 側で付きます。入力した文字・選んだ内容・自治体名・氏名は送りません。IP アドレスや端末の情報は、この記録には残しません（通信のしくみ上、Supabase には届きます）。Cookie・保存データは使いません。離脱が多い画面を直すためで、数字を見られるのは運営者だけです。</td></tr>
-    <tr><td>トップページ（<a href="/">/</a>）を開いたとき</td><td>Supabase（データベースの会社）</td><td>こちらから送る内容はありません。「これまでの歩み」の数（提出の報告の件数）を読み出すだけです。</td></tr>
-    <tr><td>各テーマの作成画面（例：<a href="/kodomo/make">/kodomo/make</a>）で、議会・自治体を選ぶ画面</td><td>Supabase</td><td>こちらから送る内容はありません。ほかの人が報告した、議会ごとの提出の数と、寄せられた情報を読み出します。「出したら押す」を押したときだけ、押した議会・件数・（任意で）項目の報告を送ります。氏名・住所は送りません。</td></tr>
-    <tr><td><a href="/feedback">/feedback</a>（ご意見のページ）</td><td>Supabase</td><td>開いたとき：公開している質問と答えを読み出します。送信ボタンを押したとき：書いたご意見（と、付けた資料。入れたときは返信先のメールアドレス）を送ります。メールアドレスは返信のためだけに使い、公開しません。</td></tr>
-    <tr><td>各テーマの作成画面の「署名して出す」の、国の意見募集の案内</td><td>このサイトのサーバー（Vercel）</td><td>テーマの語（例：子ども）を、このサイトのサーバーへ送り、国の意見募集の一覧（e-Gov）から絞った結果を受け取ります。氏名・住所は送りません。e-Gov への問い合わせはサーバーが行い、あなたの情報は付きません。</td></tr>
-    <tr><td>トップページの「最近の更新」</td><td>このサイトのサーバー（Vercel）</td><td>こちらから送る内容はありません。サーバーが GitHub の公開の更新履歴を読み、結果を返します。</td></tr>
-    <tr><td>各テーマの作成画面の、関連の本・グッズの欄</td><td>Amazon（商品の画像の配信元）</td><td>欄が表示されると、本の表紙画像を Amazon から読み込みます。こちらから送る内容はありませんが、通信の相手の Amazon には上の基本の情報が届きます。Amazon 側での扱いは、Amazon のプライバシーの案内によります。リンクを押して Amazon へ移ったあとは、Amazon のサイトの扱いになります。</td></tr>
+    <tr><td>どのページでも、開いたとき</td><td data-label="送る先">このサイトのサーバー（Vercel）の閲覧数の解析（Vercel Web Analytics）</td><td data-label="送る情報と、使いみち">開いたページの URL などを送り、ページごとの閲覧数を数えます（送る項目の細かい一覧は、Vercel の説明で確かめきれていません）。Cookie は使いません。Vercel の説明では、訪問者の区別にはリクエストから作った値を使い、24時間で捨てるとされています（<a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener">Vercel の説明</a>）。数字を見られるのは運営者だけで、個人を特定するためには使いません。</td></tr>
+    <tr><td>各テーマの作成画面と、議員への手紙（<a href="/letter">/letter</a>）で、次の段階へ進んだとき・コピーや印刷を押したとき</td><td data-label="送る先">Supabase</td><td data-label="送る情報と、使いみち">「どの段階まで進んだか」を、イベント名（作成画面か手紙か）と段階の名前（例：「出す先の画面を開いた」「コピーを押した」）だけ、1回につき1行送って数えます。送信日時は Supabase 側で付きます。入力した文字・選んだ内容・自治体名・氏名は送りません。IP アドレスや端末の情報は、この記録には残しません（通信のしくみ上、Supabase には届きます）。Cookie・保存データは使いません。離脱が多い画面を直すためで、数字を見られるのは運営者だけです。</td></tr>
+    <tr><td>トップページ（<a href="/">/</a>）を開いたとき</td><td data-label="送る先">Supabase（データベースの会社）</td><td data-label="送る情報と、使いみち">こちらから送る内容はありません。「これまでの歩み」の数（提出の報告の件数）を読み出すだけです。</td></tr>
+    <tr><td>各テーマの作成画面（例：<a href="/kodomo/make">/kodomo/make</a>）で、議会・自治体を選ぶ画面</td><td data-label="送る先">Supabase</td><td data-label="送る情報と、使いみち">こちらから送る内容はありません。ほかの人が報告した、議会ごとの提出の数と、寄せられた情報を読み出します。「出したら押す」を押したときだけ、押した議会・件数・（任意で）項目の報告を送ります。氏名・住所は送りません。</td></tr>
+    <tr><td><a href="/feedback">/feedback</a>（ご意見のページ）</td><td data-label="送る先">Supabase</td><td data-label="送る情報と、使いみち">開いたとき：公開している質問と答えを読み出します。送信ボタンを押したとき：書いたご意見（と、付けた資料。入れたときは返信先のメールアドレス）を送ります。メールアドレスは返信のためだけに使い、公開しません。</td></tr>
+    <tr><td>各テーマの作成画面の「署名して出す」の、国の意見募集の案内</td><td data-label="送る先">このサイトのサーバー（Vercel）</td><td data-label="送る情報と、使いみち">テーマの語（例：子ども）を、このサイトのサーバーへ送り、国の意見募集の一覧（e-Gov）から絞った結果を受け取ります。氏名・住所は送りません。e-Gov への問い合わせはサーバーが行い、あなたの情報は付きません。</td></tr>
+    <tr><td>トップページの「最近の更新」</td><td data-label="送る先">このサイトのサーバー（Vercel）</td><td data-label="送る情報と、使いみち">こちらから送る内容はありません。サーバーが GitHub の公開の更新履歴を読み、結果を返します。</td></tr>
+    <tr><td>各テーマの作成画面の、関連の本・グッズの欄</td><td data-label="送る先">Amazon（商品の画像の配信元）</td><td data-label="送る情報と、使いみち">欄が表示されると、本の表紙画像を Amazon から読み込みます。こちらから送る内容はありませんが、通信の相手の Amazon には上の基本の情報が届きます。Amazon 側での扱いは、Amazon のプライバシーの案内によります。リンクを押して Amazon へ移ったあとは、Amazon のサイトの扱いになります。</td></tr>
   </table>
   <p class="small">上の会社への通信は、あなたの端末に残っている Cookie や ID を取り出して送るものではありません。このサイトが指定していない情報（ログイン情報など）も送りません。</p>
 
