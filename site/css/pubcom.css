@@ -31,7 +31,8 @@
 /* 通った要望を探す（/kaito） */
 .ks-form { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); align-items: end; margin: var(--space-4) 0 var(--space-2); }
 .ks-form label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--font-size-s); }
-.ks-form input[type="search"] { min-width: 14em; }
+.ks-form label:has(input[type="search"]) { flex: 1 1 14em; }
+.ks-form input[type="search"] { width: 100%; }
 /* 選択欄と言葉の欄は、ほかのフォームと同じ見た目に。iPhone で押したときに画面が拡大されないよう、文字は 16px 以上にする */
 .ks-form select, .ks-form input[type="search"], .ks-form input[type="text"] { font-size: max(1rem, 16px); }
 .ks-list { list-style: none; padding: 0; margin: 0; }
