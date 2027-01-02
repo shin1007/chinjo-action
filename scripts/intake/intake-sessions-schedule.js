@@ -11,16 +11,13 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const vm = require('vm');
 const { html } = require('../roster/roster-names.js');
 
 const FILE = path.join(__dirname, '..', '..', 'site', 'data', 'intake', 'chinjo.jsonl');
 const argv0 = process.argv.slice(2);
 const LOGNAME = argv0.includes('--log') ? argv0[argv0.indexOf('--log') + 1] : 'schedule-log.json';
 const LOG = path.join(process.env.HOME, 'workspace', 'chinjo-action-work', 'sessions-0101', LOGNAME);
-const today = () => new Date().toISOString().slice(0, 10);
-const SITES = (() => { const ctx = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', '..', 'site', 'data', 'sites.js'), 'utf8'), ctx); } catch { /* なし */ } return ctx.window.SITES || {}; })();
-const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const { today, SITES, hostOf } = require('./sessions-common.js');
 const KAN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
 const half = (s) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
 
