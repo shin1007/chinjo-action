@@ -17,9 +17,7 @@ const FILE = path.join(__dirname, '..', '..', 'site', 'data', 'intake', 'chinjo.
 const argv0 = process.argv.slice(2);
 const LOGNAME = argv0.includes('--log') ? argv0[argv0.indexOf('--log') + 1] : 'schedule-log.json';
 const LOG = path.join(process.env.HOME, 'workspace', 'chinjo-action-work', 'sessions-0101', LOGNAME);
-const { today, SITES, hostOf } = require('./sessions-common.js');
-const KAN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
-const half = (s) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+const { today, SITES, hostOf, half, KAN } = require('./sessions-common.js');
 
 const startUrls = (r) => {
   const us = [r.page_url, r.top_url, ...(r.sources || []).map((s) => s.url)];

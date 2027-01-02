@@ -1,4 +1,4 @@
-// 定例会の月を探す2つのスクリプト（intake-sessions-schedule.js・intake-sessions-reiki.js）が同じ定義を別々に持っていたものを1か所にまとめた。
+// 定例会の月を探すスクリプト（intake-sessions.js・intake-sessions-schedule.js・intake-sessions-reiki.js）が同じ定義を別々に持っていたものを1か所にまとめた。
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -13,4 +13,8 @@ const SITES = (() => {
 })();
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
-module.exports = { today, SITES, hostOf };
+// 全角数字を半角に、漢数字（年◯回の◯）を数に
+const half = (s) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+const KAN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
+
+module.exports = { today, SITES, hostOf, half, KAN };

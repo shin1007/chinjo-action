@@ -13,9 +13,7 @@ const path = require('path');
 
 const FILE = path.join(__dirname, '..', '..', 'site', 'data', 'intake', 'chinjo.jsonl');
 const FROM = 'intake-sessions';
-const KANJI_NUM = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
-
-const half = (t) => t.replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0));
+const { half, KAN } = require('./sessions-common.js');
 
 // 月の並び（区切りは「、」「・」「，」「,」「及び」「と」）。末尾は必ず「月」
 const LIST = /(?:\d{1,2}月?\s*(?:、|・|，|,|及び|と)\s*){2,5}\d{1,2}月/g;
@@ -32,7 +30,7 @@ function monthsOf(text) {
     const uniq = [...new Set(nums)].sort((a, b) => a - b);
     if (uniq.length !== nums.length) continue;
     const times = (t.match(/年\s*(\d|[一二三四五六])\s*回/) || [])[1];
-    const want = times ? (KANJI_NUM[times] || Number(times)) : 4;
+    const want = times ? (KAN[times] || Number(times)) : 4;
     if (uniq.length !== want) continue;
     return uniq.join('・');
   }
