@@ -6,6 +6,7 @@
 // CSS・JS を直したら、このスクリプトを実行する（npm test の test/pubcom-list.test.js が付け忘れを見つける）。
 //   node scripts/tools/asset-version.js
 const fs = require('fs');
+const { listFiles } = require('../lib/walk');
 const path = require('path');
 const crypto = require('crypto');
 
@@ -13,11 +14,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const hash = (src) => crypto.createHash('sha1').update(fs.readFileSync(path.join(SITE, src))).digest('hex').slice(0, 8);
 
-const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-  const p = path.join(dir, e.name);
-  if (e.isDirectory()) return e.name === 'node_modules' ? [] : walk(p);
-  return e.name.endsWith('.html') ? [p] : [];
-});
+const walk = (dir) => listFiles(dir, { match: /\.html$/, skipDirs: ['node_modules'] });
 const files = () => [...walk(SITE), ...walk(path.join(ROOT, 'templates'))];
 
 // 郵送の案内の画像（差し替えたときに古い絵がキャッシュに残らないよう、CSS・JS と同じく指紋を付ける）

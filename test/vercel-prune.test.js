@@ -5,10 +5,10 @@ const path = require('path');
 const { PRUNE, KEEP, SITE } = require('../scripts/tools/vercel-prune');
 
 const ROOT = path.join(SITE, '..');
-const walk = (d, acc = []) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p, acc); else acc.push(p); } return acc; };
+const { listFiles } = require('../scripts/lib/walk');
 
 test('公開物から外すファイルは、サイトの js・html・api から読まれていない', () => {
-  const srcs = [...walk(path.join(SITE, 'js')), ...walk(SITE).filter((f) => f.endsWith('.html')), ...walk(path.join(ROOT, 'api'))]
+  const srcs = [...listFiles(path.join(SITE, 'js')), ...listFiles(SITE, { match: /\.html$/ }), ...listFiles(path.join(ROOT, 'api'))]
     .map((f) => fs.readFileSync(f, 'utf8')).join('\n');
   // コメントで触れるだけのものは fetch / readFileSync / import の形で探す
   const used = (rel) => new RegExp(`(fetch|readFileSync|require|src=|href=)[^\\n]{0,80}${rel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(srcs);

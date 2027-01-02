@@ -5,16 +5,11 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { listFiles } = require('../scripts/lib/walk');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = path.join(ROOT, 'site');
-const walk = (dir, ext, out = []) => {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) { if (e.name !== 'vendor') walk(p, ext, out); } else if (ext.test(e.name)) out.push(p);
-  }
-  return out;
-};
+const walk = (dir, ext) => listFiles(dir, { match: ext, skipDirs: ['vendor'] });
 const rel = (p) => path.relative(ROOT, p);
 const htmls = walk(SITE, /\.html$/);
 const jss = walk(path.join(SITE, 'js'), /\.js$/);
